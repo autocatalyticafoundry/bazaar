@@ -1,5 +1,11 @@
 # Bazaar
 
+## Every session starts with execution, not setup
+
+**Read [AGENTS.md](AGENTS.md), then the [mandatory session-start procedure](docs/operations/SESSION_START.md).** The Cloudflare screenshot pipeline and chat-attachment transfer were independently verified live (read-only preflight on November 30, 2026; end-to-end 14-region screenshot test on November 21). When a new screenshot arrives, run it through the real Cloudflare matcher. When no screenshot arrives, continue a measurable experiment or test from the latest preserved fixture. Do not ask the user to rediscover established upload and recognition capabilities.
+
+The authoritative [startup manifest](cloudflare/project-status/session-start.json) and [latest project status](cloudflare/project-status/latest.json) are mirrored into Cloudflare R2. The [14-region regression fixture](eval/runs/2026-11-13-817608fc-fullcatalog-16vs32.json) is committed to main; names are model candidates, not human-confirmed gold.
+
 Canonical GitHub backup for the Bazaar screenshot-understanding project.
 
 ## Goal
@@ -38,4 +44,4 @@ See `cloudflare/project-status/latest.json`.
 
 ## Required screenshot execution procedure (verified 2026-11-21)
 
-**Read [AGENTS.md](AGENTS.md) first.** The [verified chat-to-Cloudflare runbook](docs/ingestion/2026-11-21-chat-to-cloudflare-transfer.md) documents the successful original-byte transfer and complete server-side recognition workflow. A failed direct network request does not establish that screenshot intake is unavailable. The R2 mirror is `debug/project-status/screenshot-intake-runbook.md` in the verified Bazaar benchmark bucket. See the [completed 14-region test](https://github.com/autocatalyticafoundry/bazaar/blob/fix/direct-r2-screenshot-intake-20261113/eval/runs/2026-11-13-817608fc-fullcatalog-16vs32.json) for execution evidence.
+**Read [AGENTS.md](AGENTS.md) first.** The [verified chat-to-Cloudflare runbook](docs/ingestion/2026-11-21-chat-to-cloudflare-transfer.md) documents the successful original-byte transfer and complete server-side recognition workflow. A failed direct network request does not establish that screenshot intake is unavailable. The R2 mirror is `debug/project-status/screenshot-intake-runbook.md` in the verified Bazaar benchmark bucket. See the [completed 14-region test](https://github.com/autocatalyticafoundry/bazaar/blob/main/eval/runs/2026-11-13-817608fc-fullcatalog-16vs32.json) for execution evidence.
