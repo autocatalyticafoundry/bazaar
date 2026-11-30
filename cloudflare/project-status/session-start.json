@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_session_bootstrap_v1",
+  "checked_date": "2026-11-30",
+  "purpose": "Every Bazaar session starts with pipeline input tests or measured iterative improvements; no rediscovery of established infrastructure",
+  "primary_repository": "autocatalyticafoundry/bazaar",
+  "mandatory_read_first": [
+    "AGENTS.md",
+    "docs/operations/SESSION_START.md",
+    "docs/ingestion/2026-11-21-chat-to-cloudflare-transfer.md",
+    "cloudflare/project-status/latest.json"
+  ],
+  "memory_context": "Bazaar is a project-only memory context; project conversation history can be referenced, but durable code and runbooks remain in GitHub and Cloudflare",
+  "read_only_preflight": {
+    "passed": true,
+    "checked": "2026-11-30",
+    "worker": "bazaar-whole-screen-fingerprint-proof-20261009",
+    "worker_binding": "BENCHMARK_R2",
+    "r2_bucket": "bazaar-clean-benchmark",
+    "queue_binding": "REGION_QUEUE",
+    "queue": "bazaar-region-rank-v1-20261024",
+    "consumer_count": 1,
+    "verified_fixture_sha256": "817608fc249da72a6ee4bbde2ff54e28149f93f44942432c721bc8f90d7c2805",
+    "verified_fixture_bytes": 5430915,
+    "verified_fixture_regions": 14,
+    "matched_16": 14,
+    "matched_32": 14,
+    "candidate_identities_human_confirmed": false,
+    "caveat": "Live read access and a historical full run were verified; a fresh screenshot still requires transfer and recognition testing."
+  },
+  "screenshot_policy": {
+    "on_image": "Identify the file_id from the attached image; use connected Drive upload/fetch as private bridge; transfer base64 chunks via Cloudflare tool to R2; server verifies SHA-256; queue fullcatalog_start_v2 then all multiscale_region_v1; independently read completed outputs and preserve; delete staging files.",
+    "do_not": "No direct HTTP from isolated container; no assistant vision substituted for pipeline; no repeated user debugging prompts; no public upload of screenshot bytes.",
+    "transfer_chunk_base64_characters": 240000,
+    "queue_batch_recommended_max": 10,
+    "reference_result": "eval/runs/2026-11-13-817608fc-fullcatalog-16vs32.json"
+  },
+  "development_policy": {
+    "on_no_image": "Continue a measurable, reversible experiment using latest held-out fixture, code and diagnostic stage metrics; preserve benchmark gold and production.",
+    "immediate_backlog": [
+      "Measure candidate retrieval and cross-resolution disagreement on the 14-region November 13 fixture; 8 of 14 regions had different top1 16px/32px, and top1 identity remains unconfirmed.",
+      "Continue bounding-box/frame localization holdout regression tests; do not promote isolated changes until false UI cards and missed frame cases are checked.",
+      "When new user-provided screenshot arrives, execute it end-to-end without requesting a new transfer setup."
+    ]
+  },
+  "no_false_blocker_rule": "Before stating that infrastructure is unavailable, inspect the live tool inventory and execute the exact read-only preflight from the runbook. Report the precise failing API operation with evidence and exhaust established connector path.",
+  "authoritative_urls": {
+    "start": "https://github.com/autocatalyticafoundry/bazaar/blob/main/docs/operations/SESSION_START.md",
+    "transport": "https://github.com/autocatalyticafoundry/bazaar/blob/main/docs/ingestion/2026-11-21-chat-to-cloudflare-transfer.md",
+    "fixture": "https://github.com/autocatalyticafoundry/bazaar/blob/main/eval/runs/2026-11-13-817608fc-fullcatalog-16vs32.json"
+  }
+}
