@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-25T18:51:08.002Z",
+  "updated_at": "2026-11-30T19:18:19.857Z",
   "project": "Bazaar",
   "goal": "pixels -> localized/recognized game objects -> canonical identities -> structured game data + visible instance state",
   "constraints": {
@@ -110,10 +110,10 @@
     }
   },
   "next_steps": [
-    "Obtain user validation of 8 primary item identities (and any missing true playable cards) before measuring blind accuracy.",
-    "Measure candidate retrieval top48/64 and stage attribution for any incorrect identification on this scene.",
-    "Keep model frozen through ten independent screenshots; do not tune to feedback during benchmark collection.",
-    "Do not modify experimental recognition algorithm or production without aggregated validated benchmark results."
+    "On any newly supplied screenshot: run the existing ChatGPT attachment -> Cloudflare R2 SHA-verified transfer and complete 16px/32px region ranking without manual user setup.",
+    "On development continuations without new input: quantify baseline retrieval and 16px/32px disagreement on the 14-region November 13 diagnostic (8/14 disagreement), preserving held-out and HUD negatives.",
+    "Improve one stage at a time (localization or retrieval) with repeatable before/after measurements and explicit human-confirmed labels; do not infer accuracy from score magnitude.",
+    "Keep all recognition server-side, free-compatible, isolated from production until independently validated."
   ],
   "preservation": {
     "status": "complete",
@@ -522,5 +522,29 @@
       "proof": "debug/experimental-screenshot-v1/817608fc249da72a6ee4bbde2ff54e28149f93f44942432c721bc8f90d7c2805/pipeline-report-16vs32.json"
     },
     "rule": "Use proven private Drive-to-R2 chunked transfer before declaring intake blocked. Execute the real server-side recognition pipeline autonomously. Verify authorized account scope; do not silently use retired accounts. No manual upload by user, no substitute assistant vision, no invented results."
+  },
+  "historical_next_steps_before_20261130": [
+    "Obtain user validation of 8 primary item identities (and any missing true playable cards) before measuring blind accuracy.",
+    "Measure candidate retrieval top48/64 and stage attribution for any incorrect identification on this scene.",
+    "Keep model frozen through ten independent screenshots; do not tune to feedback during benchmark collection.",
+    "Do not modify experimental recognition algorithm or production without aggregated validated benchmark results."
+  ],
+  "session_start_contract": {
+    "schema_version": 1,
+    "last_verified_at": "2026-11-30T19:18:19.857Z",
+    "operational_status": "ready_for_new_screenshots_and_iterative_development",
+    "primary_runbook": "docs/operations/SESSION_START.md",
+    "primary_runbook_url": "https://github.com/autocatalyticafoundry/bazaar/blob/main/docs/operations/SESSION_START.md",
+    "transport_runbook": "docs/ingestion/2026-11-21-chat-to-cloudflare-transfer.md",
+    "bootstrap_manifest_github": "cloudflare/project-status/session-start.json",
+    "bootstrap_manifest_r2": "debug/project-status/session-start.json",
+    "readable_cloudflare_runbook_r2": "debug/project-status/SESSION_START.md",
+    "live_preflight_passed": true,
+    "evidence": "Cloudflare worker bindings, R2 proof, and live queue consumer independently read back on Nov 30; historical 14/14 card regions matched Nov 21",
+    "successful_input_sha256": "817608fc249da72a6ee4bbde2ff54e28149f93f44942432c721bc8f90d7c2805",
+    "successful_result_github": "eval/runs/2026-11-13-817608fc-fullcatalog-16vs32.json",
+    "success": "Exact screenshot transfer via private Drive staging -> chunked R2 -> SHA256 assembly -> fullcatalog_start_v2 -> multiscale_region_v1, all output objects confirmed",
+    "accuracy_note": "Similarity scores are not probabilities; human gold for 14-region test is unavailable.",
+    "agent_direction": "Never reset to initial setup. At the first user screenshot, actually run this pipeline. Otherwise perform a measurable improvement and test. Troubleshoot exact failing operation rather than assert missing tools."
   }
 }
