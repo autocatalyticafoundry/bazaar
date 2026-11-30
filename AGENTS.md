@@ -1,3 +1,11 @@
+# FIRST ACTION IN EVERY BAZAAR SESSION — NO RELEARNING LOOP
+
+Bazaar is an ongoing engineering project, **not a new setup task every chat**. Read [the session start contract](docs/operations/SESSION_START.md) and [the executable screenshot transfer runbook](docs/ingestion/2026-11-21-chat-to-cloudflare-transfer.md), then proceed with the user's current screenshot test or a measurable iterative improvement. Do not require the user to restate the goal, repeat cloud service credentials, explain the proven transfer method, or prompt each development step.
+
+**Mandatory live readiness check before any claim of infrastructure failure:** execute the read-only preflight in `docs/operations/SESSION_START.md` using connected Cloudflare tools; check Worker bindings, queue consumers, the SHA-verified November regression fixture, and actual error output. A connected pipeline passed this check on November 30, 2026. The existing file transfer path uses temporary private Google Drive staging then connector-mediated base64 chunks into R2; this actually worked end-to-end on November 21. If a new user image arrives, use the current authorized services and run the real server-side matcher. If not, choose the next concrete experiment against a held-out fixture.
+
+**Success criterion for a session:** new pipeline output or code/test/evaluation evidence, not a rephrased blocker or unexecuted plan. Persist and link exact results. Don't conflate top-1 candidates with ground truth. Do not promise every session's connector availability; test live access and report specific failures with evidence.
+
 # Bazaar — mandatory screenshot execution runbook
 
 Read this before processing a screenshot or reporting a transfer blocker. The canonical repository is autocatalyticafoundry/bazaar. Follow the current user-authorized Cloudflare resources, verifying the live Worker and bucket rather than assuming account names; never silently reuse a retired account. The Nov 21 run used the connected Bazaar R2/Worker and completed at that time; this is historical evidence, not permission to disregard a later account restriction.
