@@ -1,5 +1,7 @@
 # Bazaar chat attachment → Cloudflare R2 → recognition (verified 2026-11-21)
 
+> **CURRENT ROUTING UPDATE (2026-12-03):** This is a historical, SHA-verified 2026-11-21 *transfer* procedure. The existing old REGION_QUEUE is still used for `experimental_assemble_uploaded_png_v1` only when chat image bytes require assembly. **Once `perception/inputs/<sha>.png` exists, enqueue new `fullcatalog_start_v2` and `multiscale_region_v1` jobs on `bazaar-recognition-canary-v4-20261203`, not the older `bazaar-region-rank-v1-20261024` queue.** Read current rank outputs from `debug/region-fullcatalog-canary-v4/<sha>/` and `debug/region-multiscale-canary-v4/<sha>/`. The [web upload site](https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/) performs JPEG upload and PNG restoration directly without this 31-part bridge. [See actual revised run](../../apps/bazaar-recognition-canary/README.md).
+
 **This is the working tool-to-tool transfer path. Do not claim that chat attachments cannot reach Cloudflare or ask the user to run local upload scripts before trying it.**
 
 Proven end-to-end against the original November 13 screenshot (SHA-256 `817608fc249da72a6ee4bbde2ff54e28149f93f44942432c721bc8f90d7c2805`):
