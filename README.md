@@ -1,5 +1,9 @@
 # Bazaar
 
+## Screenshot upload website — deployed 2026-12-03
+
+**Open [Bazaar Screenshot Lab](https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/)** to import a PNG screenshot and run the existing Cloudflare recognition pipeline through a web interface. Uploads and recognition results require the private access key (kept out of GitHub). The tool automatically saves the original PNG to R2, queues full-catalogue recognition, retrieves ranked regions and requests the 32px diagnostic pass. See [website source and operating guide](apps/bazaar-screenshot-lab/README.md).
+
 ## Every session starts with execution, not setup
 
 **Read [AGENTS.md](AGENTS.md), then the [mandatory session-start procedure](docs/operations/SESSION_START.md).** The Cloudflare screenshot pipeline and chat-attachment transfer were independently verified live (read-only preflight on November 30, 2026; end-to-end 14-region screenshot test on November 21). When a new screenshot arrives, run it through the real Cloudflare matcher. When no screenshot arrives, continue a measurable experiment or test from the latest preserved fixture. Do not ask the user to rediscover established upload and recognition capabilities.
