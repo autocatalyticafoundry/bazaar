@@ -1,0 +1,598 @@
+{
+  "schema_version": 1,
+  "kind": "localization_v4_recovery_diagnostic",
+  "sha256": "1aab8915af6a24294ba983ea0e4ceb412feab3e3ce9f32fd9b373bd70996f17b",
+  "source_jpeg_sha256": "eba64bed09175360e2a010ecdafd5f5617b56acc50c9acc4b941fc3855fe3b35",
+  "image_width": 3018,
+  "image_height": 1968,
+  "model_version": "region-fullcatalog-convolution-typed-item-v2",
+  "detector_version": "frame-family-consistency-v4-repeated-three-slot-frames",
+  "baseline_region_count": 9,
+  "canary_region_count": 11,
+  "recovered_region_count": 2,
+  "multiscale_completed": 11,
+  "coarse_comparisons": 16313,
+  "detailed_comparisons": 528,
+  "ground_truth_confirmed": false,
+  "warning": "Candidate retrieval scores are raw similarity, not calibrated probabilities or confirmed identities. Improved region count is not a claim of complete localization recall.",
+  "regions": [
+    {
+      "region_id": "region-01",
+      "bbox": {
+        "x": 431,
+        "y": 577,
+        "width": 210,
+        "height": 414
+      },
+      "localization_source": "ordinary",
+      "top16": [
+        {
+          "canonical_entity_id": "bazaar:item:curry",
+          "similarity": 0.791221
+        },
+        {
+          "canonical_entity_id": "bazaar:item:chopsticks",
+          "similarity": 0.665136
+        },
+        {
+          "canonical_entity_id": "bazaar:item:sulphur",
+          "similarity": 0.662517
+        }
+      ],
+      "top32": [
+        {
+          "canonical_entity_id": "bazaar:item:curry",
+          "similarity": 0.875758
+        },
+        {
+          "canonical_entity_id": "bazaar:item:whisk",
+          "similarity": 0.699867
+        },
+        {
+          "canonical_entity_id": "bazaar:item:chopsticks",
+          "similarity": 0.687288
+        }
+      ],
+      "fusion": [
+        {
+          "canonical_entity_id": "bazaar:item:curry",
+          "similarity": 0.841943
+        },
+        {
+          "canonical_entity_id": "bazaar:item:chopsticks",
+          "similarity": 0.678427
+        },
+        {
+          "canonical_entity_id": "bazaar:item:sulphur",
+          "similarity": 0.674967
+        }
+      ]
+    },
+    {
+      "region_id": "region-02",
+      "bbox": {
+        "x": 661,
+        "y": 577,
+        "width": 661,
+        "height": 414
+      },
+      "localization_source": "recovered_repeated_three_slot_frame_v4",
+      "top16": [
+        {
+          "canonical_entity_id": "bazaar:item:jumbo-wok",
+          "similarity": 0.683938
+        },
+        {
+          "canonical_entity_id": "bazaar:item:strawberries",
+          "similarity": 0.681072
+        },
+        {
+          "canonical_entity_id": "bazaar:item:molten-ball-blaster",
+          "similarity": 0.679912
+        }
+      ],
+      "top32": [
+        {
+          "canonical_entity_id": "bazaar:item:bubblegum-floor",
+          "similarity": 0.754267
+        },
+        {
+          "canonical_entity_id": "bazaar:item:strawberries",
+          "similarity": 0.732359
+        },
+        {
+          "canonical_entity_id": "bazaar:item:jumbo-wok",
+          "similarity": 0.727215
+        }
+      ],
+      "fusion": [
+        {
+          "canonical_entity_id": "bazaar:item:bubblegum-floor",
+          "similarity": 0.717762
+        },
+        {
+          "canonical_entity_id": "bazaar:item:strawberries",
+          "similarity": 0.711844
+        },
+        {
+          "canonical_entity_id": "bazaar:item:jumbo-wok",
+          "similarity": 0.709904
+        }
+      ]
+    },
+    {
+      "region_id": "region-03",
+      "bbox": {
+        "x": 1342,
+        "y": 577,
+        "width": 195,
+        "height": 414
+      },
+      "localization_source": "ordinary",
+      "top16": [
+        {
+          "canonical_entity_id": "bazaar:item:honeycomb",
+          "similarity": 0.822954
+        },
+        {
+          "canonical_entity_id": "bazaar:item:railgun",
+          "similarity": 0.704349
+        },
+        {
+          "canonical_entity_id": "bazaar:item:grater",
+          "similarity": 0.696659
+        }
+      ],
+      "top32": [
+        {
+          "canonical_entity_id": "bazaar:item:honeycomb",
+          "similarity": 0.911199
+        },
+        {
+          "canonical_entity_id": "bazaar:item:inertial-dampener",
+          "similarity": 0.728686
+        },
+        {
+          "canonical_entity_id": "bazaar:item:chicken-cannon",
+          "similarity": 0.727412
+        }
+      ],
+      "fusion": [
+        {
+          "canonical_entity_id": "bazaar:item:honeycomb",
+          "similarity": 0.875901
+        },
+        {
+          "canonical_entity_id": "bazaar:item:railgun",
+          "similarity": 0.711989
+        },
+        {
+          "canonical_entity_id": "bazaar:item:inertial-dampener",
+          "similarity": 0.710736
+        }
+      ]
+    },
+    {
+      "region_id": "region-04",
+      "bbox": {
+        "x": 1557,
+        "y": 577,
+        "width": 211,
+        "height": 414
+      },
+      "localization_source": "ordinary",
+      "top16": [
+        {
+          "canonical_entity_id": "bazaar:item:cooking-mallet",
+          "similarity": 0.761931
+        },
+        {
+          "canonical_entity_id": "bazaar:item:microwave",
+          "similarity": 0.616281
+        },
+        {
+          "canonical_entity_id": "bazaar:item:void-ray",
+          "similarity": 0.593509
+        }
+      ],
+      "top32": [
+        {
+          "canonical_entity_id": "bazaar:item:cooking-mallet",
+          "similarity": 0.798847
+        },
+        {
+          "canonical_entity_id": "bazaar:item:blowgun",
+          "similarity": 0.656398
+        },
+        {
+          "canonical_entity_id": "bazaar:item:pancakes",
+          "similarity": 0.637773
+        }
+      ],
+      "fusion": [
+        {
+          "canonical_entity_id": "bazaar:item:cooking-mallet",
+          "similarity": 0.78408
+        },
+        {
+          "canonical_entity_id": "bazaar:item:blowgun",
+          "similarity": 0.631637
+        },
+        {
+          "canonical_entity_id": "bazaar:item:microwave",
+          "similarity": 0.62079
+        }
+      ]
+    },
+    {
+      "region_id": "region-05",
+      "bbox": {
+        "x": 1788,
+        "y": 577,
+        "width": 646,
+        "height": 414
+      },
+      "localization_source": "recovered_repeated_three_slot_frame_v4",
+      "top16": [
+        {
+          "canonical_entity_id": "bazaar:item:jumbo-wok",
+          "similarity": 0.807186
+        },
+        {
+          "canonical_entity_id": "bazaar:item:fire-bomb",
+          "similarity": 0.681769
+        },
+        {
+          "canonical_entity_id": "bazaar:item:prep-station",
+          "similarity": 0.680854
+        }
+      ],
+      "top32": [
+        {
+          "canonical_entity_id": "bazaar:item:jumbo-wok",
+          "similarity": 0.837357
+        },
+        {
+          "canonical_entity_id": "bazaar:item:fire-bomb",
+          "similarity": 0.741655
+        },
+        {
+          "canonical_entity_id": "bazaar:item:windbreaker",
+          "similarity": 0.710449
+        }
+      ],
+      "fusion": [
+        {
+          "canonical_entity_id": "bazaar:item:jumbo-wok",
+          "similarity": 0.825289
+        },
+        {
+          "canonical_entity_id": "bazaar:item:fire-bomb",
+          "similarity": 0.717701
+        },
+        {
+          "canonical_entity_id": "bazaar:item:prep-station",
+          "similarity": 0.697191
+        }
+      ]
+    },
+    {
+      "region_id": "region-06",
+      "bbox": {
+        "x": 2454,
+        "y": 577,
+        "width": 212,
+        "height": 414
+      },
+      "localization_source": "ordinary",
+      "top16": [
+        {
+          "canonical_entity_id": "bazaar:item:torpedo",
+          "similarity": 0.650439
+        },
+        {
+          "canonical_entity_id": "bazaar:item:seashadow",
+          "similarity": 0.621453
+        },
+        {
+          "canonical_entity_id": "bazaar:item:beast-of-burden",
+          "similarity": 0.620632
+        }
+      ],
+      "top32": [
+        {
+          "canonical_entity_id": "bazaar:item:torpedo",
+          "similarity": 0.688227
+        },
+        {
+          "canonical_entity_id": "bazaar:item:seashadow",
+          "similarity": 0.684068
+        },
+        {
+          "canonical_entity_id": "bazaar:item:windbreaker",
+          "similarity": 0.677375
+        }
+      ],
+      "fusion": [
+        {
+          "canonical_entity_id": "bazaar:item:torpedo",
+          "similarity": 0.673112
+        },
+        {
+          "canonical_entity_id": "bazaar:item:seashadow",
+          "similarity": 0.659022
+        },
+        {
+          "canonical_entity_id": "bazaar:item:windbreaker",
+          "similarity": 0.651104
+        }
+      ]
+    },
+    {
+      "region_id": "region-07",
+      "bbox": {
+        "x": 425,
+        "y": 1060,
+        "width": 219,
+        "height": 408
+      },
+      "localization_source": "ordinary",
+      "top16": [
+        {
+          "canonical_entity_id": "bazaar:item:jerky",
+          "similarity": 0.664877
+        },
+        {
+          "canonical_entity_id": "bazaar:item:agility-boots",
+          "similarity": 0.65549
+        },
+        {
+          "canonical_entity_id": "bazaar:item:pop-snappers",
+          "similarity": 0.654961
+        }
+      ],
+      "top32": [
+        {
+          "canonical_entity_id": "bazaar:item:boiling-flask",
+          "similarity": 0.695665
+        },
+        {
+          "canonical_entity_id": "bazaar:item:jerky",
+          "similarity": 0.690381
+        },
+        {
+          "canonical_entity_id": "bazaar:item:pop-snappers",
+          "similarity": 0.681534
+        }
+      ],
+      "fusion": [
+        {
+          "canonical_entity_id": "bazaar:item:jerky",
+          "similarity": 0.680179
+        },
+        {
+          "canonical_entity_id": "bazaar:item:boiling-flask",
+          "similarity": 0.680134
+        },
+        {
+          "canonical_entity_id": "bazaar:item:pop-snappers",
+          "similarity": 0.670905
+        }
+      ]
+    },
+    {
+      "region_id": "region-08",
+      "bbox": {
+        "x": 664,
+        "y": 1060,
+        "width": 422,
+        "height": 408
+      },
+      "localization_source": "ordinary",
+      "top16": [
+        {
+          "canonical_entity_id": "bazaar:item:shadowed-cloak",
+          "similarity": 0.743889
+        },
+        {
+          "canonical_entity_id": "bazaar:item:eject-button",
+          "similarity": 0.687329
+        },
+        {
+          "canonical_entity_id": "bazaar:item:buster",
+          "similarity": 0.68253
+        }
+      ],
+      "top32": [
+        {
+          "canonical_entity_id": "bazaar:item:shadowed-cloak",
+          "similarity": 0.799977
+        },
+        {
+          "canonical_entity_id": "bazaar:item:buster",
+          "similarity": 0.731677
+        },
+        {
+          "canonical_entity_id": "bazaar:item:candles",
+          "similarity": 0.705099
+        }
+      ],
+      "fusion": [
+        {
+          "canonical_entity_id": "bazaar:item:shadowed-cloak",
+          "similarity": 0.777542
+        },
+        {
+          "canonical_entity_id": "bazaar:item:buster",
+          "similarity": 0.712018
+        },
+        {
+          "canonical_entity_id": "bazaar:item:eject-button",
+          "similarity": 0.693478
+        }
+      ]
+    },
+    {
+      "region_id": "region-09",
+      "bbox": {
+        "x": 1106,
+        "y": 1060,
+        "width": 438,
+        "height": 408
+      },
+      "localization_source": "ordinary",
+      "top16": [
+        {
+          "canonical_entity_id": "bazaar:item:tournament-arena",
+          "similarity": 0.673581
+        },
+        {
+          "canonical_entity_id": "bazaar:item:rewards-card",
+          "similarity": 0.664889
+        },
+        {
+          "canonical_entity_id": "bazaar:item:copper-ed",
+          "similarity": 0.648512
+        }
+      ],
+      "top32": [
+        {
+          "canonical_entity_id": "bazaar:item:wanted-poster",
+          "similarity": 0.706416
+        },
+        {
+          "canonical_entity_id": "bazaar:item:tournament-arena",
+          "similarity": 0.701463
+        },
+        {
+          "canonical_entity_id": "bazaar:item:rewards-card",
+          "similarity": 0.687208
+        }
+      ],
+      "fusion": [
+        {
+          "canonical_entity_id": "bazaar:item:wanted-poster",
+          "similarity": 0.700512
+        },
+        {
+          "canonical_entity_id": "bazaar:item:tournament-arena",
+          "similarity": 0.69031
+        },
+        {
+          "canonical_entity_id": "bazaar:item:rewards-card",
+          "similarity": 0.67828
+        }
+      ]
+    },
+    {
+      "region_id": "region-10",
+      "bbox": {
+        "x": 1564,
+        "y": 1060,
+        "width": 649,
+        "height": 408
+      },
+      "localization_source": "ordinary",
+      "top16": [
+        {
+          "canonical_entity_id": "bazaar:item:crane",
+          "similarity": 0.800996
+        },
+        {
+          "canonical_entity_id": "bazaar:item:switchblade",
+          "similarity": 0.683847
+        },
+        {
+          "canonical_entity_id": "bazaar:item:gyro-gunsight",
+          "similarity": 0.681112
+        }
+      ],
+      "top32": [
+        {
+          "canonical_entity_id": "bazaar:item:crane",
+          "similarity": 0.864354
+        },
+        {
+          "canonical_entity_id": "bazaar:item:calico",
+          "similarity": 0.710651
+        },
+        {
+          "canonical_entity_id": "bazaar:item:switchblade",
+          "similarity": 0.707662
+        }
+      ],
+      "fusion": [
+        {
+          "canonical_entity_id": "bazaar:item:crane",
+          "similarity": 0.839011
+        },
+        {
+          "canonical_entity_id": "bazaar:item:switchblade",
+          "similarity": 0.698136
+        },
+        {
+          "canonical_entity_id": "bazaar:item:dinosawer",
+          "similarity": 0.694308
+        }
+      ]
+    },
+    {
+      "region_id": "region-11",
+      "bbox": {
+        "x": 2233,
+        "y": 1060,
+        "width": 421,
+        "height": 408
+      },
+      "localization_source": "ordinary",
+      "top16": [
+        {
+          "canonical_entity_id": "bazaar:item:vengeful-sigil",
+          "similarity": 0.688569
+        },
+        {
+          "canonical_entity_id": "bazaar:item:frost-totem",
+          "similarity": 0.675393
+        },
+        {
+          "canonical_entity_id": "bazaar:item:wing-sigil",
+          "similarity": 0.664835
+        }
+      ],
+      "top32": [
+        {
+          "canonical_entity_id": "bazaar:item:vengeful-sigil",
+          "similarity": 0.69721
+        },
+        {
+          "canonical_entity_id": "bazaar:item:fairy-circle",
+          "similarity": 0.696153
+        },
+        {
+          "canonical_entity_id": "bazaar:item:spacescraper",
+          "similarity": 0.692961
+        }
+      ],
+      "fusion": [
+        {
+          "canonical_entity_id": "bazaar:item:vengeful-sigil",
+          "similarity": 0.693754
+        },
+        {
+          "canonical_entity_id": "bazaar:item:fairy-circle",
+          "similarity": 0.682215
+        },
+        {
+          "canonical_entity_id": "bazaar:item:frost-totem",
+          "similarity": 0.680946
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-03T17:08:21.268Z",
+  "artifact_prefixes": [
+    "debug/region-hypotheses-canary-v4/1aab8915af6a24294ba983ea0e4ceb412feab3e3ce9f32fd9b373bd70996f17b/",
+    "debug/region-fullcatalog-canary-v4/1aab8915af6a24294ba983ea0e4ceb412feab3e3ce9f32fd9b373bd70996f17b/",
+    "debug/region-multiscale-canary-v4/1aab8915af6a24294ba983ea0e4ceb412feab3e3ce9f32fd9b373bd70996f17b/"
+  ]
+}
