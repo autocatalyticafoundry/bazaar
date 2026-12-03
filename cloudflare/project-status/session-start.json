@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "bazaar_session_bootstrap_v1",
-  "checked_date": "2026-11-30",
+  "checked_date": "2026-12-03",
   "purpose": "Every Bazaar session starts with pipeline input tests or measured iterative improvements; no rediscovery of established infrastructure",
   "primary_repository": "autocatalyticafoundry/bazaar",
   "mandatory_read_first": [
@@ -26,27 +26,65 @@
     "matched_16": 14,
     "matched_32": 14,
     "candidate_identities_human_confirmed": false,
-    "caveat": "Live read access and a historical full run were verified; a fresh screenshot still requires transfer and recognition testing."
+    "caveat": "This preflight describes the preserved 2026-11-30 old proof Worker. The current site uses the independent v4 queue/Worker specified in current_pipeline; do not route recognition back to old Worker.",
+    "historical_control_only": true
   },
   "screenshot_policy": {
-    "on_image": "Identify the file_id from the attached image; use connected Drive upload/fetch as private bridge; transfer base64 chunks via Cloudflare tool to R2; server verifies SHA-256; queue fullcatalog_start_v2 then all multiscale_region_v1; independently read completed outputs and preserve; delete staging files.",
+    "on_image": "For screenshots submitted through Screenshot Lab: website converts to <=1MB JPEG, Cloudflare restores PNG, then enqueues fullcatalog_start_v2 and multiscale_region_v1 on v4 queue. For images supplied in chat: use the old queue ONLY for legacy chunk assembly, then route recognition and 32px matching to v4 queue and read canary-v4 R2 prefixes.",
     "do_not": "No direct HTTP from isolated container; no assistant vision substituted for pipeline; no repeated user debugging prompts; no public upload of screenshot bytes.",
     "transfer_chunk_base64_characters": 240000,
     "queue_batch_recommended_max": 10,
-    "reference_result": "eval/runs/2026-11-13-817608fc-fullcatalog-16vs32.json"
+    "reference_result": "eval/runs/2026-12-03-1aab8915-canary-v4-11-region.json"
   },
   "development_policy": {
     "on_no_image": "Continue a measurable, reversible experiment using latest held-out fixture, code and diagnostic stage metrics; preserve benchmark gold and production.",
     "immediate_backlog": [
-      "Measure candidate retrieval and cross-resolution disagreement on the 14-region November 13 fixture; 8 of 14 regions had different top1 16px/32px, and top1 identity remains unconfirmed.",
-      "Continue bounding-box/frame localization holdout regression tests; do not promote isolated changes until false UI cards and missed frame cases are checked.",
-      "When new user-provided screenshot arrives, execute it end-to-end without requesting a new transfer setup."
+      "Collect gold labels for the two recovered three-slot frames and all other latest-upload regions, then measure precision/recall.",
+      "Benchmark identity retrieval top1/top3 separately from localization, keeping existing 1483-artwork convolution assets intact.",
+      "Compare 1MB-JPEG and lossless original input recognition quality in controlled holdouts."
     ]
   },
   "no_false_blocker_rule": "Before stating that infrastructure is unavailable, inspect the live tool inventory and execute the exact read-only preflight from the runbook. Report the precise failing API operation with evidence and exhaust established connector path.",
   "authoritative_urls": {
     "start": "https://github.com/autocatalyticafoundry/bazaar/blob/main/docs/operations/SESSION_START.md",
     "transport": "https://github.com/autocatalyticafoundry/bazaar/blob/main/docs/ingestion/2026-11-21-chat-to-cloudflare-transfer.md",
-    "fixture": "https://github.com/autocatalyticafoundry/bazaar/blob/main/eval/runs/2026-11-13-817608fc-fullcatalog-16vs32.json"
-  }
+    "fixture": "https://github.com/autocatalyticafoundry/bazaar/blob/main/eval/runs/2026-11-13-817608fc-fullcatalog-16vs32.json",
+    "site": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
+    "current_regression": "https://github.com/autocatalyticafoundry/bazaar/blob/main/eval/runs/2026-12-03-1aab8915-canary-v4-11-region.json"
+  },
+  "current_pipeline": {
+    "mode": "isolated_v4_localizer_with_existing_fullcatalog_convolution",
+    "user_url": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
+    "website_worker": "bazaar-screenshot-lab-20261203",
+    "website_version": "1.2",
+    "recognition_queue": "bazaar-recognition-canary-v4-20261203",
+    "recognition_queue_id": "445737e96bf74d60a90c9ae8d7b61d7d",
+    "recognition_worker": "bazaar-recognition-canary-v4-20261203",
+    "legacy_chunk_assembler_queue": "bazaar-region-rank-v1-20261024",
+    "legacy_assembler_only": true,
+    "output_prefixes": [
+      "debug/region-hypotheses-canary-v4/",
+      "debug/region-fullcatalog-canary-v4/",
+      "debug/region-multiscale-canary-v4/"
+    ],
+    "recent_upload_sha": "1aab8915af6a24294ba983ea0e4ceb412feab3e3ce9f32fd9b373bd70996f17b",
+    "control_sha": "817608fc249da72a6ee4bbde2ff54e28149f93f44942432c721bc8f90d7c2805",
+    "actual_2026_12_03_results": {
+      "old_v2_count": 9,
+      "nov_v3_count": 9,
+      "new_v4_count": 11,
+      "multiscale_complete": 11,
+      "reference_count": 1483,
+      "convolution_present": true
+    },
+    "control_2026_11_13_results": {
+      "old_count": 14,
+      "new_count": 14,
+      "original_top1_preserved": true
+    },
+    "warning": "No human gold is available for the latest upload; new boxes are geometry proposals, not confirmed canonical item identities.",
+    "source_doc": "apps/bazaar-recognition-canary/README.md",
+    "source_result": "eval/runs/2026-12-03-1aab8915-canary-v4-11-region.json"
+  },
+  "last_operational_update": "2026-12-03T17:18:00Z"
 }
