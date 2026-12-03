@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T05:20:00Z",
+  "updated_at": "2026-12-03T16:45:00Z",
   "project": "Bazaar",
   "goal": "pixels -> localized/recognized game objects -> canonical identities -> structured game data + visible instance state",
   "constraints": {
@@ -549,7 +549,7 @@
   },
   "screenshot_upload_website": {
     "deployed_at": "2026-12-03",
-    "status": "worker_deployed_page_rendered_health_verified_private_access_enforced",
+    "status": "worker_deployed_browser_conversion_verified",
     "base_url": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
     "worker_name": "bazaar-screenshot-lab-20261203",
     "source": "apps/bazaar-screenshot-lab/worker.js",
@@ -571,6 +571,41 @@
       "fresh_authenticated_png_upload_through_browser",
       "fresh_full_pipeline_trigger_from_site"
     ],
-    "important": "The original recognition worker has not been changed; only a new isolated UI Worker was deployed. Similarity scores are not verified identities."
+    "important": "The original recognition worker has not been changed; only a new isolated UI Worker was deployed. Similarity scores are not verified identities.",
+    "updated_on": "2026-12-03",
+    "worker": "bazaar-screenshot-lab-20261203",
+    "url": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
+    "version": "1.1",
+    "source_path": "apps/bazaar-screenshot-lab/worker.js",
+    "upload_policy": {
+      "source_size_limit_in_browser": null,
+      "source_note": "Any browser-decodable image; browser memory limits apply",
+      "converted_format": "image/jpeg",
+      "hard_limit_bytes": 1000000,
+      "target_bytes": 970000,
+      "quality_search": true,
+      "downscale_when_needed": true,
+      "server_enforces_limit": true
+    },
+    "pipeline_adapter": {
+      "server_image_binding": "IMAGES",
+      "server_restore_format": "image/png",
+      "recognition_input_key": "perception/inputs/<png-sha256>.png",
+      "queue_job": "fullcatalog_start_v2",
+      "original_matcher_unchanged": true
+    },
+    "current_verification": {
+      "live_worker_deployed": true,
+      "all_required_bindings_verified": true,
+      "live_health_reported_limit_bytes": 1000000,
+      "live_browser_large_image_source_bytes": 14863733,
+      "live_browser_generated_jpeg_bytes": 957378,
+      "live_browser_jpeg_upload_mime_verified": true,
+      "upload_intercepted_in_test": true,
+      "full_authenticated_upload_and_server_transform_not_yet_tested": true
+    },
+    "tests": "apps/bazaar-screenshot-lab/verification/jpeg-1mb-20261203.json",
+    "test_artifact_r2": "debug/screenshot-lab/jpeg-1mb-20261203.json",
+    "limits": "Current Cloudflare Images Free tier covers 5,000 unique transformations per month; no paid service required within free tier."
   }
 }
