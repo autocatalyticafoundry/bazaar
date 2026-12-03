@@ -3,7 +3,7 @@ const LIMIT_BYTES=9*1024*1024;
 const TXT={"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"no-referrer"};
 function send(v,status=200){return new Response(JSON.stringify(v),{status,headers:TXT})}
 function err(message,status){return send({error:message},status)}
-function authorized(request,env){return !!env.ACCESS_TOKEN&&request.headers.get("Authorization")==="Bearer "+env.ACCESS_TOKEN}
+async function authorized(request,env){const h=String(request.headers.get("Authorization")||"");if(!env.ACCESS_HASH||!/^Bearer [a-f0-9]{64}$/.test(h))return false;const dig=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(h.slice(7)));const actual=Array.from(new Uint8Array(dig),v=>v.toString(16).padStart(2,"0")).join("");let diff=0;for(let i=0;i<actual.length;i++)diff|=actual.charCodeAt(i)^String(env.ACCESS_HASH).charCodeAt(i);return diff===0}
 function idok(s){return /^[a-f0-9]{64}$/.test(s||"")}
 function objBase(sha){return "debug/region-fullcatalog-convolution-v1/"+sha+"/"}
 function msBase(sha){return "debug/region-multiscale-diagnostic-v1/"+sha+"/"}
@@ -68,8 +68,8 @@ export default {
   if(req.method==="GET"&&(path==="/"||path==="/index.html"))return new Response(PAGE_HTML,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"no-referrer","content-security-policy":"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"}});
   if(path==="/api/health"&&req.method==="GET")return send({ok:true,service:"bazaar-screenshot-lab",version:"1.0",recognition:"cloudflare_queue",upload_auth_required:true,has_bindings:!!env.BENCHMARK_R2&&!!env.REGION_QUEUE});
   if(!path.startsWith("/api/"))return err("Not found.",404);
-  if(!env.ACCESS_TOKEN)return err("Access key has not been configured for this site.",503);
-  if(!authorized(req,env))return err("Private access key required.",401);
+  if(!env.ACCESS_HASH)return err("Access key has not been configured for this site.",503);
+  if(!await authorized(req,env))return err("Private access key required.",401);
   if(!env.BENCHMARK_R2||!env.REGION_QUEUE)return err("Recognition backend bindings unavailable.",503);
   try{
    if(path==="/api/upload"&&req.method==="POST")return await upload(req,env);
