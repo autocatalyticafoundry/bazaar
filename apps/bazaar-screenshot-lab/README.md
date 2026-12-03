@@ -1,6 +1,6 @@
 # Bazaar Screenshot Lab — web upload and Cloudflare recognition
 
-**Deployed:** 2026-12-03 · updated JPEG compression / 1 MB upload cap
+**Deployed:** 2026-12-03 · version 1.2: JPEG <= 1 MB and v4 recovered-card localization
 
 **Site:** https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/
 
@@ -14,10 +14,10 @@ The browser polls for full-catalogue 16×16 results and then automatically queue
 - **Deployed Worker:** `bazaar-screenshot-lab-20261203` (new independent Worker, does not replace production)
 - **Live Worker URL:** https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/
 - **Binding `BENCHMARK_R2`:** bucket `bazaar-clean-benchmark`
-- **Binding `REGION_QUEUE`:** `bazaar-region-rank-v1-20261024`
+- **Binding `REGION_QUEUE`:** `bazaar-recognition-canary-v4-20261203` (isolated canary queue, not the old proof queue)
 - **Binding `ACCESS_HASH`:** SHA-256 hash of a high-entropy private access key, *not* the plaintext key
 - **Binding `IMAGES`:** Cloudflare Images binding, used to restore the PNG input format expected by the current recognizer
-- **Queue consumer:** existing `bazaar-whole-screen-fingerprint-proof-20261009` Worker
+- **Queue consumer:** isolated fork `bazaar-recognition-canary-v4-20261203`; retains the full-catalogue convolution and 32px matcher while enabling the measured v4 frame-localization change
 - **Production:** unchanged
 - **Credential:** never commit plaintext access key or a ready-to-use private key URL in a public repository. Treat a private URL fragment `#key=<key>` as a password.
 
@@ -28,12 +28,16 @@ The Worker serves the web UI on `GET /` and a public non-sensitive health check 
 - `POST /api/upload` (JPEG body, `Content-Type: image/jpeg`, **strictly <= 1,000,000 bytes**): validates the JPEG signature and byte count; converts server-side using `IMAGES` to a PNG; computes the PNG SHA; saves the compressed JPEG as `perception/upload-jpeg-v1/<jpeg-sha>.jpg`, a conversion index at `perception/jpeg-to-png-v1/<jpeg-sha>.json`, and the recognition PNG at `perception/inputs/<png-sha>.png`; queues `fullcatalog_start_v2` with that PNG input. Returns both SHA values, uploaded JPEG bytes and recognition PNG bytes.
 - `GET /api/status?sha=<64-char SHA-256>`: reads existing R2 artifacts and returns `phase`, region counts, 16px ranking, 32px ranking and fusion top-three candidate IDs plus similarity scores. Does not enqueue messages.
 - `POST /api/multiscale` (`{"sha256":"..."}`): queues missing `multiscale_region_v1` jobs using the existing queue; suppresses repeat dispatch within 45 seconds.
-- `GET /api/health` (no auth): returns backend binding availability only.
+- `GET /api/recent` (authenticated): lists the latest stored JPEG-to-PNG upload mappings with recognition PNG SHA and JPEG SHA for the **Last run** control.
+- `GET /api/preview?jpeg=<64-char JPEG SHA>` (authenticated): serves the exact compressed JPEG associated with a previous run to display its bounding-box overlays.
+- `GET /api/health` (no auth): returns backend binding availability and current localizer version.
 
-Artifacts are read from:
-- `debug/region-hypotheses-v1/<sha>/regions.json`
-- `debug/region-fullcatalog-convolution-v1/<sha>/{result.json,region-NN.json,workflow-latest.json}`
-- `debug/region-multiscale-diagnostic-v1/<sha>/region-NN.json`
+Artifacts are read from the isolated v4 namespaces:
+- `debug/region-hypotheses-canary-v4/<sha>/regions.json`
+- `debug/region-fullcatalog-canary-v4/<sha>/{result.json,region-NN.json,workflow-latest.json}`
+- `debug/region-multiscale-canary-v4/<sha>/region-NN.json`
+
+The old proof Worker and original R2 prefixes remain untouched. The actual compressed JPEG is displayed as the preview during a new upload, preventing any image-versus-box coordinate mismatch introduced by image conversion.
 
 ## Security and controls
 
@@ -49,13 +53,13 @@ Artifacts are read from:
 ## Verified deployment evidence (2026-12-03)
 
 1. Cloudflare Worker script upload returned success; code deployed without API validation errors.
-2. Script settings readback showed all 3 required bindings: `ACCESS_HASH`, `BENCHMARK_R2`, `REGION_QUEUE`.
+2. Script settings readback showed all 4 required bindings: `ACCESS_HASH`, `BENCHMARK_R2`, `REGION_QUEUE`, `IMAGES`. After v1.2, `REGION_QUEUE` now points to the isolated v4 recognition queue.
 3. Cloudflare reported `workers.dev` enabled on this Worker.
 4. Cloudflare Browser Rendering successfully fetched the deployed site; the screenshot upload control was present and the page's JavaScript executed.
-5. `/api/health` returned `{"ok":true,"service":"bazaar-screenshot-lab","version":"1.0","recognition":"cloudflare_queue","upload_auth_required":true,"has_bindings":true}`.
+5. The initial `/api/health` returned version 1.0; subsequent live checks verified version 1.1 (JPEG uploads) and **version 1.2** with `localizer: frame-family-consistency-v4` and `has_bindings:true`.
 6. `/api/status` without credentials returned the expected private-access error.
 
-**Conversion test on 2026-12-03:** Cloudflare Browser Rendering exercised the deployed website with a generated, high-entropy **14,863,733-byte PNG**. The actual site script converted it to a **957,378-byte `image/jpeg`** and the intercepted upload request was confirmed to have `Content-Type: image/jpeg` with a body below 1,000,000 bytes. No 9 MB source limit remained. The live `/api/health` endpoint reported version 1.1, a 1,000,000-byte limit, accepted JPEG format, and all three backend bindings (`BENCHMARK_R2`, `REGION_QUEUE`, `IMAGES`). This frontend test intentionally intercepted the upload so it **did not actually write to R2 or enqueue recognition**. A fresh authenticated JPEG upload through the live backend and the subsequent image-conversion/matching result have not yet been independently verified. The underlying R2 + queue + 16px/32px pipeline was previously verified end-to-end on November 21 and preserved in `eval/runs/2026-11-13-817608fc-fullcatalog-16vs32.json`.
+**Conversion test on 2026-12-03:** Cloudflare Browser Rendering exercised the deployed website with a generated, high-entropy **14,863,733-byte PNG**. The actual site script converted it to a **957,378-byte `image/jpeg`** and the intercepted upload request was confirmed to have `Content-Type: image/jpeg` with a body below 1,000,000 bytes. No 9 MB source limit remained. The live `/api/health` endpoint reported version 1.1, a 1,000,000-byte limit, accepted JPEG format, and all three backend bindings (`BENCHMARK_R2`, `REGION_QUEUE`, `IMAGES`). This frontend test intentionally intercepted the upload so it **did not actually write to R2 or enqueue recognition**. An actual user JPEG upload subsequently **did** flow through the live website, Cloudflare Images JPEG-to-PNG conversion, R2, the original recognition queue, and both convolution scoring passes. The resulting PNG was 3018 × 1968, SHA-256 `1aab8915af6a24294ba983ea0e4ceb412feab3e3ce9f32fd9b373bd70996f17b`. The older localizer produced nine regions. After the isolated v4 fix, **11** regions were localized and all 11 were processed by both 16px and 32px convolution. The current site has now been pointed at this tested v4 fork; a second fresh browser upload *after this routing update* has not yet been made. The underlying R2 + queue + 16px/32px pipeline was previously verified end-to-end on November 21 and preserved in `eval/runs/2026-11-13-817608fc-fullcatalog-16vs32.json`.
 
 ## Development guidance
 
@@ -64,3 +68,9 @@ Do not introduce manual file conversion, per-image handcrafted bounding boxes, c
 ### Free-tier note
 
 Cloudflare Images on its Free plan includes up to 5,000 unique transformations per month without charges; above that the Free plan returns an error instead of billing. The JPEG-to-PNG restoration consumes one unique transformation for each new uploaded JPEG. The R2 conversion index deduplicates repeat uploads. See Cloudflare's Images pricing documentation for current limits.
+
+## December 3 localization diagnosis and v4 fix
+
+The website originally used a proof Worker deployed October 25. Convolution/PDE matching and all 1,483 catalogue visuals were present, but `frame-family-consistency-v2` omitted two measured, three-slot-wide card frames from the initial region set. A saved November 10 v3 algorithm still omitted them; we did **not** promote that unchanged result. We added a repeated-border v4 recovery rule in a separate Worker, tested 9→11 on the user's December upload and 14→14 on the prior benchmark, and completed 16px and 32px matching for all 11 regions. Additional held-outs showed 8→8 and 10→10; one 8→9 change from older v3 interrupted-boundary logic remains unvalidated.
+
+The site uses the isolated full-canary queue and `Last run` can retrieve the previous screenshot and its revised results. See [full root cause and provenance](../bazaar-recognition-canary/README.md) and [actual 11-region results](../../eval/runs/2026-12-03-1aab8915-canary-v4-11-region.json). Detection and identity accuracy still require independent user-labeled ground truth; similarity rankings are not verification.
