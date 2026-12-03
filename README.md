@@ -2,7 +2,7 @@
 
 ## Screenshot upload website — deployed 2026-12-03
 
-**Open [Bazaar Screenshot Lab](https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/)** to import a PNG screenshot and run the existing Cloudflare recognition pipeline through a web interface. Uploads and recognition results require the private access key (kept out of GitHub). The tool automatically saves the original PNG to R2, queues full-catalogue recognition, retrieves ranked regions and requests the 32px diagnostic pass. See [website source and operating guide](apps/bazaar-screenshot-lab/README.md).
+**Open [Bazaar Screenshot Lab](https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/)** to import a screenshot of any browser-supported image type, including source files larger than 9 MB. The browser converts each image to JPEG and only uploads the result if it is **1,000,000 bytes or smaller**. The isolated Cloudflare upload Worker restores PNG pixels for the existing recognition pipeline, then queues and displays full-catalogue and 32px diagnostics. Uploads and recognition results require the private access key (kept out of GitHub). See [website source and operating guide](apps/bazaar-screenshot-lab/README.md).
 
 ## Every session starts with execution, not setup
 
