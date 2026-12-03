@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T16:45:00Z",
+  "updated_at": "2026-12-03T17:13:00Z",
   "project": "Bazaar",
   "goal": "pixels -> localized/recognized game objects -> canonical identities -> structured game data + visible instance state",
   "constraints": {
@@ -110,10 +110,11 @@
     }
   },
   "next_steps": [
-    "On any newly supplied screenshot: run the existing ChatGPT attachment -> Cloudflare R2 SHA-verified transfer and complete 16px/32px region ranking without manual user setup.",
-    "On development continuations without new input: quantify baseline retrieval and 16px/32px disagreement on the 14-region November 13 diagnostic (8/14 disagreement), preserving held-out and HUD negatives.",
-    "Improve one stage at a time (localization or retrieval) with repeatable before/after measurements and explicit human-confirmed labels; do not infer accuracy from score magnitude.",
-    "Keep all recognition server-side, free-compatible, isolated from production until independently validated."
+    "Use the deployed v4 Screenshot Lab website for new screenshots and compare localized boxes against human-confirmed playable cards.",
+    "Validate both newly recovered wide regions and the extra 8-to-9 v3 interrupted-frame candidate; measure localization precision and recall against corrected ground truth.",
+    "Measure 16px/32px retrieval top1/top3 for all real cards; keep scores as similarities until calibrated, and diagnose card identity mismatches separately from localization misses.",
+    "A/B compare <=1MB JPEG-compressed input with lossless input on the same holdout to quantify recognition degradation; keep all recognition server-side and free.",
+    "Do not revert to the October25 region-v2 Worker for screenshot tests; original proof Worker remains preserved and unchanged."
   ],
   "preservation": {
     "status": "complete",
@@ -549,7 +550,7 @@
   },
   "screenshot_upload_website": {
     "deployed_at": "2026-12-03",
-    "status": "worker_deployed_browser_conversion_verified",
+    "status": "live_website_bound_to_tested_v4_convolution_canary",
     "base_url": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
     "worker_name": "bazaar-screenshot-lab-20261203",
     "source": "apps/bazaar-screenshot-lab/worker.js",
@@ -575,7 +576,7 @@
     "updated_on": "2026-12-03",
     "worker": "bazaar-screenshot-lab-20261203",
     "url": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
-    "version": "1.1",
+    "version": "1.2",
     "source_path": "apps/bazaar-screenshot-lab/worker.js",
     "upload_policy": {
       "source_size_limit_in_browser": null,
@@ -606,6 +607,49 @@
     },
     "tests": "apps/bazaar-screenshot-lab/verification/jpeg-1mb-20261203.json",
     "test_artifact_r2": "debug/screenshot-lab/jpeg-1mb-20261203.json",
-    "limits": "Current Cloudflare Images Free tier covers 5,000 unique transformations per month; no paid service required within free tier."
+    "limits": "Current Cloudflare Images Free tier covers 5,000 unique transformations per month; no paid service required within free tier.",
+    "date": "2026-12-03",
+    "worker_queue": "bazaar-recognition-canary-v4-20261203",
+    "recognizer_worker": "bazaar-recognition-canary-v4-20261203",
+    "recognizer_queue_id": "445737e96bf74d60a90c9ae8d7b61d7d",
+    "original_proof_worker_untouched": "bazaar-whole-screen-fingerprint-proof-20261009",
+    "original_queue_untouched": "bazaar-region-rank-v1-20261024",
+    "input_limit_bytes": 1000000,
+    "accepted_format": "image/jpeg",
+    "actual_latest_upload": {
+      "jpeg_sha256": "eba64bed09175360e2a010ecdafd5f5617b56acc50c9acc4b941fc3855fe3b35",
+      "jpeg_size": 966585,
+      "png_sha256": "1aab8915af6a24294ba983ea0e4ceb412feab3e3ce9f32fd9b373bd70996f17b",
+      "png_width": 3018,
+      "png_height": 1968,
+      "png_size": 12064345
+    },
+    "root_cause": "Old frame-family-consistency-v2 localizer dropped two valid-looking ~3-slot-wide frame spans before catalogue comparison. Convolution/PDE retrieval and 1483 reference artworks were present; they were not deleted.",
+    "experimental_fix": "frame-family-consistency-v4-repeated-three-slot-frames",
+    "tested": {
+      "old_count": 9,
+      "v3_count": 9,
+      "v4_count": 11,
+      "recovered_frame_count": 2,
+      "coarse_comparisons": 16313,
+      "detailed_comparisons": 528,
+      "v4_multiscale_regions_complete": 11,
+      "holdout_14_regions_unchanged": true,
+      "holdout_8_regions_unchanged": true,
+      "holdout_10_regions_unchanged": true,
+      "other_8_to_9_unvalidated": true
+    },
+    "result_github": "eval/runs/2026-12-03-1aab8915-canary-v4-11-region.json",
+    "result_r2": "debug/project-status/2026-12-03-canary-v4-11-region.json",
+    "root_cause_doc": "apps/bazaar-recognition-canary/README.md",
+    "website_doc": "apps/bazaar-screenshot-lab/README.md",
+    "usable_feature": "Authenticated Last run shows latest uploaded JPEG and revised 11-region results without reupload.",
+    "cautions": [
+      "Human ground truth on these regions is not yet available.",
+      "Localization count increase does not establish every frame is a real card.",
+      "Similarity values are not calibrated probabilities.",
+      "Original 1MB JPEG compression may lower visual retrieval accuracy relative to original PNG."
+    ],
+    "verification": "Cloudflare settings confirm site binds to v4 queue; live Browser Rendering confirms page scripts, Last run control and v1.2 health. Full v4 pipeline ran and generated all 11 16px + 32px outputs."
   }
 }
