@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_screenshot_lab_jpeg_upload_limit_verification",
+  "date": "2026-12-03",
+  "deployed_url": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
+  "worker": "bazaar-screenshot-lab-20261203",
+  "user_requirement": "Accept source images larger than 9 MB, convert them to JPG/JPEG, and ensure uploaded JPEG is <=1,000,000 bytes.",
+  "website_changes": {
+    "browser_image_decode": true,
+    "browser_jpeg_encode": true,
+    "quality_search": true,
+    "fallback_downscale": true,
+    "no_source_size_limit_in_app": true,
+    "maximum_uploaded_bytes": 1000000,
+    "preferred_target_bytes": 970000,
+    "actual_upload_mime": "image/jpeg",
+    "recognition_location": "Cloudflare server side"
+  },
+  "server_changes": {
+    "requires_mime": "image/jpeg",
+    "accepts_bytes_at_most": 1000000,
+    "checks_actual_body_length": true,
+    "requires_jpeg_magic": true,
+    "images_binding": "IMAGES",
+    "converts_to": "image/png",
+    "hashes_recognition_png_bytes": true,
+    "dedupes_source_jpeg_sha256": true,
+    "recognizer_job": "fullcatalog_start_v2"
+  },
+  "test": {
+    "runner": "Cloudflare Browser Rendering, actual deployed website JavaScript, synthetic high-entropy PNG",
+    "original_png_bytes": 14863733,
+    "original_over_previous_9_mib_limit": true,
+    "intercepted_post_body_bytes": 957378,
+    "uploaded_body_within_1mb": true,
+    "intercepted_mime": "image/jpeg",
+    "upload_request_header": "image/jpeg",
+    "visible_ui_conversion": "14.86 MB → 0.96 MB JPEG",
+    "upload_intercepted_not_sent_to_r2": true,
+    "fresh_authenticated_live_upload_not_verified": true,
+    "backend_converter_logic_not_invoked_in_this_test": true,
+    "health": {
+      "version": "1.1",
+      "has_bindings": true,
+      "max_upload_bytes": 1000000,
+      "accepted_upload_format": "image/jpeg"
+    },
+    "worker_settings_bindings_verified": [
+      "ACCESS_HASH",
+      "BENCHMARK_R2",
+      "REGION_QUEUE",
+      "IMAGES"
+    ]
+  },
+  "cost_note": "Cloudflare Images Free plan includes up to 5,000 unique image transformations/month; Free plan returns errors rather than charges after quota."
+}
