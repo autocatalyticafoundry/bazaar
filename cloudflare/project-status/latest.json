@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T19:18:19.857Z",
+  "updated_at": "2026-12-03T05:20:00Z",
   "project": "Bazaar",
   "goal": "pixels -> localized/recognized game objects -> canonical identities -> structured game data + visible instance state",
   "constraints": {
@@ -546,5 +546,31 @@
     "success": "Exact screenshot transfer via private Drive staging -> chunked R2 -> SHA256 assembly -> fullcatalog_start_v2 -> multiscale_region_v1, all output objects confirmed",
     "accuracy_note": "Similarity scores are not probabilities; human gold for 14-region test is unavailable.",
     "agent_direction": "Never reset to initial setup. At the first user screenshot, actually run this pipeline. Otherwise perform a measurable improvement and test. Troubleshoot exact failing operation rather than assert missing tools."
+  },
+  "screenshot_upload_website": {
+    "deployed_at": "2026-12-03",
+    "status": "worker_deployed_page_rendered_health_verified_private_access_enforced",
+    "base_url": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
+    "worker_name": "bazaar-screenshot-lab-20261203",
+    "source": "apps/bazaar-screenshot-lab/worker.js",
+    "documentation": "apps/bazaar-screenshot-lab/README.md",
+    "r2_bucket": "bazaar-clean-benchmark",
+    "queue": "bazaar-region-rank-v1-20261024",
+    "authentication": "private bearer key checked against SHA-256 ACCESS_HASH Worker binding; key not in repo",
+    "user_workflow": "Choose/drop PNG, submit, monitor 16x16 then 32x32 matching, inspect top 3 regions and export JSON",
+    "scope_verified": [
+      "worker_uploaded",
+      "settings_bindings_readback",
+      "workers_dev_enabled",
+      "live_page_rendered",
+      "browser_js_executed",
+      "health_endpoint_live",
+      "unauthorized_results_blocked"
+    ],
+    "scope_not_yet_verified": [
+      "fresh_authenticated_png_upload_through_browser",
+      "fresh_full_pipeline_trigger_from_site"
+    ],
+    "important": "The original recognition worker has not been changed; only a new isolated UI Worker was deployed. Similarity scores are not verified identities."
   }
 }
