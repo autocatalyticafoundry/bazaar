@@ -1,5 +1,9 @@
 # Bazaar
 
+## Current vision pipeline — v4 canary, December 3
+
+The Screenshot Lab site is now **v1.2**, using a separately deployed **v4 frame localizer** with the existing 16×16/32×32 convolution matcher (1,483 canonical reference artworks). The prior October 25 localizer omitted two repeated three-slot-wide frames in the December user upload. The revised pipeline produced **11 regions instead of nine**, with both scoring passes complete, while preserving the earlier 14-region control. See the [forensic report](apps/bazaar-recognition-canary/README.md) and [11-region JSON](eval/runs/2026-12-03-1aab8915-canary-v4-11-region.json). Open **Last run** on the site to review the previous upload without sending it again. These remain unconfirmed candidate identities, not ground-truth accuracy.
+
 ## Screenshot upload website — deployed 2026-12-03
 
 **Open [Bazaar Screenshot Lab](https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/)** to import a screenshot of any browser-supported image type, including source files larger than 9 MB. The browser converts each image to JPEG and only uploads the result if it is **1,000,000 bytes or smaller**. The isolated Cloudflare upload Worker restores PNG pixels for the existing recognition pipeline, then queues and displays full-catalogue and 32px diagnostics. Uploads and recognition results require the private access key (kept out of GitHub). See [website source and operating guide](apps/bazaar-screenshot-lab/README.md).
