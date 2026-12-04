@@ -110,9 +110,10 @@
     }
   },
   "next_steps": [
-    "Preserve 2026-12-04 12-region user-reported perfect v6 acceptance fixture as mandatory regression for all future ranking changes.",
-    "Collect independently named per-card labels in additional unseen screenshots so user-reported perfect aggregate results can be converted into reproducible top1/top3 precision/recall evaluation.",
-    "Test current v6 without resetting the proven pipeline, with difficult screenshots including enchantments, borders and compressed images."
+    "Collect the first genuine card-by-card production annotations through Screenshot Lab v1.5, then verify eval and stage attribution.",
+    "Use append-only feedback events as held-out gold references when comparing new retrievers against unchanged v6 on the same PNG SHAs.",
+    "Preserve the user-reported perfect v6 12-region run and add independently labeled difficult screenshots to measure true top1/top3 and localization recall.",
+    "Do not automatically retrain on feedback or promote models solely because incomplete-run similarity scores change."
   ],
   "preservation": {
     "status": "complete",
@@ -548,7 +549,7 @@
   },
   "screenshot_upload_website": {
     "deployed_at": "2026-12-03",
-    "status": "live_v6_crop_aware_matcher_browser_verified",
+    "status": "live_per_card_human_feedback_and_automatic_evaluation",
     "base_url": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
     "worker_name": "bazaar-screenshot-lab-20261203",
     "source": "apps/bazaar-screenshot-lab/worker.js",
@@ -574,7 +575,7 @@
     "updated_on": "2026-12-03",
     "worker": "bazaar-screenshot-lab-20261203",
     "url": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
-    "version": "1.4",
+    "version": "1.5",
     "source_path": "apps/bazaar-screenshot-lab/worker.js",
     "upload_policy": {
       "source_size_limit_in_browser": null,
@@ -767,6 +768,47 @@
       "website_version": "1.4",
       "report": "eval/runs/2026-12-04-85d18926-user-confirmed-perfect-v6.json",
       "note": "User-reported full-run correctness; aggregate confirmation, not independent individual annotations or cross-screenshot generalization."
+    },
+    "feedback_system": {
+      "enabled": true,
+      "version": "feedback-r2-v1",
+      "website_version": "1.5",
+      "events_prefix": "annotations/feedback-v1/<png-sha>/events/",
+      "per_run_evaluation": "annotations/feedback-v1/<png-sha>/evaluation-latest.json",
+      "aggregate": "annotations/feedback-v1/corpus-summary-latest.json",
+      "api_endpoints": [
+        "GET /api/catalog",
+        "GET /api/feedback?sha=...",
+        "POST /api/feedback",
+        "GET /api/evaluation?sha=...",
+        "GET /api/evaluation/summary"
+      ],
+      "verdicts": [
+        "correct",
+        "incorrect+canonical_id",
+        "not_card",
+        "missing_card_bbox",
+        "coverage_complete"
+      ],
+      "supports_bulk_unreviewed_confirmation": true,
+      "exported_fixture_json": true,
+      "storage": "append-only Cloudflare R2 events plus immutable evaluation revisions",
+      "recognition_pipeline_unchanged": "bazaar-recognition-coarse-v6-20261204",
+      "reference_count_unchanged": 1078,
+      "jpeg_upload_limit_unchanged_bytes": 1000000,
+      "authentication": "existing private key required; never embed plaintext key in GitHub",
+      "no_automatic_training": true,
+      "test_canary_worker": "bazaar-feedback-canary-20261204",
+      "test_prefix": "debug/feedback-canary-v1/",
+      "canary_labels_real_ground_truth": false,
+      "production_test_annotations_written": 0,
+      "docs": "docs/feedback/2026-12-04-human-feedback-v1.md",
+      "evidence": "eval/runs/2026-12-04-feedback-v1-canary-verification.json",
+      "limitations": [
+        "Metrics on partially annotated screenshots are not population accuracy.",
+        "Canary events use deliberately artificial identities and must never become gold labels.",
+        "Future v7 model inference must not access human annotation prefixes."
+      ]
     }
   },
   "operational_revision_date": "2026-12-04"
