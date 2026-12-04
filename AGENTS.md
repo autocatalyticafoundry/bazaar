@@ -1,4 +1,19 @@
-# CURRENT BAZAAR SITE: v1.5 WITH PER-CARD HUMAN FEEDBACK — 2026-12-04
+# CURRENT BAZAAR SITE: v1.6 INSTANT FEEDBACK + v6 RECOGNITION — 2026-12-04
+
+## Current feedback UX fix — v1.6 (2026-12-04)
+
+Screenshot Lab v1.6 fixes three user-reported regressions in the new card-feedback controls: several seconds of lag before showing verdicts, inability to submit a correction by typing a full card name, and inability to type a space in the correction input.
+
+- **Instant feedback**: Correct / Incorrect / Not a card now updates its visible label synchronously (observed **2.5 ms** in Cloudflare browser test for a typed correction). The label shows "Saving…" until Cloudflare acknowledges that the immutable R2 event was written; if saving fails the UI reports it and reloads persisted state. Sequential feedback POSTs are serialized to preserve correction order and no longer disable all card buttons.
+- **Correctable card search**: typing an exact canonical name such as **Signet Ring**, including spaces, immediately enables Save. Enter submits the selected exact identity; clicking a suggestion remains available for partial matches. Name normalization handles punctuation and whitespace.
+- **Keyboard behavior**: the card's Enter/Space activation only applies when the card container itself is focused, not when a text input is focused. The input also stops keyboard bubbling. The spacebar is no longer prevented.
+- **Backend response latency**: Cloudflare checks the annotation, writes the immutable R2 event(s) and returns a quick acknowledgement; heavy evaluation and corpus summary recomputation run using Worker `ctx.waitUntil` *after* successful storage. Canonical catalogue and immutable recognition inputs are cached per Worker isolate; human annotations themselves are never cached as authoritative data.
+- **Regression**: an isolated `bazaar-feedback-canary-20261204` used `debug/feedback-canary-v1/` test annotations (not real user ground truth). Browser successfully typed "Signet Ring", confirmed spacebar wasn't canceled, enabled Save with exact typed text, submitted via Enter, showed "Saving…" in **2.5 ms** and then returned "Saved 1 annotation to Cloudflare R2"; R2 readback independently found the event and updated stage-diagnosis evaluation. The live production Worker was redeployed and its source exactly matched GitHub. Public browser rendering verified health `version:1.6`, `feedback:instant-optimistic-r2-v2`, original crop-aware v6 matcher, 1,078 item references, unchanged 1 MB JPEG cap and 401 for unauthenticated feedback.
+- **Preserved**: v6 recognizer and queue `bazaar-coarse-match-v6-20261204`, v4 card localization, original reference catalogue, high-contrast boxes, user-authored R2 feedback and authentication. Test data remained isolated from production.
+
+**Caveat**: The UI response is immediate; *durable save confirmation* still depends on Cloudflare responding and is visibly distinguished from the pending state. This design does not claim a saved label until the server confirms storage.
+
+
 
 **Production:** https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/ (Worker `bazaar-screenshot-lab-20261203`, version 1.5). **The model is still the same verified v6 baseline:** queue `bazaar-coarse-match-v6-20261204`, recognizer `bazaar-recognition-coarse-v6-20261204`, v4 card localization, 1,078 repaired item references, strict <=1,000,000 JPEG upload bytes, private access, and cyan/gold detected-region overlays.
 
