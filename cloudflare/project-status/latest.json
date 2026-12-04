@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T17:13:00Z",
+  "updated_at": "2026-12-04T17:28:00Z",
   "project": "Bazaar",
   "goal": "pixels -> localized/recognized game objects -> canonical identities -> structured game data + visible instance state",
   "constraints": {
@@ -650,6 +650,24 @@
       "Similarity values are not calibrated probabilities.",
       "Original 1MB JPEG compression may lower visual retrieval accuracy relative to original PNG."
     ],
-    "verification": "Cloudflare settings confirm site binds to v4 queue; live Browser Rendering confirms page scripts, Last run control and v1.2 health. Full v4 pipeline ran and generated all 11 16px + 32px outputs."
+    "verification": "Cloudflare settings confirm site binds to v4 queue; live Browser Rendering confirms page scripts, Last run control and v1.2 health. Full v4 pipeline ran and generated all 11 16px + 32px outputs.",
+    "display_overlay_fix": {
+      "fixed_on": "2026-12-04",
+      "status": "deployed_and_live_browser_verified",
+      "issue": "Deployed website had stale 600px object-fit:contain CSS, rendering actual image at a different scale than overlay percentages.",
+      "fix": "max-height:none;object-fit:fill in deployed Screenshot Lab Worker; deployed source now byte-identical to GitHub",
+      "proof": "eval/runs/2026-12-04-preview-overlay-regression.json",
+      "worker_sha256": "ff727266ac3966e2ab1248087df10dd70a0e8fa1e428c888734f7dcd3ae7441d",
+      "old_example_left_error_px": 34.44,
+      "new_example_left_error_px_less_than": 0.02,
+      "real_last_run_png_sha": "ed8f2ee25f6a18fa6fa097de3b29b6d46b8796c356a12e2d4a9164a809849d25",
+      "real_last_run_regions": 14,
+      "real_last_run_overlay_boxes": 14,
+      "source_dimensions": [
+        2588,
+        1620
+      ],
+      "note": "This validates box rendering only; independent card gold is required. First upper-left candidate looks like possible noncard false positive."
+    }
   }
 }
