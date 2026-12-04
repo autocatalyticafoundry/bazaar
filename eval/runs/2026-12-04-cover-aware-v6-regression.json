@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_crop_aware_coarse_matching_v6_regression",
+  "tested_on": "2026-12-04",
+  "website": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
+  "website_version": "1.4",
+  "status": "deployed_site_live_browser_verified",
+  "matcher_worker": "bazaar-recognition-coarse-v6-20261204",
+  "matcher_queue": "bazaar-coarse-match-v6-20261204",
+  "matcher_worker_source_sha256": "a1162604b7891888200a5716f623b087f465b7db065719381cde1d00cc2aa94c",
+  "matcher_worker_source_bytes": 419126,
+  "matcher_patch": "src/recognition/coarse-cover-aware-v6.js",
+  "input_reference_corpus_16": "catalogue/visual-catalogue-screen-native-repaired-v3.json",
+  "input_reference_corpus_32": "catalogue/item-native-rgba32-repaired-v2.json",
+  "eligible_item_references": 1078,
+  "previous_reference_matcher_worker": "bazaar-recognition-reference-v5-20261204",
+  "old_workers_untouched": true,
+  "algorithm": {
+    "target": "Existing localized screenshot region 4x4 RGB sample; unchanged",
+    "reference_views": [
+      "stretch_legacy_full_art",
+      "cover_centered_at_detected_region_aspect",
+      "cover_shift_left_16pct",
+      "cover_shift_right_16pct"
+    ],
+    "per_item_score": "Max of four 4x4 color similarity values (the unchanged baseline color metric)",
+    "candidate_shortlist": "36 highest cover-aware + 12 highest legacy full-art, deduplicated, fill remainder to 48",
+    "detailed_ranking": "Unchanged 16x16 Gaussian/PDE convolution over selected candidates; 32x32 convolution and 40/60 fusion unchanged",
+    "localizer": "frame-family-consistency-v4 (unchanged)",
+    "interpretations": "Similarity scores are uncalibrated; card identities never assumed from test screenshots"
+  },
+  "synthetic_reference_probe": {
+    "source_r2": "debug/project-status/2026-12-04-coarse-cover-synthetic-smoke-v6.json",
+    "method": "Each of 108 sampled real reference descriptors is used as known identity; compare against full corpus of 1078 at 4x4 after stretch/center/left/right crop transforms at aspect .5; no actual in-game screenshot or user labels",
+    "sample_count": 108,
+    "full_stretch": {
+      "old_top48": 108,
+      "new_top48": 108
+    },
+    "center_cover": {
+      "old_top48": 104,
+      "new_top48": 108
+    },
+    "left_cover": {
+      "old_top48": 105,
+      "new_top48": 108
+    },
+    "right_cover": {
+      "old_top48": 104,
+      "new_top48": 108
+    },
+    "caveat": "Not a measure of actual screenshot accuracy. Additional shapes, enchantments, compression, and realistic alignment differences remain untested."
+  },
+  "control_fixtures": {
+    "source_gold": "cloudflare/project-status/2026-10-24-gold-10-of-10-fullcatalog-confirmed.json",
+    "gold_input": "cd3fa35a00ba9d021c75575d4a8642584284051e479324c2853b51134d88a09a",
+    "human_verified_card_count": 10,
+    "geometry_identical": true,
+    "baseline_v5_16px_top1_correct": 10,
+    "v6_16px_top1_correct": 10,
+    "baseline_v5_fusion_top1_correct": 10,
+    "v6_fusion_top1_correct": 10,
+    "baseline_v5_fusion_top3_contains_truth": 10,
+    "v6_fusion_top3_contains_truth": 10,
+    "previous_earlier_pipeline_gold_top1_correct": 10,
+    "limitations": "Only one user-confirmed 10-card screenshot; not representative of all The Bazaar scenes"
+  },
+  "unlabelled_holdout_fixtures": [
+    {
+      "sha256": "f3cbd92cba6778a0e936b47bbffef73d7768b3c4953603d20cc0aa96b71c7ae4",
+      "regions": 11,
+      "changed_top1_16px_vs_v5": 4,
+      "changed_top1_fusion_vs_v5": 2,
+      "ground_truth_confirmed": false
+    },
+    {
+      "sha256": "ed8f2ee25f6a18fa6fa097de3b29b6d46b8796c356a12e2d4a9164a809849d25",
+      "regions": 14,
+      "changed_top1_16px_vs_v5": 3,
+      "changed_top1_fusion_vs_v5": 3,
+      "ground_truth_confirmed": false
+    },
+    {
+      "sha256": "1aab8915af6a24294ba983ea0e4ceb412feab3e3ce9f32fd9b373bd70996f17b",
+      "regions": 11,
+      "changed_top1_16px_vs_v5": 4,
+      "changed_top1_fusion_vs_v5": 2,
+      "ground_truth_confirmed": false
+    },
+    {
+      "sha256": "817608fc249da72a6ee4bbde2ff54e28149f93f44942432c721bc8f90d7c2805",
+      "regions": 14,
+      "changed_top1_16px_vs_v5": 5,
+      "changed_top1_fusion_vs_v5": 2,
+      "ground_truth_confirmed": false
+    }
+  ],
+  "real_convolution_tests": {
+    "fixture_count": 5,
+    "total_regions": 60,
+    "v6_16px_completed": 60,
+    "v6_32px_completed": 60,
+    "queue_errors": 0,
+    "localization_bbox_changes_vs_v5": 0,
+    "known_gold_regressions": 0,
+    "unlabelled_regions": 50,
+    "changed_unlabelled_top1_16px": 16,
+    "changed_unlabelled_top1_fusion": 9
+  },
+  "website_verification": {
+    "deployed_script_equals_github_main": true,
+    "version": "1.4",
+    "user_last_run_sha": "f3cbd92cba6778a0e936b47bbffef73d7768b3c4953603d20cc0aa96b71c7ae4",
+    "last_run_recognition_regions": 11,
+    "last_run_rendered_cards": 11,
+    "last_run_phase": "Complete",
+    "visual_overlay_color": "rgb(0, 237, 255)",
+    "selection_color": "rgb(255, 218, 50)",
+    "source_dimensions": [
+      2926,
+      1968
+    ],
+    "jpeg_upload_limit_bytes": 1000000,
+    "authentication_binding_preserved": true,
+    "prior_v5_queue_and_worker_preserved_for_rollback": true
+  },
+  "conclusion": "Crop-aware preselection improves synthetic same-art survival and preserves 10 confirmed identities. Some unlabelled predictions change but cannot be called right or wrong without user gold; new 1.4 site now uses v6 with v5 retained for rollback.",
+  "next": "Obtain fresh human-verified region identity labels and evaluate top1/top3; compare lossless vs <=1MB JPEG; improve reference-to-in-game appearance normalization."
+}
