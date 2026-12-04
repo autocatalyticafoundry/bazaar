@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_reference_corpus_processing_audit",
+  "created_on": "2026-12-04",
+  "reference_asset_bucket": "bazaar-reference-assets",
+  "recognition_bucket": "bazaar-clean-benchmark",
+  "before": {
+    "inventory_count": 2659,
+    "all_fingerprints": 1662,
+    "typed_items": 1078,
+    "usable_items": 1052,
+    "unsupported": 997
+  },
+  "after": {
+    "all_fingerprints": 1688,
+    "usable_items": 1078,
+    "unsupported": 971,
+    "source_sha_mismatches": 0,
+    "old_RGB16_descriptors_modified": 0,
+    "alpha_matted_reference_count": 15,
+    "source_16": "catalogue/visual-catalogue-screen-native-repaired-v3.json",
+    "source_32": "catalogue/item-native-rgba32-repaired-v2.json",
+    "reference_matte_consistency": {
+      "median_rgb_mae": 1.735,
+      "p99_rgb_mae": 3.052,
+      "max_rgb_mae": 3.872,
+      "non_opaque_alpha_count": 0
+    }
+  },
+  "missing_recovered": [
+    {
+      "entity_id": "bazaar:item:scimitar-of-the-deep",
+      "asset": "corpus/images/providers/bazaarplanner/items/ScimitaroftheDeep.avif",
+      "original_sha256": "04e2bf1df10881201cbc08af3cc2c0098a38e6e5fc2a7ea3f8a29b69fecf9931",
+      "original_bytes": 169437,
+      "png_bytes": 3309,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:seeker-probe",
+      "asset": "corpus/images/providers/bazaarplanner/items/SeekerProbe.avif",
+      "original_sha256": "c1d1ea8c80a82c5af0ff1e1b4c3a78dba0be9c0d5e5f910d6fa1b58744024717",
+      "original_bytes": 122723,
+      "png_bytes": 3068,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:shotgun",
+      "asset": "corpus/images/providers/bazaarplanner/items/Shotgun.avif",
+      "original_sha256": "7ca11b6bc0a1d167ea4a090143aee1582dad899dbdea24466327805ee9d1621c",
+      "original_bytes": 28919,
+      "png_bytes": 2548,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:showcase",
+      "asset": "corpus/images/providers/bazaarplanner/items/Showcase.avif",
+      "original_sha256": "2d6ba6e12548495e1cab8e26a970f14981d852bc848a43a38a6e40b2f0153c83",
+      "original_bytes": 12978,
+      "png_bytes": 2818,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:signal-fire",
+      "asset": "corpus/images/providers/bazaarplanner/items/SignalFire.avif",
+      "original_sha256": "cc01520623311a1fc9ee6f288fedef3de9af8ea5e0649a346674503ac80c2dd8",
+      "original_bytes": 22916,
+      "png_bytes": 2434,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:signet-ring",
+      "asset": "corpus/images/providers/bazaarplanner/items/SignetRing.avif",
+      "original_sha256": "0524aacf56984e1ed7e7a47a113fe315701600e1a3b941c485fbfc62af3c7fd6",
+      "original_bytes": 8689,
+      "png_bytes": 2579,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:skewer",
+      "asset": "corpus/images/providers/bazaarplanner/items/Skewer.avif",
+      "original_sha256": "19c387b532caa0603a3737aa89275f9283a6313e9138b8bb24d9868cb1ca9037",
+      "original_bytes": 10692,
+      "png_bytes": 2659,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:skyspirit-ashes",
+      "asset": "corpus/images/providers/bazaarplanner/items/SkyspiritAshes.avif",
+      "original_sha256": "3b83372aa19cbe84e7590a11a4af3c928dd4ada04e9e84c791b862afac8ff014",
+      "original_bytes": 12333,
+      "png_bytes": 2621,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:skyterror",
+      "asset": "corpus/images/providers/bazaarplanner/items/Skyterror.avif",
+      "original_sha256": "7104aa460d187bbda4283b0dd773d09489a9f4dc6ed035416585ecc36887eb8c",
+      "original_bytes": 9802,
+      "png_bytes": 2702,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:sleeping-potion",
+      "asset": "corpus/images/providers/bazaarplanner/items/SleepingPotion.avif",
+      "original_sha256": "c673a728bd1b2c3346208df587e1fa780a8f41d0821a15eea452902d254c1034",
+      "original_bytes": 6649,
+      "png_bytes": 2520,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:smelling-salts",
+      "asset": "corpus/images/providers/bazaarplanner/items/SmellingSalts.avif",
+      "original_sha256": "6a73d314dffd1f873f2761cc3388ded8c4263e26e9ab5cdef3c896621ab3017c",
+      "original_bytes": 7516,
+      "png_bytes": 2510,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:smoke-detector",
+      "asset": "corpus/images/providers/bazaarplanner/items/SmokeDetector.avif",
+      "original_sha256": "6faf9f70e16a8fd9c34d9b82b46fb5d4da0fca648a2eae76a13ed6a9293255da",
+      "original_bytes": 7747,
+      "png_bytes": 2588,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:snowflake",
+      "asset": "corpus/images/providers/bazaarplanner/items/Snowflake.avif",
+      "original_sha256": "72ad7ef408f7818b842e264a6c5497611a02fd0d945384cb1d1b7f2cb4abc460",
+      "original_bytes": 9242,
+      "png_bytes": 2593,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:snowshoes",
+      "asset": "corpus/images/providers/bazaarplanner/items/Snowshoes.avif",
+      "original_sha256": "4bb167d7d5aab4b91c09bf5d97ddd724f3defe8ff920f89a3a5c8039a5d0d8f0",
+      "original_bytes": 21484,
+      "png_bytes": 2595,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:solar-drone",
+      "asset": "corpus/images/providers/bazaarplanner/items/SolarDrone.avif",
+      "original_sha256": "5f9275b2a26770ab274944594707751181c51c169d456d926f20d0dbbf6f28c4",
+      "original_bytes": 9864,
+      "png_bytes": 2691,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:solar-farm",
+      "asset": "corpus/images/providers/bazaarplanner/items/SolarFarm.avif",
+      "original_sha256": "adceac0a070cca33da43e2f78fa629c18f007a432f329da0d60d630087b89272",
+      "original_bytes": 12656,
+      "png_bytes": 2785,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:soldering-gun",
+      "asset": "corpus/images/providers/bazaarplanner/items/SolderingGun.avif",
+      "original_sha256": "a1815431d6cd0f5af8ff076745a56e430d95152a0fc8ef2fda93e04ade721ca0",
+      "original_bytes": 8114,
+      "png_bytes": 2673,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:soul-of-the-district",
+      "asset": "corpus/images/providers/bazaarplanner/items/SouloftheDistrict.avif",
+      "original_sha256": "ac24193cdf60f25ebd876235643890189c89b5095a0b2ab2fa1b100e986f82e8",
+      "original_bytes": 8782,
+      "png_bytes": 2591,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:space-suit",
+      "asset": "corpus/images/providers/bazaarplanner/items/SpaceSuit.avif",
+      "original_sha256": "815bcae4346a83365ba18f25d52e98270aa2545f88b5c79b91638defb248d94c",
+      "original_bytes": 107210,
+      "png_bytes": 2773,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:spare-change",
+      "asset": "corpus/images/providers/bazaarplanner/items/SpareChange.avif",
+      "original_sha256": "5cef4b1f65cecac5655026bf199b19be462d2648541fd69b64906e91ea898d00",
+      "original_bytes": 6591,
+      "png_bytes": 2639,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:spatula",
+      "asset": "corpus/images/providers/bazaarplanner/items/Spatula.avif",
+      "original_sha256": "4fbda9e434704054f4a603527433972e1ad967ebe094ddf5f2b55b3606061571",
+      "original_bytes": 6878,
+      "png_bytes": 2621,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:spear",
+      "asset": "corpus/images/providers/bazaarplanner/items/Spear.avif",
+      "original_sha256": "45e490b8da43077fda1091cb181c607a2c5d6e3f64b167fdb97303701d6b527e",
+      "original_bytes": 19680,
+      "png_bytes": 2492,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:tranquil-sigil",
+      "asset": "corpus/images/providers/bazaarplanner/items/TranquilSigil.avif",
+      "original_sha256": "9bfc3956a7f0c6a92f0fce68b60e8e2eea448daf39e5f66eabcd7cdfe61a72da",
+      "original_bytes": 18394,
+      "png_bytes": 2475,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:translation-crystal",
+      "asset": "corpus/images/providers/bazaarplanner/items/TranslationCrystal.avif",
+      "original_sha256": "0c80483064271a106a0cc70e4acfff62613d930a7b9903c5b5c1bbf52421cb88",
+      "original_bytes": 125682,
+      "png_bytes": 2975,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:trapping-pit",
+      "asset": "corpus/images/providers/bazaarplanner/items/TrappingPit.avif",
+      "original_sha256": "04d9099597e7467e2509f78004c9704fe14df7af57ca5da167ee1761ac60e266",
+      "original_bytes": 30892,
+      "png_bytes": 2427,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    },
+    {
+      "entity_id": "bazaar:item:trapvine",
+      "asset": "corpus/images/providers/bazaarplanner/items/Trapvine.avif",
+      "original_sha256": "801538f147b44a027e2062532b5760a0616372dbcbb8fd72b58653a1cd998328",
+      "original_bytes": 50291,
+      "png_bytes": 2691,
+      "recovered": true,
+      "prior_reason": "native_decoder_incompatible_browser_verified"
+    }
+  ],
+  "alpha_corrected": [
+    "corpus/images/providers/bazaarplanner/items/BionicArm.avif",
+    "corpus/images/providers/bazaarplanner/items/BookofSecrets.avif",
+    "corpus/images/providers/bazaarplanner/items/EchoCrystal.avif",
+    "corpus/images/providers/bazaarplanner/items/FlyingPig.avif",
+    "corpus/images/providers/bazaarplanner/items/LearningCrystal.avif",
+    "corpus/images/providers/bazaarplanner/items/MysteriousCrystal.avif",
+    "corpus/images/providers/bazaarplanner/items/OblivionVortex.avif",
+    "corpus/images/providers/bazaarplanner/items/RelayDrone.avif",
+    "corpus/images/providers/bazaarplanner/items/Replicator.avif",
+    "corpus/images/providers/bazaarplanner/items/SpiderFern.avif",
+    "corpus/images/providers/bazaarplanner/items/TractorBeam.avif",
+    "corpus/images/providers/bazaarplanner/items/VampireSquid.avif",
+    "corpus/images/providers/bazaarplanner/items/VeggieGarden.avif",
+    "corpus/images/providers/bazaarplanner/items/VoidDisruptor.avif",
+    "corpus/images/providers/bazaarplanner/items/WarpDrive.avif"
+  ],
+  "coarse_ranker_audit": {
+    "method": "same-art synthetic 4x4 color retrieval using actual 16x16 reference pixels and portrait 2:1 frame crop",
+    "sample_count": 211,
+    "stretch_top48": 211,
+    "center_crop_top48": 194,
+    "center_crop_top64": 198,
+    "limitation": "Synthetic source probes, not actual screenshot ground truth. The prefilter cannot recover an item discarded before detailed scoring."
+  },
+  "isolated_v5": {
+    "script": "bazaar-recognition-reference-v5-20261204",
+    "queue": "bazaar-reference-match-v5-20261204",
+    "live_website_unchanged": true
+  },
+  "cautions": [
+    "Original reference snapshots remain intact.",
+    "More reference cards and alpha correction do not guarantee correct rankings; evaluate against human-labeled card identity fixtures.",
+    "Source-image color/crop/overlays may still differ from actual game artwork."
+  ]
+}
