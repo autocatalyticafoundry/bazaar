@@ -1,6 +1,6 @@
 # Bazaar Screenshot Lab — web upload and Cloudflare recognition
 
-**Deployed:** 2026-12-03 · version 1.2: JPEG <= 1 MB and v4 recovered-card localization
+**Deployed:** 2026-12-04 · v1.4: crop-aware v6, v4 localizer, JPEG <= 1 MB
 
 **Site:** https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/
 
@@ -100,3 +100,9 @@ The live website has moved from the v4 reference database to an isolated full re
 Current output prefixes are `debug/region-hypotheses-reference-v5/`, `debug/region-fullcatalog-reference-v5/`, and `debug/region-multiscale-reference-v5/`. Previous v4 namespaces and the original Worker are preserved for rollback. Full reference audit, recovery proof, precise source data, and comparison results are recorded at [reference repair runbook](../bazaar-reference-audit/README.md) and [reproducible audit](../../eval/runs/2026-12-04-reference-processing-audit.json).
 
 This repair is grounded in actual missing source references and an alpha compositing mismatch, **not a claim that item identity accuracy is now solved**. The next high-leverage candidate-retrieval improvement is a cover-aware coarse 4px prefilter: 211 known-reference synthetic probes retained their correct ID at top48 in 211/211 stretched but only 194/211 center-cropped portraits. Verify on user-confirmed ground truth before promoting any ranking change.
+
+## Live v1.4 cover-aware recognition, 2026-12-04
+
+The current website routes to isolated v6 queue `bazaar-coarse-match-v6-20261204` and Worker `bazaar-recognition-coarse-v6-20261204`. The v4 localizer, 1,078 repaired item references, JPEG <=1,000,000 bytes rule, private authentication and cyan/gold numbered boxes are unchanged. Before its existing Gaussian/PDE 16px and 32px stages, v6 compares every candidate's full, center-cropped, and ±16%-shifted crop art at 4x4 using detected card aspect. Select 36 best cover-aware and 12 legacy full-art candidates, fill to 48. R2 results use `debug/region-*-coarse-v6/` namespaces. Full Worker bytes are archived in R2 `debug/worker-sources/bazaar-recognition-coarse-v6-20261204/worker.js`; helper code is `src/recognition/coarse-cover-aware-v6.js`.
+
+Tests: 108/108 synthetic card-art items survive top-48 in stretch, center, left and right crop tests (old 108,104,105,104). On five real saved screenshots, 60/60 region 16px and 32px runs completed with zero errors and unchanged rectangles. The 10-card **human-confirmed** benchmark remained 10/10 top1 after both scoring passes, versus 10/10 v5. Nine v6 fusion predictions changed among 50 other unverified regions; we do **not** know whether they are improvements. Live Cloudflare Browser Rendering loaded Last run with 11 v6 regions, 2926x1968 input, Complete phase and intact cyan/gold overlays. [Full regression and limitations](../../eval/runs/2026-12-04-cover-aware-v6-regression.json). V5 preserved for rollback.
