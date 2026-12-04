@@ -1,5 +1,13 @@
 # Bazaar
 
+## Current vision release: v1.4 crop-aware convolution
+
+**CURRENT 2026-12-04: Screenshot Lab v1.4 -> queue `bazaar-coarse-match-v6-20261204` -> Worker `bazaar-recognition-coarse-v6-20261204`.** Output prefixes: `debug/region-hypotheses-coarse-v6/`, `debug/region-fullcatalog-coarse-v6/`, `debug/region-multiscale-coarse-v6/`. The website URL remains https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/. Its strict <=1,000,000-byte JPEG upload rule, access key, bright cyan/gold rectangles, repaired 1,078-item reference corpus, and v4 card-region localizer are preserved. V6 adds 4x4 center/left/right cover reference comparisons *before* the shortlist, alongside the existing full-art reference. It selects up to 36 best cover-aware and 12 protected full-art references (fill to 48), then uses unchanged 16x16 Gaussian/PDE and 32x32 fusion.
+
+**Test evidence:** [v6 benchmark](eval/runs/2026-12-04-cover-aware-v6-regression.json): synthetic known-art cover recovery 108/108 vs old 104/108, 105/108, 104/108; all 60/60 saved region 16px and 32px passes; user-confirmed ten-card fixture 10/10 correct at 16px and 32px fusion, unchanged; frame boxes unchanged. Nine *unverified* top-1 fusion guesses changed on other 50 regions. These are not proven accuracy improvements. [Patch](src/recognition/coarse-cover-aware-v6.js); exact deployed full v6 Worker source archived in Cloudflare R2 at `debug/worker-sources/bazaar-recognition-coarse-v6-20261204/worker.js` (419,126 bytes, SHA-256 `a1162604b7891888200a5716f623b087f465b7db065719381cde1d00cc2aa94c`). V5 remains available for rollback; don't silently revert to it.
+
+**Chat attachment path:** the historical queue `bazaar-region-rank-v1-20261024` may assemble upload chunks with `experimental_assemble_uploaded_png_v1` ONLY; once exact PNG is in R2, submit recognition and 32px jobs to the **v6** queue, not the old assembler or historical v5 queue. Current next task: collect labeled actual screenshot identities and measure accuracy, then improve target-art normalization for enchantments, overlays and JPEG compression.
+
 ## Current 2026-12-04 screenshot recognition: repaired references
 
 The [Bazaar Screenshot Lab](https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/) is now **v1.3**, using **1,078 native-source playable-item references**, up from 1,052. The first-pass v4 card detector and convolution/PDE identity matcher remain; a corrected reference corpus restores 26 missing AVIF item artworks and fixes alpha compositing for 15 32px reference variants. See [reference repair evidence](apps/bazaar-reference-audit/README.md). The previous v4 routing described below is historical.
