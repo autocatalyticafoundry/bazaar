@@ -1,4 +1,12 @@
-# CURRENT BAZAAR TESTING ROUTE — 2026-12-04 v1.4
+# CURRENT BAZAAR SITE: v1.5 WITH PER-CARD HUMAN FEEDBACK — 2026-12-04
+
+**Production:** https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/ (Worker `bazaar-screenshot-lab-20261203`, version 1.5). **The model is still the same verified v6 baseline:** queue `bazaar-coarse-match-v6-20261204`, recognizer `bazaar-recognition-coarse-v6-20261204`, v4 card localization, 1,078 repaired item references, strict <=1,000,000 JPEG upload bytes, private access, and cyan/gold detected-region overlays.
+
+**New feedback system:** Each detected card can be confirmed Correct, corrected to an explicit canonical item ID, or marked Not a card. The user can drag rectangles for missed cards, confirm remaining unreviewed IDs, independently confirm screenshot coverage, and export a labeled fixture. These are human annotations, **never inference inputs**. Every save appends immutable R2 events under `annotations/feedback-v1/<png-sha>/events/`, recomputes per-screenshot diagnosis and saved immutable evaluation revisions, and updates an aggregate summary via `annotations/feedback-v1/corpus-summary-latest.json`. Production API: `GET/POST /api/feedback`, `GET /api/catalog`, `GET /api/evaluation?sha=`, `GET /api/evaluation/summary` (all access-key protected). **No automatic retraining:** feedback builds labeled evidence and an evaluation suite to test future matcher changes. Review-derived accuracy is partial until all regions and coverage are confirmed.
+
+**Read first:** [Feedback design and operation](docs/feedback/2026-12-04-human-feedback-v1.md) · [Isolated canary regression proof](eval/runs/2026-12-04-feedback-v1-canary-verification.json). The canary's sample answers are **artificial, not user ground truth** and live only under `debug/feedback-canary-v1/`; production had **zero saved labels at deployment**. Continue protecting the user-confirmed perfect v6 12-region fixture `85d18926...`, and use future real feedback to evaluate v7+ without leaking labels into inference.
+
+# HISTORICAL V6 MATCHER BASELINE — 2026-12-04 v1.4
 
 ## Latest user-confirmed v6 success — 2026-12-04
 
