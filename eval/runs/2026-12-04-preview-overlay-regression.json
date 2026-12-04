@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_preview_alignment_regression",
+  "date": "2026-12-04",
+  "tested_website": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
+  "worker": "bazaar-screenshot-lab-20261203",
+  "recognition_worker": "bazaar-recognition-canary-v4-20261203",
+  "deployment": {
+    "live_sha256": "ff727266ac3966e2ab1248087df10dd70a0e8fa1e428c888734f7dcd3ae7441d",
+    "git_matches_deployed": true,
+    "css_old": "max-height:600px;object-fit:contain",
+    "css_new": "max-height:none;object-fit:fill",
+    "deployed_css_new": true
+  },
+  "synthetic_image_browser_test": {
+    "source_dimensions": [
+      2588,
+      1620
+    ],
+    "rendered_dimensions": [
+      1064,
+      666.015625
+    ],
+    "old_css": {
+      "painted_dimensions": [
+        958.5185185185185,
+        600
+      ],
+      "horizontal_letterbox_px": 52.74,
+      "example_bbox_left_error_px": -34.44,
+      "example_bbox_width_error_px": 8.11
+    },
+    "new_css": {
+      "painted_dimensions": [
+        1063.9805169753085,
+        666.015625
+      ],
+      "example_bbox_left_error_px": -0.01,
+      "example_bbox_width_error_px": 0
+    },
+    "bbox_test": {
+      "x": 449,
+      "y": 224,
+      "width": 199,
+      "height": 407
+    },
+    "method": "Cloudflare Browser Rendering DOM bounding rectangles with canvas-generated 2588x1620 JPEG, measuring painted image area rather than raw img CSS box"
+  },
+  "real_input_browser_test": {
+    "source_jpeg_png_sha256": "ed8f2ee25f6a18fa6fa097de3b29b6d46b8796c356a12e2d4a9164a809849d25",
+    "source_jpeg_bytes": 938148,
+    "dimensions": [
+      2588,
+      1620
+    ],
+    "image_display_dimensions": [
+      1064,
+      666.015625
+    ],
+    "rendered_ratio": 1.5975601173020528,
+    "source_ratio": 1.5975308641975308,
+    "ratio_error": 0.000029253104522064532,
+    "card_proposals": 14,
+    "overlay_boxes": 14,
+    "phase": "Complete",
+    "localizer": "frame-family-consistency-v4",
+    "method": "Browser Rendering visited private Screenshot Lab, activated Last run, requested live authenticated R2 result and preview, inspected final DOM and coordinates",
+    "important": "14 proposed regions does not establish 14 playable cards. Upper-left region-01 bbox (225,224,206x407) is suspicious as possible non-card decorative region and requires independent gold verification."
+  },
+  "root_cause": "Live deployed site lagged behind corrected GitHub CSS; fixed-height object-fit letterboxed the image but overlay position percentages were relative to the full container.",
+  "status": "fixed_deployed_browser_verified",
+  "unresolved": "independent card localization false positives, omissions, and identity-ranking accuracy remain under study"
+}
