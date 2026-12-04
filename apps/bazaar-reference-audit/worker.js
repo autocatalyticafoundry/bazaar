@@ -104,8 +104,8 @@ export default {
        const out="debug/catalogue-reference-decode-audit-v1/"+name+".descriptor.json";
        await env.BENCHMARK_R2.put(out,JSON.stringify(descriptor),{httpMetadata:{contentType:"application/json"}});
        proof.descriptor_key=out;proof.reference_render_mode=descriptor.render_mode;
+       if(task.save_debug_png===true)await env.BENCHMARK_R2.put("debug/catalogue-reference-decode-audit-v1/"+name+".png",png,{httpMetadata:{contentType:"image/png"}});
      }
-     else if(task.save_debug_png===true)await env.BENCHMARK_R2.put("debug/catalogue-reference-decode-audit-v1/"+name+".png",png,{httpMetadata:{contentType:"image/png"}});
    }catch(e){proof.error=String(e?.message||e).slice(0,500);}
    try{await env.BENCHMARK_R2.put(outKey,JSON.stringify(proof),{httpMetadata:{contentType:"application/json"}});m.ack()}
    catch(e){console.error("audit_r2_write_error",String(e));m.retry()}
