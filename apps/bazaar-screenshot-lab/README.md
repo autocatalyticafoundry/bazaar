@@ -1,6 +1,6 @@
 # Bazaar Screenshot Lab — web upload and Cloudflare recognition
 
-**Deployed:** 2026-12-04 · v1.4: crop-aware v6, v4 localizer, JPEG <= 1 MB
+**Deployed:** 2026-12-04 · v1.5: human card feedback + automatic evaluation, v6 recognizer unchanged
 
 **Site:** https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/
 
@@ -106,3 +106,11 @@ This repair is grounded in actual missing source references and an alpha composi
 The current website routes to isolated v6 queue `bazaar-coarse-match-v6-20261204` and Worker `bazaar-recognition-coarse-v6-20261204`. The v4 localizer, 1,078 repaired item references, JPEG <=1,000,000 bytes rule, private authentication and cyan/gold numbered boxes are unchanged. Before its existing Gaussian/PDE 16px and 32px stages, v6 compares every candidate's full, center-cropped, and ±16%-shifted crop art at 4x4 using detected card aspect. Select 36 best cover-aware and 12 legacy full-art candidates, fill to 48. R2 results use `debug/region-*-coarse-v6/` namespaces. Full Worker bytes are archived in R2 `debug/worker-sources/bazaar-recognition-coarse-v6-20261204/worker.js`; helper code is `src/recognition/coarse-cover-aware-v6.js`.
 
 Tests: 108/108 synthetic card-art items survive top-48 in stretch, center, left and right crop tests (old 108,104,105,104). On five real saved screenshots, 60/60 region 16px and 32px runs completed with zero errors and unchanged rectangles. The 10-card **human-confirmed** benchmark remained 10/10 top1 after both scoring passes, versus 10/10 v5. Nine v6 fusion predictions changed among 50 other unverified regions; we do **not** know whether they are improvements. Live Cloudflare Browser Rendering loaded Last run with 11 v6 regions, 2926x1968 input, Complete phase and intact cyan/gold overlays. [Full regression and limitations](../../eval/runs/2026-12-04-cover-aware-v6-regression.json). V5 preserved for rollback.
+
+## Current v1.5 per-card feedback and automatic evaluation (2026-12-04)
+
+The current site allows the user to confirm each card identity, correct it via search across the 1,078-item canonical catalogue, mark detector false positives, draw manual boxes for missed cards, confirm remaining unreviewed detections in bulk, independently confirm full-screen coverage and export JSON containing saved labels and diagnostics. The site preserves the v6 matching queue, all image recognition and 1,000,000-byte JPEG cap.
+
+The backend requires the existing private site key for all new endpoints and checks that region IDs, screenshot SHA and corrected canonical IDs correspond to persisted recognition data. After a refinement-complete screenshot receives feedback, the server appends immutable events under `annotations/feedback-v1/<png-sha>/events/`, writes an immutable evaluation revision plus `evaluation-latest.json`, and updates an index and cross-screenshot `corpus-summary-latest.json`. Each evaluation diagnoses whether the true identity was missing from the coarse shortlist, failed high-resolution matching, or was displaced by fusion; localization errors are reported separately. **No labels are passed to the recognition Worker or used for implicit retraining.**
+
+The implementation and API contract are documented in [human feedback v1 runbook](../../docs/feedback/2026-12-04-human-feedback-v1.md). [Isolated canary verification](../../eval/runs/2026-12-04-feedback-v1-canary-verification.json) proves real Worker/R2 write/read/evaluation behavior with deliberately *synthetic* test labels under `debug/feedback-canary-v1/`. Live production browser verified 11 visible regions, 0/11 prior labels, v1.5, and unauthorized feedback requests returning 401. After code deployment, the live source matched GitHub byte for byte. User-submitted corrections should now form the project's permanent model-evaluation fixtures.
