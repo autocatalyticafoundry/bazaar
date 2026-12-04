@@ -1,0 +1,602 @@
+{
+  "schema_version": 1,
+  "kind": "repaired_reference_live_website_results",
+  "created_at": "2026-12-04T17:53:15.222Z",
+  "input_sha256": "f3cbd92cba6778a0e936b47bbffef73d7768b3c4953603d20cc0aa96b71c7ae4",
+  "width": 2926,
+  "height": 1968,
+  "site_version": "1.3",
+  "reference_universe": 1078,
+  "fullcatalogue_version": "region-fullcatalog-convolution-typed-item-v2",
+  "region_count": 11,
+  "multiscale_count": 11,
+  "old_vs_new_top1_differences": 0,
+  "old_geometry_preserved": true,
+  "ground_truth_confirmed": false,
+  "warning": "Top scores are uncalibrated retrieval similarity and may be wrong; card identities need user confirmation.",
+  "regions": [
+    {
+      "region_id": "region-01",
+      "bbox": {
+        "x": 426,
+        "y": 130,
+        "width": 394,
+        "height": 367
+      },
+      "source": "ordinary",
+      "v4_top16": "bazaar:item:excavation-tools",
+      "v5_top16": [
+        {
+          "id": "bazaar:item:excavation-tools",
+          "score": 0.720023
+        },
+        {
+          "id": "bazaar:item:char-cole",
+          "score": 0.718375
+        },
+        {
+          "id": "bazaar:item:hammer",
+          "score": 0.717836
+        }
+      ],
+      "v5_top32": [
+        {
+          "id": "bazaar:item:char-cole",
+          "score": 0.7123
+        },
+        {
+          "id": "bazaar:item:levitation-pad",
+          "score": 0.695737
+        },
+        {
+          "id": "bazaar:item:hammer",
+          "score": 0.692305
+        }
+      ],
+      "v5_fusion": [
+        {
+          "id": "bazaar:item:char-cole",
+          "score": 0.71473
+        },
+        {
+          "id": "bazaar:item:excavation-tools",
+          "score": 0.703031
+        },
+        {
+          "id": "bazaar:item:hammer",
+          "score": 0.702517
+        }
+      ]
+    },
+    {
+      "region_id": "region-02",
+      "bbox": {
+        "x": 2310,
+        "y": 130,
+        "width": 400,
+        "height": 367
+      },
+      "source": "ordinary",
+      "v4_top16": "bazaar:item:barbed-wire",
+      "v5_top16": [
+        {
+          "id": "bazaar:item:barbed-wire",
+          "score": 0.562978
+        },
+        {
+          "id": "bazaar:item:mortal-coil",
+          "score": 0.556278
+        },
+        {
+          "id": "bazaar:item:moon-orb",
+          "score": 0.542457
+        }
+      ],
+      "v5_top32": [
+        {
+          "id": "bazaar:item:jerky",
+          "score": 0.626689
+        },
+        {
+          "id": "bazaar:item:warpaint",
+          "score": 0.602276
+        },
+        {
+          "id": "bazaar:item:barbed-wire",
+          "score": 0.600874
+        }
+      ],
+      "v5_fusion": [
+        {
+          "id": "bazaar:item:jerky",
+          "score": 0.592628
+        },
+        {
+          "id": "bazaar:item:barbed-wire",
+          "score": 0.585715
+        },
+        {
+          "id": "bazaar:item:bottled-tornado",
+          "score": 0.566261
+        }
+      ]
+    },
+    {
+      "region_id": "region-03",
+      "bbox": {
+        "x": 460,
+        "y": 591,
+        "width": 197,
+        "height": 417
+      },
+      "source": "ordinary",
+      "v4_top16": "bazaar:item:red-lantern",
+      "v5_top16": [
+        {
+          "id": "bazaar:item:red-lantern",
+          "score": 0.608872
+        },
+        {
+          "id": "bazaar:item:admiral-s-badge",
+          "score": 0.605726
+        },
+        {
+          "id": "bazaar:item:piano",
+          "score": 0.582041
+        }
+      ],
+      "v5_top32": [
+        {
+          "id": "bazaar:item:red-lantern",
+          "score": 0.679167
+        },
+        {
+          "id": "bazaar:item:vat-of-acid",
+          "score": 0.660697
+        },
+        {
+          "id": "bazaar:item:admiral-s-badge",
+          "score": 0.654347
+        }
+      ],
+      "v5_fusion": [
+        {
+          "id": "bazaar:item:grenade",
+          "score": 0.65219
+        },
+        {
+          "id": "bazaar:item:red-lantern",
+          "score": 0.651049
+        },
+        {
+          "id": "bazaar:item:admiral-s-badge",
+          "score": 0.634898
+        }
+      ]
+    },
+    {
+      "region_id": "region-04",
+      "bbox": {
+        "x": 677,
+        "y": 591,
+        "width": 658,
+        "height": 417
+      },
+      "source": "recovered_repeated_three_slot_frame_v4",
+      "v4_top16": "bazaar:item:grenade",
+      "v5_top16": [
+        {
+          "id": "bazaar:item:grenade",
+          "score": 0.697187
+        },
+        {
+          "id": "bazaar:item:improvised-bludgeon",
+          "score": 0.646878
+        },
+        {
+          "id": "bazaar:item:propeller-hat",
+          "score": 0.621751
+        }
+      ],
+      "v5_top32": [
+        {
+          "id": "bazaar:item:red-lantern",
+          "score": 0.678617
+        },
+        {
+          "id": "bazaar:item:grenade",
+          "score": 0.67253
+        },
+        {
+          "id": "bazaar:item:exoskeleton",
+          "score": 0.668218
+        }
+      ],
+      "v5_fusion": [
+        {
+          "id": "bazaar:item:grenade",
+          "score": 0.682393
+        },
+        {
+          "id": "bazaar:item:red-lantern",
+          "score": 0.660958
+        },
+        {
+          "id": "bazaar:item:propeller-hat",
+          "score": 0.645476
+        }
+      ]
+    },
+    {
+      "region_id": "region-05",
+      "bbox": {
+        "x": 1355,
+        "y": 591,
+        "width": 205,
+        "height": 417
+      },
+      "source": "ordinary",
+      "v4_top16": "bazaar:item:flamecoil-gem",
+      "v5_top16": [
+        {
+          "id": "bazaar:item:flamecoil-gem",
+          "score": 0.639633
+        },
+        {
+          "id": "bazaar:item:bandoleer",
+          "score": 0.610675
+        },
+        {
+          "id": "bazaar:item:orange-julian",
+          "score": 0.588928
+        }
+      ],
+      "v5_top32": [
+        {
+          "id": "bazaar:item:flamecoil-gem",
+          "score": 0.667306
+        },
+        {
+          "id": "bazaar:item:piano",
+          "score": 0.650485
+        },
+        {
+          "id": "bazaar:item:pesky-pete",
+          "score": 0.643203
+        }
+      ],
+      "v5_fusion": [
+        {
+          "id": "bazaar:item:flamecoil-gem",
+          "score": 0.656237
+        },
+        {
+          "id": "bazaar:item:piano",
+          "score": 0.627144
+        },
+        {
+          "id": "bazaar:item:bandoleer",
+          "score": 0.626115
+        }
+      ]
+    },
+    {
+      "region_id": "region-06",
+      "bbox": {
+        "x": 1580,
+        "y": 591,
+        "width": 209,
+        "height": 417
+      },
+      "source": "ordinary",
+      "v4_top16": "bazaar:item:piano",
+      "v5_top16": [
+        {
+          "id": "bazaar:item:piano",
+          "score": 0.65343
+        },
+        {
+          "id": "bazaar:item:lightbulb",
+          "score": 0.651442
+        },
+        {
+          "id": "bazaar:item:staff-of-the-moose",
+          "score": 0.643767
+        }
+      ],
+      "v5_top32": [
+        {
+          "id": "bazaar:item:staff-of-the-moose",
+          "score": 0.700082
+        },
+        {
+          "id": "bazaar:item:poppy-field",
+          "score": 0.689733
+        },
+        {
+          "id": "bazaar:item:athanor",
+          "score": 0.687417
+        }
+      ],
+      "v5_fusion": [
+        {
+          "id": "bazaar:item:staff-of-the-moose",
+          "score": 0.677556
+        },
+        {
+          "id": "bazaar:item:piano",
+          "score": 0.665454
+        },
+        {
+          "id": "bazaar:item:lightbulb",
+          "score": 0.663575
+        }
+      ]
+    },
+    {
+      "region_id": "region-07",
+      "bbox": {
+        "x": 1809,
+        "y": 591,
+        "width": 656,
+        "height": 417
+      },
+      "source": "recovered_repeated_three_slot_frame_v4",
+      "v4_top16": "bazaar:item:motherboard",
+      "v5_top16": [
+        {
+          "id": "bazaar:item:motherboard",
+          "score": 0.595284
+        },
+        {
+          "id": "bazaar:item:jerky",
+          "score": 0.585077
+        },
+        {
+          "id": "bazaar:item:secret-formula",
+          "score": 0.582567
+        }
+      ],
+      "v5_top32": [
+        {
+          "id": "bazaar:item:magma-core",
+          "score": 0.680886
+        },
+        {
+          "id": "bazaar:item:dive-weights",
+          "score": 0.62315
+        },
+        {
+          "id": "bazaar:item:water-wheel",
+          "score": 0.622151
+        }
+      ],
+      "v5_fusion": [
+        {
+          "id": "bazaar:item:magma-core",
+          "score": 0.606088
+        },
+        {
+          "id": "bazaar:item:water-wheel",
+          "score": 0.602682
+        },
+        {
+          "id": "bazaar:item:smoke-detector",
+          "score": 0.601733
+        }
+      ]
+    },
+    {
+      "region_id": "region-08",
+      "bbox": {
+        "x": 460,
+        "y": 1057,
+        "width": 200,
+        "height": 415
+      },
+      "source": "ordinary",
+      "v4_top16": "bazaar:item:jerky",
+      "v5_top16": [
+        {
+          "id": "bazaar:item:jerky",
+          "score": 0.649315
+        },
+        {
+          "id": "bazaar:item:agility-boots",
+          "score": 0.615787
+        },
+        {
+          "id": "bazaar:item:katana",
+          "score": 0.602884
+        }
+      ],
+      "v5_top32": [
+        {
+          "id": "bazaar:item:jerky",
+          "score": 0.640074
+        },
+        {
+          "id": "bazaar:item:runic-daggers",
+          "score": 0.634519
+        },
+        {
+          "id": "bazaar:item:trained-spider",
+          "score": 0.628803
+        }
+      ],
+      "v5_fusion": [
+        {
+          "id": "bazaar:item:jerky",
+          "score": 0.64377
+        },
+        {
+          "id": "bazaar:item:runic-daggers",
+          "score": 0.615458
+        },
+        {
+          "id": "bazaar:item:agility-boots",
+          "score": 0.615356
+        }
+      ]
+    },
+    {
+      "region_id": "region-09",
+      "bbox": {
+        "x": 680,
+        "y": 1057,
+        "width": 426,
+        "height": 415
+      },
+      "source": "ordinary",
+      "v4_top16": "bazaar:item:shadowed-cloak",
+      "v5_top16": [
+        {
+          "id": "bazaar:item:shadowed-cloak",
+          "score": 0.677352
+        },
+        {
+          "id": "bazaar:item:myrrh",
+          "score": 0.647491
+        },
+        {
+          "id": "bazaar:item:piano",
+          "score": 0.636919
+        }
+      ],
+      "v5_top32": [
+        {
+          "id": "bazaar:item:shadowed-cloak",
+          "score": 0.729377
+        },
+        {
+          "id": "bazaar:item:red-lantern",
+          "score": 0.708686
+        },
+        {
+          "id": "bazaar:item:myrrh",
+          "score": 0.678625
+        }
+      ],
+      "v5_fusion": [
+        {
+          "id": "bazaar:item:shadowed-cloak",
+          "score": 0.708567
+        },
+        {
+          "id": "bazaar:item:red-lantern",
+          "score": 0.671032
+        },
+        {
+          "id": "bazaar:item:myrrh",
+          "score": 0.666171
+        }
+      ]
+    },
+    {
+      "region_id": "region-10",
+      "bbox": {
+        "x": 1126,
+        "y": 1057,
+        "width": 434,
+        "height": 415
+      },
+      "source": "ordinary",
+      "v4_top16": "bazaar:item:tournament-arena",
+      "v5_top16": [
+        {
+          "id": "bazaar:item:tournament-arena",
+          "score": 0.670613
+        },
+        {
+          "id": "bazaar:item:poppy-field",
+          "score": 0.652546
+        },
+        {
+          "id": "bazaar:item:lucky-clover",
+          "score": 0.652178
+        }
+      ],
+      "v5_top32": [
+        {
+          "id": "bazaar:item:vat-of-acid",
+          "score": 0.681333
+        },
+        {
+          "id": "bazaar:item:red-lantern",
+          "score": 0.647897
+        },
+        {
+          "id": "bazaar:item:poppy-field",
+          "score": 0.647523
+        }
+      ],
+      "v5_fusion": [
+        {
+          "id": "bazaar:item:vat-of-acid",
+          "score": 0.658015
+        },
+        {
+          "id": "bazaar:item:poppy-field",
+          "score": 0.649532
+        },
+        {
+          "id": "bazaar:item:tournament-arena",
+          "score": 0.638969
+        }
+      ]
+    },
+    {
+      "region_id": "region-11",
+      "bbox": {
+        "x": 1580,
+        "y": 1057,
+        "width": 661,
+        "height": 415
+      },
+      "source": "ordinary",
+      "v4_top16": "bazaar:item:pesky-pete",
+      "v5_top16": [
+        {
+          "id": "bazaar:item:pesky-pete",
+          "score": 0.650646
+        },
+        {
+          "id": "bazaar:item:rex-spex",
+          "score": 0.611461
+        },
+        {
+          "id": "bazaar:item:darkstone-focuser",
+          "score": 0.601565
+        }
+      ],
+      "v5_top32": [
+        {
+          "id": "bazaar:item:ruby",
+          "score": 0.665563
+        },
+        {
+          "id": "bazaar:item:pesky-pete",
+          "score": 0.650538
+        },
+        {
+          "id": "bazaar:item:darkstone-focuser",
+          "score": 0.648601
+        }
+      ],
+      "v5_fusion": [
+        {
+          "id": "bazaar:item:pesky-pete",
+          "score": 0.650581
+        },
+        {
+          "id": "bazaar:item:ruby",
+          "score": 0.635707
+        },
+        {
+          "id": "bazaar:item:darkstone-focuser",
+          "score": 0.629786
+        }
+      ]
+    }
+  ]
+}
