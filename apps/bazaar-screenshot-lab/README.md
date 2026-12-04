@@ -1,6 +1,6 @@
 # Bazaar Screenshot Lab — web upload and Cloudflare recognition
 
-**Deployed:** 2026-12-04 · v1.6: instant feedback, reliable card-name input, background evaluation; v6 recognizer unchanged
+**Deployed:** 2026-12-04 · v1.8: terminal recognition failures shown; small portrait crop recovery isolated from unchanged v6 full-screenshot matcher
 
 **Site:** https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/
 
@@ -127,4 +127,15 @@ Screenshot Lab v1.6 fixes three user-reported regressions in the new card-feedba
 - **Preserved**: v6 recognizer and queue `bazaar-coarse-match-v6-20261204`, v4 card localization, original reference catalogue, high-contrast boxes, user-authored R2 feedback and authentication. Test data remained isolated from production.
 
 **Caveat**: The UI response is immediate; *durable save confirmation* still depends on Cloudflare responding and is visibly distinguished from the pending state. This design does not claim a saved label until the server confirms storage.
+
+
+## Current v1.8 queue-failure fix and isolated portrait recovery — 2026-12-04
+
+**Live site:** https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/ **v1.8**. A 330×596 input (PNG SHA `7de55a7f24a5ee517640b07965a1bb096043abf219081ad113a216d42c9f22d7`) remained "Queued" even though the existing v6 localizer had written `no_card_regions_detected` and the queue backlog was **zero**. The site now checks `error-start.json`, displays terminal **Failed** with a reason and stops polling.
+
+Single-card cropped images now take a **separate, strictly gated provisional path** rather than changing the known-good full-screenshot v6 matcher. If image dimensions are width 160–720px, height 260–1200px and aspect 0.42–0.78, the site enqueues to `bazaar-singlecrop-v61-20261204` consumed by `bazaar-recognition-singlecrop-v61-20261204`. This Worker first attempts normal v4 frame localization; **only when zero frames are found**, it proposes the whole portrait image as one *provisional* card region and runs the existing 1,078-item crop-aware matcher plus 32px refinement. Output R2 prefixes are `debug/region-hypotheses-singlecrop-v61/`, `debug/region-fullcatalog-singlecrop-v61/`, `debug/region-multiscale-singlecrop-v61/`. Routing marker: `perception/singlecrop-routing-v61/<png-sha>.json`.
+
+**Normal boards remain on unchanged queue `bazaar-coarse-match-v6-20261204` and Worker `bazaar-recognition-coarse-v6-20261204`**. The portrait fallback recovered the 330×596 run with one bounding region and 16px+32px results, proposing `bazaar:item:skyscraper` as fused top-1. **This identity is not confirmed** and similarity is not a calibrated probability. The existing human-verified 10-card gold fixture remained 10/10 with identical boxes and top1 identities; another 12-card screenshot remained unchanged. The existing site privacy controls, instant human feedback, 1MB JPEG cap and reference catalogue are unchanged. Old v6 Worker and results preserved for rollback.
+
+**Evidence:** [2026-12-04 recovery report](eval/runs/2026-12-04-singlecrop-queue-recovery.json) and [generic portrait fallback source](src/recognition/single-card-crop-fallback-v61.js). The live v1.8 Cloudflare settings readback confirms both queue bindings, source parity, and healthy /api/health. Users can refresh the site and click **Last run** to see the recovered provisional candidate. No authenticated click-through of Last run was independently verified with Browser Rendering in this deployment; the existing PNG, R2 result, 32px refinement, routing marker and live source are verified.
 
