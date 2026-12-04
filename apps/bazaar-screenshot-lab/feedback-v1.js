@@ -4,6 +4,11 @@ const FEEDBACK_ROOT="annotations/feedback-v1/";
 const FEEDBACK_ENGINE="bazaar-recognition-coarse-v6-20261204";
 const FEEDBACK_CATALOG="catalogue/canonical-entity-types-v1.json";
 const FEEDBACK_MAX_BATCH=40;
+// Immutable recognition artifacts and canonical IDs can be reused across feedback requests.
+// Keep bounded per-isolate caches, never cache mutable human labels/evaluations.
+const FEEDBACK_RUN_CACHE=new Map();
+let FEEDBACK_CATALOG_CACHE=null;
+
 const FEEDBACK_ID=/^bazaar:item:[a-z0-9][a-z0-9-]*$/;
 function feedbackPretty(id){return String(id||"").replace(/^bazaar:item:/,"").split("-").map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(" ")}
 function feedbackBox(x,width,height){
@@ -15,14 +20,20 @@ function feedbackBox(x,width,height){
  return {x:px,y:py,width:w,height:h};
 }
 async function feedbackCatalog(env){
- const doc=await readJSON(env.BENCHMARK_R2,FEEDBACK_CATALOG);
- if(!doc?.records)throw new Error("Canonical catalogue unavailable");
- const items=doc.records.filter(x=>x.entity_type==="item"&&FEEDBACK_ID.test(x.canonical_entity_id));
- const list=items.map(x=>({id:x.canonical_entity_id,label:feedbackPretty(x.canonical_entity_id)})).sort((a,b)=>a.label.localeCompare(b.label));
- return {items:list,ids:new Set(list.map(x=>x.id))};
+ if(FEEDBACK_CATALOG_CACHE)return FEEDBACK_CATALOG_CACHE;
+ FEEDBACK_CATALOG_CACHE=(async()=>{
+   const doc=await readJSON(env.BENCHMARK_R2,FEEDBACK_CATALOG);
+   if(!doc?.records)throw new Error("Canonical catalogue unavailable");
+   const items=doc.records.filter(x=>x.entity_type==="item"&&FEEDBACK_ID.test(x.canonical_entity_id));
+   const list=items.map(x=>({id:x.canonical_entity_id,label:feedbackPretty(x.canonical_entity_id)})).sort((a,b)=>a.label.localeCompare(b.label));
+   return {items:list,ids:new Set(list.map(x=>x.id))};
+ })().catch(e=>{FEEDBACK_CATALOG_CACHE=null;throw e});
+ return FEEDBACK_CATALOG_CACHE;
 }
 async function feedbackRun(env,sha){
  if(!idok(sha))return null;
+ if(FEEDBACK_RUN_CACHE.has(sha))return FEEDBACK_RUN_CACHE.get(sha);
+ const promise=(async()=>{
  const base=objBase(sha);
  const result=await readJSON(env.BENCHMARK_R2,base+"result.json");
  if(!result?.regions?.length)return null;
@@ -31,6 +42,11 @@ async function feedbackRun(env,sha){
  const refined=await Promise.all(result.regions.map(r=>readJSON(env.BENCHMARK_R2,msBase(sha)+r.region_id+".json")));
  const runs=result.regions.map((r,i)=>({region:r,refined:refined[i]}));
  return {result,located,runs,complete:runs.every(r=>r.refined?.ranking?.fusion?.length)};
+ })();
+ FEEDBACK_RUN_CACHE.set(sha,promise);
+ if(FEEDBACK_RUN_CACHE.size>8)FEEDBACK_RUN_CACHE.delete(FEEDBACK_RUN_CACHE.keys().next().value);
+ try{const value=await promise;if(!value||!value.complete)FEEDBACK_RUN_CACHE.delete(sha);return value}
+ catch(e){FEEDBACK_RUN_CACHE.delete(sha);throw e}
 }
 function feedbackPrediction(runRegion){
  const r=runRegion.region,m=runRegion.refined;
@@ -153,7 +169,7 @@ async function feedbackCatalogApi(req,env){
  const c=await feedbackCatalog(env);
  return send({schema_version:1,item_count:c.items.length,items:c.items});
 }
-async function feedbackPost(req,env){
+async function feedbackPost(req,env,ctx){
  const raw=await req.text();
  if(raw.length>64000)return err("Feedback request is too large.",413);
  let payload;try{payload=JSON.parse(raw)}catch{return err("Invalid feedback JSON.",400)}
@@ -165,7 +181,7 @@ async function feedbackPost(req,env){
  if(!Array.isArray(submissions)||!submissions.length||submissions.length>FEEDBACK_MAX_BATCH)return err("Provide 1 to 40 feedback annotations.",400);
  const catalog=await feedbackCatalog(env);
  const ids=catalog.ids;
- const latest=feedbackLatest(await feedbackEvents(env,sha));
+ const latest=submissions.some(x=>x?.type==="missing"&&x.action==="remove")?feedbackLatest(await feedbackEvents(env,sha)):{missing:new Map()};
  const regionMap=new Map(run.runs.map(x=>[x.region.region_id,x]));
  const width=run.located.width,height=run.located.height;
  const validated=[];
@@ -218,16 +234,27 @@ async function feedbackPost(req,env){
    await env.BENCHMARK_R2.put(key,JSON.stringify(event),{httpMetadata:{contentType:"application/json"},customMetadata:{kind:"human_ground_truth_feedback_v1",recognition_sha256:sha}});
    keys.push(key);
  }
- const state=await feedbackPublicState(env,sha,run);
- const evaluation=state.evaluation;
- const json=JSON.stringify(evaluation,null,2);
- const evalKey=FEEDBACK_ROOT+sha+"/evaluations/"+new Date().toISOString().replace(/[:.]/g,"-")+"-"+crypto.randomUUID()+".json";
- await env.BENCHMARK_R2.put(evalKey,json,{httpMetadata:{contentType:"application/json"}});
- await env.BENCHMARK_R2.put(FEEDBACK_ROOT+sha+"/evaluation-latest.json",json,{httpMetadata:{contentType:"application/json"}});
- await env.BENCHMARK_R2.put(FEEDBACK_ROOT+"indexes/"+sha+".json",JSON.stringify({sha256:sha,latest_feedback_at:evaluation.generated_at,latest_evaluation_key:evalKey}),{httpMetadata:{contentType:"application/json"}});
- const corpus_summary=await feedbackCorpusSummary(env);
- await env.BENCHMARK_R2.put(FEEDBACK_ROOT+"corpus-summary-latest.json",JSON.stringify(corpus_summary,null,2),{httpMetadata:{contentType:"application/json"}});
- return send({ok:true,saved_events:keys.length,annotation_event_keys:keys,immutable_evaluation_key:evalKey,corpus_summary,...state});
+ // Acknowledging an annotation must not wait for expensive stage diagnostics
+ // or a corpus-wide R2 aggregation. Those run within the Cloudflare Worker lifetime.
+ const newest=new Date().toISOString();
+ await env.BENCHMARK_R2.put(FEEDBACK_ROOT+"indexes/"+sha+".json",JSON.stringify({sha256:sha,latest_feedback_at:newest,latest_event_key:keys.at(-1)}),{httpMetadata:{contentType:"application/json"}});
+ const update=async()=>{
+   const state=await feedbackPublicState(env,sha,run);
+   const evaluation=state.evaluation,json=JSON.stringify(evaluation,null,2);
+   const evalKey=FEEDBACK_ROOT+sha+"/evaluations/"+new Date().toISOString().replace(/[:.]/g,"-")+"-"+crypto.randomUUID()+".json";
+   await env.BENCHMARK_R2.put(evalKey,json,{httpMetadata:{contentType:"application/json"}});
+   // Avoid an earlier background task overwriting the newer evaluation pointer.
+   const index=await readJSON(env.BENCHMARK_R2,FEEDBACK_ROOT+"indexes/"+sha+".json");
+   if(index?.latest_event_key===keys.at(-1)){
+     await env.BENCHMARK_R2.put(FEEDBACK_ROOT+sha+"/evaluation-latest.json",json,{httpMetadata:{contentType:"application/json"}});
+     await env.BENCHMARK_R2.put(FEEDBACK_ROOT+"indexes/"+sha+".json",JSON.stringify({...index,latest_evaluation_key:evalKey}),{httpMetadata:{contentType:"application/json"}});
+     const corpus_summary=await feedbackCorpusSummary(env);
+     await env.BENCHMARK_R2.put(FEEDBACK_ROOT+"corpus-summary-latest.json",JSON.stringify(corpus_summary,null,2),{httpMetadata:{contentType:"application/json"}});
+   }
+ };
+ if(ctx?.waitUntil)ctx.waitUntil(update().catch(e=>console.error("Feedback background evaluation failed",String(e))));
+ else await update();
+ return send({ok:true,saved_events:keys.length,annotation_event_keys:keys,evaluation_status:"updating",annotations_written:validated});
 }
 
 async function feedbackCorpusSummary(env){
