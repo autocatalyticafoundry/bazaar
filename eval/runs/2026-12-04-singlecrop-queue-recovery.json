@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_single_crop_queue_recovery",
+  "date": "2026-12-04",
+  "input_sha256": "7de55a7f24a5ee517640b07965a1bb096043abf219081ad113a216d42c9f22d7",
+  "input_dimensions": [
+    330,
+    596
+  ],
+  "uploaded_source_jpeg_bytes": 25945,
+  "uploaded_at_utc": "2026-12-04T21:36:07.629Z",
+  "original_v6_error": {
+    "code": "no_card_regions_detected",
+    "at_utc": "2026-12-04T21:36:10.964Z",
+    "localized_regions": 0,
+    "queue_backlog_at_diagnosis": 0
+  },
+  "root_cause": "Repeated-card-frame localizer found zero regions; website status reported queued without checking error-start.json.",
+  "website_fix": {
+    "version": "1.7",
+    "behavior": "Shows failed terminal state on recognizer error, stops polling."
+  },
+  "recovered_crop": {
+    "version": "v6.1",
+    "worker": "bazaar-recognition-singlecrop-v61-20261204",
+    "queue": "bazaar-singlecrop-v61-20261204",
+    "region_count": 1,
+    "bbox": {
+      "x": 0,
+      "y": 0,
+      "width": 330,
+      "height": 596
+    },
+    "provisional": true,
+    "first_stage_complete": true,
+    "second_stage_complete": true,
+    "top16_candidate": "bazaar:item:skyscraper",
+    "fusion_top_candidate": "bazaar:item:skyscraper",
+    "fusion_raw_similarity": 0.591952,
+    "user_confirmed_identity": false,
+    "mode_marker": "perception/singlecrop-routing-v61/7de55a7f24a5ee517640b07965a1bb096043abf219081ad113a216d42c9f22d7.json"
+  },
+  "guardrails": {
+    "trigger": "Only if v4 detector finds zero regions on portrait 160-720px wide, 260-1200px tall, aspect 0.42-0.78",
+    "identity_semantics": "Unverified candidate. User confirmation required."
+  },
+  "full_screen_regressions": {
+    "human_confirmed_10_card_gold": {
+      "detected_regions": 10,
+      "correct_top1": 10,
+      "geometry_changed": 0,
+      "top1_changed_vs_v6": 0
+    },
+    "unlabelled_recent_12_card": {
+      "detected_regions": 12,
+      "geometry_changed": 0,
+      "top1_changed_vs_v6": 0
+    },
+    "errors": 0
+  },
+  "live_site": {
+    "version": "1.8",
+    "url": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
+    "ordinary_queue": "bazaar-coarse-match-v6-20261204",
+    "portrait_queue": "bazaar-singlecrop-v61-20261204",
+    "authentication_preserved": true,
+    "jpeg_cap_bytes": 1000000,
+    "reference_items": 1078,
+    "both_bindings_verified": true
+  },
+  "notes": [
+    "Original full-screen recognition Worker v6 and queue remain unchanged.",
+    "Before the website fix, terminal errors were incorrectly displayed as Queued.",
+    "The recovered identity is NOT human-verified and similarity scores are not calibrated probabilities.",
+    "A full-browser authenticated Last run UI click was not independently confirmed in this deployment; R2 recognition outputs, routing marker and public site settings were verified."
+  ]
+}
