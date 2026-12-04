@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "kind": "human_reported_perfect_live_screenshot_v6",
+  "date": "2026-12-04",
+  "source": "user confirmation in Bazaar project chat directly after new v6 website run",
+  "user_exact_statement": "Ran with perfect results.",
+  "user_report_interpretation": "User reports the full latest screenshot recognition output as perfect; this is an overall user acceptance statement, not individual independent identity annotations.",
+  "input_png_sha256": "85d18926d171c216f05142ab0f3d9afca78cc1f10f5ba94d63951ab33d1adc3b",
+  "source_jpeg_sha256": "a15a83bc21717f361b4f3649591d689cb24ee3230ee6338659aef243265c8b28",
+  "uploaded_at_utc": "2026-12-04T19:28:32.945Z",
+  "screenshot_dimensions": {
+    "width": 2974,
+    "height": 1968
+  },
+  "uploaded_jpeg_bytes": 962539,
+  "model": "bazaar-recognition-coarse-v6-20261204",
+  "app_version": "1.4",
+  "candidate_universe_items": 1078,
+  "localized_regions": 12,
+  "completed_first_pass": 12,
+  "completed_refined_pass": 12,
+  "pipeline_errors": 0,
+  "aggregated_user_feedback": {
+    "result": "perfect",
+    "positive": true,
+    "scoped_to_this_run_only": true,
+    "per_card_named_labels_supplied": false,
+    "confirmed_by": "user_statement_in_chat"
+  },
+  "ground_truth_limitations": [
+    "User reported the entire result perfect but did not separately name/annotate each card in this message.",
+    "Card identities listed are the pipeline's v6 fused top-1 predictions contemporaneous with the user report, not independently transcribed from pixels.",
+    "Do not use this single screenshot to infer general 100% accuracy, probability calibration, or performance on enchanted and previously unseen scenes."
+  ],
+  "regions": [
+    {
+      "region_id": "region-01",
+      "bbox": {
+        "x": 1308,
+        "y": 585,
+        "width": 201,
+        "height": 413
+      },
+      "coarse16_top1": "bazaar:item:meat",
+      "fusion_top1": "bazaar:item:meat",
+      "fusion_raw_similarity": 0.808382,
+      "top3": [
+        {
+          "canonical_entity_id": "bazaar:item:meat",
+          "raw_similarity": 0.808382
+        },
+        {
+          "canonical_entity_id": "bazaar:item:grenade",
+          "raw_similarity": 0.64022
+        },
+        {
+          "canonical_entity_id": "bazaar:item:beast-of-burden",
+          "raw_similarity": 0.623031
+        }
+      ],
+      "identity_confirmation": "user_global_perfect_results_report_not_individually_item_annotated"
+    },
+    {
+      "region_id": "region-02",
+      "bbox": {
+        "x": 1529,
+        "y": 585,
+        "width": 203,
+        "height": 413
+      },
+      "coarse16_top1": "bazaar:item:meat",
+      "fusion_top1": "bazaar:item:runed-amulet",
+      "fusion_raw_similarity": 0.680833,
+      "top3": [
+        {
+          "canonical_entity_id": "bazaar:item:runed-amulet",
+          "raw_similarity": 0.680833
+        },
+        {
+          "canonical_entity_id": "bazaar:item:rapid-injection-system",
+          "raw_similarity": 0.620522
+        },
+        {
+          "canonical_entity_id": "bazaar:item:tantius-carrier",
+          "raw_similarity": 0.612068
+        }
+      ],
+      "identity_confirmation": "user_global_perfect_results_report_not_individually_item_annotated"
+    },
+    {
+      "region_id": "region-03",
+      "bbox": {
+        "x": 1752,
+        "y": 585,
+        "width": 196,
+        "height": 413
+      },
+      "coarse16_top1": "bazaar:item:flare",
+      "fusion_top1": "bazaar:item:flare",
+      "fusion_raw_similarity": 0.806226,
+      "top3": [
+        {
+          "canonical_entity_id": "bazaar:item:flare",
+          "raw_similarity": 0.806226
+        },
+        {
+          "canonical_entity_id": "bazaar:item:shadowed-cloak",
+          "raw_similarity": 0.74879
+        },
+        {
+          "canonical_entity_id": "bazaar:item:butter",
+          "raw_similarity": 0.698774
+        }
+      ],
+      "identity_confirmation": "user_global_perfect_results_report_not_individually_item_annotated"
+    },
+    {
+      "region_id": "region-04",
+      "bbox": {
+        "x": 528,
+        "y": 1056,
+        "width": 200,
+        "height": 414
+      },
+      "coarse16_top1": "bazaar:item:rope",
+      "fusion_top1": "bazaar:item:rope",
+      "fusion_raw_similarity": 0.817889,
+      "top3": [
+        {
+          "canonical_entity_id": "bazaar:item:rope",
+          "raw_similarity": 0.817889
+        },
+        {
+          "canonical_entity_id": "bazaar:item:lost-blade",
+          "raw_similarity": 0.668964
+        },
+        {
+          "canonical_entity_id": "bazaar:item:sleeping-potion",
+          "raw_similarity": 0.659782
+        }
+      ],
+      "identity_confirmation": "user_global_perfect_results_report_not_individually_item_annotated"
+    },
+    {
+      "region_id": "region-05",
+      "bbox": {
+        "x": 748,
+        "y": 1056,
+        "width": 201,
+        "height": 414
+      },
+      "coarse16_top1": "bazaar:item:jitte",
+      "fusion_top1": "bazaar:item:jitte",
+      "fusion_raw_similarity": 0.871935,
+      "top3": [
+        {
+          "canonical_entity_id": "bazaar:item:jitte",
+          "raw_similarity": 0.871935
+        },
+        {
+          "canonical_entity_id": "bazaar:item:ramrod",
+          "raw_similarity": 0.704614
+        },
+        {
+          "canonical_entity_id": "bazaar:item:barrel",
+          "raw_similarity": 0.698379
+        }
+      ],
+      "identity_confirmation": "user_global_perfect_results_report_not_individually_item_annotated"
+    },
+    {
+      "region_id": "region-06",
+      "bbox": {
+        "x": 969,
+        "y": 1056,
+        "width": 207,
+        "height": 414
+      },
+      "coarse16_top1": "bazaar:item:piranha",
+      "fusion_top1": "bazaar:item:piranha",
+      "fusion_raw_similarity": 0.795176,
+      "top3": [
+        {
+          "canonical_entity_id": "bazaar:item:piranha",
+          "raw_similarity": 0.795176
+        },
+        {
+          "canonical_entity_id": "bazaar:item:karst",
+          "raw_similarity": 0.704534
+        },
+        {
+          "canonical_entity_id": "bazaar:item:elemental-depth-charge",
+          "raw_similarity": 0.672221
+        }
+      ],
+      "identity_confirmation": "user_global_perfect_results_report_not_individually_item_annotated"
+    },
+    {
+      "region_id": "region-07",
+      "bbox": {
+        "x": 1196,
+        "y": 1056,
+        "width": 200,
+        "height": 414
+      },
+      "coarse16_top1": "bazaar:item:switchblade",
+      "fusion_top1": "bazaar:item:switchblade",
+      "fusion_raw_similarity": 0.854767,
+      "top3": [
+        {
+          "canonical_entity_id": "bazaar:item:switchblade",
+          "raw_similarity": 0.854767
+        },
+        {
+          "canonical_entity_id": "bazaar:item:paper-airplane",
+          "raw_similarity": 0.743
+        },
+        {
+          "canonical_entity_id": "bazaar:item:dragon-whelp",
+          "raw_similarity": 0.742395
+        }
+      ],
+      "identity_confirmation": "user_global_perfect_results_report_not_individually_item_annotated"
+    },
+    {
+      "region_id": "region-08",
+      "bbox": {
+        "x": 1416,
+        "y": 1056,
+        "width": 210,
+        "height": 414
+      },
+      "coarse16_top1": "bazaar:item:bat",
+      "fusion_top1": "bazaar:item:bat",
+      "fusion_raw_similarity": 0.800187,
+      "top3": [
+        {
+          "canonical_entity_id": "bazaar:item:bat",
+          "raw_similarity": 0.800187
+        },
+        {
+          "canonical_entity_id": "bazaar:item:experimental-garage",
+          "raw_similarity": 0.637179
+        },
+        {
+          "canonical_entity_id": "bazaar:item:flame-sigil",
+          "raw_similarity": 0.637157
+        }
+      ],
+      "identity_confirmation": "user_global_perfect_results_report_not_individually_item_annotated"
+    },
+    {
+      "region_id": "region-09",
+      "bbox": {
+        "x": 1646,
+        "y": 1056,
+        "width": 202,
+        "height": 414
+      },
+      "coarse16_top1": "bazaar:item:piranha",
+      "fusion_top1": "bazaar:item:piranha",
+      "fusion_raw_similarity": 0.800017,
+      "top3": [
+        {
+          "canonical_entity_id": "bazaar:item:piranha",
+          "raw_similarity": 0.800017
+        },
+        {
+          "canonical_entity_id": "bazaar:item:karst",
+          "raw_similarity": 0.696879
+        },
+        {
+          "canonical_entity_id": "bazaar:item:submarine",
+          "raw_similarity": 0.673373
+        }
+      ],
+      "identity_confirmation": "user_global_perfect_results_report_not_individually_item_annotated"
+    },
+    {
+      "region_id": "region-10",
+      "bbox": {
+        "x": 1868,
+        "y": 1056,
+        "width": 209,
+        "height": 414
+      },
+      "coarse16_top1": "bazaar:item:illusoray",
+      "fusion_top1": "bazaar:item:illusoray",
+      "fusion_raw_similarity": 0.811787,
+      "top3": [
+        {
+          "canonical_entity_id": "bazaar:item:illusoray",
+          "raw_similarity": 0.811787
+        },
+        {
+          "canonical_entity_id": "bazaar:item:piano",
+          "raw_similarity": 0.715641
+        },
+        {
+          "canonical_entity_id": "bazaar:item:javelin",
+          "raw_similarity": 0.713383
+        }
+      ],
+      "identity_confirmation": "user_global_perfect_results_report_not_individually_item_annotated"
+    },
+    {
+      "region_id": "region-11",
+      "bbox": {
+        "x": 2097,
+        "y": 1056,
+        "width": 202,
+        "height": 414
+      },
+      "coarse16_top1": "bazaar:item:zoarcid",
+      "fusion_top1": "bazaar:item:zoarcid",
+      "fusion_raw_similarity": 0.809478,
+      "top3": [
+        {
+          "canonical_entity_id": "bazaar:item:zoarcid",
+          "raw_similarity": 0.809478
+        },
+        {
+          "canonical_entity_id": "bazaar:item:junkyard-lance",
+          "raw_similarity": 0.688771
+        },
+        {
+          "canonical_entity_id": "bazaar:item:runed-bracelet",
+          "raw_similarity": 0.680305
+        }
+      ],
+      "identity_confirmation": "user_global_perfect_results_report_not_individually_item_annotated"
+    },
+    {
+      "region_id": "region-12",
+      "bbox": {
+        "x": 2319,
+        "y": 1056,
+        "width": 427,
+        "height": 414
+      },
+      "coarse16_top1": "bazaar:item:langxian",
+      "fusion_top1": "bazaar:item:langxian",
+      "fusion_raw_similarity": 0.851887,
+      "top3": [
+        {
+          "canonical_entity_id": "bazaar:item:langxian",
+          "raw_similarity": 0.851887
+        },
+        {
+          "canonical_entity_id": "bazaar:item:pancakes",
+          "raw_similarity": 0.723861
+        },
+        {
+          "canonical_entity_id": "bazaar:item:baked-potato",
+          "raw_similarity": 0.71508
+        }
+      ],
+      "identity_confirmation": "user_global_perfect_results_report_not_individually_item_annotated"
+    }
+  ],
+  "r2_paths": {
+    "localization": "debug/region-hypotheses-coarse-v6/85d18926d171c216f05142ab0f3d9afca78cc1f10f5ba94d63951ab33d1adc3b/regions.json",
+    "fullcatalog": "debug/region-fullcatalog-coarse-v6/85d18926d171c216f05142ab0f3d9afca78cc1f10f5ba94d63951ab33d1adc3b/result.json",
+    "multiscale_prefix": "debug/region-multiscale-coarse-v6/85d18926d171c216f05142ab0f3d9afca78cc1f10f5ba94d63951ab33d1adc3b/"
+  }
+}
