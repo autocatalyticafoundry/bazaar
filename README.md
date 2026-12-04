@@ -1,5 +1,9 @@
 # Bazaar
 
+## Current 2026-12-04 screenshot recognition: repaired references
+
+The [Bazaar Screenshot Lab](https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/) is now **v1.3**, using **1,078 native-source playable-item references**, up from 1,052. The first-pass v4 card detector and convolution/PDE identity matcher remain; a corrected reference corpus restores 26 missing AVIF item artworks and fixes alpha compositing for 15 32px reference variants. See [reference repair evidence](apps/bazaar-reference-audit/README.md). The previous v4 routing described below is historical.
+
 ## Current vision pipeline — v4 canary, December 3
 
 The Screenshot Lab site is now **v1.2**, using a separately deployed **v4 frame localizer** with the existing 16×16/32×32 convolution matcher (1,483 canonical reference artworks). The prior October 25 localizer omitted two repeated three-slot-wide frames in the December user upload. The revised pipeline produced **11 regions instead of nine**, with both scoring passes complete, while preserving the earlier 14-region control. See the [forensic report](apps/bazaar-recognition-canary/README.md) and [11-region JSON](eval/runs/2026-12-03-1aab8915-canary-v4-11-region.json). Open **Last run** on the site to review the previous upload without sending it again. These remain unconfirmed candidate identities, not ground-truth accuracy.
