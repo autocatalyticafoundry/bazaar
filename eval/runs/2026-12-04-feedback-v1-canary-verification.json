@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_feedback_v1_canary_and_production_verification",
+  "verified_on": "2026-12-04",
+  "production_site": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
+  "production_website_version": "1.5",
+  "production_recognizer_worker": "bazaar-recognition-coarse-v6-20261204",
+  "production_recognition_queue": "bazaar-coarse-match-v6-20261204",
+  "production_item_reference_count": 1078,
+  "production_jpeg_upload_max_bytes": 1000000,
+  "production_r2_root": "annotations/feedback-v1/",
+  "test_canary_worker": "bazaar-feedback-canary-20261204",
+  "test_r2_root": "debug/feedback-canary-v1/",
+  "source_modules": [
+    "apps/bazaar-screenshot-lab/worker.js",
+    "apps/bazaar-screenshot-lab/feedback-v1.js"
+  ],
+  "feedback_methods_tested": [
+    "correct",
+    "incorrect_using_canonical_catalogue_search",
+    "not_card",
+    "manual_missing_bbox",
+    "sequential_revisions",
+    "per_screenshot_automatic_evaluation",
+    "cross_screenshot_automatic_evaluation"
+  ],
+  "real_recognition_fixture_png_sha256": "b52c20ae157c18c9d2394bb56d02db6796d4133c26280a68a5589c9c2ffffb31",
+  "canary_labels_are_synthetic": true,
+  "canary_labels_are_user_verified": false,
+  "canary_result": {
+    "detected_regions": 11,
+    "feedback_events": 5,
+    "reviewed_detected": 4,
+    "correct_feedback": 2,
+    "incorrect_feedback": 1,
+    "not_card_feedback": 1,
+    "manual_missed_card_feedback": 1,
+    "known_wrong_identity_stage": "not_retrieved_by_shortlists",
+    "partial_reviewed_top1_accuracy": 0.6666666666666666,
+    "partial_accuracy_is_not_general_accuracy": true,
+    "coverage_confirmed": false,
+    "completely_labeled": false
+  },
+  "corpus_aggregate": {
+    "screenshots": 1,
+    "reviewed_real_card_labels": 3,
+    "correct_top1_labels": 2,
+    "partially_reviewed_screenshots": 1
+  },
+  "production_live_checks": {
+    "github_source_equals_deployed_worker": true,
+    "site_health_version": "1.5",
+    "status_model": "crop-aware-cover-v6",
+    "feedback_storage": "r2-append-only-v1",
+    "item_references": 1078,
+    "upload_max_bytes": 1000000,
+    "unauthed_feedback_returns_http_401": true,
+    "authenticated_last_run_completed": true,
+    "authenticated_last_run_visible_regions": 11,
+    "authenticated_last_run_feedback_count": 0,
+    "synthetic_test_events_in_production": 0,
+    "original_recognizer_unchanged": true
+  },
+  "limits": [
+    "The canary's artificial labels must never be promoted to gold ground truth.",
+    "Production currently contains zero annotations; new user feedback will create them.",
+    "The evaluation runner calculates metrics and stage diagnosis automatically, but it does not train or change matcher weights.",
+    "Feedback accuracy measured only on reviewed items; whole-image metrics require complete image and coverage review."
+  ],
+  "user_guide": "docs/feedback/2026-12-04-human-feedback-v1.md"
+}
