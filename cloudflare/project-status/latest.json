@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T17:28:00Z",
+  "updated_at": "2026-12-04T18:12:00Z",
   "project": "Bazaar",
   "goal": "pixels -> localized/recognized game objects -> canonical identities -> structured game data + visible instance state",
   "constraints": {
@@ -110,11 +110,10 @@
     }
   },
   "next_steps": [
-    "Use the deployed v4 Screenshot Lab website for new screenshots and compare localized boxes against human-confirmed playable cards.",
-    "Validate both newly recovered wide regions and the extra 8-to-9 v3 interrupted-frame candidate; measure localization precision and recall against corrected ground truth.",
-    "Measure 16px/32px retrieval top1/top3 for all real cards; keep scores as similarities until calibrated, and diagnose card identity mismatches separately from localization misses.",
-    "A/B compare <=1MB JPEG-compressed input with lossless input on the same holdout to quantify recognition degradation; keep all recognition server-side and free.",
-    "Do not revert to the October25 region-v2 Worker for screenshot tests; original proof Worker remains preserved and unchanged."
+    "Improve the 4x4 coarse shortlist so the correct crop/cover reference is not discarded: synthetic same-art retrieval was 194/211 top48 center-cropped versus 211/211 stretched; run controlled tests on gold screenshots.",
+    "Collect human-confirmed gold identities for the 11 current screenshot regions and distinguish retrieval failures from region localization.",
+    "Measure lossless vs <=1MB JPEG input on the same screenshot, with source-reference and target normalization parity.",
+    "Preserve repaired 1078-item reference snapshots and isolated v4 legacy matcher for rollback."
   ],
   "preservation": {
     "status": "complete",
@@ -550,7 +549,7 @@
   },
   "screenshot_upload_website": {
     "deployed_at": "2026-12-03",
-    "status": "live_website_bound_to_tested_v4_convolution_canary",
+    "status": "live_reference_repaired_v5_verified",
     "base_url": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
     "worker_name": "bazaar-screenshot-lab-20261203",
     "source": "apps/bazaar-screenshot-lab/worker.js",
@@ -576,7 +575,7 @@
     "updated_on": "2026-12-03",
     "worker": "bazaar-screenshot-lab-20261203",
     "url": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
-    "version": "1.2",
+    "version": "1.3",
     "source_path": "apps/bazaar-screenshot-lab/worker.js",
     "upload_policy": {
       "source_size_limit_in_browser": null,
@@ -609,8 +608,8 @@
     "test_artifact_r2": "debug/screenshot-lab/jpeg-1mb-20261203.json",
     "limits": "Current Cloudflare Images Free tier covers 5,000 unique transformations per month; no paid service required within free tier.",
     "date": "2026-12-03",
-    "worker_queue": "bazaar-recognition-canary-v4-20261203",
-    "recognizer_worker": "bazaar-recognition-canary-v4-20261203",
+    "worker_queue": "bazaar-reference-match-v5-20261204",
+    "recognizer_worker": "bazaar-recognition-reference-v5-20261204",
     "recognizer_queue_id": "445737e96bf74d60a90c9ae8d7b61d7d",
     "original_proof_worker_untouched": "bazaar-whole-screen-fingerprint-proof-20261009",
     "original_queue_untouched": "bazaar-region-rank-v1-20261024",
@@ -668,6 +667,24 @@
         1620
       ],
       "note": "This validates box rendering only; independent card gold is required. First upper-left candidate looks like possible noncard false positive."
+    },
+    "fixed_geometry_localizer": "frame-family-consistency-v4",
+    "reference_repair": {
+      "repaired_item_count": 1078,
+      "recovered_avif_items": 26,
+      "corrected_alpha_descriptors": 15,
+      "data_16": "catalogue/visual-catalogue-screen-native-repaired-v3.json",
+      "data_32": "catalogue/item-native-rgba32-repaired-v2.json",
+      "audit": "eval/runs/2026-12-04-reference-processing-audit.json",
+      "site_migrated": true,
+      "old_v4_preserved": true
+    },
+    "newest_live_input": {
+      "sha256": "f3cbd92cba6778a0e936b47bbffef73d7768b3c4953603d20cc0aa96b71c7ae4",
+      "regions_ranked": 11,
+      "regions_refined": 11,
+      "raw_visual_identities_confirmed": false,
+      "browser_ui_test": "Last run loaded 11 ranked regions, natural image 2926x1968, cyan/gold boxes, v1.3 repaired catalogue."
     }
   }
 }
