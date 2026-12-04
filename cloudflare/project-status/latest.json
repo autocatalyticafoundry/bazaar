@@ -110,10 +110,10 @@
     }
   },
   "next_steps": [
-    "Improve the 4x4 coarse shortlist so the correct crop/cover reference is not discarded: synthetic same-art retrieval was 194/211 top48 center-cropped versus 211/211 stretched; run controlled tests on gold screenshots.",
-    "Collect human-confirmed gold identities for the 11 current screenshot regions and distinguish retrieval failures from region localization.",
-    "Measure lossless vs <=1MB JPEG input on the same screenshot, with source-reference and target normalization parity.",
-    "Preserve repaired 1078-item reference snapshots and isolated v4 legacy matcher for rollback."
+    "Collect human-confirmed current screenshot card IDs for per-region top1/top3 benchmark.",
+    "Compare the same screenshot in lossless PNG and <=1MB JPEG to quantify degradation.",
+    "Normalize in-game borders/glows/enchantments before matching art references, then A/B test.",
+    "Preserve v5/v4 Workers and source archives for rollback; don't call unlabelled changed rankings accuracy gains."
   ],
   "preservation": {
     "status": "complete",
@@ -549,7 +549,7 @@
   },
   "screenshot_upload_website": {
     "deployed_at": "2026-12-03",
-    "status": "live_reference_repaired_v5_verified",
+    "status": "live_v6_crop_aware_matcher_browser_verified",
     "base_url": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
     "worker_name": "bazaar-screenshot-lab-20261203",
     "source": "apps/bazaar-screenshot-lab/worker.js",
@@ -575,7 +575,7 @@
     "updated_on": "2026-12-03",
     "worker": "bazaar-screenshot-lab-20261203",
     "url": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
-    "version": "1.3",
+    "version": "1.4",
     "source_path": "apps/bazaar-screenshot-lab/worker.js",
     "upload_policy": {
       "source_size_limit_in_browser": null,
@@ -608,9 +608,9 @@
     "test_artifact_r2": "debug/screenshot-lab/jpeg-1mb-20261203.json",
     "limits": "Current Cloudflare Images Free tier covers 5,000 unique transformations per month; no paid service required within free tier.",
     "date": "2026-12-03",
-    "worker_queue": "bazaar-reference-match-v5-20261204",
-    "recognizer_worker": "bazaar-recognition-reference-v5-20261204",
-    "recognizer_queue_id": "445737e96bf74d60a90c9ae8d7b61d7d",
+    "worker_queue": "bazaar-coarse-match-v6-20261204",
+    "recognizer_worker": "bazaar-recognition-coarse-v6-20261204",
+    "recognizer_queue_id": "6892558ca3c94e0188128a07881fcfd3",
     "original_proof_worker_untouched": "bazaar-whole-screen-fingerprint-proof-20261009",
     "original_queue_untouched": "bazaar-region-rank-v1-20261024",
     "input_limit_bytes": 1000000,
@@ -685,6 +685,68 @@
       "regions_refined": 11,
       "raw_visual_identities_confirmed": false,
       "browser_ui_test": "Last run loaded 11 ranked regions, natural image 2926x1968, cyan/gold boxes, v1.3 repaired catalogue."
-    }
-  }
+    },
+    "localizer": "frame-family-consistency-v4",
+    "reference_count": 1078,
+    "coarse_matcher_v6": {
+      "views": [
+        "full",
+        "centered_cover",
+        "left_cover_0.16",
+        "right_cover_0.16"
+      ],
+      "selection": "best36_multiview_plus_12_protected_full_fill48",
+      "fine_stage": "unchanged 16px Gaussian/PDE and 32px fusion",
+      "patch_source": "src/recognition/coarse-cover-aware-v6.js",
+      "full_worker_r2": "debug/worker-sources/bazaar-recognition-coarse-v6-20261204/worker.js",
+      "deployed_worker_sha256": "a1162604b7891888200a5716f623b087f465b7db065719381cde1d00cc2aa94c"
+    },
+    "v6_test_proof": "eval/runs/2026-12-04-cover-aware-v6-regression.json",
+    "active_output_prefixes": [
+      "debug/region-hypotheses-coarse-v6/",
+      "debug/region-fullcatalog-coarse-v6/",
+      "debug/region-multiscale-coarse-v6/"
+    ],
+    "latest_user_screenshot_sha256": "f3cbd92cba6778a0e936b47bbffef73d7768b3c4953603d20cc0aa96b71c7ae4",
+    "human_gold_test": {
+      "sha256": "cd3fa35a00ba9d021c75575d4a8642584284051e479324c2853b51134d88a09a",
+      "total": 10,
+      "v5_16_top1": 10,
+      "v6_16_top1": 10,
+      "v5_fusion_top1": 10,
+      "v6_fusion_top1": 10
+    },
+    "v6_results": {
+      "synthetic_cards": 108,
+      "old_cover_top48": [
+        104,
+        105,
+        104
+      ],
+      "v6_cover_top48": [
+        108,
+        108,
+        108
+      ],
+      "heldout_screenshots": 5,
+      "first_stage_regions": 60,
+      "multiscale_regions": 60,
+      "errors": 0,
+      "unverified_fusion_predictions_changed": 9
+    },
+    "website_browser_verified": {
+      "version": "1.4",
+      "regions": 11,
+      "cards": 11,
+      "status": "Complete",
+      "image_dimensions": [
+        2926,
+        1968
+      ],
+      "cyan_gold_verified": true,
+      "jpeg_upload_limit_bytes": 1000000
+    },
+    "previous_v5_preserved": true
+  },
+  "operational_revision_date": "2026-12-04"
 }
