@@ -34,14 +34,16 @@ async function feedbackRun(env,sha){
  if(!idok(sha))return null;
  if(FEEDBACK_RUN_CACHE.has(sha))return FEEDBACK_RUN_CACHE.get(sha);
  const promise=(async()=>{
- const base=objBase(sha);
+ const mode=await resolveRecognitionMode(env,sha);
+ const base=objBase(sha,mode),multiscale_base=msBase(sha,mode);
+ const location_base=localizationBase(sha,mode);
  const result=await readJSON(env.BENCHMARK_R2,base+"result.json");
  if(!result?.regions?.length)return null;
- const located=await readJSON(env.BENCHMARK_R2,"debug/region-hypotheses-coarse-v6/"+sha+"/regions.json");
+ const located=await readJSON(env.BENCHMARK_R2,location_base+"regions.json");
  if(!located?.width||!located?.height)return null;
- const refined=await Promise.all(result.regions.map(r=>readJSON(env.BENCHMARK_R2,msBase(sha)+r.region_id+".json")));
+ const refined=await Promise.all(result.regions.map(r=>readJSON(env.BENCHMARK_R2,multiscale_base+r.region_id+".json")));
  const runs=result.regions.map((r,i)=>({region:r,refined:refined[i]}));
- return {result,located,runs,complete:runs.every(r=>r.refined?.ranking?.fusion?.length)};
+ return {result,located,runs,mode,base,multiscale_base,location_base,complete:runs.every(r=>r.refined?.ranking?.fusion?.length)};
  })();
  FEEDBACK_RUN_CACHE.set(sha,promise);
  if(FEEDBACK_RUN_CACHE.size>8)FEEDBACK_RUN_CACHE.delete(FEEDBACK_RUN_CACHE.keys().next().value);
@@ -116,7 +118,7 @@ async function feedbackEvaluate(env,sha,run,events){
    if(prediction.top3.some(x=>x.id===truth))counts.truth_in_top3++;
    let diagnostic={stage:"correct",rank16:null,rank32:null,rank_fusion:1};
    if(!correct){
-     const candidate=await readJSON(env.BENCHMARK_R2,objBase(sha)+r.region_id+".json");
+     const candidate=await readJSON(env.BENCHMARK_R2,run.base+r.region_id+".json");
      diagnostic=feedbackDiagnostic(truth,candidate,m);
      if(!diagnostic.rank16&&!diagnostic.rank32)counts.shortlist_misses++;
      if(diagnostic.stage==="32px_fusion_regression")counts.refinement_regressions++;
@@ -146,8 +148,8 @@ async function feedbackEvaluate(env,sha,run,events){
  };
  return {
   schema_version:1,kind:"bazaar_human_feedback_evaluation_v1",screenshot_sha256:sha,
-  matcher_version:FEEDBACK_ENGINE,reference_catalogue:"repaired-v3",generated_at:new Date().toISOString(),
-  run_source:{first_stage:objBase(sha)+"result.json",localized:"debug/region-hypotheses-coarse-v6/"+sha+"/regions.json",refined_prefix:msBase(sha)},
+  matcher_version:run.mode==="singlecrop-v61"?"bazaar-recognition-singlecrop-v61-20261204":FEEDBACK_ENGINE,reference_catalogue:"repaired-v3",generated_at:new Date().toISOString(),
+  run_source:{first_stage:run.base+"result.json",localized:run.location_base+"regions.json",refined_prefix:run.multiscale_base},
   total_immutable_feedback_events:latest.event_count,
   counts,metrics,stage_failures:stageCounts,region_diagnostics:userEntries,manual_missing:manual,
   label_integrity:"Ground truth comes only from authenticated feedback events. No labels are passed to the inference Worker.",
@@ -223,7 +225,7 @@ async function feedbackPost(req,env,ctx){
  const image=await env.BENCHMARK_R2.head("perception/inputs/"+sha+".png");
  if(!image)return err("Original screenshot evidence is missing.",409);
  const meta={schema_version:1,screenshot_sha256:sha,image_dimensions:{width,height},
-  recognition_worker:FEEDBACK_ENGINE,reference_catalogue:"repaired-v3",coarse_retrieval:"crop-aware-cover-v6",
+  recognition_worker:run.mode==="singlecrop-v61"?"bazaar-recognition-singlecrop-v61-20261204":FEEDBACK_ENGINE,reference_catalogue:"repaired-v3",coarse_retrieval:"crop-aware-cover-v6",
   recorded_via:"authenticated_screenshot_lab_ui",evidence_source:"human_annotation",inference_label_leakage:false};
  const keys=[];
  for(const item of validated){
