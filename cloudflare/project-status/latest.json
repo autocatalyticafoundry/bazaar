@@ -110,10 +110,9 @@
     }
   },
   "next_steps": [
-    "Collect human-confirmed current screenshot card IDs for per-region top1/top3 benchmark.",
-    "Compare the same screenshot in lossless PNG and <=1MB JPEG to quantify degradation.",
-    "Normalize in-game borders/glows/enchantments before matching art references, then A/B test.",
-    "Preserve v5/v4 Workers and source archives for rollback; don't call unlabelled changed rankings accuracy gains."
+    "Preserve 2026-12-04 12-region user-reported perfect v6 acceptance fixture as mandatory regression for all future ranking changes.",
+    "Collect independently named per-card labels in additional unseen screenshots so user-reported perfect aggregate results can be converted into reproducible top1/top3 precision/recall evaluation.",
+    "Test current v6 without resetting the proven pipeline, with difficult screenshots including enchantments, borders and compressed images."
   ],
   "preservation": {
     "status": "complete",
@@ -746,7 +745,29 @@
       "cyan_gold_verified": true,
       "jpeg_upload_limit_bytes": 1000000
     },
-    "previous_v5_preserved": true
+    "previous_v5_preserved": true,
+    "latest_user_confirmed_perfect_run": {
+      "recorded_on": "2026-12-04",
+      "feedback": "Ran with perfect results.",
+      "source": "user statement in Bazaar project conversation after Screenshot Lab v1.4 run",
+      "png_sha256": "85d18926d171c216f05142ab0f3d9afca78cc1f10f5ba94d63951ab33d1adc3b",
+      "source_jpeg_sha256": "a15a83bc21717f361b4f3649591d689cb24ee3230ee6338659aef243265c8b28",
+      "dimensions": [
+        2974,
+        1968
+      ],
+      "uploaded_at_utc": "2026-12-04T19:28:32.945Z",
+      "localized_regions": 12,
+      "ranked_regions": 12,
+      "refined_regions": 12,
+      "processing_errors": 0,
+      "user_reported_all_correct": true,
+      "individual_card_labels_supplied_in_message": false,
+      "engine": "bazaar-recognition-coarse-v6-20261204",
+      "website_version": "1.4",
+      "report": "eval/runs/2026-12-04-85d18926-user-confirmed-perfect-v6.json",
+      "note": "User-reported full-run correctness; aggregate confirmation, not independent individual annotations or cross-screenshot generalization."
+    }
   },
   "operational_revision_date": "2026-12-04"
 }
