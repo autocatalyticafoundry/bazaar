@@ -82,3 +82,13 @@ The source-code CSS had already been corrected to use a full-aspect, naturally s
 A **real authenticated Last run** test fetched JPEG input (PNG hash `ed8f2ee25f6a18fa6fa097de3b29b6d46b8796c356a12e2d4a9164a809849d25`) and returned **14/14 visible overlays** over an aspect-preserving preview (source 2588×1620, rendered 1064×666.016). This verifies the display and retrieval flow, **not 14 correct cards**. At least the first upper-left box needs independent false-positive validation. For exact test metrics see [preview overlay regression](../../eval/runs/2026-12-04-preview-overlay-regression.json).
 
 **Deployment rule:** never infer the deployed CSS or logic from GitHub alone. Read the live Worker source and test geometrical alignment in Browser Rendering with a real stored upload. Preserve current isolated v4 recognizer queue and the 1,000,000-byte JPEG upload limit.
+
+## High-contrast detection overlays — 2026-12-04
+
+The screenshot preview formerly used nearly transparent light-teal 1px region outlines. This made it difficult to inspect detections and distinguish missing or incorrect regions.
+
+The live interface now draws **3px electric-cyan (#00EDFF) box borders**, with a dark 2px contrast ring and cyan glow, subtle translucent interior, and numbered badge for every region. **Selecting a detected region** via the image or results list changes it to a **4px gold (#FFDA32) border** with a stronger glow and gold badge. Each box is keyboard-accessible and linked to the corresponding ranked candidate. A legend distinguishes detected and selected regions. These are **region proposals, not verified playable cards**, and the visual styling does not change the localizer or candidate scores.
+
+**Live verification:** Cloudflare Worker source was re-read and matched GitHub byte-for-byte after deployment. Cloudflare Browser Rendering opened the most recent genuine uploaded screenshot through the private `Last run` flow and saw all 14 regions with numbered outlines. Computed CSS verified a 3px `rgb(0, 237, 255)` default stroke and, after clicking region 02 and allowing the transition to finish, a 4px `rgb(255, 218, 50)` selected stroke plus matching number badge. The previous CSS color was no longer present. The queue binding remained `bazaar-recognition-canary-v4-20261203` and the 1,000,000-byte upload limit was unchanged.
+
+**Important:** The recognizer's identity-ranking and localization accuracy remain unsatisfactory; this is a visibility-only release and does not represent an accuracy fix.
