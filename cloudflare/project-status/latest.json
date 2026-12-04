@@ -110,10 +110,10 @@
     }
   },
   "next_steps": [
-    "Collect the first genuine card-by-card production annotations through Screenshot Lab v1.5, then verify eval and stage attribution.",
-    "Use append-only feedback events as held-out gold references when comparing new retrievers against unchanged v6 on the same PNG SHAs.",
-    "Preserve the user-reported perfect v6 12-region run and add independently labeled difficult screenshots to measure true top1/top3 and localization recall.",
-    "Do not automatically retrain on feedback or promote models solely because incomplete-run similarity scores change."
+    "Ask user to verify or correct the provisional Skyscraper identity on the recovered single-card crop; do not treat it as gold before feedback.",
+    "Keep unchanged full-screen v6 matcher and independent v6.1 fallback as separate A/B regressor paths.",
+    "Preserve test of terminal error-start.json rendering and ensure no old status route can remain Queued indefinitely.",
+    "Add actual user-labeled single-card crop fixtures to test candidate reliability beyond portrait geometry."
   ],
   "preservation": {
     "status": "complete",
@@ -549,7 +549,7 @@
   },
   "screenshot_upload_website": {
     "deployed_at": "2026-12-03",
-    "status": "live_instant_feedback_v1_6_browser_verified",
+    "status": "live_dual_routed_v6_full_board_and_v61_provisional_single_crop",
     "base_url": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
     "worker_name": "bazaar-screenshot-lab-20261203",
     "source": "apps/bazaar-screenshot-lab/worker.js",
@@ -575,7 +575,7 @@
     "updated_on": "2026-12-03",
     "worker": "bazaar-screenshot-lab-20261203",
     "url": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
-    "version": "1.6",
+    "version": "1.8",
     "source_path": "apps/bazaar-screenshot-lab/worker.js",
     "upload_policy": {
       "source_size_limit_in_browser": null,
@@ -852,6 +852,31 @@
         "Long-running evaluation uses Worker waitUntil after R2 event storage and can finish later.",
         "Canary test labels are synthetic and must never be treated as user ground truth."
       ]
+    },
+    "single_card_crop_recovery": {
+      "recorded_at": "2026-12-04",
+      "site_version": "1.8",
+      "source_sha256": "7de55a7f24a5ee517640b07965a1bb096043abf219081ad113a216d42c9f22d7",
+      "original_error": "no_card_regions_detected",
+      "status_fixed": true,
+      "new_routing_mode": "provisional-single-card-crop-v61",
+      "gate": "zero v4 regions; portrait W 160–720, H 260–1200, aspect 0.42–0.78",
+      "queue": "bazaar-singlecrop-v61-20261204",
+      "worker": "bazaar-recognition-singlecrop-v61-20261204",
+      "routing_marker_prefix": "perception/singlecrop-routing-v61/",
+      "output_prefixes": [
+        "debug/region-hypotheses-singlecrop-v61/",
+        "debug/region-fullcatalog-singlecrop-v61/",
+        "debug/region-multiscale-singlecrop-v61/"
+      ],
+      "recovered_provisional_candidate": "bazaar:item:skyscraper",
+      "candidate_user_confirmed": false,
+      "recovered_regions": 1,
+      "high_resolution_complete": true,
+      "gold_regression_ten_of_ten": true,
+      "second_twelve_card_top1_unchanged": true,
+      "full_board_model_unchanged": true,
+      "benchmark": "eval/runs/2026-12-04-singlecrop-queue-recovery.json"
     }
   },
   "operational_revision_date": "2026-12-04"
