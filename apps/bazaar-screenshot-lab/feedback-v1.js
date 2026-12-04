@@ -1,0 +1,233 @@
+// Bazaar human-feedback v1. Append-only R2 events + automatically rebuilt evaluation.
+// Human labels are strictly excluded from the inference/matcher path.
+const FEEDBACK_ROOT="annotations/feedback-v1/";
+const FEEDBACK_ENGINE="bazaar-recognition-coarse-v6-20261204";
+const FEEDBACK_CATALOG="catalogue/canonical-entity-types-v1.json";
+const FEEDBACK_MAX_BATCH=40;
+const FEEDBACK_ID=/^bazaar:item:[a-z0-9][a-z0-9-]*$/;
+function feedbackPretty(id){return String(id||"").replace(/^bazaar:item:/,"").split("-").map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(" ")}
+function feedbackBox(x,width,height){
+ if(!x||!Number.isFinite(width)||!Number.isFinite(height))return null;
+ const vals=["x","y","width","height"].map(k=>Number(x[k]));
+ if(!vals.every(Number.isInteger))return null;
+ const [px,py,w,h]=vals;
+ if(px<0||py<0||w<14||h<14||px+w>width+1||py+h>height+1)return null;
+ return {x:px,y:py,width:w,height:h};
+}
+async function feedbackCatalog(env){
+ const doc=await readJSON(env.BENCHMARK_R2,FEEDBACK_CATALOG);
+ if(!doc?.records)throw new Error("Canonical catalogue unavailable");
+ const items=doc.records.filter(x=>x.entity_type==="item"&&FEEDBACK_ID.test(x.canonical_entity_id));
+ const list=items.map(x=>({id:x.canonical_entity_id,label:feedbackPretty(x.canonical_entity_id)})).sort((a,b)=>a.label.localeCompare(b.label));
+ return {items:list,ids:new Set(list.map(x=>x.id))};
+}
+async function feedbackRun(env,sha){
+ if(!idok(sha))return null;
+ const base=objBase(sha);
+ const result=await readJSON(env.BENCHMARK_R2,base+"result.json");
+ if(!result?.regions?.length)return null;
+ const located=await readJSON(env.BENCHMARK_R2,"debug/region-hypotheses-coarse-v6/"+sha+"/regions.json");
+ if(!located?.width||!located?.height)return null;
+ const refined=await Promise.all(result.regions.map(r=>readJSON(env.BENCHMARK_R2,msBase(sha)+r.region_id+".json")));
+ const runs=result.regions.map((r,i)=>({region:r,refined:refined[i]}));
+ return {result,located,runs,complete:runs.every(r=>r.refined?.ranking?.fusion?.length)};
+}
+function feedbackPrediction(runRegion){
+ const r=runRegion.region,m=runRegion.refined;
+ const fusion=m?.ranking?.fusion||[];
+ const winner=fusion[0]||r.ranked_top?.[0];
+ return {top1:winner?.canonical_entity_id||null,
+   top1_similarity:typeof winner?.score==="number"?winner.score:null,
+   top3:(fusion.length?fusion:r.ranked_top||[]).slice(0,3).map(x=>({id:x.canonical_entity_id,similarity:x.score})),
+   top16:r.ranked_top?.[0]?.canonical_entity_id||null,
+   top32:m?.ranking?.res32?.[0]?.canonical_entity_id||null};
+}
+function feedbackLatest(events){
+ const byRegion=new Map(),missing=new Map();let coverage=null;
+ const sorted=[...events].sort((a,b)=>String(a.recorded_at||"").localeCompare(String(b.recorded_at||""))||String(a.event_id||"").localeCompare(String(b.event_id||"")));
+ for(const e of sorted){
+   if(e.type==="region")byRegion.set(e.region_id,e);
+   if(e.type==="missing"){if(e.action==="remove")missing.delete(e.manual_id);else missing.set(e.manual_id,e);}
+   if(e.type==="coverage")coverage=e;
+ }
+ return {byRegion,missing,coverage,event_count:events.length};
+}
+async function feedbackEvents(env,sha){
+ const prefix=FEEDBACK_ROOT+sha+"/events/";
+ const records=[];let cursor=null,rounds=0;
+ do{
+   const page=await env.BENCHMARK_R2.list({prefix,limit:1000,...(cursor?{cursor}:{})});
+   const values=await Promise.all((page.objects||[]).map(o=>readJSON(env.BENCHMARK_R2,o.key)));
+   for(const v of values)if(v?.event_id&&v.screenshot_sha256===sha)records.push(v);
+   cursor=page.truncated?page.cursor:null;
+   if(++rounds>10)throw new Error("Feedback history too large for this endpoint");
+ }while(cursor);
+ return records;
+}
+function feedbackDiagnostic(actual,reg,ms){
+ const sixteen=reg?.top||reg?.ranked_top||[];
+ const thirtytwo=ms?.ranking?.res32||[];
+ const fusion=ms?.ranking?.fusion||[];
+ const idx=a=>a.findIndex(x=>x.canonical_entity_id===actual)+1;
+ const rank16=idx(sixteen),rank32=idx(thirtytwo),rankFusion=idx(fusion);
+ let cause="unclassified";
+ if(!rank16&&!rank32)cause="not_retrieved_by_shortlists";
+ else if(!rank16&&rank32)cause="missed_16px_shortlist_recovered_32px";
+ else if(rank16&&!rank32)cause="missing_from_32px_candidates";
+ else if(rank16===1&&rankFusion!==1)cause="32px_fusion_regression";
+ else if(rank16>1&&rankFusion>1)cause="fine_scoring_or_fusion_rank_error";
+ else if(rankFusion>1)cause="fusion_rank_error";
+ return {stage:cause,rank16:rank16||null,rank32:rank32||null,rank_fusion:rankFusion||null};
+}
+async function feedbackEvaluate(env,sha,run,events){
+ const latest=feedbackLatest(events);
+ const userEntries=[];
+ const counts={detected_regions:run.runs.length,reviewed_detected:0,correct_top1:0,wrong_top1:0,false_positive_boxes:0,manual_missed_cards:latest.missing.size,manual_missed_with_identity:0,true_detected_reviews:0,truth_in_top3:0,shortlist_misses:0,refinement_regressions:0};
+ const stageCounts={};
+ for(const {region:r,refined:m} of run.runs){
+   const ev=latest.byRegion.get(r.region_id);
+   if(!ev)continue;
+   counts.reviewed_detected++;
+   const prediction=feedbackPrediction({region:r,refined:m});
+   if(ev.verdict==="not_card"){
+     counts.false_positive_boxes++;userEntries.push({region_id:r.region_id,verdict:"not_card",bbox:r.bbox,predicted:prediction.top1,stage:"localization_false_positive",event_id:ev.event_id});
+     stageCounts.localization_false_positive=(stageCounts.localization_false_positive||0)+1;continue;
+   }
+   counts.true_detected_reviews++;
+   const truth=ev.actual_canonical_id;
+   const correct=prediction.top1===truth;
+   if(correct)counts.correct_top1++;else counts.wrong_top1++;
+   if(prediction.top3.some(x=>x.id===truth))counts.truth_in_top3++;
+   let diagnostic={stage:"correct",rank16:null,rank32:null,rank_fusion:1};
+   if(!correct){
+     const candidate=await readJSON(env.BENCHMARK_R2,objBase(sha)+r.region_id+".json");
+     diagnostic=feedbackDiagnostic(truth,candidate,m);
+     if(!diagnostic.rank16&&!diagnostic.rank32)counts.shortlist_misses++;
+     if(diagnostic.stage==="32px_fusion_regression")counts.refinement_regressions++;
+   }
+   stageCounts[diagnostic.stage]=(stageCounts[diagnostic.stage]||0)+1;
+   userEntries.push({region_id:r.region_id,verdict:ev.verdict,bbox:r.bbox,truth,predicted:prediction.top1,correct,top3_contains_truth:prediction.top3.some(x=>x.id===truth),...diagnostic,event_id:ev.event_id});
+ }
+ const manual=[...latest.missing.values()].map(e=>({manual_id:e.manual_id,bbox:e.bbox,actual_canonical_id:e.actual_canonical_id||null,created_at:e.recorded_at}));
+ counts.manual_missed_with_identity=manual.filter(x=>x.actual_canonical_id).length;
+ const coverage_confirmed=latest.coverage?.complete===true;
+ const fully_reviewed=counts.reviewed_detected===counts.detected_regions;
+ const all_labeled=manual.every(x=>!!x.actual_canonical_id);
+ const evaluation_complete=fully_reviewed&&coverage_confirmed&&all_labeled;
+ const denom=counts.true_detected_reviews;
+ const precisionDenom=counts.reviewed_detected;
+ const truthTotal=counts.true_detected_reviews+counts.manual_missed_cards;
+ const metrics={
+  reviewed_top1_accuracy:denom?counts.correct_top1/denom:null,
+  reviewed_top3_recall:denom?counts.truth_in_top3/denom:null,
+  localization_precision:fully_reviewed&&precisionDenom?counts.true_detected_reviews/precisionDenom:null,
+  localization_recall:coverage_confirmed&&fully_reviewed&&truthTotal?counts.true_detected_reviews/truthTotal:null,
+  all_detection_labels_present:fully_reviewed,
+  coverage_confirmed,
+  missing_card_labels_complete:all_labeled,
+  evaluation_complete,
+  metrics_scope:evaluation_complete?"fully_reviewed_screenshot":"partial_human_labels_not_population_accuracy"
+ };
+ return {
+  schema_version:1,kind:"bazaar_human_feedback_evaluation_v1",screenshot_sha256:sha,
+  matcher_version:FEEDBACK_ENGINE,reference_catalogue:"repaired-v3",generated_at:new Date().toISOString(),
+  run_source:{first_stage:objBase(sha)+"result.json",localized:"debug/region-hypotheses-coarse-v6/"+sha+"/regions.json",refined_prefix:msBase(sha)},
+  total_immutable_feedback_events:latest.event_count,
+  counts,metrics,stage_failures:stageCounts,region_diagnostics:userEntries,manual_missing:manual,
+  label_integrity:"Ground truth comes only from authenticated feedback events. No labels are passed to the inference Worker.",
+  caution:"Do not use partial reviewed-card accuracy as overall recognition accuracy. This evaluation does not retrain or alter the matcher."
+ };
+}
+async function feedbackPublicState(env,sha,run){
+ const events=await feedbackEvents(env,sha),latest=feedbackLatest(events);
+ const evaluation=await feedbackEvaluate(env,sha,run,events);
+ const annotations=Object.fromEntries([...latest.byRegion].map(([key,x])=>[key,{verdict:x.verdict,actual_canonical_id:x.actual_canonical_id||null,recorded_at:x.recorded_at,event_id:x.event_id}]));
+ return {sha256:sha,annotations,missing:[...latest.missing.values()].map(x=>({manual_id:x.manual_id,bbox:x.bbox,actual_canonical_id:x.actual_canonical_id||null})),coverage_confirmed:latest.coverage?.complete===true,coverage_reviewed:!!latest.coverage,evaluation};
+}
+async function feedbackRead(req,env){
+ const sha=new URL(req.url).searchParams.get("sha")||"";
+ const run=await feedbackRun(env,sha);if(!run)return err("Screenshot has no complete recognition output yet.",404);
+ return send(await feedbackPublicState(env,sha,run));
+}
+async function feedbackCatalogApi(req,env){
+ const c=await feedbackCatalog(env);
+ return send({schema_version:1,item_count:c.items.length,items:c.items});
+}
+async function feedbackPost(req,env){
+ const raw=await req.text();
+ if(raw.length>64000)return err("Feedback request is too large.",413);
+ let payload;try{payload=JSON.parse(raw)}catch{return err("Invalid feedback JSON.",400)}
+ const sha=String(payload?.sha256||"");
+ const run=await feedbackRun(env,sha);
+ if(!run)return err("Screenshot must have completed recognition first.",409);
+ if(!run.complete)return err("Wait for all 32px refinements before recording ground truth.",409);
+ let submissions=payload?.annotations;
+ if(!Array.isArray(submissions)||!submissions.length||submissions.length>FEEDBACK_MAX_BATCH)return err("Provide 1 to 40 feedback annotations.",400);
+ const catalog=await feedbackCatalog(env);
+ const ids=catalog.ids;
+ const latest=feedbackLatest(await feedbackEvents(env,sha));
+ const regionMap=new Map(run.runs.map(x=>[x.region.region_id,x]));
+ const width=run.located.width,height=run.located.height;
+ const validated=[];
+ for(const input of submissions){
+   const type=input?.type;
+   if(type==="region"){
+     const id=String(input.region_id||"");
+     const r=regionMap.get(id);
+     if(!r)return err("Unknown region ID: "+id,400);
+     const verdict=input.verdict;
+     if(!["correct","incorrect","not_card"].includes(verdict))return err("Invalid region feedback decision.",400);
+     const prediction=feedbackPrediction(r);
+     let actual=null;
+     if(verdict==="correct")actual=prediction.top1;
+     if(verdict==="incorrect")actual=String(input.actual_canonical_id||"");
+     if(verdict!=="not_card"&&!ids.has(actual))return err("Select a known canonical item ID.",400);
+     if(verdict==="incorrect"&&actual===prediction.top1)return err("The corrected identity is already the top prediction; mark it correct.",400);
+     validated.push({type,region_id:id,verdict,actual_canonical_id:actual,bbox:r.region.bbox,prediction});
+   }else if(type==="missing"){
+     const action=input.action==="remove"?"remove":"add";
+     if(action==="remove"){
+       const id=String(input.manual_id||"");
+       const exists=latest.missing.has(id)||validated.some(v=>v.type==="missing"&&v.manual_id===id&&v.action==="add");
+       if(!/^missing-[a-f0-9-]{36}$/.test(id)||!exists)return err("Unknown missing-card annotation.",400);
+       validated.push({type,action,manual_id:id});
+     }else{
+       const box=feedbackBox(input.bbox,width,height);
+       if(!box)return err("Draw a valid bounding box inside the screenshot.",400);
+       const actual=input.actual_canonical_id?String(input.actual_canonical_id):null;
+       if(actual&&!ids.has(actual))return err("Missing-card identity is not canonical.",400);
+       validated.push({type,action,manual_id:"missing-"+crypto.randomUUID(),bbox:box,actual_canonical_id:actual});
+     }
+   }else if(type==="coverage"){
+     if(typeof input.complete!=="boolean")return err("Coverage confirmation must be true or false.",400);
+     validated.push({type,complete:input.complete});
+   }else return err("Unknown feedback type.",400);
+ }
+ if(validated.length>40)return err("Too many annotations.",400);
+ const image=await env.BENCHMARK_R2.head("perception/inputs/"+sha+".png");
+ if(!image)return err("Original screenshot evidence is missing.",409);
+ const meta={schema_version:1,screenshot_sha256:sha,image_dimensions:{width,height},
+  recognition_worker:FEEDBACK_ENGINE,reference_catalogue:"repaired-v3",coarse_retrieval:"crop-aware-cover-v6",
+  recorded_via:"authenticated_screenshot_lab_ui",evidence_source:"human_annotation",inference_label_leakage:false};
+ const keys=[];
+ for(const item of validated){
+   const timestamp=new Date().toISOString();
+   const event_id=crypto.randomUUID();
+   const event={...meta,event_id,recorded_at:timestamp,...item};
+   const key=FEEDBACK_ROOT+sha+"/events/"+timestamp.replace(/[:.]/g,"-")+"-"+event_id+".json";
+   await env.BENCHMARK_R2.put(key,JSON.stringify(event),{httpMetadata:{contentType:"application/json"},customMetadata:{kind:"human_ground_truth_feedback_v1",recognition_sha256:sha}});
+   keys.push(key);
+ }
+ const state=await feedbackPublicState(env,sha,run);
+ const evaluation=state.evaluation;
+ const json=JSON.stringify(evaluation,null,2);
+ const evalKey=FEEDBACK_ROOT+sha+"/evaluations/"+new Date().toISOString().replace(/[:.]/g,"-")+"-"+crypto.randomUUID()+".json";
+ await env.BENCHMARK_R2.put(evalKey,json,{httpMetadata:{contentType:"application/json"}});
+ await env.BENCHMARK_R2.put(FEEDBACK_ROOT+sha+"/evaluation-latest.json",json,{httpMetadata:{contentType:"application/json"}});
+ return send({ok:true,saved_events:keys.length,annotation_event_keys:keys,immutable_evaluation_key:evalKey,...state});
+}
+async function feedbackEvaluation(req,env){
+ const sha=new URL(req.url).searchParams.get("sha")||"";
+ const run=await feedbackRun(env,sha);if(!run)return err("Recognition run unavailable.",404);
+ return send(await feedbackEvaluate(env,sha,run,await feedbackEvents(env,sha)));
+}
