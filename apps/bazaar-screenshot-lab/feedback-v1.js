@@ -224,8 +224,47 @@ async function feedbackPost(req,env){
  const evalKey=FEEDBACK_ROOT+sha+"/evaluations/"+new Date().toISOString().replace(/[:.]/g,"-")+"-"+crypto.randomUUID()+".json";
  await env.BENCHMARK_R2.put(evalKey,json,{httpMetadata:{contentType:"application/json"}});
  await env.BENCHMARK_R2.put(FEEDBACK_ROOT+sha+"/evaluation-latest.json",json,{httpMetadata:{contentType:"application/json"}});
- return send({ok:true,saved_events:keys.length,annotation_event_keys:keys,immutable_evaluation_key:evalKey,...state});
+ await env.BENCHMARK_R2.put(FEEDBACK_ROOT+"indexes/"+sha+".json",JSON.stringify({sha256:sha,latest_feedback_at:evaluation.generated_at,latest_evaluation_key:evalKey}),{httpMetadata:{contentType:"application/json"}});
+ const corpus_summary=await feedbackCorpusSummary(env);
+ await env.BENCHMARK_R2.put(FEEDBACK_ROOT+"corpus-summary-latest.json",JSON.stringify(corpus_summary,null,2),{httpMetadata:{contentType:"application/json"}});
+ return send({ok:true,saved_events:keys.length,annotation_event_keys:keys,immutable_evaluation_key:evalKey,corpus_summary,...state});
 }
+
+async function feedbackCorpusSummary(env){
+ const page=await env.BENCHMARK_R2.list({prefix:FEEDBACK_ROOT+"indexes/",limit:1000});
+ const indexed=(page.objects||[]).filter(x=>/\/[a-f0-9]{64}\.json$/.test(x.key));
+ const evals=await Promise.all(indexed.map(o=>{
+   const sha=o.key.split("/").at(-1).replace(/\.json$/,"");
+   return readJSON(env.BENCHMARK_R2,FEEDBACK_ROOT+sha+"/evaluation-latest.json");
+ }));
+ const summary={schema_version:1,kind:"bazaar_feedback_corpus_summary_v1",generated_at:new Date().toISOString(),
+  screenshot_count:indexed.length,fully_reviewed_screenshots:0,partially_reviewed_screenshots:0,
+  reviewed_real_cards:0,reviewed_correct_top1:0,reviewed_top3_hits:0,
+  identified_localization_false_positives:0,identified_localization_misses:0,
+  complete_screenshot_true_cards:0,complete_screenshot_correct_top1:0,
+  stage_failures:{},metrics:{},truncated:!!page.truncated};
+ for(const e of evals){
+   if(!e?.counts)continue;
+   const c=e.counts;
+   if(e.metrics?.evaluation_complete){summary.fully_reviewed_screenshots++;summary.complete_screenshot_true_cards+=c.true_detected_reviews;summary.complete_screenshot_correct_top1+=c.correct_top1;}
+   else summary.partially_reviewed_screenshots++;
+   summary.reviewed_real_cards+=c.true_detected_reviews;
+   summary.reviewed_correct_top1+=c.correct_top1;
+   summary.reviewed_top3_hits+=c.truth_in_top3;
+   summary.identified_localization_false_positives+=c.false_positive_boxes;
+   summary.identified_localization_misses+=c.manual_missed_cards;
+   for(const [k,n] of Object.entries(e.stage_failures||{}))summary.stage_failures[k]=(summary.stage_failures[k]||0)+n;
+ }
+ summary.metrics={
+  reviewed_top1_accuracy:summary.reviewed_real_cards?summary.reviewed_correct_top1/summary.reviewed_real_cards:null,
+  reviewed_top3_recall:summary.reviewed_real_cards?summary.reviewed_top3_hits/summary.reviewed_real_cards:null,
+  completely_reviewed_top1_accuracy:summary.complete_screenshot_true_cards?summary.complete_screenshot_correct_top1/summary.complete_screenshot_true_cards:null,
+  caveat:"Review-derived metrics are not unbiased estimates of general screenshot accuracy. Unreviewed cards never count as correct."
+ };
+ return summary;
+}
+async function feedbackSummaryApi(req,env){return send(await feedbackCorpusSummary(env))}
+
 async function feedbackEvaluation(req,env){
  const sha=new URL(req.url).searchParams.get("sha")||"";
  const run=await feedbackRun(env,sha);if(!run)return err("Recognition run unavailable.",404);
