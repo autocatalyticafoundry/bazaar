@@ -160,7 +160,7 @@
     "feedback_system": {
       "enabled": true,
       "version": "feedback-r2-v1",
-      "website_version": "1.5",
+      "website_version": "1.6",
       "events_prefix": "annotations/feedback-v1/<png-sha>/events/",
       "per_run_evaluation": "annotations/feedback-v1/<png-sha>/evaluation-latest.json",
       "aggregate": "annotations/feedback-v1/corpus-summary-latest.json",
@@ -196,7 +196,50 @@
         "Metrics on partially annotated screenshots are not population accuracy.",
         "Canary events use deliberately artificial identities and must never become gold labels.",
         "Future v7 model inference must not access human annotation prefixes."
-      ]
+      ],
+      "ux_fix": {
+        "version": "1.6",
+        "recorded_on": "2026-12-04",
+        "website": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
+        "user_repro": [
+          "Correct / Incorrect / Not a card lag before visual update",
+          "Typing exact card name cannot submit correction",
+          "Spacebar intercepted in correction input"
+        ],
+        "fixes": [
+          "synchronous optimistic verdict display with pending saving status",
+          "enqueue serialized feedback posts preserving order",
+          "async server evaluation via ctx.waitUntil after event durability",
+          "submit exact typed canonical card name using Save or Enter",
+          "stop card container keyboard handler for descendant inputs"
+        ],
+        "browser_regression": {
+          "isolated_worker": "bazaar-feedback-canary-20261204",
+          "input": "Signet Ring",
+          "spacebar_not_prevented": true,
+          "exact_card_submit_enabled": true,
+          "submitted_via_enter": true,
+          "immediate_label_latency_ms": 2.5,
+          "r2_event_persisted": true,
+          "evaluation_updated": true
+        },
+        "live_site_verification": {
+          "deployed_source_equal_github": true,
+          "version": "1.6",
+          "feedback": "instant-optimistic-r2-v2",
+          "recognizer": "crop-aware-cover-v6",
+          "reference_items": 1078,
+          "jpeg_limit_bytes": 1000000,
+          "unauthorized_api_status": 401
+        },
+        "original_v6_recognizer_unchanged": true,
+        "production_test_labels_added": 0,
+        "limitations": [
+          "Visible UI verdict is optimistic until server acknowledgment.",
+          "Long-running evaluation uses Worker waitUntil after R2 event storage and can finish later.",
+          "Canary test labels are synthetic and must never be treated as user ground truth."
+        ]
+      }
     }
   },
   "last_operational_update": "2026-12-04T18:10:00Z",
