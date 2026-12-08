@@ -1,6 +1,6 @@
 # Bazaar Screenshot Lab — web upload and Cloudflare recognition
 
-**Deployed:** 2026-12-04 · v1.8: terminal recognition failures shown; small portrait crop recovery isolated from unchanged v6 full-screenshot matcher
+**Deployed:** 2026-12-08 · v1.9: automatic shadow feedback learning; v6 full-board recognizer unchanged
 
 **Site:** https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/
 
@@ -139,3 +139,9 @@ Single-card cropped images now take a **separate, strictly gated provisional pat
 
 **Evidence:** [2026-12-04 recovery report](eval/runs/2026-12-04-singlecrop-queue-recovery.json) and [generic portrait fallback source](src/recognition/single-card-crop-fallback-v61.js). The live v1.8 Cloudflare settings readback confirms both queue bindings, source parity, and healthy /api/health. Users can refresh the site and click **Last run** to see the recovered provisional candidate. No authenticated click-through of Last run was independently verified with Browser Rendering in this deployment; the existing PNG, R2 result, 32px refinement, routing marker and live source are verified.
 
+
+## v1.9: Automatic verified-crop learning in shadow mode — 2026-12-08
+
+Each real user-approved Correct/Incorrect card annotation now automatically schedules a Cloudflare learning job **after the R2 feedback event is saved**; the UI fast-response path is unchanged. The new binding `LEARNING_QUEUE` points to `bazaar-feedback-learning-shadow-v1-20261208`. Its consumer `bazaar-learning-shadow-v1-20261208` reads only production feedback, crops original game screenshots server-side to compact 16x16 and 4x4 visual descriptors, and builds immutable example snapshots under `learning/shadow-v1/`. Each snapshot is automatically evaluated with its own screenshot excluded from the training set.
+
+Initial 31-label regression: v6 29/31, naive example-only 8/31, tuned high-similarity/margin shadow hypothesis 31/31 (2 Slushee rescues, no regressions on those 31); an earlier independent human-verified 10-card screenshot stayed 10/10, no changed prediction. The Slushee screenshots may be near-duplicates; the rule was selected on the same examples and **has not been promoted to live inference**. Shadow Worker queue finished successfully with no backlog; production ordinary queue/Worker, v6.1 portrait queue/Worker, original 1,078 references, private feedback records and 1MB upload cap are unchanged. [Learning runbook](../bazaar-learning-shadow/README.md) · [Evaluation report](../../eval/runs/2026-12-08-feedback-learning-shadow-v1.json).
