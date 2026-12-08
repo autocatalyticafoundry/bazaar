@@ -180,7 +180,7 @@ async function readReviews(env){
   return {accepted:accepted.sort((a,b)=>a.screenshot_sha256.localeCompare(b.screenshot_sha256)||a.region_id.localeCompare(b.region_id)),excluded,screenshots};
 }
 async function snapshot(env){
-  const {accepted,excluded,screenshots}=await readReviews();
+  const {accepted,excluded,screenshots}=await readReviews(env);
   const rows=[];
   for(const entry of accepted){
     const key=ROOT+"features/"+entry.screenshot_sha256+"/"+entry.region_id+"-"+entry.source_event_id+".json";
