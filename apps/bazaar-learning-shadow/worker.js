@@ -209,7 +209,10 @@ async function snapshot(env){
     corrected_identity_examples:rows.filter(x=>x.verdict==="incorrect").length,
     excluded,source_screenshots:screenshots,
     entries:rows};
-  await putJson(env,ROOT+"snapshots/"+digest+"/manifest.json",manifest);
+  const snapshotKey=ROOT+"snapshots/"+digest+"/manifest.json";
+  const existing=await json(env,snapshotKey);
+  if(existing?.version===digest)return existing; // immutable content-hashed snapshot
+  await putJson(env,snapshotKey,manifest);
   await putJson(env,ROOT+"snapshot-latest.json",{schema_version:1,version:digest,
     manifest_key:ROOT+"snapshots/"+digest+"/manifest.json",
     labeled_card_count:rows.length,generated_at:manifest.generated_at,
@@ -265,6 +268,21 @@ async function evaluate(env,manifest){
       exemplar_would_break_baseline:entry.predicted===entry.identity&&evidence?.id!==entry.identity});
   }
   const baseline=results.filter(x=>x.baseline_correct).length,nearest=results.filter(x=>x.example_top1_correct).length;
+  // This is a SHADOW HYPOTHESIS selected on the current samples, not a validated
+  // promotion policy. Re-evaluate on truly independent future screenshots.
+  const suggestedGate={min_similarity:.89,min_winner_margin:.25};
+  for(const row of results){
+    const [best,runnerUp]=row.example_top3||[];
+    const margin=best&&runnerUp?best.similarity-runnerUp.similarity:0;
+    row.shadow_rule_eligible=!!best&&best.similarity>=suggestedGate.min_similarity&&margin>=suggestedGate.min_winner_margin;
+    row.shadow_rule_top1=row.shadow_rule_eligible?best.id:row.baseline_top1;
+    row.shadow_rule_correct=row.shadow_rule_top1===row.truth;
+    row.shadow_rule_margin=Number(margin.toFixed(6));
+  }
+  const shadowCorrect=results.filter(x=>x.shadow_rule_correct).length,
+    shadowChanges=results.filter(x=>x.shadow_rule_eligible&&x.shadow_rule_top1!==x.baseline_top1),
+    shadowRescues=shadowChanges.filter(x=>x.shadow_rule_correct),
+    shadowRegressions=shadowChanges.filter(x=>!x.shadow_rule_correct&&x.baseline_correct);
   const assists=results.filter(x=>x.exemplar_supports_correcting_baseline);
   const regressions=results.filter(x=>x.exemplar_would_break_baseline);
   const report={schema_version:1,kind:"bazaar_shadow_in_game_exemplar_loso_v1",
@@ -276,6 +294,13 @@ async function evaluate(env,manifest){
     baseline_errors:results.length-baseline,
     exemplar_rescue_opportunities:assists.length,
     exemplar_only_regressions_against_baseline:regressions.length,
+    hypothesis_gate:{...suggestedGate,selection_basis:"exploratory_tuned_on_same_31_reviewed_examples",
+      not_validated_for_production:true,observed_top1_correct:shadowCorrect,
+      observed_changes:shadowChanges.length,observed_rescues:shadowRescues.length,
+      observed_regressions:shadowRegressions.length,changed_predictions:shadowChanges.map(x=>({
+        screenshot_sha256:x.screenshot_sha256,region_id:x.region_id,
+        from:x.baseline_top1,to:x.shadow_rule_top1,correct:x.shadow_rule_correct
+      }))},
     assist_examples:assists,regression_examples:regressions,
     per_region:results,
     caveats:[
@@ -286,7 +311,8 @@ async function evaluate(env,manifest){
       "Automatic production promotion is disabled. Evaluation alone does not change the v6 matcher."
     ],
     production_promotion:{allowed:false,reason:"held-out generalization and no-regression evidence required"}};
-  await putJson(env,ROOT+"evaluations/"+manifest.version+"/leave-one-screenshot-out.json",report);
+  const evalKey=ROOT+"evaluations/"+manifest.version+"/leave-one-screenshot-out.json";
+  if(!await json(env,evalKey))await putJson(env,evalKey,report);
   await putJson(env,ROOT+"evaluation-latest.json",{version:manifest.version,
     evaluation_key:ROOT+"evaluations/"+manifest.version+"/leave-one-screenshot-out.json",
     baseline_top1_correct:baseline,exemplar_only_top1_correct:nearest,measured_samples:results.length,
@@ -302,6 +328,7 @@ async function run(env){
     exemplar_only_top1_correct:report.exemplar_only_top1_correct,
     rescue_opportunities:report.exemplar_rescue_opportunities,
     regressions:report.exemplar_only_regressions_against_baseline,
+    shadow_rule_correct:report.hypothesis_gate.observed_top1_correct,
     production_changed:false};
 }
 export default {
