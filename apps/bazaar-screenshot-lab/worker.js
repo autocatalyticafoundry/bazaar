@@ -376,8 +376,18 @@ async function feedbackPost(req,env,ctx){
      await env.BENCHMARK_R2.put(FEEDBACK_ROOT+"corpus-summary-latest.json",JSON.stringify(corpus_summary,null,2),{httpMetadata:{contentType:"application/json"}});
    }
  };
- if(ctx?.waitUntil)ctx.waitUntil(update().catch(e=>console.error("Feedback background evaluation failed",String(e))));
- else await update();
+ if(ctx?.waitUntil){
+   ctx.waitUntil(update().catch(e=>console.error("Feedback background evaluation failed",String(e))));
+   // The learning queue sees only a screenshot hash; it rereads authenticated,
+   // immutable human feedback in R2 and cannot change production predictions.
+   if(env.LEARNING_QUEUE)ctx.waitUntil(
+     env.LEARNING_QUEUE.send({kind:"learning_rebuild_v1",trigger_sha256:sha,
+       trigger_event_key:keys.at(-1),requested_at:new Date().toISOString()})
+     .catch(e=>console.error("Learning shadow enqueue failed",String(e))));
+ }else{
+   await update();
+   if(env.LEARNING_QUEUE)await env.LEARNING_QUEUE.send({kind:"learning_rebuild_v1",trigger_sha256:sha});
+ }
  return send({ok:true,saved_events:keys.length,annotation_event_keys:keys,evaluation_status:"updating",annotations_written:validated});
 }
 
@@ -426,7 +436,7 @@ export default {
  async fetch(req,env,ctx){
   const path=new URL(req.url).pathname;
   if(req.method==="GET"&&(path==="/"||path==="/index.html"))return new Response(PAGE_HTML,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"no-referrer","content-security-policy":"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"}});
-  if(path==="/api/health"&&req.method==="GET")return send({ok:true,service:"bazaar-screenshot-lab",version:"1.8",feedback:"instant-optimistic-r2-v2",single_card_routing:"isolated-singlecrop-v61",localizer:"frame-family-consistency-v4",reference_corpus:"repaired-v3",coarse_retrieval:"crop-aware-cover-v6",item_reference_count:1078,recognition:"cloudflare_fullcatalog_convolution",upload_auth_required:true,max_upload_bytes:1000000,accepted_upload_format:"image/jpeg",has_bindings:!!env.BENCHMARK_R2&&!!env.REGION_QUEUE&&!!env.SINGLE_CROP_QUEUE&&!!env.IMAGES});
+  if(path==="/api/health"&&req.method==="GET")return send({ok:true,service:"bazaar-screenshot-lab",version:"1.9",feedback:"instant-optimistic-r2-v2",learning:"shadow-verified-exemplars-v1-no-promotion",single_card_routing:"isolated-singlecrop-v61",localizer:"frame-family-consistency-v4",reference_corpus:"repaired-v3",coarse_retrieval:"crop-aware-cover-v6",item_reference_count:1078,recognition:"cloudflare_fullcatalog_convolution",upload_auth_required:true,max_upload_bytes:1000000,accepted_upload_format:"image/jpeg",has_bindings:!!env.BENCHMARK_R2&&!!env.REGION_QUEUE&&!!env.SINGLE_CROP_QUEUE&&!!env.IMAGES,learning_shadow_queue_connected:!!env.LEARNING_QUEUE});
   if(!path.startsWith("/api/"))return err("Not found.",404);
   if(!env.ACCESS_HASH)return err("Access key has not been configured for this site.",503);
   if(!await authorized(req,env))return err("Private access key required.",401);
