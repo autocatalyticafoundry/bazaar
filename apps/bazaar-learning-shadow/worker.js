@@ -318,7 +318,9 @@ export default {
         if(b.kind!=="learning_rebuild_v1")throw Error("unsupported queue message");
         await run(env);message.ack();
       }catch(e){
-        console.error("learning worker job failed",String(e));message.retry();
+        console.error("learning worker job failed",String(e));
+        try{await putJson(env,ROOT+"error-latest.json",{error:String(e),stack:e?.stack||null,at:new Date().toISOString(),kind:message.body?.kind||null});}catch(_){/* log already recorded */}
+        message.retry();
       }
     }
   }
