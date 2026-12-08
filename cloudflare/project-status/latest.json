@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T18:12:00Z",
+  "updated_at": "2026-12-08T23:00:28.341Z",
   "project": "Bazaar",
   "goal": "pixels -> localized/recognized game objects -> canonical identities -> structured game data + visible instance state",
   "constraints": {
@@ -110,10 +110,10 @@
     }
   },
   "next_steps": [
-    "Ask user to verify or correct the provisional Skyscraper identity on the recovered single-card crop; do not treat it as gold before feedback.",
-    "Keep unchanged full-screen v6 matcher and independent v6.1 fallback as separate A/B regressor paths.",
-    "Preserve test of terminal error-start.json rendering and ensure no old status route can remain Queued indefinitely.",
-    "Add actual user-labeled single-card crop fixtures to test candidate reliability beyond portrait geometry."
+    "Use the automatic 31-example shadow snapshot to design an isolated v7 candidate-injection retriever while keeping original 16px/32px scoring and original v6 workers unchanged.",
+    "Collect new independently labeled Slushee/Cornucopia and rare-item examples; prevent near-duplicate screenshots from invalidating heldout metrics.",
+    "Require a frozen, unmodified gold evaluation set and zero unacceptable prior-correct regressions before promoting any learned rule; 31/31 tuned on same sample is not sufficient.",
+    "Keep last successful shadow snapshot, trace failures via learning/shadow-v1/status-latest.json, and monitor Cloudflare free-tier usage."
   ],
   "preservation": {
     "status": "complete",
@@ -549,7 +549,7 @@
   },
   "screenshot_upload_website": {
     "deployed_at": "2026-12-03",
-    "status": "live_dual_routed_v6_full_board_and_v61_provisional_single_crop",
+    "status": "live_feedback_shadow_learning_automatic_no_inference_promotion",
     "base_url": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
     "worker_name": "bazaar-screenshot-lab-20261203",
     "source": "apps/bazaar-screenshot-lab/worker.js",
@@ -575,7 +575,7 @@
     "updated_on": "2026-12-03",
     "worker": "bazaar-screenshot-lab-20261203",
     "url": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
-    "version": "1.8",
+    "version": "1.9",
     "source_path": "apps/bazaar-screenshot-lab/worker.js",
     "upload_policy": {
       "source_size_limit_in_browser": null,
@@ -877,6 +877,36 @@
       "second_twelve_card_top1_unchanged": true,
       "full_board_model_unchanged": true,
       "benchmark": "eval/runs/2026-12-04-singlecrop-queue-recovery.json"
+    },
+    "shadow_learning": {
+      "version": "shadow-v1",
+      "site_version": "1.9",
+      "worker": "bazaar-learning-shadow-v1-20261208",
+      "queue": "bazaar-feedback-learning-shadow-v1-20261208",
+      "queue_id": "9b03cfca5cd644de8f5066dff2638c8a",
+      "event_trigger": "authenticated_feedback_after_durable_r2_append",
+      "snapshot_prefix": "learning/shadow-v1/snapshots/",
+      "status_key": "learning/shadow-v1/status-latest.json",
+      "latest_snapshot_version": "9bef5e307dcb41414f7727aaf33bf4dc33ed4ed425eb93de6019f6723d26d66b",
+      "reviewed_labels": 31,
+      "correct_confirmations": 29,
+      "corrected_wrong": 2,
+      "source_screenshots": 5,
+      "baseline_correct": 29,
+      "naive_exemplar_correct": 8,
+      "shadow_tuned_gate_correct": 31,
+      "shadow_rescues": 2,
+      "shadow_regressions_observed": 0,
+      "separate_gold_count": 10,
+      "separate_gold_correct": 10,
+      "separate_gold_changed": 0,
+      "threshold_is_data_tuned": true,
+      "possible_near_duplicate_screenshots": true,
+      "live_production_learning_enabled": false,
+      "shadow_auto_refresh_enabled": true,
+      "v6_and_v61_unchanged": true,
+      "report": "eval/runs/2026-12-08-feedback-learning-shadow-v1.json",
+      "runbook": "apps/bazaar-learning-shadow/README.md"
     }
   },
   "operational_revision_date": "2026-12-04"
