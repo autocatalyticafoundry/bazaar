@@ -1,5 +1,9 @@
 # Bazaar
 
+## Current recognition and automatic feedback learning — 2026-12-08
+
+[Screenshot Lab](https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/) **v1.9** still runs the proven **v6 full-board matcher**, v6.1 isolated single-card-crop fallback, 1,078-item reference catalogue, and 1MB JPEG limit. A new **server-side shadow learning loop** automatically turns saved card feedback into versioned visual exemplars and leave-one-screenshot-out evaluations, via queue `bazaar-feedback-learning-shadow-v1-20261208` and Worker `bazaar-learning-shadow-v1-20261208`. The first experiment used 31 real user-reviewed cards: existing v6 29/31, naive nearest-image 8/31, exploratory gated shadow 31/31, and an independent 10-card gold fixture unchanged at 10/10. **No learned predictions have been enabled in production**; the gate was selected on a tiny possibly duplicate sample. [Implementation and safety](apps/bazaar-learning-shadow/README.md) · [Experiment results](eval/runs/2026-12-08-feedback-learning-shadow-v1.json).
+
 ## Current vision release: v1.4 crop-aware convolution
 
 **CURRENT 2026-12-04: Screenshot Lab v1.4 -> queue `bazaar-coarse-match-v6-20261204` -> Worker `bazaar-recognition-coarse-v6-20261204`.** Output prefixes: `debug/region-hypotheses-coarse-v6/`, `debug/region-fullcatalog-coarse-v6/`, `debug/region-multiscale-coarse-v6/`. The website URL remains https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/. Its strict <=1,000,000-byte JPEG upload rule, access key, bright cyan/gold rectangles, repaired 1,078-item reference corpus, and v4 card-region localizer are preserved. V6 adds 4x4 center/left/right cover reference comparisons *before* the shortlist, alongside the existing full-art reference. It selects up to 36 best cover-aware and 12 protected full-art references (fill to 48), then uses unchanged 16x16 Gaussian/PDE and 32x32 fusion.
