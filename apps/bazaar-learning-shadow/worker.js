@@ -1,0 +1,325 @@
+// Bazaar learning lab v1 — server-side, shadow-only, no autonomous model promotion.
+// Human feedback drives a versioned in-game example library. It is NEVER fed into
+// production v6/v6.1 inference. Source screenshots are only read from Cloudflare R2.
+const ROOT="learning/shadow-v1/";
+const FEEDBACK="annotations/feedback-v1/";
+const SOURCE_MODELS=["v6","singlecrop-v61"];
+const HEX64=/^[0-9a-f]{64}$/;
+const ID=/^bazaar:item:[a-z0-9][a-z0-9-]*$/;
+const FEATURE_VERSION="target-16x16-cloudflare-images-trim-v1";
+const ALGORITHM_VERSION="in_game_exemplar_nearest_v1";
+const CANDIDATE_ID_LIMIT=2000;
+async function json(env,key){
+  const value=await env.BENCHMARK_R2.get(key);
+  if(!value)return null;
+  return JSON.parse(await value.text());
+}
+async function putJson(env,key,value){
+  await env.BENCHMARK_R2.put(key,JSON.stringify(value,null,2),{httpMetadata:{contentType:"application/json"}});
+}
+async function listAll(env,prefix,limitPages=12){
+  const keys=[];let cursor;
+  for(let n=0;n<limitPages;n++){
+    const options={prefix,limit:1000};if(cursor)options.cursor=cursor;
+    const page=await env.BENCHMARK_R2.list(options);
+    for(const o of page.objects||[])keys.push(o.key);
+    if(!page.truncated)return keys;
+    cursor=page.cursor;
+  }
+  throw Error("prefix exceeds bounded listing "+prefix);
+}
+function stableSortEvents(events){
+  return events.sort((a,b)=>
+    String(a.recorded_at||"").localeCompare(String(b.recorded_at||""))||
+    String(a.event_id||"").localeCompare(String(b.event_id||"")));
+}
+function b64(bytes){
+  let result="";
+  for(let i=0;i<bytes.length;i+=4096)
+    result+=String.fromCharCode(...bytes.subarray(i,i+4096));
+  return btoa(result);
+}
+function unb64(s){
+  const raw=atob(s),result=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)result[i]=raw.charCodeAt(i);
+  return result;
+}
+async function sha256(text){
+  const data=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+  return [...new Uint8Array(data)].map(c=>c.toString(16).padStart(2,"0")).join("");
+}
+async function png16(buffer){
+  const b=new Uint8Array(buffer),sig=[137,80,78,71,13,10,26,10];
+  for(let i=0;i<8;i++)if(b[i]!==sig[i])throw Error("invalid PNG");
+  let off=8,width=0,height=0,depth=0,type=0,interlace=0;
+  const chunks=[];
+  const u32=(o)=>((b[o]<<24)|(b[o+1]<<16)|(b[o+2]<<8)|b[o+3])>>>0;
+  while(off+12<=b.length){
+    const len=u32(off);off+=4;
+    const name=String.fromCharCode(b[off],b[off+1],b[off+2],b[off+3]);off+=4;
+    if(off+len+4>b.length)throw Error("invalid PNG chunk");
+    if(name==="IHDR"){width=u32(off);height=u32(off+4);depth=b[off+8];type=b[off+9];interlace=b[off+12];}
+    if(name==="IDAT")chunks.push(b.subarray(off,off+len));
+    off+=len+4;
+    if(name==="IEND")break;
+  }
+  if(width!==16||height!==16||depth!==8||interlace!==0)throw Error("unexpected thumbnail format");
+  const channels=type===6?4:type===2?3:type===4?2:type===0?1:0;
+  if(!channels)throw Error("unsupported color mode");
+  const total=chunks.reduce((n,x)=>n+x.length,0),compressed=new Uint8Array(total);
+  let at=0;for(const c of chunks){compressed.set(c,at);at+=c.length;}
+  const inflated=new Uint8Array(await new Response(new Blob([compressed]).stream()
+    .pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
+  const stride=width*channels,scan=new Uint8Array(height*stride);
+  const paeth=(a,b,c)=>{const p=a+b-c,da=Math.abs(p-a),db=Math.abs(p-b),dc=Math.abs(p-c);return da<=db&&da<=dc?a:db<=dc?b:c;};
+  let ii=0;
+  for(let y=0;y<height;y++){
+    const f=inflated[ii++],row=y*stride;
+    for(let x=0;x<stride;x++){
+      const v=inflated[ii++],l=x>=channels?scan[row+x-channels]:0,
+        u=y?scan[row-stride+x]:0,ul=y&&x>=channels?scan[row-stride+x-channels]:0;
+      scan[row+x]=(v+(f===0?0:f===1?l:f===2?u:f===3?Math.floor((l+u)/2):f===4?paeth(l,u,ul):(()=>{throw Error("bad PNG filter")})()))&255;
+    }
+  }
+  const rgb=new Uint8Array(width*height*3);
+  for(let i=0;i<width*height;i++){
+    const n=i*channels,k=i*3;
+    const alpha=(type===6?scan[n+3]:type===4?scan[n+1]:255)/255;
+    if(type===6||type===2){for(let c=0;c<3;c++)rgb[k+c]=Math.round(scan[n+c]*alpha);}
+    else{for(let c=0;c<3;c++)rgb[k+c]=Math.round(scan[n]*alpha);}
+  }
+  return rgb;
+}
+function block4(rgb){
+  if(rgb.length!==16*16*3)throw Error("bad grid");
+  const o=new Uint8Array(48);let at=0;
+  for(let y=0;y<4;y++)for(let x=0;x<4;x++)
+    for(let c=0;c<3;c++){
+      let sum=0;
+      for(let yy=0;yy<4;yy++)for(let xx=0;xx<4;xx++)
+        sum+=rgb[((y*4+yy)*16+x*4+xx)*3+c];
+      o[at++]=Math.round(sum/16);
+    }
+  return o;
+}
+function normBox(box,width,height){
+  if(!box||!Number.isInteger(width)||!Number.isInteger(height))return null;
+  const [x,y,w,h]=["x","y","width","height"].map(k=>Number(box[k]));
+  if(![x,y,w,h].every(Number.isInteger)||x<0||y<0||w<16||h<16||x+w>width||y+h>height)return null;
+  return {x,y,width:w,height:h};
+}
+function cropTrim(box,width,height){
+  // Same target-padding convention as bzAffineGridV1 in the v6 Worker.
+  const px=Math.max(3,box.width*.024),py=Math.max(3,box.height*.027);
+  const left=Math.min(width-2,Math.max(0,Math.round(box.x+px))),
+    top=Math.min(height-2,Math.max(0,Math.round(box.y+py)));
+  return {left,top,width:Math.max(1,Math.min(width-left,Math.round(box.width-2*px))),
+    height:Math.max(1,Math.min(height-top,Math.round(box.height-2*py)))};
+}
+async function extractRegion(env,sha,box,width,height){
+  const png=await env.BENCHMARK_R2.get("perception/inputs/"+sha+".png");
+  if(!png)throw Error("original screenshot missing");
+  const trim=cropTrim(box,width,height);
+  const output=await env.IMAGES.input(png.body)
+    .transform({trim})
+    .transform({width:16,height:16,fit:"squeeze"})
+    .output({format:"image/png"});
+  const rgb=await png16(await output.response().arrayBuffer());
+  return {rgb16:b64(rgb),rgb4:b64(block4(rgb)),trim};
+}
+async function readReviews(env){
+  const indexKeys=await listAll(env,FEEDBACK+"indexes/");
+  const typed=await json(env,"catalogue/canonical-entity-types-v1.json");
+  if(!typed?.records)throw Error("canonical catalogue absent");
+  const legal=new Set(typed.records.filter(x=>x.entity_type==="item").map(x=>x.canonical_entity_id));
+  const accepted=[],excluded=[],screenshots=[];
+  for(const key of indexKeys.sort()){
+    const sha=key.slice((FEEDBACK+"indexes/").length).replace(/\.json$/,"");
+    if(!HEX64.test(sha))continue;
+    const names=await listAll(env,FEEDBACK+sha+"/events/");
+    const events=stableSortEvents((await Promise.all(names.map(n=>json(env,n)))).filter(Boolean));
+    const latest=new Map();
+    for(const e of events)if(e.type==="region"&&e.region_id)latest.set(e.region_id,e);
+    // Reads the original untouched output. Never use learning predictions as labels.
+    const marker=await json(env,"perception/singlecrop-routing-v61/"+sha+".json");
+    const mode=marker?.mode==="singlecrop-v61"?"singlecrop-v61":"v6";
+    const locationPrefix=mode==="v6"?"debug/region-hypotheses-coarse-v6/":"debug/region-hypotheses-singlecrop-v61/";
+    const rankPrefix=mode==="v6"?"debug/region-fullcatalog-coarse-v6/":"debug/region-fullcatalog-singlecrop-v61/";
+    const loc=await json(env,locationPrefix+sha+"/regions.json");
+    const pred=await json(env,rankPrefix+sha+"/result.json");
+    if(!loc?.regions||!pred?.regions){excluded.push({sha,reason:"missing_original_recognition"});continue;}
+    const width=loc.width,height=loc.height;
+    for(const [regionId,ev] of latest){
+      const region=loc.regions.find(r=>r.region_id===regionId);
+      const ranked=pred.regions.find(r=>r.region_id===regionId);
+      if(ev.verdict==="not_card")continue;
+      if(!region||!ranked||!["correct","incorrect"].includes(ev.verdict)){
+        excluded.push({sha,region_id:regionId,reason:"region_or_verdict_mismatch"});continue;
+      }
+      const truth=ev.actual_canonical_id;
+      const box=normBox(ev.bbox,width,height);
+      if(!ID.test(truth)||!legal.has(truth)||!box||
+         JSON.stringify(region.bbox)!==JSON.stringify(box)||
+         JSON.stringify(ranked.bbox)!==JSON.stringify(box)){
+        excluded.push({sha,region_id:regionId,reason:"invalid_identity_or_bbox"});continue;
+      }
+      const sourcePred=ev.prediction?.top1;
+      if(ev.verdict==="correct"&&sourcePred!==truth){
+        excluded.push({sha,region_id:regionId,reason:"correct_confirmation_inconsistent"});continue;
+      }
+      if(ev.verdict==="incorrect"&&sourcePred===truth){
+        excluded.push({sha,region_id:regionId,reason:"incorrect_confirmation_inconsistent"});continue;
+      }
+      accepted.push({screenshot_sha256:sha,region_id:regionId,identity:truth,
+        predicted:sourcePred||null,verdict:ev.verdict,box,width,height,
+        source_event_id:ev.event_id,recorded_at:ev.recorded_at,source_mode:mode});
+    }
+    screenshots.push({sha,event_count:events.length,latest_region_reviews:latest.size});
+  }
+  if(accepted.length>CANDIDATE_ID_LIMIT)throw Error("learning example limit exceeded");
+  return {accepted:accepted.sort((a,b)=>a.screenshot_sha256.localeCompare(b.screenshot_sha256)||a.region_id.localeCompare(b.region_id)),excluded,screenshots};
+}
+async function snapshot(env){
+  const {accepted,excluded,screenshots}=await readReviews();
+  const rows=[];
+  for(const entry of accepted){
+    const key=ROOT+"features/"+entry.screenshot_sha256+"/"+entry.region_id+"-"+entry.source_event_id+".json";
+    let feat=await json(env,key);
+    if(!feat){
+      const image=await extractRegion(env,entry.screenshot_sha256,entry.box,entry.width,entry.height);
+      feat={schema_version:1,kind:"bazaar_verified_in_game_crop_v1",
+        descriptor_version:FEATURE_VERSION,...entry,...image,
+        source:"authenticated_human_feedback",
+        prediction_is_not_ground_truth:true};
+      await putJson(env,key,feat);
+    }
+    if(feat.source_event_id!==entry.source_event_id||feat.identity!==entry.identity||feat.rgb16?.length<900)
+      throw Error("feature provenance mismatch");
+    rows.push({...feat,feature_key:key});
+  }
+  const digest=await sha256(FEATURE_VERSION+"|"+ALGORITHM_VERSION+"|"+
+    rows.map(x=>x.screenshot_sha256+":"+x.region_id+":"+x.source_event_id+":"+x.identity).join("|"));
+  const manifest={schema_version:1,kind:"bazaar_in_game_visual_examples_shadow_v1",
+    version:digest,generated_at:new Date().toISOString(),
+    status:"shadow_only_not_production_learning",
+    descriptor_version:FEATURE_VERSION,algorithm:ALGORITHM_VERSION,
+    source_feedback_root:FEEDBACK,
+    screenshot_count:new Set(rows.map(x=>x.screenshot_sha256)).size,
+    labeled_card_count:rows.length,correct_feedback_examples:rows.filter(x=>x.verdict==="correct").length,
+    corrected_identity_examples:rows.filter(x=>x.verdict==="incorrect").length,
+    excluded,source_screenshots:screenshots,
+    entries:rows};
+  await putJson(env,ROOT+"snapshots/"+digest+"/manifest.json",manifest);
+  await putJson(env,ROOT+"snapshot-latest.json",{schema_version:1,version:digest,
+    manifest_key:ROOT+"snapshots/"+digest+"/manifest.json",
+    labeled_card_count:rows.length,generated_at:manifest.generated_at,
+    promotion_status:"not_approved"});
+  return manifest;
+}
+function corr(a,b){
+  if(a.length!==b.length)return 0;
+  let ma=0,mb=0;for(let i=0;i<a.length;i++){ma+=a[i];mb+=b[i];}
+  ma/=a.length;mb/=b.length;let dot=0,x=0,y=0;
+  for(let i=0;i<a.length;i++){let u=a[i]-ma,v=b[i]-mb;dot+=u*v;x+=u*u;y+=v*v;}
+  return x*y>1e-9?dot/Math.sqrt(x*y):0;
+}
+function similarity(a,b){
+  const x=unb64(a.rgb16),y=unb64(b.rgb16);
+  if(x.length!==768||y.length!==768)throw Error("bad descriptor size");
+  let mae=0;for(let i=0;i<768;i++)mae+=Math.abs(x[i]-y[i]);
+  const scoreColor=(corr(x,y)+1)/2;
+  const ga=[],gb=[];
+  const lum=(z,i)=>.299*z[i*3]+.587*z[i*3+1]+.114*z[i*3+2];
+  for(let row=1;row<15;row++)for(let col=1;col<15;col++){
+    const at=row*16+col;
+    ga.push(lum(x,at+1)-lum(x,at-1),lum(x,at+16)-lum(x,at-16));
+    gb.push(lum(y,at+1)-lum(y,at-1),lum(y,at+16)-lum(y,at-16));
+  }
+  const scoreEdge=(corr(ga,gb)+1)/2;
+  return Number((.30*scoreColor+.58*scoreEdge+.12*(1-mae/(768*255))).toFixed(6));
+}
+async function evaluate(env,manifest){
+  const entries=manifest.entries,results=[];
+  for(const entry of entries){
+    // True leave-one-ENTIRE-SCREENSHOT-out. No examples from target image.
+    const train=entries.filter(x=>x.screenshot_sha256!==entry.screenshot_sha256);
+    if(!train.length)continue;
+    const byId=new Map();
+    for(const ex of train){
+      const s=similarity(entry,ex);
+      const p=byId.get(ex.identity);
+      if(!p||s>p.similarity)byId.set(ex.identity,{id:ex.identity,similarity:s,
+        example_sha256:ex.screenshot_sha256,example_region_id:ex.region_id});
+    }
+    const ordered=[...byId.values()].sort((a,b)=>b.similarity-a.similarity||a.id.localeCompare(b.id));
+    const truthRank=ordered.findIndex(x=>x.id===entry.identity)+1;
+    const evidence=ordered[0];
+    results.push({screenshot_sha256:entry.screenshot_sha256,region_id:entry.region_id,
+      truth:entry.identity,baseline_top1:entry.predicted,
+      baseline_correct:entry.predicted===entry.identity,
+      example_top1:evidence?.id||null,example_top3:ordered.slice(0,3),
+      example_top1_correct:evidence?.id===entry.identity,
+      example_truth_rank:truthRank||null,number_train_screenshots:new Set(train.map(x=>x.screenshot_sha256)).size,
+      same_identity_training_examples:train.filter(x=>x.identity===entry.identity).length,
+      exemplar_supports_correcting_baseline:entry.predicted!==entry.identity&&evidence?.id===entry.identity,
+      exemplar_would_break_baseline:entry.predicted===entry.identity&&evidence?.id!==entry.identity});
+  }
+  const baseline=results.filter(x=>x.baseline_correct).length,nearest=results.filter(x=>x.example_top1_correct).length;
+  const assists=results.filter(x=>x.exemplar_supports_correcting_baseline);
+  const regressions=results.filter(x=>x.exemplar_would_break_baseline);
+  const report={schema_version:1,kind:"bazaar_shadow_in_game_exemplar_loso_v1",
+    dataset:manifest.version,descriptor_version:FEATURE_VERSION,algorithm:ALGORITHM_VERSION,
+    created_at:new Date().toISOString(),heldout_unit:"entire_screenshot_sha256",
+    measured_samples:results.length,train_screenshots:manifest.screenshot_count,
+    baseline_top1_correct:baseline,
+    exemplar_only_top1_correct:nearest,
+    baseline_errors:results.length-baseline,
+    exemplar_rescue_opportunities:assists.length,
+    exemplar_only_regressions_against_baseline:regressions.length,
+    assist_examples:assists,regression_examples:regressions,
+    per_region:results,
+    caveats:[
+      "The target screenshot is excluded from its training set, but near-duplicate boards may be present.",
+      "Original feedback covers partial screenshots and is not representative population accuracy.",
+      "The example-only nearest-neighbor score is not calibrated or safe for unconditional overrides.",
+      "No example is ever allowed to determine its own heldout label.",
+      "Automatic production promotion is disabled. Evaluation alone does not change the v6 matcher."
+    ],
+    production_promotion:{allowed:false,reason:"held-out generalization and no-regression evidence required"}};
+  await putJson(env,ROOT+"evaluations/"+manifest.version+"/leave-one-screenshot-out.json",report);
+  await putJson(env,ROOT+"evaluation-latest.json",{version:manifest.version,
+    evaluation_key:ROOT+"evaluations/"+manifest.version+"/leave-one-screenshot-out.json",
+    baseline_top1_correct:baseline,exemplar_only_top1_correct:nearest,measured_samples:results.length,
+    promotion_allowed:false});
+  return report;
+}
+async function run(env){
+  const manifest=await snapshot(env);
+  const report=await evaluate(env,manifest);
+  return {version:manifest.version,examples:manifest.labeled_card_count,
+    corrected:manifest.corrected_identity_examples,measured:report.measured_samples,
+    baseline_top1_correct:report.baseline_top1_correct,
+    exemplar_only_top1_correct:report.exemplar_only_top1_correct,
+    rescue_opportunities:report.exemplar_rescue_opportunities,
+    regressions:report.exemplar_only_regressions_against_baseline,
+    production_changed:false};
+}
+export default {
+  async fetch(request){
+    if(new URL(request.url).pathname==="/health")
+      return new Response(JSON.stringify({ok:true,mode:"learning_shadow_only",
+        production_inference_unchanged:true}),{headers:{"content-type":"application/json"}});
+    return new Response("Not found",{status:404});
+  },
+  async queue(batch,env){
+    for(const message of batch.messages){
+      try{
+        const b=message.body||{};
+        if(b.kind!=="learning_rebuild_v1")throw Error("unsupported queue message");
+        await run(env);message.ack();
+      }catch(e){
+        console.error("learning worker job failed",String(e));message.retry();
+      }
+    }
+  }
+};
