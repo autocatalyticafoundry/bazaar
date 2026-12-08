@@ -254,8 +254,18 @@ async function feedbackPost(req,env,ctx){
      await env.BENCHMARK_R2.put(FEEDBACK_ROOT+"corpus-summary-latest.json",JSON.stringify(corpus_summary,null,2),{httpMetadata:{contentType:"application/json"}});
    }
  };
- if(ctx?.waitUntil)ctx.waitUntil(update().catch(e=>console.error("Feedback background evaluation failed",String(e))));
- else await update();
+ if(ctx?.waitUntil){
+   ctx.waitUntil(update().catch(e=>console.error("Feedback background evaluation failed",String(e))));
+   // The learning queue sees only a screenshot hash; it rereads authenticated,
+   // immutable human feedback in R2 and cannot change production predictions.
+   if(env.LEARNING_QUEUE)ctx.waitUntil(
+     env.LEARNING_QUEUE.send({kind:"learning_rebuild_v1",trigger_sha256:sha,
+       trigger_event_key:keys.at(-1),requested_at:new Date().toISOString()})
+     .catch(e=>console.error("Learning shadow enqueue failed",String(e))));
+ }else{
+   await update();
+   if(env.LEARNING_QUEUE)await env.LEARNING_QUEUE.send({kind:"learning_rebuild_v1",trigger_sha256:sha});
+ }
  return send({ok:true,saved_events:keys.length,annotation_event_keys:keys,evaluation_status:"updating",annotations_written:validated});
 }
 
