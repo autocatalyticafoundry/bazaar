@@ -390,6 +390,13 @@ async function evaluateExternalGold(env,job){
 async function run(env){
   const manifest=await snapshot(env);
   const report=await evaluate(env,manifest);
+  await putJson(env,ROOT+"status-latest.json",{schema_version:1,state:"completed",
+    completed_at:new Date().toISOString(),snapshot_version:manifest.version,
+    examples:manifest.labeled_card_count,source_screenshots:manifest.screenshot_count,
+    baseline_correct:report.baseline_top1_correct,
+    shadow_gate_correct:report.hypothesis_gate?.observed_top1_correct||null,
+    promotion_allowed:false,
+    note:"Previous error-latest records are historical, not the latest processing state."});
   return {version:manifest.version,examples:manifest.labeled_card_count,
     corrected:manifest.corrected_identity_examples,measured:report.measured_samples,
     baseline_top1_correct:report.baseline_top1_correct,
