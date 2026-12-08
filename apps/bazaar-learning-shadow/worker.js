@@ -319,6 +319,74 @@ async function evaluate(env,manifest){
     promotion_allowed:false});
   return report;
 }
+// Completely separate, previously human-confirmed legacy fixture.
+// This screenshot is NOT in the learning feedback library. It never becomes a
+// training example or tuning input; it is used only as an independent guard.
+async function evaluateExternalGold(env,job){
+ const sha=String(job.screenshot_sha256||"");
+ if(!HEX64.test(sha)||!Array.isArray(job.regions)||job.regions.length<1||job.regions.length>30)
+   throw Error("invalid external gold fixture");
+ const pointer=await json(env,ROOT+"snapshot-latest.json");
+ const manifest=await json(env,pointer?.manifest_key||"");
+ if(!manifest?.entries?.length)throw Error("no learning snapshot available");
+ if(manifest.entries.some(x=>x.screenshot_sha256===sha))throw Error("external holdout is present in training");
+ const canonical=await json(env,"catalogue/canonical-entity-types-v1.json");
+ const itemIds=new Map((canonical?.records||[]).filter(x=>x.entity_type==="item")
+   .map(x=>[x.asset_path,x.canonical_entity_id]));
+ const local=await json(env,"debug/region-hypotheses-coarse-v6/"+sha+"/regions.json");
+ const baseline=await json(env,"debug/region-fullcatalog-coarse-v6/"+sha+"/result.json");
+ if(!local?.regions||!baseline?.regions)throw Error("historical control missing");
+ const samples=[];
+ for(const gold of job.regions){
+   const region=local.regions.find(x=>x.region_id===gold.region_id);
+   const prior=baseline.regions.find(x=>x.region_id===gold.region_id);
+   const truth=itemIds.get(gold.canonical_visual_asset);
+   if(!ID.test(truth)||!region||!prior||
+     JSON.stringify(region.bbox)!==JSON.stringify(gold.box)||
+     JSON.stringify(prior.bbox)!==JSON.stringify(gold.box))
+     throw Error("mismatched independent gold identity or geometry "+gold.region_id);
+   const art=await extractRegion(env,sha,gold.box,local.width,local.height);
+   const regionRef=await json(env,"debug/region-multiscale-coarse-v6/"+sha+"/"+gold.region_id+".json");
+   const oldTop1=regionRef?.ranking?.fusion?.[0]?.canonical_entity_id||prior.ranked_top?.[0]?.canonical_entity_id;
+   const nearby=new Map();
+   for(const item of manifest.entries){
+     const score=similarity(art,item);
+     const old=nearby.get(item.identity);
+     if(!old||score>old.score)nearby.set(item.identity,{id:item.identity,score,source_sha:item.screenshot_sha256});
+   }
+   const top=[...nearby.values()].sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
+   const [best,next]=top,margin=best&&next?best.score-next.score:0;
+   const gated=!!best&&best.score>=.89&&margin>=.25;
+   const trialTop1=gated?best.id:oldTop1;
+   samples.push({region_id:gold.region_id,truth,baseline_top1:oldTop1,
+     baseline_correct:oldTop1===truth,
+     feedback_top1:best?.id||null,
+     feedback_score:best?.score||null,
+     feedback_margin:Number(margin.toFixed(6)),
+     gate_eligible:gated,
+     gated_top1:trialTop1,gated_correct:trialTop1===truth,
+     changed:trialTop1!==oldTop1,
+     from_training_screenshot:false});
+ }
+ const result={schema_version:1,kind:"bazaar_independent_gold_shadow_learning_check_v1",
+   input_png_sha256:sha,
+   snapshot_version:manifest.version,verified_gold_source:job.gold_source||"external_explicit_labels",
+   generated_at:new Date().toISOString(),heldout_from_training:true,
+   reviewed_cards:samples.length,
+   baseline_top1_correct:samples.filter(x=>x.baseline_correct).length,
+   gated_top1_correct:samples.filter(x=>x.gated_correct).length,
+   changed_predictions:samples.filter(x=>x.changed).length,
+   regressions:samples.filter(x=>x.baseline_correct&&!x.gated_correct).length,
+   samples,
+   safety:"External holdout is never included in the reference library; no production promotion."};
+ const key=ROOT+"heldout/"+sha+"/"+manifest.version+".json";
+ if(!await json(env,key))await putJson(env,key,result);
+ await putJson(env,ROOT+"heldout-latest.json",{key,version:manifest.version,
+   baseline_correct:result.baseline_top1_correct,gated_correct:result.gated_top1_correct,
+   regressions:result.regressions,promotion_allowed:false});
+ return result;
+}
+
 async function run(env){
   const manifest=await snapshot(env);
   const report=await evaluate(env,manifest);
@@ -342,8 +410,10 @@ export default {
     for(const message of batch.messages){
       try{
         const b=message.body||{};
-        if(b.kind!=="learning_rebuild_v1")throw Error("unsupported queue message");
-        await run(env);message.ack();
+        if(b.kind==="learning_rebuild_v1")await run(env);
+        else if(b.kind==="learning_eval_external_gold_v1")await evaluateExternalGold(env,b);
+        else throw Error("unsupported queue message");
+        message.ack();
       }catch(e){
         console.error("learning worker job failed",String(e));
         try{await putJson(env,ROOT+"error-latest.json",{error:String(e),stack:e?.stack||null,at:new Date().toISOString(),kind:message.body?.kind||null});}catch(_){/* log already recorded */}
