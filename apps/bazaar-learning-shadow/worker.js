@@ -7,7 +7,7 @@ const SOURCE_MODELS=["v6","singlecrop-v61"];
 const HEX64=/^[0-9a-f]{64}$/;
 const ID=/^bazaar:item:[a-z0-9][a-z0-9-]*$/;
 const FEATURE_VERSION="target-16x16-cloudflare-images-trim-v1";
-const ALGORITHM_VERSION="in_game_exemplar_nearest_v1";
+const ALGORITHM_VERSION="in_game_exemplar_nearest_v2_shadow_gate_unapproved";
 const CANDIDATE_ID_LIMIT=2000;
 async function json(env,key){
   const value=await env.BENCHMARK_R2.get(key);
