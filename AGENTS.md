@@ -1,4 +1,12 @@
-# CURRENT BAZAAR SITE: v1.8 QUEUE ERROR FIX + ISOLATED PORTRAIT RECOVERY — 2026-12-04
+# CURRENT BAZAAR: v1.9 AUTOMATIC FEEDBACK LEARNING (SHADOW) — 2026-12-08
+
+The production [Screenshot Lab](https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/) is now **v1.9**. **Ordinary recognition is still the verified v6 Worker and v6.1 small-portrait fallback; neither was changed.** New authenticated Correct/Incorrect feedback is first stored as immutable R2 events under `annotations/feedback-v1/`. A new `LEARNING_QUEUE` binding sends an asynchronous `learning_rebuild_v1` job to `bazaar-feedback-learning-shadow-v1-20261208` (Worker `bazaar-learning-shadow-v1-20261208`) without holding up the feedback UI. The learning Worker uses server-side Cloudflare Images crops, current canonical item IDs and the latest human labels to build content-addressed 16x16/4x4 in-game reference descriptors under `learning/shadow-v1/`, then reruns leave-one-screenshot-out evaluation. **Production identities are NOT automatically overridden or retrained.** Shadow promotion remains disabled.
+
+**Measured first pulse:** 31 actual reviewed cards on 5 screenshots (29 originally correct, 2 corrected Slushee↔Cornucopia). Naive exemplar-only top1 was **8/31**, unsafe; an exploratory similarity≥0.89, margin≥0.25 proposal scored **31/31**, rescuing both known misses with no regressions on those same examples. This gate was selected using the same small sample, and the two Slushee boards could be near-duplicates—**not evidence for production promotion**. Independent historical human-verified 10-card screenshot remained 10/10, zero changes. The live learning queue completed and is empty. Full [learning runbook](apps/bazaar-learning-shadow/README.md) and [verifiable experiment](eval/runs/2026-12-08-feedback-learning-shadow-v1.json). Exact source: `apps/bazaar-learning-shadow/worker.js`; feedback enqueue: `apps/bazaar-screenshot-lab/feedback-v1.js`.
+
+**Next:** Fork v6 into a separate trial retriever that can *consider* high-confidence learned exemplars before detailed 16px/32px scoring; evaluate using fresh, truly independent human-confirmed boards, including more Slushee variants. Preserve v6 as rollback, never feed any screenshot's own labels into its inference, and do not silently promote the small-sample rule.
+
+# HISTORICAL SITE v1.8 QUEUE ERROR FIX + ISOLATED PORTRAIT RECOVERY — 2026-12-04
 
 ## Current v1.8 queue-failure fix and isolated portrait recovery — 2026-12-04
 
