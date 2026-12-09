@@ -83,3 +83,7 @@ No private access token is embedded in this link.
 - The training screenshot and its JPEG re-encoding must **not** be counted as independent evaluation cases. Measure accuracy on new, genuinely different hour-choice screenshots with user-confirmed node identities.
 - Node feedback is durable and evaluated but **not yet connected to a node-specific learning loop**; the existing item shadow learner remains item-only.
 - Screen state schema is presently `screen_type`, `choices`, `slot`, `bbox`, `art_bbox`, `selectable`, `selected`, `predicted_id`, `ranked_candidates`, `validation_status`, with node-specific annotation records. Integrating wider HUD/day/hour and node consequences into structured downstream reasoning remains next-stage work.
+
+## 2026-12-08 follow-on: human node references
+
+See [Node learning design and validation](./LEARNING.md). Version `node_choice_multi_reference_v1_7_human_bank_scene_guard` reads authenticated node corrections from Screenshot Lab, creates provenance-tagged visual exemplars through the existing isolated node queue, and excludes the source screenshot (and whole-scene dHash near-duplicates) during recognition. The Lab may also create previously unknown canonical node names. As before, the original two event seeds are not independent accuracy evidence; genuinely distinct labeled hour-choice screenshots are necessary to measure generalization.
