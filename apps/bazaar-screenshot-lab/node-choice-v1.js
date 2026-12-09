@@ -2,6 +2,8 @@
 // This module is embedded into the Screenshot Lab Worker. It never changes v6 item output.
 const NODE_ROOT="perception/node-choice/";
 const NODE_EVENTS="annotations/node-choice-v1/";
+function nodeRecognizedScreen(t){return t==="hour_choice"||t==="level_up_choices"}
+
 function nodeResultKey(sha){return NODE_ROOT+"results/"+sha+"/result.json"}
 function nodeRequestKey(sha){return NODE_ROOT+"requests/"+sha+".json"}
 function nodeInputKeys(sha){return ["perception/inputs/"+sha+".png",NODE_ROOT+"inputs/"+sha+".webp"]}
@@ -58,8 +60,8 @@ async function nodeStart(req,env){
  const key=await nodeInput(env,sha);
  if(!key)return err("Original screenshot not found.",404);
  const result=await readJSON(env.BENCHMARK_R2,nodeResultKey(sha));
- const force=value.force===true&&result?.screen_type!=="hour_choice";
- if(result&&!force)return send({ok:true,phase:result.screen_type==="hour_choice"?"complete":"not_hour_choice",sha256:sha,already_processed:true});
+ const force=value.force===true&&!nodeRecognizedScreen(result?.screen_type);
+ if(result&&!force)return send({ok:true,phase:nodeRecognizedScreen(result.screen_type)?"complete":"not_hour_choice",sha256:sha,already_processed:true});
  const request={schema_version:1,sha256:sha,source_key:key,kind:"node_choice_analyze_v1",
    force_reanalysis:force,queued_at:new Date().toISOString()};
  await env.NODE_QUEUE.send({kind:"node_choice_analyze_v1",sha256:sha,input_key:key});
@@ -79,8 +81,8 @@ async function nodeStatus(req,env){
    Number.isFinite(Date.parse(request.queued_at))&&
    Date.parse(request.queued_at)>Date.parse(result.generated_at||"");
  if(result&&!stale){
-   if(result.screen_type==="hour_choice")return send({
-     ok:true,sha256:sha,phase:"complete",screen_type:"hour_choice",
+   if(nodeRecognizedScreen(result.screen_type))return send({
+     ok:true,sha256:sha,phase:"complete",screen_type:result.screen_type,
      recognizer_version:result.recognizer_version,
      width:result.image_dimensions?.width,height:result.image_dimensions?.height,
      references:result.reference_catalogue,
@@ -107,7 +109,7 @@ async function nodeReportScreenMiss(req,env){
  if(!idok(sha))return err("Invalid screenshot ID.",400);
  const run=await readJSON(env.BENCHMARK_R2,nodeResultKey(sha));
  if(!run)return err("Node screening has not finished.",409);
- if(run.screen_type==="hour_choice")return err("This screen already has a node-review interface.",409);
+ if(nodeRecognizedScreen(run.screen_type))return err("This screen already has a node-review interface.",409);
  if(!await nodeInput(env,sha))return err("Original screenshot unavailable.",404);
  const recorded_at=new Date().toISOString(),id=crypto.randomUUID();
  const record={schema_version:1,kind:"human_reported_node_screen_false_negative_v1",
@@ -157,7 +159,7 @@ async function nodeFeedbackState(env,sha){
    readJSON(env.BENCHMARK_R2,nodeResultKey(sha)),
    nodeFeedbackEvents(env,sha)
  ]);
- if(!run||run.screen_type!=="hour_choice")return null;
+ if(!run||!nodeRecognizedScreen(run.screen_type))return null;
  const annotations=nodeCurrentFeedback(events);
  const outcomes=[];
  for(const choice of run.choices){
@@ -194,7 +196,7 @@ async function nodeFeedbackGet(req,env){
  const sha=new URL(req.url).searchParams.get("sha")||"";
  if(!idok(sha))return err("Invalid screenshot ID.",400);
  const data=await nodeFeedbackState(env,sha);
- return data?send({ok:true,...data}):err("Hour-choice output not found.",404);
+ return data?send({ok:true,...data}):err("Selectable-node output not found.",404);
 }
 async function nodeFeedbackPost(req,env,ctx){
  const raw=await req.text();
@@ -204,7 +206,7 @@ async function nodeFeedbackPost(req,env,ctx){
  if(!idok(sha)||!["left","middle","right"].includes(slot)||
    !["correct","incorrect","not_node"].includes(verdict))return err("Invalid node annotation.",400);
  const run=await readJSON(env.BENCHMARK_R2,nodeResultKey(sha));
- if(!run||run.screen_type!=="hour_choice")return err("Hour-choice recognition not ready.",409);
+ if(!run||!nodeRecognizedScreen(run.screen_type))return err("Selectable-node recognition not ready.",409);
  const choice=(run.choices||[]).find(x=>x.slot===slot);
  if(!choice)return err("Unknown choice slot.",400);
  const catalogue=await nodeCatalogue(env);
