@@ -208,7 +208,7 @@ function nodeCorrectionEditor(choice,card){
  input.focus();
 }
 function nodeRender(){
- if(!nodeData||nodeData.screen_type!=="hour_choice")return;
+ if(!nodeData||!["hour_choice","level_up_choices"].includes(nodeData.screen_type))return;
  const container=$("nodecards"),overlay=$("nodeoverlay");
  container.replaceChildren();overlay.replaceChildren();
  const W=nodeData.width||2048,H=nodeData.height||1253;
@@ -279,7 +279,9 @@ async function nodePoll(currentSha,tries=0){
     $("node-report-miss").classList.add("hidden");
     $("node-analyze").textContent="Analyze nodes";
     $("nodepanel").classList.remove("hidden");$("node-analyze").classList.add("hidden");
-    nodeMessage("Three selectable nodes detected · identities require review");
+    nodeMessage(String(r.choices?.length||0)+" "+(r.screen_type==="level_up_choices"?
+      "level-up pedestal choices detected":"hour-choice nodes detected")+
+      " · identities are unverified until reviewed");
     nodeRender();
     await nodeImageForCurrent(currentSha);
     await nodeDrawLoad(currentSha,r);
@@ -296,8 +298,8 @@ async function nodePoll(currentSha,tries=0){
       :r.reason==="three_node_frame_group_not_found"
       ?"The detector could not locate a three-portrait choice group."
       :String(r.reason||"No supported node-choice layout found.").replace(/_/g," ");
-    nodeMessage("No selectable hour-choice nodes detected. "+reason+
-      " If this screenshot really shows three choices, report the miss below.",false);
+    nodeMessage("No selectable choices detected in the supported hour-choice or level-up pedestal layouts. "+reason+
+      " If this screenshot has choices, draw their portraits below.",false);
     $("nodemetrics").textContent="Node identities have not been inferred for this image. Card results are processed separately.";
     const miss=$("node-report-miss");miss.classList.remove("hidden");miss.disabled=false;
     await nodeImageForCurrent(currentSha);

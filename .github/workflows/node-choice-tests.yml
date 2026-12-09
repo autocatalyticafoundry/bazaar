@@ -40,6 +40,8 @@ jobs:
         run: node --test apps/bazaar-node-choices/test/typed-human-learning-v2.test.mjs
       - name: Test card-style full-catalogue Gaussian/PDE/HOG node matching
         run: node --test apps/bazaar-node-choices/test/convolution-v3.test.mjs
+      - name: Test pixel-only level-up pedestal localizer and negative-screen controls
+        run: node --test apps/bazaar-node-choices/test/level-up-localizer-v1.test.mjs
       - name: Test persistent node panel and real retry behavior
         run: node --test apps/bazaar-screenshot-lab/test-node-panel-visible.mjs
       - name: Test manual node draw-and-learn workflow

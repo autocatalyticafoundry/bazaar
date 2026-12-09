@@ -34,7 +34,7 @@ test("latest verified negative choice classification remains visible and explain
  const ui=fs.readFileSync(new URL("node-choice-ui-v1.js",import.meta.url),"utf8");
  assert.ok(html.includes(JSON.stringify(ui).slice(1,-1)),"Compiled Lab must embed the complete current node UI");
  assert.ok(ui.includes('nodeLastPhase="not_hour_choice"'));
- assert.ok(ui.includes('nodeMessage("No selectable hour-choice nodes detected.'));
+ assert.ok(ui.includes('nodeMessage("No selectable choices detected in the supported hour-choice or level-up pedestal layouts.'));
  assert.ok(ui.includes('$("nodepanel").classList.remove("hidden");'));
  assert.ok(ui.includes("Report missed node choices"));
  assert.ok(!ui.includes('}else if(r.phase==="not_hour_choice"){\n    $("nodepanel").classList.add("hidden")'));
@@ -74,4 +74,27 @@ test("report does not falsely record a missed choice on an already detected choi
  assert.equal(response.status,409);
  const body=await response.json();
  assert.match(body.error,/already has a node-review/);
+});
+
+test("a two-pedestal Level Up screen is a complete reviewable node result, not a missing hour-choice layout",async()=>{
+ const {env,store,queue,sha}=fixture();
+ const previous=store.get(root+"results/"+sha+"/result.json");
+ store.set(root+"results/"+sha+"/result.json",{...previous,
+  generated_at:"2099-01-01T00:00:00Z",
+  screen_type:"level_up_choices",
+  localizer_version:"levelup_cyan_pedestal_border_pair_v1",
+  choices:[
+   {slot:"left",slot_index:0,predicted_id:"bazaar:event:mossy-ridge",ranked_candidates:[]},
+   {slot:"middle",slot_index:1,predicted_id:"bazaar:event:celestial-conduit",ranked_candidates:[]}
+  ],
+  image_dimensions:{width:2938,height:1874}});
+ const status=await (await nodeStatus(new Request("https://lab.test/api/node-choices?sha="+sha),env)).json();
+ assert.equal(status.phase,"complete");
+ assert.equal(status.screen_type,"level_up_choices");
+ assert.equal(status.choices.length,2);
+ const start=await (await nodeStart(request("/api/node-choices/start",{sha256:sha,force:true}),env)).json();
+ assert.equal(start.phase,"complete");
+ assert.equal(queue.length,0,"Previously accepted level-up results should not be requeued as unknown");
+ const miss=await nodeReportScreenMiss(request("/api/node-screen-miss",{sha256:sha}),env);
+ assert.equal(miss.status,409);
 });
