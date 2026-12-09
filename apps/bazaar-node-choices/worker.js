@@ -173,8 +173,6 @@ function proposeFrames(rgb,w,h){
   if(!best||quality>best.quality)best={group,quality};
  }
  if(!best||best.quality<.58)return {screen_type:"unknown",reason:"three_node_frame_group_not_found",proposals:peaks.slice(0,8),detector_version:SCREEN_VERSION};
- const scale=2048/w; // General relative UI width: frame width is about 14% of screenshot.
- const originalW=rgb.original_width||2048; // Coordinate transform uses caller's actual input width below.
  return {screen_type:"hour_choice",quality:Number(best.quality.toFixed(5)),
    group:best.group,proposals:peaks.slice(0,10),detector_version:SCREEN_VERSION};
 }
@@ -273,10 +271,9 @@ async function analyze(env,sha,key){
  if(sig!==sha)throw Error("screenshot SHA-256 mismatch");
  // Infer original dimensions from Images (not filename or fixture).
  const low=await resized(env,key,IMAGE_WIDTH);
- const srcW=Number(original.customMetadata?.source_width)||Math.round(low.width*(original.customMetadata?.source_scale||4));
- const srcH=Number(original.customMetadata?.source_height)||Math.round(low.height*(srcW/low.width));
- const size=await env.IMAGES.info(new Blob([u8])); // Supported Images info optional.
- const width=size?.width||srcW,height=size?.height||srcH;
+ const size=await env.IMAGES.info(new Blob([u8],{type:"image/webp"}).stream());
+ const width=size.width,height=size.height;
+ if(!Number.isInteger(width)||!Number.isInteger(height)||width<256||height<200)throw Error("invalid original dimensions");
  const local=proposeFrames(low.rgb,low.width,low.height);
  const report={schema_version:1,kind:"bazaar_node_choice_recognition_v1",
    screenshot_sha256:sha,source_key:key,recognizer_version:RECOGNIZER_VERSION,
