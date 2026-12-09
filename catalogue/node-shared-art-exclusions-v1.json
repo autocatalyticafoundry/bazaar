@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_node_nondiscriminative_shared_art_v1",
+  "recorded_at": "2026-12-09",
+  "policy": "Reference assets shared by multiple distinct canonical IDs are retained in the source corpus, but must not participate in automatic unique-identity ranking.",
+  "source_manifest": "catalogue/node-art-source-manifest-v2.json",
+  "total_duplicate_groups": 6,
+  "excluded_identity_count": 36,
+  "groups": [
+    {
+      "asset_hash": "248faebfd896ae9b0adb68babf8a276dddf43567",
+      "identities": [
+        {
+          "entity_id": "bazaar:event:ammo-cache",
+          "name": "Ammo Cache",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:arms-locker",
+          "name": "Arms Locker",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:befriend",
+          "name": "BeFriend",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:catalyst",
+          "name": "Catalyst",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:dragon-up",
+          "name": "Dragon Up",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:get-bronze-item",
+          "name": "Get Bronze item",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:get-bronze-loot",
+          "name": "Get Bronze Loot",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:get-diamond-item",
+          "name": "Get Diamond item",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:get-diamond-loot",
+          "name": "Get Diamond Loot",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:get-gold-item",
+          "name": "Get Gold item",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:get-gold-loot",
+          "name": "Get Gold Loot",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:get-silver-item",
+          "name": "Get Silver item",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:get-silver-loot",
+          "name": "Get Silver Loot",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:go-fishing",
+          "name": "Go Fishing",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:instrument-up",
+          "name": "Instrument Up",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:load-up",
+          "name": "Load Up",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:meal-prep",
+          "name": "Meal Prep",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:potion-rack",
+          "name": "Potion Rack",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:power-up",
+          "name": "Power Up",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:rageforge",
+          "name": "Rageforge",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:reagent-shelf",
+          "name": "Reagent Shelf",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:shrouded-figure-s-chest",
+          "name": "Shrouded Figure's Chest",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:take-flight",
+          "name": "Take Flight",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:tempo-up",
+          "name": "Tempo Up",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:tool-up",
+          "name": "Tool Up",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:treasure-chest",
+          "name": "Treasure Chest",
+          "kind": "event"
+        }
+      ]
+    },
+    {
+      "asset_hash": "e641982cff9dfaf59dd0522d9308a2aeab3dd5a6",
+      "identities": [
+        {
+          "entity_id": "bazaar:event:core-initialization",
+          "name": "Core Initialization",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:dooley-s-crib",
+          "name": "Dooley's Crib",
+          "kind": "event"
+        }
+      ]
+    },
+    {
+      "asset_hash": "aaedc650ee9dd351c4c3176f50c3b47e83349933",
+      "identities": [
+        {
+          "entity_id": "bazaar:event:farai",
+          "name": "Farai",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:underground-resistance",
+          "name": "Underground Resistance",
+          "kind": "event"
+        }
+      ]
+    },
+    {
+      "asset_hash": "e3ed0af5dec69685cbe3f565295f4e4815797eee",
+      "identities": [
+        {
+          "entity_id": "bazaar:event:grand-opening",
+          "name": "Grand Opening",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:tiny-world-expedition",
+          "name": "Tiny World Expedition",
+          "kind": "event"
+        }
+      ]
+    },
+    {
+      "asset_hash": "c70c8cbfbf78de00da87214b9c21f74d8088e388",
+      "identities": [
+        {
+          "entity_id": "bazaar:event:gravity-s-altar",
+          "name": "Gravity's Altar",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:languid-dunes",
+          "name": "Languid Dunes",
+          "kind": "event"
+        }
+      ]
+    },
+    {
+      "asset_hash": "f8e27a68ddcbbf2bb398990b7448bcfb967dd585",
+      "identities": [
+        {
+          "entity_id": "bazaar:event:plains-of-edin",
+          "name": "Plains of Edin",
+          "kind": "event"
+        },
+        {
+          "entity_id": "bazaar:event:tranquil-spring",
+          "name": "Tranquil Spring",
+          "kind": "event"
+        }
+      ]
+    }
+  ]
+}

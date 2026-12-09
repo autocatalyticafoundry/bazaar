@@ -443,14 +443,27 @@ async function ingestNodeArt(env,id){
 const NODE_ART_SHARDS=16;
 const NODE_ART_SHARD_ROOT="catalogue/node-art-final-shards-v2/";
 const nodeArtShardKey=i=>NODE_ART_SHARD_ROOT+String(i).padStart(2,"0")+".json";
+function nodeArtAmbiguitySet(manifest){
+ const groups=new Map();
+ for(const row of manifest.records||[]){
+  if(!nodeArtSourceOk(row))continue;
+  const ids=groups.get(row.asset_hash)||new Set();
+  ids.add(row.entity_id);groups.set(row.asset_hash,ids);
+ }
+ const exclusions=new Set();
+ for(const ids of groups.values())if(ids.size>1)for(const id of ids)exclusions.add(id);
+ return exclusions;
+}
 async function finalizeNodeArtShard(env,index){
  if(!Number.isInteger(index)||index<0||index>=NODE_ART_SHARDS)throw Error("Invalid bounded art shard");
  const manifest=await getJSON(env,NODE_ART_MANIFEST);
  if(manifest?.kind!=="bazaar_node_art_source_manifest_v2"||!Array.isArray(manifest.records))
    throw Error("Node art source manifest unavailable");
- const rows=[],missing=[];
+ const rows=[],missing=[],excluded_shared_art=[];
+ const nondiscriminative=nodeArtAmbiguitySet(manifest);
  for(let i=index;i<manifest.records.length;i+=NODE_ART_SHARDS){
   const record=manifest.records[i],loc=nodeArtLocator(record.entity_id);
+  if(nondiscriminative.has(record.entity_id)){excluded_shared_art.push(record.entity_id);continue}
   if(!loc||!nodeArtSourceOk(record)){missing.push(record.entity_id||"invalid");continue}
   const row=await getJSON(env,loc.key);
   if(row?.kind!=="bazaar_node_external_game_art_v2"||
@@ -466,7 +479,7 @@ async function finalizeNodeArtShard(env,index){
  }
  const doc={schema_version:2,kind:"bazaar_node_external_art_bank_shard_v2",
    shard:index,source_manifest_count:manifest.records.length,reference_count:rows.length,
-   missing,rows,generated_at:new Date().toISOString()};
+   missing,excluded_shared_art,rows,generated_at:new Date().toISOString()};
  await putJSON(env,nodeArtShardKey(index),doc);
  return {status:"shard_finalized",shard:index,refs:rows.length,missing:missing.length};
 }
@@ -484,15 +497,19 @@ async function finalizeNodeArtBank(env){
  const byId=new Map(all.map(x=>[x.entity_id,x]));
  if(byId.size!==all.length)throw Error("Duplicate identity across bank shards");
  const rows=[...byId.values()].sort((a,b)=>a.entity_id.localeCompare(b.entity_id));
- const missing=manifest.records.filter(x=>!byId.has(x.entity_id)).map(x=>x.entity_id);
+ const nondiscriminative=nodeArtAmbiguitySet(manifest);
+ const excluded_shared_art_ids=[...nondiscriminative].sort();
+ const missing=manifest.records.filter(x=>!nondiscriminative.has(x.entity_id)&&!byId.has(x.entity_id)).map(x=>x.entity_id);
  const bank={schema_version:2,kind:"bazaar_node_external_art_bank_v2",
   created_at:new Date().toISOString(),source_manifest:NODE_ART_MANIFEST,
   reference_count:rows.length,source_manifest_count:manifest.records.length,
   shard_count:NODE_ART_SHARDS,missing_references:missing,
+  excluded_shared_art_ids,excluded_shared_art_count:excluded_shared_art_ids.length,
+  eligible_visual_identity_count:manifest.records.length-excluded_shared_art_ids.length,
   counts:Object.fromEntries(NODE_ART_KINDS.map(k=>[k,rows.filter(x=>x.kind===k).length])),
   provenance:"independent_public_game_art_not_human_screenshot",rows};
  await putJSON(env,NODE_ART_BANK,bank);
- return {status:"finalized",references:rows.length,missing:missing.length,counts:bank.counts};
+ return {status:"finalized",references:rows.length,missing:missing.length,excluded_shared_art:excluded_shared_art_ids.length,counts:bank.counts};
 }
 async function readNodeArtBank(env){
  const bank=await getJSON(env,NODE_ART_BANK);
@@ -507,7 +524,8 @@ async function readNodeArtBank(env){
     source_sha256:row.composite_sha256,rgb});
  }
  return {refs,count:refs.length,source_manifest_count:bank.source_manifest_count,
-  missing:bank.missing_references?.length||0};
+  missing:bank.missing_references?.length||0,
+  excluded_shared_art_count:bank.excluded_shared_art_count||0};
 }
 
 const HUMAN_EXEMPLARS="catalogue/node-human-exemplars-v1/";
@@ -677,6 +695,7 @@ async function analyze(env,sha,key){
     independent_external_game_art_references:publicArt.count,
     external_game_art_manifest_count:publicArt.source_manifest_count||0,
     external_game_art_missing:publicArt.missing||0,
+    excluded_shared_art_identities:publicArt.excluded_shared_art_count||0,
     human_verified_references:human.refs.length,
     excluded_same_scene_human_references:human.excluded,
     reference_screenshots:human.reference_screenshots||0,total:refs.length,
