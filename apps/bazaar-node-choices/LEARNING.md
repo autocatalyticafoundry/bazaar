@@ -25,3 +25,20 @@ The new node-learning path is separate from item/card recognition and uses Cloud
 GitHub Actions workflow `.github/workflows/node-choice-tests.yml` checks syntax for both the node Worker and Screenshot Lab Worker, plus feedback ordering, revision supersession, box validation, provenance filtering, and scene fingerprint tests.
 
 The Cloudflare canary checks a positive, its re-encoding, two negative ordinary screenshots, the learning queue's R2 write, and same-scene exclusion. These tests validate wiring and safety; **performance on genuinely new node-choice screenshots remains unmeasured.**
+
+
+## Independent node artwork retrieval v2 (2026-12-09)
+
+**Goal:** make node detection identify actual encounter identities, not simply offer a name correction dropdown.
+
+- Source-backed manifest: `catalogue/node-art-source-manifest-v2.json`; 242 distinct named encounter records from BazaarDB Patch 20.3 (166 Events, 52 Merchants, 24 Trainers). Each entry stores a canonical ID, game-art background and foreground CDN URLs, source page, and immutable visual asset hash.
+- R2 ingested descriptors: `catalogue/node-art-descriptors-v2/<kind>/<slug>.json`; source layers are composited **server-side in Cloudflare Images** into 128px PNG, normalized into 32×32 RGB visual references. Original 128px assets are in `catalogue/node-art-composites-v2/<kind>/<slug>.png`.
+- **Shared artwork exclusion:** 6 visual asset IDs are reused by 36 distinct event identities (including one source image reused by 26 event names). They cannot discriminate names; exclude all 36 from automatic matching while retaining source records. Audit: `catalogue/node-shared-art-exclusions-v1.json`.
+- Eligible distinct visual art identities: **206** = 130 Event + 52 Merchant + 24 Trainer + 0 Location. The 255-name catalogue is separate and not equivalent to 255 uniquely matchable portraits.
+- R2 finalized bank: `catalogue/node-art-bank-v2.json`, assembled through **16 bounded** `node_art_finalize_shard_v2` queue jobs then one `node_art_finalize_v2`. Shards live in `catalogue/node-art-final-shards-v2/00.json` ... `15.json`, and avoid excessive R2 subrequests under Workers Free.
+- The *existing* isolated node-recognition Worker now uses independent public-art refs together with its original merchant art and only **cross-scene** authenticated human exemplars; its candidate output includes unique canonical IDs, per-kind ranked candidates, per-kind scores, and a kind margin. These are **raw visual scores, not calibrated probabilities**. Automatic identity acceptance is not presumed. Item/card recognition remains unchanged.
+- Human-corrected identities from the broader typed `catalogue/node-name-catalogue-v2.json` may now produce **scene-guarded** human exemplars; training still checks screenshot SHA and feedback, and never reuses a same/near-duplicate screenshot as a visual reference when scoring itself.
+- Benchmark: `apps/bazaar-node-choices/public-art-eval-v2.js` measures independently sourced game art on SHA-checked, human-reviewed node screenshots and writes `eval/node-external-art-v2/latest.json`. It never trains on those labels and excludes both screenshot-derived event seeds and screenshot-derived human examples for the measurement. **Do not claim improved accuracy** without comparing on genuinely distinct, held-out scenes.
+- Commands: `node --test apps/bazaar-node-choices/test/art-corpus-v2.test.mjs apps/bazaar-node-choices/test/art-shards-v2.test.mjs apps/bazaar-node-choices/test/typed-human-learning-v2.test.mjs`. GitHub Actions tests all paths. Deploy Worker with explicit `compatibility_date: "2026-11-01"` and preserve the live R2 + Images bindings; never reset compatibility date.
+
+Source manifest provenance and asset-alias exclusions must remain traceable in every future corpus refresh. New source art must pass canonical **kind** validation before being eligible for visual matching.
