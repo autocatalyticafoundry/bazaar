@@ -26,5 +26,7 @@ jobs:
           node --check apps/bazaar-screenshot-lab/worker.js
           node --check apps/bazaar-screenshot-lab/feedback-v1.js
           node --check apps/bazaar-learning-shadow/worker.js
-      - name: Verify Cloudflare stream runtime and deployment metadata\n        run: node apps/bazaar-screenshot-lab/test-cloudflare-stream-runtime.cjs\n      - name: Verify Starfish catalogue overlay invariants
+      - name: Verify Cloudflare stream runtime and deployment metadata
+        run: node apps/bazaar-screenshot-lab/test-cloudflare-stream-runtime.cjs
+      - name: Verify Starfish catalogue overlay invariants
         run: node apps/bazaar-screenshot-lab/test-verified-overlay.cjs
