@@ -96,7 +96,7 @@ function nodeCorrectionEditor(choice,card){
  const caption=nodeText("Choose a canonical identity; spaces and Enter are supported.","feedback-help");
  const matches=document.createElement("div");matches.className="feedback-suggestions";
  const actions=document.createElement("div");actions.className="feedback-actions";
- const save=nodeButton("Save correction",()=>{if(selected)nodeSubmitFeedback(choice.slot,selected.id)});
+ const save=nodeButton("Save correction",()=>{if(selected)nodeSubmitFeedback(choice.slot,selected.id===choice.predicted_id?"correct":"incorrect",selected.id===choice.predicted_id?null:selected.id)});
  save.disabled=true;const cancel=nodeButton("Cancel",()=>panel.remove());
  actions.append(save,cancel);panel.append(input,caption,matches,actions);card.append(panel);
  let selected=null;
