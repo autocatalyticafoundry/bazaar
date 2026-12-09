@@ -1,5 +1,6 @@
 // Screenshot Lab node-choice reviewer. Recognition and feedback both run server-side.
 // The browser renders the saved node boxes; it never assigns a canonical ID itself.
+let nodeLastPhase="idle";
 function nodePretty(id){
  return String(id||"unknown").replace(/^bazaar:(merchant|event|location|trainer):/,"")
   .split("-").map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" ");
@@ -13,8 +14,10 @@ function nodeMessage(message,error=false){
 }
 function nodeReset(){
  if(nodePollTimer)clearTimeout(nodePollTimer);
- nodePollTimer=null;nodeData=null;nodeFeedback=null;nodeActiveSlot="";nodeSavingSlots.clear();
+ nodePollTimer=null;nodeData=null;nodeFeedback=null;nodeActiveSlot="";nodeSavingSlots.clear();nodeLastPhase="idle";
  $("nodepanel").classList.add("hidden");
+ $("node-analyze").textContent="Analyze nodes";
+ const miss=$("node-report-miss");if(miss){miss.classList.add("hidden");miss.disabled=false;}
  $("nodeoverlay").replaceChildren();$("nodecards").replaceChildren();
  $("nodephase").textContent="";
  $("node-analyze").classList.remove("hidden");
@@ -220,7 +223,9 @@ function nodeRender(){
      ?"Screenshot-seeded event art (not independently validated)"
      :choice.predicted_reference_kind==="authenticated_human_feedback"
      ?"Human-reviewed example from a different scene (not calibrated accuracy)"
-     :"Existing original merchant game-art catalogue";
+     :choice.predicted_reference_kind==="source_game_art_composited"
+     ?"Independent public game artwork · Gaussian/PDE matcher (unverified)"
+     :"Original merchant game-art catalogue";
    card.append(nodeText(provenance,"node-provenance"));
    const alternatives=choice.ranked_candidates?.slice(1,4)
        .map(x=>x.name+" · "+Number(x.similarity).toFixed(3)).join("  /  ")||"No alternatives";
@@ -269,7 +274,9 @@ async function nodePoll(currentSha,tries=0){
        body:JSON.stringify({sha256:currentSha})});
     if(sha!==currentSha)return;
   }else if(r.phase==="complete"){
-    nodeData=r;nodeActiveSlot="";
+    nodeLastPhase="complete";nodeData=r;nodeActiveSlot="";
+    $("node-report-miss").classList.add("hidden");
+    $("node-analyze").textContent="Analyze nodes";
     $("nodepanel").classList.remove("hidden");$("node-analyze").classList.add("hidden");
     nodeMessage("Three selectable nodes detected · identities require review");
     nodeRender();
@@ -277,9 +284,25 @@ async function nodePoll(currentSha,tries=0){
     await nodeFetchFeedback(currentSha);
     return;
   }else if(r.phase==="not_hour_choice"){
-    $("nodepanel").classList.add("hidden");return;
-  }else if(r.phase==="failed"){
+    nodeLastPhase="not_hour_choice";nodeData=null;nodeFeedback=null;
     $("nodepanel").classList.remove("hidden");
+    $("nodecards").replaceChildren();$("nodeoverlay").replaceChildren();
+    $("node-analyze").classList.remove("hidden");
+    $("node-analyze").textContent="Recheck node detection";
+    const reason=r.reason==="hour_choice_context_not_present"
+      ?"The layout does not resemble the three-choice hour screen."
+      :r.reason==="three_node_frame_group_not_found"
+      ?"The detector could not locate a three-portrait choice group."
+      :String(r.reason||"No supported node-choice layout found.").replace(/_/g," ");
+    nodeMessage("No selectable hour-choice nodes detected. "+reason+
+      " If this screenshot really shows three choices, report the miss below.",false);
+    $("nodemetrics").textContent="Node identities have not been inferred for this image. Card results are processed separately.";
+    const miss=$("node-report-miss");miss.classList.remove("hidden");miss.disabled=false;
+    await nodeImageForCurrent(currentSha);
+    return;
+  }else if(r.phase==="failed"){
+    nodeLastPhase="failed";$("nodepanel").classList.remove("hidden");
+    $("node-report-miss").classList.add("hidden");
     nodeMessage("Node recognition failed: "+r.reason,true);
     $("node-analyze").classList.remove("hidden");return;
   }else{
@@ -297,6 +320,9 @@ async function nodePoll(currentSha,tries=0){
 function nodeWatch(){
  if(!sha||!key)return;
  if(nodePollTimer)clearTimeout(nodePollTimer);nodePollTimer=null;
+ nodeLastPhase="checking";$("nodepanel").classList.remove("hidden");
+ $("node-report-miss").classList.add("hidden");
+ nodeMessage("Checking this screenshot for selectable hour-choice nodes…");
  nodePoll(sha);
 }
 async function nodeLoadExample(currentSha){
@@ -314,13 +340,35 @@ async function nodeLoadExample(currentSha){
   nodeWatch();
  }catch(e){log("Node example unavailable: "+e.message,true)}
 }
+const nodeReportMissButton=nodeButton("Report missed node choices",()=>{
+ const current=sha;
+ if(!current)return nodeMessage("Open a screenshot first.",true);
+ nodeReportMissButton.disabled=true;
+ nodeMessage("Recording your report of missed node choices…");
+ api("/api/node-screen-miss",{method:"POST",
+   headers:Object.assign({"Content-Type":"application/json"},auth()),
+   body:JSON.stringify({sha256:current})})
+ .then(()=>{
+   if(sha!==current)return;
+   nodeMessage("Missed node-choice screen reported. The screenshot is preserved for localization review; no identities were invented.");
+   nodeReportMissButton.textContent="Miss reported";
+ }).catch(e=>{
+   if(sha!==current)return;
+   nodeReportMissButton.disabled=false;
+   nodeMessage("Could not save missed-screen report: "+e.message,true);
+ });
+});
+nodeReportMissButton.id="node-report-miss";
+nodeReportMissButton.classList.add("hidden");
+$("node-analyze").parentElement.append(nodeReportMissButton);
 $("node-analyze").onclick=function(){
  if(!sha)return nodeMessage("Upload or open a screenshot first.",true);
- nodeMessage("Restarting node-choice analysis…");
+ const current=sha,force=nodeLastPhase==="not_hour_choice";
+ nodeMessage(force?"Rechecking the same screenshot for three-choice nodes…":"Starting node-choice analysis…");
  api("/api/node-choices/start",{method:"POST",
    headers:Object.assign({"Content-Type":"application/json"},auth()),
-   body:JSON.stringify({sha256:sha})})
- .then(()=>nodeWatch()).catch(e=>nodeMessage("Analysis could not start: "+e.message,true));
+   body:JSON.stringify({sha256:current,force})})
+ .then(()=>{if(sha===current)nodeWatch()}).catch(e=>nodeMessage("Analysis could not start: "+e.message,true));
 };
 const requestedNodeSha=new URLSearchParams(location.search).get("node_sha");
 if(requestedNodeSha){
