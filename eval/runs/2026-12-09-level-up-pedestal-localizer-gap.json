@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_level_up_pedestal_node_localization_diagnosis",
+  "recorded_on": "2026-12-09",
+  "screenshot_sha256": "8a991d594a313c0846d8f8e263ceecbdfff9ad857e72c2f75cfb1d12273253f9",
+  "screenshot_dimensions": {
+    "width": 2938,
+    "height": 1874
+  },
+  "user_context": "Level-up enchantment event; visible Mossy Ridge and Celestial Conduit pedestals. Neither detected automatically.",
+  "corpus": {
+    "name_catalogue_key": "catalogue/node-name-catalogue-v2.json",
+    "name_count": 255,
+    "source_manifest_key": "catalogue/node-art-source-manifest-v2.json",
+    "manifest_count": 242,
+    "active_art_bank_key": "catalogue/node-art-bank-v2.json",
+    "active_unique_reference_count": 206,
+    "events": [
+      {
+        "canonical_id": "bazaar:event:mossy-ridge",
+        "name": "Mossy Ridge",
+        "kind": "event",
+        "canonical_name_present": true,
+        "source_manifest_present": true,
+        "active_visual_reference_present": true,
+        "art_asset_hash": "06f778cf7fcce422f2e8d31ba87d7690b6da07b7"
+      },
+      {
+        "canonical_id": "bazaar:event:celestial-conduit",
+        "name": "Celestial Conduit",
+        "kind": "event",
+        "canonical_name_present": true,
+        "source_manifest_present": true,
+        "active_visual_reference_present": true,
+        "art_asset_hash": "ec241657430c97b64aa745a5366e4be41a09da1b"
+      }
+    ]
+  },
+  "original_automated_result": {
+    "screen_type": "unknown",
+    "detector_reason": "hour_choice_context_not_present",
+    "localizer_version": "hour_choice_frame_pentagon_v1",
+    "warm_neutral_fraction": 0.2286,
+    "minimum_required": 0.6,
+    "automatically_localized_nodes": 0,
+    "recognized_nodes": 0
+  },
+  "authenticated_human_drawings": [
+    {
+      "slot": "left",
+      "canonical_id": "bazaar:event:mossy-ridge",
+      "bbox": {
+        "x": 1140,
+        "y": 489,
+        "width": 418,
+        "height": 360
+      },
+      "source": "authenticated_screenshot_lab",
+      "independent_external_art_top1": "bazaar:event:mossy-ridge",
+      "independent_external_art_rank": 1,
+      "uncalibrated_multiscale_similarity": 0.718638
+    },
+    {
+      "slot": "middle",
+      "canonical_id": "bazaar:event:celestial-conduit",
+      "bbox": {
+        "x": 1710,
+        "y": 493,
+        "width": 422,
+        "height": 332
+      },
+      "source": "authenticated_screenshot_lab",
+      "independent_external_art_top1": "bazaar:event:celestial-conduit",
+      "independent_external_art_rank": 1,
+      "uncalibrated_multiscale_similarity": 0.798933
+    }
+  ],
+  "independent_identity_evaluation": {
+    "top1_correct": 2,
+    "total_labeled_boxes": 2,
+    "independent_art_refs_only": true,
+    "no_human_screenshot_examples_in_matcher": true,
+    "evaluation_limitation": "These regions were provided by the user; no localization accuracy is established, and 2/2 is not a generalization estimate."
+  },
+  "learning": {
+    "queue_job": "node_choice_learn_from_feedback_v1",
+    "status": "human_exemplars_written",
+    "reference_count": 2,
+    "manually_drawn_count": 2,
+    "source_reference_key": "catalogue/node-human-exemplars-v1/8a991d594a313c0846d8f8e263ceecbdfff9ad857e72c2f75cfb1d12273253f9/2026-12-09T18-58-12-712Z-dd9c89a9-3c39-48ee-b17a-f4c0ee44bd7a.json",
+    "localization_gold_key": "eval/node-human-localization-v1/8a991d594a313c0846d8f8e263ceecbdfff9ad857e72c2f75cfb1d12273253f9.json",
+    "same_source_and_near_duplicate_exclusion": true
+  },
+  "required_next_engineering": [
+    "Implement separately classified level-up/pedestal selection screen family, not requiring warm parchment hour-choice backdrop or 3-portrait U geometry.",
+    "Localize actionable portrait artwork for a variable number of choices (including 2) before identity matching; route through existing full-catalogue Gaussian/PDE/HOG matcher.",
+    "Benchmark new screen family against this human-boxed positive and independent non-choice/item-board negatives. Reject weak detections rather than invent identities.",
+    "Preserve independent unseen-screen evaluation and existing cross-scene exemplar guard, and retain manual Draw missing node fallback."
+  ],
+  "conclusion": "Neither name nor artwork is missing. Both are matched top-1 by independent visual references once boxed. Current screen-family gate is the actual blocker."
+}
