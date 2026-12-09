@@ -7,7 +7,7 @@ const CATALOG_KEY="catalogue/encounter-game-art-v1.json";
 const EVENT_KEY="catalogue/node-event-seeds-v1.json";
 const IMG_RE=/^[0-9a-f]{64}$/;
 const SCREEN_VERSION="hour_choice_frame_pentagon_v1";
-const RECOGNIZER_VERSION="node_choice_multi_reference_v1_3_badge_probe";
+const RECOGNIZER_VERSION="node_choice_multi_reference_v1_4_border_probe";
 async function getJSON(env,key){const x=await env.BENCHMARK_R2.get(key);return x?JSON.parse(await x.text()):null}
 async function putJSON(env,key,x){await env.BENCHMARK_R2.put(key,JSON.stringify(x,null,2),{httpMetadata:{contentType:"application/json"}})}
 const unb64=s=>{const t=atob(s),b=new Uint8Array(t.length);for(let i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return b};
@@ -147,6 +147,30 @@ function cyanBadgeEvidence(rgb,w,h,frame,medianH){
   }
  return {cyan_pixels:cyan,sampled_pixels:pixels,screen_x:cx,screen_bottom:bottom};
 }
+function frameBorderEvidence(edge,w,h,box){
+ const px=clip(Math.round(box.x),3,w-4),py=clip(Math.round(box.y),3,h-4);
+ const bw=clip(Math.round(box.width),20,w-px-3),bh=clip(Math.round(box.height),20,h-py-3);
+ const vert=(x)=>{
+  let n=0,total=0;
+  for(let yy=py+Math.round(bh*.23);yy<py+Math.round(bh*.87);yy+=2){
+   let on=false;
+   for(let xx=x-3;xx<=x+3;xx++)if(edge[yy*w+xx]){on=true;break}
+   n+=on?1:0;total++;
+  }
+  return total?n/total:0;
+ };
+ const horizontal=(y)=>{
+  let n=0,total=0;
+  for(let xx=px+Math.round(bw*.12);xx<px+Math.round(bw*.88);xx+=2){
+   let on=false;
+   for(let yy=y-3;yy<=y+3;yy++)if(edge[yy*w+xx]){on=true;break}
+   n+=on?1:0;total++;
+  }
+  return total?n/total:0;
+ };
+ return {left:Number(vert(px).toFixed(3)),right:Number(vert(px+bw).toFixed(3)),
+   bottom:Number(horizontal(py+bh).toFixed(3))};
+}
 function proposeFrames(rgb,w,h){
  if(w!==IMAGE_WIDTH)return {screen_type:"unknown",reason:"unexpected analysis width",proposals:[]};
  const edge=scorePattern(rgb,w,h),found=[];
@@ -199,8 +223,9 @@ function proposeFrames(rgb,w,h){
   if(!best||quality>best.quality)best={group,quality,badge_evidence,familyAspect};
  }
  if(!best||best.quality<.58)return {screen_type:"unknown",reason:"three_node_frame_group_not_found",proposals:peaks.slice(0,8),detector_version:SCREEN_VERSION};
+ const border_evidence=best.group.map((g,i)=>frameBorderEvidence(edge.edge,w,h,panelBox(g,best.group,i,w,h)));
  return {screen_type:"hour_choice",quality:Number(best.quality.toFixed(5)),
-   group:best.group,badge_evidence:best.badge_evidence,frame_aspect:best.familyAspect,
+   group:best.group,border_evidence,badge_evidence:best.badge_evidence,frame_aspect:best.familyAspect,
    proposals:peaks.slice(0,10),detector_version:SCREEN_VERSION};
 }
 function panelBox(candidate,group,idx,srcW,srcH){
@@ -324,7 +349,7 @@ async function analyze(env,sha,key){
    screenshot_sha256:sha,source_key:key,recognizer_version:RECOGNIZER_VERSION,generated_at:new Date().toISOString(),
    localizer_version:SCREEN_VERSION,screen_type:local.screen_type,
    image_dimensions:{width,height},source_pixel_integrity_verified:true,
-   detector:local.screen_type==="hour_choice"?{quality:local.quality,selected_frame_peaks:local.group,badge_evidence:local.badge_evidence,frame_aspect:local.frame_aspect,raw_frame_peaks:local.proposals}: {reason:local.reason,raw_frame_peaks:local.proposals},
+   detector:local.screen_type==="hour_choice"?{quality:local.quality,selected_frame_peaks:local.group,border_evidence:local.border_evidence,badge_evidence:local.badge_evidence,frame_aspect:local.frame_aspect,raw_frame_peaks:local.proposals}: {reason:local.reason,raw_frame_peaks:local.proposals},
    choices:[],warnings:[],identity_accuracy_verified:false,
    constructed_from_fixture_labels:false,
    gold_labels_not_used_for_inference:true};
