@@ -1,0 +1,734 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_node_art_source_manifest_v2",
+  "generated_at": "2026-12-09",
+  "note": "Authoritative provenance for downloaded visual references, distinct from name-only catalogue. No user screenshots.",
+  "records": [
+    {
+      "entity_id": "bazaar:event:a-strange-mushroom",
+      "kind": "event",
+      "name": "A Strange Mushroom",
+      "source_page": "https://bazaardb.gg/card/10y2n43q8sd46dcj7k38j5w25vs/A-Strange-Mushroom",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/69b872941780a71a0798d5e5f537bcfcea5b4903@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/69b872941780a71a0798d5e5f537bcfcea5b4903_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:abandoned-property",
+      "kind": "event",
+      "name": "Abandoned Property",
+      "source_page": "https://bazaardb.gg/card/f30yvk0b8288ldkj6pz6cy1x87/Abandoned-Property",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/e6782bff51413368310b41b1421c0201358740b4@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/e6782bff51413368310b41b1421c0201358740b4_p@256.webp?v=8",
+      "source_variations": 4,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:advanced-training",
+      "kind": "event",
+      "name": "Advanced Training",
+      "source_page": "https://bazaardb.gg/card/jnlgwh98h6g6nzjksvgz5d1lv5/Advanced-Training",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/40c6d3612e860b1bf1dbebd54b71e882cd27414b@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/40c6d3612e860b1bf1dbebd54b71e882cd27414b_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:aerodrome",
+      "kind": "event",
+      "name": "Aerodrome",
+      "source_page": "https://bazaardb.gg/card/17v3whwzn1btjmbtj29xn2zl7pk/Aerodrome",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/e17d5b0111da0f1719d6aa9c5e83a4d473ea5f58@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/e17d5b0111da0f1719d6aa9c5e83a4d473ea5f58_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:alchemy-lab",
+      "kind": "event",
+      "name": "Alchemy Lab",
+      "source_page": "https://bazaardb.gg/card/24t2wlj9bydy0s4d72k5z97mjv/Alchemy-Lab",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/9975a82b0c8667bda0a794c2da1acc4564c44791@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/9975a82b0c8667bda0a794c2da1acc4564c44791_p@256.webp?v=8",
+      "source_variations": 3,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:aldric",
+      "kind": "event",
+      "name": "Aldric",
+      "source_page": "https://bazaardb.gg/card/lykhtv98lxjkbwdbq9l47snyx6/Aldric",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/bc890efc6e3f66461d039e3b2498a45f281f7071@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/bc890efc6e3f66461d039e3b2498a45f281f7071_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:ammo-cache",
+      "kind": "event",
+      "name": "Ammo Cache",
+      "source_page": "https://bazaardb.gg/card/84pp0h5n2h5gggjkkzt1tn6d3h/Ammo-Cache",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567_p@256.webp?v=8",
+      "source_variations": 3,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:apothecary",
+      "kind": "event",
+      "name": "Apothecary",
+      "source_page": "https://bazaardb.gg/card/pztg44jjbt5zggsb4mncy4wnq/Apothecary",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/d57503f03cabf00cbda95bfa6af8227a709c0c55@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/d57503f03cabf00cbda95bfa6af8227a709c0c55_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:arcane-abyss",
+      "kind": "event",
+      "name": "Arcane Abyss",
+      "source_page": "https://bazaardb.gg/card/17wq23vknc53nfqvqn9fcqjz4mv/Arcane-Abyss",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/a0c0347a5b7e1c232053d8476bf49097f94e16ff@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/a0c0347a5b7e1c232053d8476bf49097f94e16ff_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:armory",
+      "kind": "event",
+      "name": "Armory",
+      "source_page": "https://bazaardb.gg/card/mg0vpwtz2810t3lwgzyvsxc0dz/Armory",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/e53499cceab4e31d58284750a24bd18182168c38@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/e53499cceab4e31d58284750a24bd18182168c38_p@256.webp?v=8",
+      "source_variations": 4,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:arms-locker",
+      "kind": "event",
+      "name": "Arms Locker",
+      "source_page": "https://bazaardb.gg/card/6vp6ccy5fqztlmmqqfwt0264q/Arms-Locker",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567_p@256.webp?v=8",
+      "source_variations": 4,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:artisan-dunes",
+      "kind": "event",
+      "name": "Artisan Dunes",
+      "source_page": "https://bazaardb.gg/card/vzz0s7l202hd5p1f1377znk67z/Artisan-Dunes",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/5704a77b5bad5f545fddb69abed88bab9b198cb1@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/5704a77b5bad5f545fddb69abed88bab9b198cb1_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:aurora-dome",
+      "kind": "event",
+      "name": "Aurora Dome",
+      "source_page": "https://bazaardb.gg/card/l8p0dn0hsm4y0tzxzt7yhwwf7b/Aurora-Dome",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/396e1fe1fc63de9446da89f76269f04bbcf0a203@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/396e1fe1fc63de9446da89f76269f04bbcf0a203_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:b1-b2",
+      "kind": "event",
+      "name": "B1&B2",
+      "source_page": "https://bazaardb.gg/card/1xn5f788pqcl5pb2kc23ybfm4c/B1%26B2",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/c1a0186ad2e467ad1deb3885a0e4a26245e631bb@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/c1a0186ad2e467ad1deb3885a0e4a26245e631bb_p@256.webp?v=8",
+      "source_variations": 2,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:battlefield",
+      "kind": "event",
+      "name": "Battlefield",
+      "source_page": "https://bazaardb.gg/card/ccg3s6ml8mjsgxq0d3sqg1qf60/Battlefield",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/35153b18edc48c4be00299c028533c1080fc04ae@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/35153b18edc48c4be00299c028533c1080fc04ae_p@256.webp?v=8",
+      "source_variations": 4,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:bazaarcon",
+      "kind": "event",
+      "name": "BazaarCON",
+      "source_page": "https://bazaardb.gg/card/kb3z07530tddn44k55j66xjld1/BazaarCON",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/7cd54abd2d942a2929fe866f42fec1b33a4d241e@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/7cd54abd2d942a2929fe866f42fec1b33a4d241e_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:befriend",
+      "kind": "event",
+      "name": "BeFriend",
+      "source_page": "https://bazaardb.gg/card/z95fxnt1zb6mnpf8f6bpsm5chg/BeFriend",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567_p@256.webp?v=8",
+      "source_variations": 4,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:bex",
+      "kind": "event",
+      "name": "Bex",
+      "source_page": "https://bazaardb.gg/card/88sj7l3v5s06pwchvlv02j6d52/Bex",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/ecbcd25a304a1036c33c9c5a63e2b84f9c909e74@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/ecbcd25a304a1036c33c9c5a63e2b84f9c909e74_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:bladeborn-badlands",
+      "kind": "event",
+      "name": "Bladeborn Badlands",
+      "source_page": "https://bazaardb.gg/card/cb4j5gv3nqfg8qm4sy5vy23pg7/Bladeborn-Badlands",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/8d4f37ce01a49b030f6222ccd771e5d94e35874e@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/8d4f37ce01a49b030f6222ccd771e5d94e35874e_p@256.webp?v=8",
+      "source_variations": 2,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:block-party",
+      "kind": "event",
+      "name": "Block Party",
+      "source_page": "https://bazaardb.gg/card/fqjyl2slv010nv88vxxsmyfnw6/Block-Party",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/cb05cf0fcd67308c10394d84f09e12a26367b220@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/cb05cf0fcd67308c10394d84f09e12a26367b220_p@256.webp?v=8",
+      "source_variations": 4,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:botanical-gardens",
+      "kind": "event",
+      "name": "Botanical Gardens",
+      "source_page": "https://bazaardb.gg/card/4bzls4dh7m3qdk64ycw16g0385/Botanical-Gardens",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/a9adc081f482dc033f0a08011fd7b1328146961b@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/a9adc081f482dc033f0a08011fd7b1328146961b_p@256.webp?v=8",
+      "source_variations": 4,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:botul",
+      "kind": "event",
+      "name": "Botul",
+      "source_page": "https://bazaardb.gg/card/c5ms0526s47y182n188wfjg22l/Botul",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/6c928f70b3c2f5d5933cbb4f18b0848b26ac0866@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/6c928f70b3c2f5d5933cbb4f18b0848b26ac0866_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:bountiful-harvest",
+      "kind": "event",
+      "name": "Bountiful Harvest",
+      "source_page": "https://bazaardb.gg/card/43vdlfsk8g5dlfkzbdvkqdhkg7/Bountiful-Harvest",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/4833d3573b83aa4f927219c30eaa4fed3edacc21@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/4833d3573b83aa4f927219c30eaa4fed3edacc21_p@256.webp?v=8",
+      "source_variations": 4,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:bounty-hunters",
+      "kind": "event",
+      "name": "Bounty Hunters",
+      "source_page": "https://bazaardb.gg/card/1lbxqkthld3j46vlbgj9w4v4nk/Bounty-Hunters",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/96686df765389d7b2889946e61c0424f62378abe@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/96686df765389d7b2889946e61c0424f62378abe_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:burning-caldera",
+      "kind": "event",
+      "name": "Burning Caldera",
+      "source_page": "https://bazaardb.gg/card/10dk8jxmw0nkxv2gsdzb0z4b0gj/Burning-Caldera",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/2bc5420d48b4d7175fb68c8eff41f4b55f6096d1@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/2bc5420d48b4d7175fb68c8eff41f4b55f6096d1_p@256.webp?v=8",
+      "source_variations": 2,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:burning-library",
+      "kind": "event",
+      "name": "Burning Library",
+      "source_page": "https://bazaardb.gg/card/zx616x26q37jfg0l81dn4hc3bw/Burning-Library",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/b0e1f35115968ef21515c29eccc79fc521b2d941@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/b0e1f35115968ef21515c29eccc79fc521b2d941_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:cabin-fishing",
+      "kind": "event",
+      "name": "Cabin Fishing",
+      "source_page": "https://bazaardb.gg/card/8tv8zsg0v83xlgqj18kpvs3jmt/Cabin-Fishing",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/b4c349d33c22a1647caa798f129296dfde8c0220@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/b4c349d33c22a1647caa798f129296dfde8c0220_p@256.webp?v=8",
+      "source_variations": 3,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:candy-stash",
+      "kind": "event",
+      "name": "Candy Stash",
+      "source_page": "https://bazaardb.gg/card/166l2hq6z812g5cm9zxycfdc2gl/Candy-Stash",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/8a987bef7bb9b3cf3a0d2c28d3e461674353106c@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/8a987bef7bb9b3cf3a0d2c28d3e461674353106c_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:cargo-hold",
+      "kind": "event",
+      "name": "Cargo Hold",
+      "source_page": "https://bazaardb.gg/card/1394hsmwf4bx3gh23qhw1477h2/Cargo-Hold",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/02fc0ea0aa6223c77c10b58da07c6193335f33dd@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/02fc0ea0aa6223c77c10b58da07c6193335f33dd_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:catalyst",
+      "kind": "event",
+      "name": "Catalyst",
+      "source_page": "https://bazaardb.gg/card/105qfp254123m4b446n9pby4vb6/Catalyst",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:celestial-conduit",
+      "kind": "event",
+      "name": "Celestial Conduit",
+      "source_page": "https://bazaardb.gg/card/9bj3wt89b77yjx1ncdfw991d7q/Celestial-Conduit",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/ec241657430c97b64aa745a5366e4be41a09da1b@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/ec241657430c97b64aa745a5366e4be41a09da1b_p@256.webp?v=8",
+      "source_variations": 2,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:chef-brolin",
+      "kind": "event",
+      "name": "Chef Brolin",
+      "source_page": "https://bazaardb.gg/card/m5mbjs49fh3171spbwfcl577pn/Chef-Brolin",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/a0d8bae8c83ab4a4b7bcf7695bb9f6fbd5964c01@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/a0d8bae8c83ab4a4b7bcf7695bb9f6fbd5964c01_p@256.webp?v=8",
+      "source_variations": 2,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:cinder-chase",
+      "kind": "event",
+      "name": "Cinder Chase",
+      "source_page": "https://bazaardb.gg/card/3j2bg9s1b25vtbn0g7wc8ywfjh/Cinder-Chase",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/6db7f48ec6851c5631bd4f1fbd254192a9c96634@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/6db7f48ec6851c5631bd4f1fbd254192a9c96634_p@256.webp?v=8",
+      "source_variations": 3,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:command-nexus",
+      "kind": "event",
+      "name": "Command Nexus",
+      "source_page": "https://bazaardb.gg/card/f88w3p3xfx4vgwvwjf28p4v7fp/Command-Nexus",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/1d223320d59218a699df48488fbaa80a2ff6544e@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/1d223320d59218a699df48488fbaa80a2ff6544e_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:concert-hall",
+      "kind": "event",
+      "name": "Concert Hall",
+      "source_page": "https://bazaardb.gg/card/w009lxkkqjlxg2qqzmb5m8mt1f/Concert-Hall",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/f76d2ab093947636682bb555e3dcca1ffa77b585@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/f76d2ab093947636682bb555e3dcca1ffa77b585_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:core-initialization",
+      "kind": "event",
+      "name": "Core Initialization",
+      "source_page": "https://bazaardb.gg/card/3cl6htfst206z6j9bchn3tptzs/Core-Initialization",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/e641982cff9dfaf59dd0522d9308a2aeab3dd5a6@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/e641982cff9dfaf59dd0522d9308a2aeab3dd5a6_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:crash-site-expedition",
+      "kind": "event",
+      "name": "Crash Site Expedition",
+      "source_page": "https://bazaardb.gg/card/16v41297j05z7qglqkhz4xcpnyn/Crash-Site-Expedition",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/9048909dd853f081b4d89340385bd920ee10954c@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/9048909dd853f081b4d89340385bd920ee10954c_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:crystal-growth-chamber",
+      "kind": "event",
+      "name": "Crystal Growth Chamber",
+      "source_page": "https://bazaardb.gg/card/6gfcdkz699sqjj592l38d449k3/Crystal-Growth-Chamber",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/6808b2a210c6df16e74afb0171d8cf5dadbcaced@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/6808b2a210c6df16e74afb0171d8cf5dadbcaced_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:cupboard",
+      "kind": "event",
+      "name": "Cupboard",
+      "source_page": "https://bazaardb.gg/card/32qb84vwqx3j9pwxjh8pd4bzvm/Cupboard",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/f293d13c3261d1381e4bb69b8072cd39d459466c@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/f293d13c3261d1381e4bb69b8072cd39d459466c_p@256.webp?v=8",
+      "source_variations": 4,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:d-flek",
+      "kind": "event",
+      "name": "D'flek",
+      "source_page": "https://bazaardb.gg/card/zx974wgjxnjzk84dl6qjh688vk/D'flek",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/c9f81f24860e07e144ff1e2f158c184e78305334@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/c9f81f24860e07e144ff1e2f158c184e78305334_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:dabora",
+      "kind": "event",
+      "name": "Dabora",
+      "source_page": "https://bazaardb.gg/card/gvhgl64fzmd1db2659gvplklj0/Dabora",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/2418c74283d5115b23ab3c02f0a7d88a0f38d56d@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/2418c74283d5115b23ab3c02f0a7d88a0f38d56d_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:deadly-duel",
+      "kind": "event",
+      "name": "Deadly Duel",
+      "source_page": "https://bazaardb.gg/card/v8b0g04x74g2y6l9wpcvb9s8sc/Deadly-Duel",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/592fcf85f783308cbaff476a36c00b9adb797f1d@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/592fcf85f783308cbaff476a36c00b9adb797f1d_p@256.webp?v=8",
+      "source_variations": 3,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:deep-sea-fishing",
+      "kind": "event",
+      "name": "Deep Sea Fishing",
+      "source_page": "https://bazaardb.gg/card/5wkbj63j108dvxpy2jmmh40yy5/Deep-Sea-Fishing",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/e6e13a6627cdad655c83d6e0fa1c3859fcf833f7@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/e6e13a6627cdad655c83d6e0fa1c3859fcf833f7_p@256.webp?v=8",
+      "source_variations": 4,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:dino-trapping",
+      "kind": "event",
+      "name": "Dino Trapping",
+      "source_page": "https://bazaardb.gg/card/d936f0v5ct67syy3tqns8y28jq/Dino-Trapping",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/e7ad8b0de7d4e0c6a0cc2c2664b589eb45547bc8@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/e7ad8b0de7d4e0c6a0cc2c2664b589eb45547bc8_p@256.webp?v=8",
+      "source_variations": 3,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:dooley-s-crib",
+      "kind": "event",
+      "name": "Dooley's Crib",
+      "source_page": "https://bazaardb.gg/card/76nsx75n1mvxnb0x5h84pzwjjn/Dooley's-Crib",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/e641982cff9dfaf59dd0522d9308a2aeab3dd5a6@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/e641982cff9dfaf59dd0522d9308a2aeab3dd5a6_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:dragon-up",
+      "kind": "event",
+      "name": "Dragon Up",
+      "source_page": "https://bazaardb.gg/card/1g3cs6yxlvc3y2n5nths0257fp/Dragon-Up",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567_p@256.webp?v=8",
+      "source_variations": 4,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:eating-contest",
+      "kind": "event",
+      "name": "Eating Contest",
+      "source_page": "https://bazaardb.gg/card/c66k0ggz95411s009j6s68klvk/Eating-Contest",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/b1d7fa47183f96d11422dbfc4f2fac35e1de2110@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/b1d7fa47183f96d11422dbfc4f2fac35e1de2110_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:economic-seminar",
+      "kind": "event",
+      "name": "Economic Seminar",
+      "source_page": "https://bazaardb.gg/card/tlz226bkp6whj13w2fnnlt88kk/Economic-Seminar",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/348c228473811da2dcb2bc32e708cedf49b4a098@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/348c228473811da2dcb2bc32e708cedf49b4a098_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:epic-battle",
+      "kind": "event",
+      "name": "Epic Battle",
+      "source_page": "https://bazaardb.gg/card/7dnlwq1lpfzsld273pxz0f4svq/Epic-Battle",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/239a5ec740daafb50ca47b5da7e5047f89d4cc61@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/239a5ec740daafb50ca47b5da7e5047f89d4cc61_p@256.webp?v=8",
+      "source_variations": 3,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:equipment-van",
+      "kind": "event",
+      "name": "Equipment Van",
+      "source_page": "https://bazaardb.gg/card/5yc0vtpyxzx34gs44nbv3qwgyp/Equipment-Van",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/793afb84feef0c9d2e8df98aa6d8928d3c09e0f9@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/793afb84feef0c9d2e8df98aa6d8928d3c09e0f9_p@256.webp?v=8",
+      "source_variations": 4,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:ethergy-nexus",
+      "kind": "event",
+      "name": "Ethergy Nexus",
+      "source_page": "https://bazaardb.gg/card/188tglg4h2k4kmmb3k91l8bh731/Ethergy-Nexus",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/eef29d250ca5cc35c31dde5b9129a1a871956f3b@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/eef29d250ca5cc35c31dde5b9129a1a871956f3b_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:excavation",
+      "kind": "event",
+      "name": "Excavation",
+      "source_page": "https://bazaardb.gg/card/6bl7fqlm1wq1jj0dhy0hl9f9m9/Excavation",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/9360c1ed86858683f5ad3390232748d03f8fb545@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/9360c1ed86858683f5ad3390232748d03f8fb545_p@256.webp?v=8",
+      "source_variations": 4,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:extract-extract",
+      "kind": "event",
+      "name": "Extract Extract",
+      "source_page": "https://bazaardb.gg/card/7j63b8fxv0c88jphf0wyjjdbd3/Extract-Extract",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/ce0b9839eff23f4140a098c19b534bedbfa7f221@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/ce0b9839eff23f4140a098c19b534bedbfa7f221_p@256.webp?v=8",
+      "source_variations": 3,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:family-reunion",
+      "kind": "event",
+      "name": "Family Reunion",
+      "source_page": "https://bazaardb.gg/card/12nw4hgvy3csxvxnynmdlwwd0ww/Family-Reunion",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/4dc4ccfc94546b3bb2971913113162613d757635@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/4dc4ccfc94546b3bb2971913113162613d757635_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:farai",
+      "kind": "event",
+      "name": "Farai",
+      "source_page": "https://bazaardb.gg/card/b6st0s1vgk70k96m8wjv42twvn/Farai",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/aaedc650ee9dd351c4c3176f50c3b47e83349933@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/aaedc650ee9dd351c4c3176f50c3b47e83349933_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:farmer-s-market",
+      "kind": "event",
+      "name": "Farmer's Market",
+      "source_page": "https://bazaardb.gg/card/188cjpn4lptw220s6cvxzb266mc/Farmer's-Market",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/65b85e75c053ab4d3e4c4552786be71cf138b5a5@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/65b85e75c053ab4d3e4c4552786be71cf138b5a5_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:finn-s-big-bite",
+      "kind": "event",
+      "name": "Finn's Big Bite",
+      "source_page": "https://bazaardb.gg/card/ywx22ytljm0f5pjf7k06cqvz3/Finn's-Big-Bite",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/c5634d5b8a76bb3af5b15d7a62b820f449ffb015@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/c5634d5b8a76bb3af5b15d7a62b820f449ffb015_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:flambe",
+      "kind": "event",
+      "name": "Flambe",
+      "source_page": "https://bazaardb.gg/card/1899ty28g9xtd3205wmdpf6hzf9/Flambe",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/e40c88fb54e3c74c74a5ba3c47e21593957d8c78@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/e40c88fb54e3c74c74a5ba3c47e21593957d8c78_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:forja",
+      "kind": "event",
+      "name": "Forja",
+      "source_page": "https://bazaardb.gg/card/fw5zljcpn9gq025q1dnj6csgvk/Forja",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/5f387822e800d707b1121d1e39961b2ffc199f51@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/5f387822e800d707b1121d1e39961b2ffc199f51_p@256.webp?v=8",
+      "source_variations": 2,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:form",
+      "kind": "event",
+      "name": "Form",
+      "source_page": "https://bazaardb.gg/card/s0g4y82p9tp2fjgl066cdlh4ny/Form",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/3240cfcdc73ac87e3c2486330ff91376a0b209d4@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/3240cfcdc73ac87e3c2486330ff91376a0b209d4_p@256.webp?v=8",
+      "source_variations": 2,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:freezer",
+      "kind": "event",
+      "name": "Freezer",
+      "source_page": "https://bazaardb.gg/card/481cm1h9bykn5851886jqsx8lz/Freezer",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/6e690e73692014715c85a852613990590d1d10b0@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/6e690e73692014715c85a852613990590d1d10b0_p@256.webp?v=8",
+      "source_variations": 3,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:frog-hollow",
+      "kind": "event",
+      "name": "Frog Hollow",
+      "source_page": "https://bazaardb.gg/card/149n48fn9plsfpntzjh6sw11d01/Frog-Hollow",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/d6c151ff4b7862812e7c4ad01bc962581571e135@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/d6c151ff4b7862812e7c4ad01bc962581571e135_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:furnace",
+      "kind": "event",
+      "name": "Furnace",
+      "source_page": "https://bazaardb.gg/card/19ngj0zg3d27xh4yhjmnv8p1bt/Furnace",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/3a575625382492656acc8e16682f3d1c0480d905@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/3a575625382492656acc8e16682f3d1c0480d905_p@256.webp?v=8",
+      "source_variations": 4,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:get-bronze-item",
+      "kind": "event",
+      "name": "Get Bronze item",
+      "source_page": "https://bazaardb.gg/card/35n0x2stzzkvs22n0z09w3f4ls/Get-Bronze-item",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:get-bronze-loot",
+      "kind": "event",
+      "name": "Get Bronze Loot",
+      "source_page": "https://bazaardb.gg/card/361s3w4k4b5qvbndz0t2bqtk6x/Get-Bronze-Loot",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:get-diamond-item",
+      "kind": "event",
+      "name": "Get Diamond item",
+      "source_page": "https://bazaardb.gg/card/chkq2k8qswxgg08gs0d8vmzp1q/Get-Diamond-item",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:get-diamond-loot",
+      "kind": "event",
+      "name": "Get Diamond Loot",
+      "source_page": "https://bazaardb.gg/card/168hp9n09ll1xw6w615spvs0qtm/Get-Diamond-Loot",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:get-gold-item",
+      "kind": "event",
+      "name": "Get Gold item",
+      "source_page": "https://bazaardb.gg/card/v5c2nd2t68h87hjmgk05sz6m5s/Get-Gold-item",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:get-gold-loot",
+      "kind": "event",
+      "name": "Get Gold Loot",
+      "source_page": "https://bazaardb.gg/card/14k8p63m1fxhbmqmlyzn59q3n34/Get-Gold-Loot",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:get-silver-item",
+      "kind": "event",
+      "name": "Get Silver item",
+      "source_page": "https://bazaardb.gg/card/cp4p33xm3kdyd08fywh0scs720/Get-Silver-item",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:get-silver-loot",
+      "kind": "event",
+      "name": "Get Silver Loot",
+      "source_page": "https://bazaardb.gg/card/19dxnj8zy96lzgpz63ctdl40tp6/Get-Silver-Loot",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567_p@256.webp?v=8",
+      "source_variations": 1,
+      "provenance": "bazaardb.gg/20.3"
+    },
+    {
+      "entity_id": "bazaar:event:go-fishing",
+      "kind": "event",
+      "name": "Go Fishing",
+      "source_page": "https://bazaardb.gg/card/ym5c44430gcgw9c4z6tjw282h/Go-Fishing",
+      "background_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567@256.webp?v=8",
+      "foreground_url": "https://s.bazaardb.gg/v1/z20.0/248faebfd896ae9b0adb68babf8a276dddf43567_p@256.webp?v=8",
+      "source_variations": 4,
+      "provenance": "bazaardb.gg/20.3"
+    }
+  ],
+  "counts": {
+    "event": 72,
+    "merchant": 0,
+    "trainer": 0,
+    "location": 0
+  }
+}
