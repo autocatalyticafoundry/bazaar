@@ -223,7 +223,9 @@ function nodeRender(){
      ?"Screenshot-seeded event art (not independently validated)"
      :choice.predicted_reference_kind==="authenticated_human_feedback"
      ?"Human-reviewed example from a different scene (not calibrated accuracy)"
-     :"Existing original merchant game-art catalogue";
+     :choice.predicted_reference_kind==="source_game_art_composited"
+     ?"Independent public game artwork · Gaussian/PDE matcher (unverified)"
+     :"Original merchant game-art catalogue";
    card.append(nodeText(provenance,"node-provenance"));
    const alternatives=choice.ranked_candidates?.slice(1,4)
        .map(x=>x.name+" · "+Number(x.similarity).toFixed(3)).join("  /  ")||"No alternatives";
