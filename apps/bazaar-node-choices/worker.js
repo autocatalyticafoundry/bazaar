@@ -7,7 +7,7 @@ const CATALOG_KEY="catalogue/encounter-game-art-v1.json";
 const EVENT_KEY="catalogue/node-event-seeds-v1.json";
 const IMG_RE=/^[0-9a-f]{64}$/;
 const SCREEN_VERSION="hour_choice_frame_pentagon_v1";
-const RECOGNIZER_VERSION="node_choice_multi_reference_v1_5_backdrop_probe";
+const RECOGNIZER_VERSION="node_choice_multi_reference_v1_6_context_guard";
 async function getJSON(env,key){const x=await env.BENCHMARK_R2.get(key);return x?JSON.parse(await x.text()):null}
 async function putJSON(env,key,x){await env.BENCHMARK_R2.put(key,JSON.stringify(x,null,2),{httpMetadata:{contentType:"application/json"}})}
 const unb64=s=>{const t=atob(s),b=new Uint8Array(t.length);for(let i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return b};
@@ -188,6 +188,13 @@ function choiceBackdropEvidence(rgb,w,h){
 }
 function proposeFrames(rgb,w,h){
  if(w!==IMAGE_WIDTH)return {screen_type:"unknown",reason:"unexpected analysis width",proposals:[]};
+ const backdrop=choiceBackdropEvidence(rgb,w,h);
+ // Hour-choice selection is shown against an open warm parchment field.
+ // Item/shop panels use a filled multicolor board here. Classify unknown
+ // rather than infer three selections from decorative edges on those screens.
+ if(backdrop.warm_neutral_fraction<.60)
+  return {screen_type:"unknown",reason:"hour_choice_context_not_present",
+    backdrop_evidence:backdrop,proposals:[],detector_version:SCREEN_VERSION};
  const edge=scorePattern(rgb,w,h),found=[];
  for(const ww of TEMPLATE_WIDTHS)for(const hh of TEMPLATE_HEIGHTS){
   const pts=pathPoints(ww,hh),n=pts.length;
@@ -240,7 +247,7 @@ function proposeFrames(rgb,w,h){
  if(!best||best.quality<.58)return {screen_type:"unknown",reason:"three_node_frame_group_not_found",proposals:peaks.slice(0,8),detector_version:SCREEN_VERSION};
  const border_evidence=best.group.map((g,i)=>frameBorderEvidence(edge.edge,w,h,panelBox(g,best.group,i,w,h)));
  return {screen_type:"hour_choice",quality:Number(best.quality.toFixed(5)),
-   group:best.group,backdrop_evidence:choiceBackdropEvidence(rgb,w,h),border_evidence,badge_evidence:best.badge_evidence,frame_aspect:best.familyAspect,
+   group:best.group,backdrop_evidence:backdrop,border_evidence,badge_evidence:best.badge_evidence,frame_aspect:best.familyAspect,
    proposals:peaks.slice(0,10),detector_version:SCREEN_VERSION};
 }
 function panelBox(candidate,group,idx,srcW,srcH){
@@ -364,7 +371,7 @@ async function analyze(env,sha,key){
    screenshot_sha256:sha,source_key:key,recognizer_version:RECOGNIZER_VERSION,generated_at:new Date().toISOString(),
    localizer_version:SCREEN_VERSION,screen_type:local.screen_type,
    image_dimensions:{width,height},source_pixel_integrity_verified:true,
-   detector:local.screen_type==="hour_choice"?{quality:local.quality,selected_frame_peaks:local.group,backdrop_evidence:local.backdrop_evidence,border_evidence:local.border_evidence,badge_evidence:local.badge_evidence,frame_aspect:local.frame_aspect,raw_frame_peaks:local.proposals}: {reason:local.reason,raw_frame_peaks:local.proposals},
+   detector:local.screen_type==="hour_choice"?{quality:local.quality,selected_frame_peaks:local.group,backdrop_evidence:local.backdrop_evidence,border_evidence:local.border_evidence,badge_evidence:local.badge_evidence,frame_aspect:local.frame_aspect,raw_frame_peaks:local.proposals}: {reason:local.reason,backdrop_evidence:local.backdrop_evidence||null,raw_frame_peaks:local.proposals},
    choices:[],warnings:[],identity_accuracy_verified:false,
    constructed_from_fixture_labels:false,
    gold_labels_not_used_for_inference:true};
