@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-09",
+  "title": "Node-choice type-safe complete searchable dropdown release",
+  "repo": "autocatalyticafoundry/bazaar",
+  "code": {
+    "pull_request": "https://github.com/autocatalyticafoundry/bazaar/pull/4",
+    "merge_sha": "10a87a6c8b529a22e68ff814cbf8282fe11683f4",
+    "lab_worker_source": "apps/bazaar-screenshot-lab/worker.js",
+    "ui_source": "apps/bazaar-screenshot-lab/node-choice-ui-v1.js",
+    "backend_source": "apps/bazaar-screenshot-lab/node-choice-v1.js",
+    "regression_tests": "apps/bazaar-screenshot-lab/test-node-type-picker.cjs",
+    "catalogue": "catalogue/node-name-catalogue-v2.json"
+  },
+  "name_index": {
+    "r2_key": "catalogue/node-name-catalogue-v2.json",
+    "total": 255,
+    "counts": {
+      "event": 178,
+      "merchant": 53,
+      "location": 0,
+      "trainer": 24
+    },
+    "sources": [
+      "https://bazaar-builds.net/db/merchants/",
+      "https://bazaar-builds.net/db/trainers/",
+      "https://bazaar-builds.net/db/events/",
+      "https://thebazaar.wiki.gg/wiki/Category:Event",
+      "https://bazaardb.gg/search?by=Name&c=merchants",
+      "https://bazaardb.gg/search?by=Name&c=trainers",
+      "https://bazaardb.gg/search?by=Name&c=events"
+    ],
+    "factual_scope": "All names enumerated by present source snapshots; not proven exhaustive for the current game.",
+    "location_caveat": "No independently validated separate location-type source. No event names were retyped as locations by heuristic."
+  },
+  "ui_changes": [
+    "Type selector first",
+    "Native scrollable dropdown includes all names in selected kind, no top-8 truncation",
+    "Optional name text filter, initially empty",
+    "Exact name selects known identity and enables save",
+    "Known wrong-kind name gives explicit warning and disables provisional creation",
+    "Changing type resets prior selection",
+    "Provisional new name possible if not already catalogued",
+    "Submission includes selected_kind"
+  ],
+  "backend_changes": [
+    "Typed list merged with old 39 merchant +2 event visual references and R2 human discoveries",
+    "Server rejects incorrect-kind submitted canonical ID when selected_kind supplied",
+    "Server rejects proposed new names already catalogued in any type",
+    "Identity prefix must match declared category",
+    "/api/node-catalog returns counts per type and scope"
+  ],
+  "testing": {
+    "regression_pr": {
+      "node_choice": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48236202766",
+      "catalogue_overlay": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48236202770"
+    },
+    "regression_main": {
+      "node_choice": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48236296214",
+      "catalogue_overlay": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48236296178"
+    },
+    "live_r2_catalogue_audit": {
+      "total": 255,
+      "counts": {
+        "event": 178,
+        "merchant": 53,
+        "trainer": 24,
+        "location": 0
+      },
+      "invalid_category_ids": 0,
+      "contains_kina_merchant": true,
+      "contains_pip_trainer": true,
+      "contains_security_center_event": true
+    },
+    "browser_synthetic_canary": {
+      "cards": 3,
+      "types": [
+        "event",
+        "merchant",
+        "location",
+        "trainer"
+      ],
+      "initial_name_snapshot": {
+        "merchants": 47,
+        "trainers": 23,
+        "events": 95,
+        "locations": 0
+      },
+      "full_dropdowns_rendered": true,
+      "exact_pip_lookup_enabled_save": true,
+      "wrong_type_kina_trainer_warned": true,
+      "wrong_type_kina_trainer_new_name_disabled": true,
+      "selected_colt_sent": {
+        "actual_canonical_id": "bazaar:merchant:colt",
+        "selected_kind": "merchant"
+      },
+      "synthetic_no_real_user_data": true
+    },
+    "deployed": {
+      "worker": "bazaar-screenshot-lab-20261203",
+      "version_id": "06673c48-ec5e-4782-bb5e-c46bdbe9b8de",
+      "compatibility_date": "2023-01-01",
+      "binding_count": 7,
+      "health": {
+        "ok": true,
+        "image_streams_ready": true,
+        "learning_shadow_queue_connected": true,
+        "node_queue_connected": true,
+        "item_reference_count": 1078
+      }
+    },
+    "cleaned_temporary_workers": [
+      "bazaar-node-dropdown-canary-20261209",
+      "bazaar-node-catalog-audit-temp-20261209"
+    ]
+  },
+  "preserved": [
+    "Item v6 recognizer unchanged",
+    "Node visual matcher v1.7 unchanged",
+    "Existing R2 identities and human events unchanged",
+    "All seven Lab bindings and Cloudflare compatibility_date preserved"
+  ],
+  "limitations": [
+    "Names index is broad but not an authoritative complete inventory of every game patch.",
+    "Location category currently has no independently verified entries.",
+    "Browser canary used initial 165-entry snapshot; final 255 entries were independently counted from actual production R2 by executing the merged nodeCatalogue function.",
+    "No authenticated real user's production save was executed in this release; only syntax, VM backend validation and isolated browser interaction were tested.",
+    "Provisional newly proposed names remain human assertions, not externally verified canonical identities."
+  ]
+}
