@@ -7,7 +7,7 @@ const CATALOG_KEY="catalogue/encounter-game-art-v1.json";
 const EVENT_KEY="catalogue/node-event-seeds-v1.json";
 const IMG_RE=/^[0-9a-f]{64}$/;
 const SCREEN_VERSION="hour_choice_frame_pentagon_v1";
-const RECOGNIZER_VERSION="node_choice_multi_reference_v1_6_context_guard";
+const RECOGNIZER_VERSION="node_choice_multi_reference_v1_7_human_bank_scene_guard";
 async function getJSON(env,key){const x=await env.BENCHMARK_R2.get(key);return x?JSON.parse(await x.text()):null}
 async function putJSON(env,key,x){await env.BENCHMARK_R2.put(key,JSON.stringify(x,null,2),{httpMetadata:{contentType:"application/json"}})}
 const unb64=s=>{const t=atob(s),b=new Uint8Array(t.length);for(let i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return b};
@@ -304,7 +304,7 @@ function similarity(target,ref){
  const edgeCorr=edDen>0?(eN*edgeAB-edgeA*edgeB)/edDen:0;
  return Number((.47*(corr+1)/2+.43*(edgeCorr+1)/2+.10*(1-abs/(n*255))).toFixed(6));
 }
-function referenceList(merchants,events){
+function referenceList(merchants,events,human=[]){
  const out=[];
  for(const e of merchants.rows||[]){
   if(e.kind!=="merchant"||!e.entity_id||!e.rgba32)continue;
@@ -316,6 +316,7 @@ function referenceList(merchants,events){
   out.push({entity_id:e.entity_id,name:e.name,kind:e.kind,reference_id:e.reference_id,
     reference_kind:"seed_from_human_labeled_screenshot",seed_sha256:e.seed_sha256,rgb:unb64(e.rgb32)});
  }
+ out.push(...human);
  return out;
 }
 async function screenshotCrop(env,key,box){
@@ -355,6 +356,120 @@ async function buildSeeds(env,sha,key){
  await putJSON(env,EVENT_KEY,doc);
  return {status:"seed_catalogue_built",count:rows.length,ids:rows.map(x=>x.entity_id)};
 }
+
+const HUMAN_EXEMPLARS="catalogue/node-human-exemplars-v1/";
+const NODE_ANNOTATIONS="annotations/node-choice-v1/";
+function sceneFingerprint(rgb,w,h){
+ const lum=(x,y)=>{const ix=(Math.max(0,Math.min(h-1,y))*w+Math.max(0,Math.min(w-1,x)))*3;
+   return .299*rgb[ix]+.587*rgb[ix+1]+.114*rgb[ix+2]};
+ let bits="";
+ for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+  const py=Math.floor((y+.5)*h/8),px=Math.floor((x+.5)*w/9),nx=Math.floor((x+1.5)*w/9);
+  bits+=lum(px,py)>lum(nx,py)?"1":"0";
+ }
+ let out="";for(let i=0;i<bits.length;i+=4)out+=parseInt(bits.slice(i,i+4),2).toString(16);
+ return out;
+}
+function hexDistance(a,b){
+ if(!/^[a-f0-9]{16}$/.test(a||"")||!/^[a-f0-9]{16}$/.test(b||""))return 64;
+ let d=0;for(let i=0;i<16;i++){let x=parseInt(a[i],16)^parseInt(b[i],16);while(x){d+=x&1;x>>=1}}
+ return d;
+}
+function latestNodeLabels(events,sha){
+ const state=new Map();
+ for(const e of [...events].filter(e=>e?.kind==="human_node_choice_feedback_v1"&&e.source==="authenticated_screenshot_lab"&&e.screenshot_sha256===sha
+   &&["left","middle","right"].includes(e.slot)&&["correct","incorrect","not_node"].includes(e.verdict)
+   &&typeof e.recorded_at==="string"&&typeof e.event_id==="string")
+   .sort((a,b)=>a.recorded_at.localeCompare(b.recorded_at)||a.event_id.localeCompare(b.event_id))){
+  state.set(e.slot,e);
+ }
+ return state;
+}
+function latestReferenceRevisions(docs){
+ const bySha=new Map();
+ for(const d of docs){
+  if(!IMG_RE.test(d?.source_screenshot_sha256||"")||typeof d?.revision_at!=="string"||!Array.isArray(d?.rows))continue;
+  const prior=bySha.get(d.source_screenshot_sha256);
+  if(!prior||d.revision_at>prior.revision_at||(d.revision_at===prior.revision_at&&String(d.revision_id)>String(prior.revision_id))){
+   bySha.set(d.source_screenshot_sha256,d);
+  }
+ }
+ return [...bySha.values()];
+}
+function validArtworkBox(box,width,height){
+ if(!box||!["x","y","width","height"].every(k=>Number.isInteger(box[k])))return false;
+ return box.x>=0&&box.y>=0&&box.width>=16&&box.height>=16&&box.x+box.width<=width&&box.y+box.height<=height;
+}
+async function nodeFeedbackHistory(env,sha){
+ const page=await env.BENCHMARK_R2.list({prefix:NODE_ANNOTATIONS+sha+"/events/",limit:1000});
+ if(page.truncated)throw Error("Node feedback exceeds bounded learning limit");
+ const rows=await Promise.all((page.objects||[]).map(x=>getJSON(env,x.key)));
+ return rows.filter(x=>x&&x.screenshot_sha256===sha);
+}
+async function discoveredNodeEntities(env){
+ const page=await env.BENCHMARK_R2.list({prefix:"catalogue/node-human-discoveries-v1/",limit:1000});
+ if(page.truncated)throw Error("Human node discovery catalogue exceeds bounded limit");
+ const nodes=await Promise.all((page.objects||[]).map(x=>getJSON(env,x.key)));
+ return nodes.filter(x=>x?.record_type==="authenticated_node_entity_discovery_v1"&&x.entity_id&&x.name
+   &&["merchant","event","location","trainer"].includes(x.kind));
+}
+async function buildHumanExemplars(env,sha,key){
+ const run=await getJSON(env,ROOT+"results/"+sha+"/result.json");
+ if(run?.screen_type!=="hour_choice"||run.screenshot_sha256!==sha)throw Error("No matching hour-choice recognition result");
+ const object=await env.BENCHMARK_R2.get(key);if(!object)throw Error("Missing screenshot for node learning");
+ const bytes=await object.arrayBuffer();
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),v=>v.toString(16).padStart(2,"0")).join("");
+ if(digest!==sha)throw Error("Node learning source checksum mismatch");
+ const events=await nodeFeedbackHistory(env,sha),latest=latestNodeLabels(events,sha);
+ if(!latest.size)return {status:"no_human_node_feedback",count:0};
+ const [merchants,seeds,discovered]=await Promise.all([getJSON(env,CATALOG_KEY),getJSON(env,EVENT_KEY),discoveredNodeEntities(env)]);
+ const entities=[...(merchants?.rows||[]),...(seeds?.rows||[]),...discovered];
+ const canonical=new Set(entities.map(x=>x.entity_id));
+ const original=run.image_dimensions;
+ const low=await resized(env,key,IMAGE_WIDTH);
+ const fingerprint=sceneFingerprint(low.rgb,low.width,low.height),rows=[];
+ for(const choice of run.choices||[]){
+  const event=latest.get(choice.slot);
+  if(!event||event.verdict==="not_node")continue;
+  const id=event.actual_canonical_id;
+  if(!id||!canonical.has(id)||!validArtworkBox(choice.art_bbox,original.width,original.height))continue;
+  const rgb=await screenshotCrop(env,key,choice.art_bbox);
+  const entity=entities.find(x=>x.entity_id===id);
+  rows.push({entity_id:id,name:entity.name,kind:entity.kind,reference_id:"human-"+sha.slice(0,16)+"-"+choice.slot,
+    source_screenshot_sha256:sha,source_scene_fingerprint:fingerprint,
+    source_feedback_event_id:event.event_id,source_slot:choice.slot,
+    reference_kind:"authenticated_human_feedback",rgb32:b64(rgb)});
+ }
+ const last=[...latest.values()].sort((a,b)=>b.recorded_at.localeCompare(a.recorded_at)||b.event_id.localeCompare(a.event_id))[0];
+ const doc={schema_version:1,kind:"bazaar_node_human_exemplars_v1",source_screenshot_sha256:sha,
+   source_key:key,source_scene_fingerprint:fingerprint,revision_at:last.recorded_at,revision_id:last.event_id,
+   grounded_in:"authenticated_immutable_node_feedback",rows,reference_count:rows.length,
+   validation_status:"human_labelled_training_not_independent_evaluation",
+   warning:"Do not evaluate on the same screenshot or a perceptual near-duplicate."};
+ const safeStamp=last.recorded_at.replace(/[^0-9TZ-]/g,"-");
+ const path=HUMAN_EXEMPLARS+sha+"/"+safeStamp+"-"+last.event_id+".json";
+ await putJSON(env,path,doc);
+ return {status:"human_exemplars_written",count:rows.length,reference_key:path,source_scene_fingerprint:fingerprint};
+}
+async function readHumanExemplars(env,sha,sceneHash){
+ const page=await env.BENCHMARK_R2.list({prefix:HUMAN_EXEMPLARS,limit:1000});
+ if(page.truncated)return {refs:[],excluded:0,warning:"feedback_reference_bank_too_large"};
+ const docs=await Promise.all((page.objects||[]).map(x=>getJSON(env,x.key)));
+ const revisions=latestReferenceRevisions(docs.filter(Boolean));
+ let excluded=0;const refs=[];
+ for(const doc of revisions){
+  const duplicate=doc.source_screenshot_sha256===sha||hexDistance(sceneHash,doc.source_scene_fingerprint)<=6;
+  if(duplicate){excluded+=(doc.rows||[]).length;continue}
+  for(const row of doc.rows||[]){
+   const rgb=unb64(row.rgb32||"");
+   if(rgb.length!==3072||!/^bazaar:(merchant|event|location|trainer):[a-z0-9-]+$/.test(row.entity_id||""))continue;
+   refs.push({entity_id:row.entity_id,name:row.name,kind:row.kind,reference_id:row.reference_id,
+     reference_kind:"authenticated_human_feedback",source_sha256:doc.source_screenshot_sha256,rgb});
+  }
+ }
+ return {refs,excluded,reference_screenshots:revisions.length};
+}
+
 async function analyze(env,sha,key){
  const original=await env.BENCHMARK_R2.get(key);
  if(!original)throw Error("screenshot unavailable");
@@ -376,10 +491,13 @@ async function analyze(env,sha,key){
    constructed_from_fixture_labels:false,
    gold_labels_not_used_for_inference:true};
  if(local.screen_type==="hour_choice"){
-  const [merchantRefs,eventRefs]=await Promise.all([getJSON(env,CATALOG_KEY),getJSON(env,EVENT_KEY)]);
-  const refs=referenceList(merchantRefs,eventRefs);
-  report.reference_catalogue={merchant_references:merchantRefs.rows.length,event_references:eventRefs?.rows?.length||0,
-    total:refs.length,known_missing_event_coverage:true};
+  const [merchantRefs,eventRefs,human]=await Promise.all([getJSON(env,CATALOG_KEY),getJSON(env,EVENT_KEY),
+    readHumanExemplars(env,sha,sceneFingerprint(low.rgb,low.width,low.height))]);
+  const refs=referenceList(merchantRefs,eventRefs,human.refs);
+  report.reference_catalogue={merchant_references:merchantRefs?.rows?.length||0,event_references:eventRefs?.rows?.length||0,
+    human_verified_references:human.refs.length,excluded_same_scene_human_references:human.excluded,
+    reference_screenshots:human.reference_screenshots||0,total:refs.length,known_missing_event_coverage:true};
+  if(human.warning)report.warnings.push(human.warning);
   for(let idx=0;idx<local.group.length;idx++){
    const frame=local.group[idx],bbox=panelBox(frame,local.group,idx,width,height),artwork=artworkBox(bbox,width,height);
    const img=await screenshotCrop(env,key,artwork);
@@ -416,7 +534,9 @@ export default {
    try{
     const b=msg.body||{},sha=String(b.sha256||""),key=String(b.input_key||"");
     if(!IMG_RE.test(sha)||!(key.startsWith(ROOT+"inputs/")||key.startsWith("perception/inputs/")))throw Error("invalid input locator");
-    const result=b.kind==="node_choice_seed_v1"
+    const result=b.kind==="node_choice_learn_from_feedback_v1"
+      ?await buildHumanExemplars(env,sha,key)
+      :b.kind==="node_choice_seed_v1"
       ?await buildSeeds(env,sha,key)
       :b.kind==="node_choice_analyze_v1"
       ?await analyze(env,sha,key)
@@ -435,3 +555,4 @@ export default {
   }
  }
 };
+export {sceneFingerprint,hexDistance,latestNodeLabels,latestReferenceRevisions,validArtworkBox};

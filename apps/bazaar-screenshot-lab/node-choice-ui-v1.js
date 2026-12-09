@@ -61,7 +61,7 @@ function nodeButton(label,handler,className=""){
  b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();handler()});
  return b;
 }
-function nodeSubmitFeedback(slot,verdict,actual=null){
+function nodeSubmitFeedback(slot,verdict,actual=null,extra=null){
  const current=sha,choice=nodeData?.choices?.find(x=>x.slot===slot);
  if(!current||!choice)return;
  const old=nodeFeedback?.annotations?.[slot]||null;
@@ -70,13 +70,14 @@ function nodeSubmitFeedback(slot,verdict,actual=null){
  const canonical=verdict==="correct"?choice.predicted_id:verdict==="incorrect"?actual:null;
  nodeFeedback.annotations[slot]={verdict,actual_canonical_id:canonical,pending:true};
  nodeSavingSlots.add(slot);nodeRender();nodeMessage("Saving "+slot+" node feedback…");
- const payload={sha256:current,slot,verdict,actual_canonical_id:actual};
+ const payload=Object.assign({sha256:current,slot,verdict,actual_canonical_id:actual},extra||{});
  api("/api/node-feedback",{method:"POST",
   headers:Object.assign({"Content-Type":"application/json"},auth()),
   body:JSON.stringify(payload)})
  .then(result=>{
    if(sha!==current)return;
    nodeFeedback=result;nodeSavingSlots.delete(slot);
+   if(extra?.new_entity_name){nodeCatalogueEntries=null;nodeCataloguePromise=null;}
    nodeMessage("Saved "+slot+" node feedback permanently in Cloudflare R2.");
    nodeRender();
  }).catch(e=>{
@@ -89,17 +90,37 @@ function nodeSubmitFeedback(slot,verdict,actual=null){
 function nodeCorrectionEditor(choice,card){
  document.querySelectorAll(".node-correction").forEach(x=>x.remove());
  const panel=document.createElement("div");panel.className="node-correction";
- panel.onclick=e=>e.stopPropagation();
- panel.onkeydown=e=>e.stopPropagation();
+ panel.onclick=e=>e.stopPropagation();panel.onkeydown=e=>e.stopPropagation();
  const input=document.createElement("input");input.type="text";input.className="feedback-input";
- input.autocomplete="off";input.placeholder="Type an exact merchant or event name…";
- const caption=nodeText("Choose a canonical identity; spaces and Enter are supported.","feedback-help");
+ input.autocomplete="off";input.placeholder="Search, or type a new merchant/event name…";
+ const caption=nodeText("Select an existing identity, or create a new human-labeled node.","feedback-help");
  const matches=document.createElement("div");matches.className="feedback-suggestions";
- const actions=document.createElement("div");actions.className="feedback-actions";
- const save=nodeButton("Save correction",()=>{if(selected)nodeSubmitFeedback(choice.slot,selected.id===choice.predicted_id?"correct":"incorrect",selected.id===choice.predicted_id?null:selected.id)});
- save.disabled=true;const cancel=nodeButton("Cancel",()=>panel.remove());
- actions.append(save,cancel);panel.append(input,caption,matches,actions);card.append(panel);
+ const creation=document.createElement("div");creation.className="feedback-actions";
+ const kinds=document.createElement("select");kinds.className="feedback-input";kinds.setAttribute("aria-label","New node type");
+ for(const value of ["event","merchant","location","trainer"]){
+  const option=document.createElement("option");option.value=value;option.textContent=value;kinds.append(option);
+ }
  let selected=null;
+ const submitSelected=()=>{
+  if(!selected)return;
+  if(selected.isNew){nodeSubmitFeedback(choice.slot,"incorrect",null,
+    {new_entity_name:selected.name,new_entity_kind:selected.kind});return}
+  nodeSubmitFeedback(choice.slot,selected.id===choice.predicted_id?"correct":"incorrect",
+    selected.id===choice.predicted_id?null:selected.id);
+ };
+ const create=nodeButton("Use new name",()=>{
+  const name=input.value.trim().replace(/\s+/g," ");
+  if(name.length<2||name.length>80)return;
+  selected={name,kind:kinds.value,isNew:true};matches.replaceChildren();save.disabled=false;
+  caption.textContent="New "+kinds.value+": "+name+" — will be added as a human-labeled node";
+ });
+ create.disabled=true;
+ creation.append(kinds,create);
+ const actions=document.createElement("div");actions.className="feedback-actions";
+ const save=nodeButton("Save correction",submitSelected);save.disabled=true;
+ const cancel=nodeButton("Cancel",()=>panel.remove());
+ actions.append(save,cancel);
+ panel.append(input,caption,matches,creation,actions);card.append(panel);
  const norm=x=>String(x).toLowerCase().replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
  const select=item=>{
   selected=item;input.value=item.name;matches.replaceChildren();save.disabled=false;
@@ -107,26 +128,28 @@ function nodeCorrectionEditor(choice,card){
  };
  const search=()=>{
   selected=null;save.disabled=true;matches.replaceChildren();
-  const q=norm(input.value);if(!q)return;
-  const exact=(nodeCatalogueEntries||[]).find(x=>norm(x.name)===q||norm(x.id.replace(/^bazaar:(merchant|event):/,""))===q);
+  const q=norm(input.value);
+  create.disabled=input.value.trim().length<2||input.value.trim().length>80;
+  if(!q)return;
+  const exact=(nodeCatalogueEntries||[]).find(x=>norm(x.name)===q||
+    norm(x.id.replace(/^bazaar:(merchant|event|location|trainer):/,""))===q);
   if(exact){select(exact);return}
   for(const item of (nodeCatalogueEntries||[]).filter(x=>norm(x.name).includes(q)).slice(0,8)){
-   const b=document.createElement("button");b.type="button";b.className="candidate-option";
-   b.textContent=item.name+" · "+item.kind;b.onclick=e=>{e.preventDefault();e.stopPropagation();select(item)};
-   matches.append(b);
+   const button=nodeButton(item.name+" · "+item.kind,()=>select(item),"candidate-option");
+   matches.append(button);
   }
  };
  input.addEventListener("input",search);
+ kinds.addEventListener("change",()=>{if(selected?.isNew){selected.kind=kinds.value;
+   caption.textContent="New "+kinds.value+": "+selected.name+" — will be added as a human-labeled node"}});
  input.addEventListener("keydown",e=>{
-   e.stopPropagation();
-   if(e.key!=="Enter")return;
-   e.preventDefault();
-   if(selected){nodeSubmitFeedback(choice.slot,selected.id===choice.predicted_id?"correct":"incorrect",
-     selected.id===choice.predicted_id?null:selected.id);return}
-   const first=matches.querySelector(".candidate-option");
-   if(first)first.click();
+  e.stopPropagation();if(e.key!=="Enter")return;e.preventDefault();
+  if(selected){submitSelected();return}
+  const first=matches.querySelector(".candidate-option");
+  if(first)first.click();else if(!create.disabled)create.click();
  });
- nodeLoadCatalogue().then(search).catch(e=>{caption.textContent="Catalogue unavailable: "+e.message});
+ nodeLoadCatalogue().then(search).catch(e=>{caption.textContent="Catalogue unavailable: "+e.message+
+   ". You can still create a new human-labeled node."});
  input.focus();
 }
 function nodeRender(){
@@ -144,6 +167,8 @@ function nodeRender(){
    card.append(head,nodeText(choice.predicted_name||"Unknown choice","node-name"));
    const provenance=choice.predicted_reference_kind==="seed_from_human_labeled_screenshot"
      ?"Screenshot-seeded event art (not independently validated)"
+     :choice.predicted_reference_kind==="authenticated_human_feedback"
+     ?"Human-reviewed example from a different scene (not calibrated accuracy)"
      :"Existing original merchant game-art catalogue";
    card.append(nodeText(provenance,"node-provenance"));
    const alternatives=choice.ranked_candidates?.slice(1,4)

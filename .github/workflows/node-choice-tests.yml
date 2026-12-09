@@ -1,0 +1,29 @@
+name: Node-choice learning regression
+on:
+  push:
+    branches:
+      - main
+      - feature/node-choice-human-exemplars-20261208
+    paths:
+      - 'apps/bazaar-node-choices/**'
+      - '.github/workflows/node-choice-tests.yml'
+  pull_request:
+    paths:
+      - 'apps/bazaar-node-choices/**'
+      - 'apps/bazaar-screenshot-lab/**'
+      - '.github/workflows/node-choice-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript syntax
+        run: |
+          node --check apps/bazaar-node-choices/worker.js
+          node --check apps/bazaar-screenshot-lab/worker.js
+      - name: Test scene/feedback integrity invariants
+        run: node --test apps/bazaar-node-choices/test/learning-v1.test.mjs
