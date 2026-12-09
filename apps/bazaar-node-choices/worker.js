@@ -584,6 +584,13 @@ async function discoveredNodeEntities(env){
  return nodes.filter(x=>x?.record_type==="authenticated_node_entity_discovery_v1"&&x.entity_id&&x.name
    &&["merchant","event","location","trainer"].includes(x.kind));
 }
+function nodeLearningIdentityMap(merchants,seeds,discovered,publicNames){
+ const named=publicNames?.kind==="bazaar_node_name_catalogue_v2"&&Array.isArray(publicNames.entries)
+   ?publicNames.entries.map(x=>({entity_id:x.id,name:x.name,kind:x.kind})):[];
+ const entities=[...(merchants?.rows||[]),...(seeds?.rows||[]),...discovered,...named]
+   .filter(x=>NODE_ART_ID.test(x?.entity_id||"")&&x.kind===x.entity_id.split(":")[1]);
+ return new Map(entities.map(x=>[x.entity_id,x]));
+}
 async function buildHumanExemplars(env,sha,key){
  const run=await getJSON(env,ROOT+"results/"+sha+"/result.json");
  if(run?.screen_type!=="hour_choice"||run.screenshot_sha256!==sha)throw Error("No matching hour-choice recognition result");
@@ -597,11 +604,7 @@ async function buildHumanExemplars(env,sha,key){
    getJSON(env,CATALOG_KEY),getJSON(env,EVENT_KEY),discoveredNodeEntities(env),
    getJSON(env,"catalogue/node-name-catalogue-v2.json")
  ]);
- const named=publicNames?.kind==="bazaar_node_name_catalogue_v2"&&Array.isArray(publicNames.entries)
-   ?publicNames.entries.map(x=>({entity_id:x.id,name:x.name,kind:x.kind})):[];
- const entities=[...(merchants?.rows||[]),...(seeds?.rows||[]),...discovered,...named]
-   .filter(x=>NODE_ART_ID.test(x?.entity_id||"")&&x.kind===x.entity_id.split(":")[1]);
- const byCanonical=new Map(entities.map(x=>[x.entity_id,x]));
+ const byCanonical=nodeLearningIdentityMap(merchants,seeds,discovered,publicNames);
  const canonical=new Set(byCanonical.keys());
  const original=run.image_dimensions;
  const low=await resized(env,key,IMAGE_WIDTH);
@@ -784,4 +787,4 @@ export default {
   }
  }
 };
-export {sceneFingerprint,hexDistance,latestNodeLabels,latestReferenceRevisions,validArtworkBox,rankNodeCandidates,nodeArtSourceOk,nodeArtRgb32,finalizeNodeArtShard,finalizeNodeArtBank};
+export {sceneFingerprint,hexDistance,latestNodeLabels,latestReferenceRevisions,validArtworkBox,rankNodeCandidates,nodeArtSourceOk,nodeArtRgb32,finalizeNodeArtShard,finalizeNodeArtBank,nodeLearningIdentityMap};
