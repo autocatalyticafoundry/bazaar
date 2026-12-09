@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_hour_choice_node_recognition_v1_regression",
+  "tested_at_local": "2026-12-08",
+  "fixture_source": "eval/fixtures/2026-12-08-hour-choice-kina-mushroom-security-v1.json",
+  "input_sha256": "ce89509ba16f96873c4f898a64d87e7a7df1b054d96328d5bb0530b84d5542e8",
+  "source_dimensions": [
+    2048,
+    1253
+  ],
+  "input_bytes": 169602,
+  "source_r2_key": "perception/node-choice/inputs/ce89509ba16f96873c4f898a64d87e7a7df1b054d96328d5bb0530b84d5542e8.webp",
+  "worker": "bazaar-node-choice-v1-20261208",
+  "queue": "bazaar-node-choice-v1-20261208",
+  "queue_id": "6f5aa9dc2c0144c1a588ecdbfde0147e",
+  "worker_source": "apps/bazaar-node-choices/worker.js",
+  "recognizer_version": "node_choice_multi_reference_v1_6_context_guard",
+  "screen_state": "hour_choice",
+  "original_case": {
+    "screen_detected": "hour_choice",
+    "regions": 3,
+    "all_labels_match": true,
+    "approx_iou_mean": 0.9324,
+    "nodes": [
+      {
+        "slot": "left",
+        "truth": "bazaar:merchant:kina",
+        "top1": "bazaar:merchant:kina",
+        "identity_matches_user_label": true,
+        "approx_bbox_iou": 0.9591,
+        "reference_source": "source_game_art",
+        "score": 0.632094
+      },
+      {
+        "slot": "middle",
+        "truth": "bazaar:event:a-strange-mushroom",
+        "top1": "bazaar:event:a-strange-mushroom",
+        "identity_matches_user_label": true,
+        "approx_bbox_iou": 0.8743,
+        "reference_source": "seed_from_human_labeled_screenshot",
+        "score": 0.93016
+      },
+      {
+        "slot": "right",
+        "truth": "bazaar:event:security-center",
+        "top1": "bazaar:event:security-center",
+        "identity_matches_user_label": true,
+        "approx_bbox_iou": 0.9639,
+        "reference_source": "seed_from_human_labeled_screenshot",
+        "score": 0.923703
+      }
+    ]
+  },
+  "negative_controls": [
+    {
+      "sha256": "cd3fa35a00ba9d021c75575d4a8642584284051e479324c2853b51134d88a09a",
+      "expected_screen": "not_hour_choice",
+      "actual_screen_type": "unknown",
+      "choice_count": 0,
+      "passed": true,
+      "reason": "hour_choice_context_not_present"
+    },
+    {
+      "sha256": "85d18926d171c216f05142ab0f3d9afca78cc1f10f5ba94d63951ab33d1adc3b",
+      "expected_screen": "not_hour_choice",
+      "actual_screen_type": "unknown",
+      "choice_count": 0,
+      "passed": true,
+      "reason": "hour_choice_context_not_present"
+    }
+  ],
+  "jpeg_site_upload_test": {
+    "sha256": "23a68baef1c1791fc5287e4f325d22cafce32846063de17b8e06de91c68fc5cf",
+    "source": "converted original labeled screenshot to 310,278-byte JPEG through authenticated canary website /api/upload",
+    "queued_node_recognition": true,
+    "server_result_written": true,
+    "actual_screen_type": "hour_choice",
+    "choices": [
+      {
+        "slot": "left",
+        "predicted_id": "bazaar:merchant:kina",
+        "raw_similarity": 0.632403
+      },
+      {
+        "slot": "middle",
+        "predicted_id": "bazaar:event:a-strange-mushroom",
+        "raw_similarity": 0.987489
+      },
+      {
+        "slot": "right",
+        "predicted_id": "bazaar:event:security-center",
+        "raw_similarity": 0.737231
+      }
+    ],
+    "same_identifications_as_webp": true,
+    "test_mapping_removed_from_Last_run_history": true
+  },
+  "reference_catalogue": {
+    "existing_merchant_original_game_art": 39,
+    "event_art_seeds": 2,
+    "event_seeds_source_same_fixture": true,
+    "total": 41,
+    "unseen_event_accuracy_unmeasured": true
+  },
+  "site": {
+    "site": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
+    "website_version": "2.0",
+    "node_ui_visible_in_authenticated_browser": true,
+    "selected_image_dimensions": [
+      2048,
+      1253
+    ],
+    "overlay_boxes": 3,
+    "node_review_controls": 9,
+    "node_api_requires_authentication": true,
+    "matched_deployed_github_source": true,
+    "old_v6_queue_preserved": true,
+    "old_v61_queue_preserved": true,
+    "learning_shadow_queue_preserved": true,
+    "jpeg_limit_bytes": 1000000
+  },
+  "feedback_canary": {
+    "r2_prefix": "debug/node-feedback-canary-v1/",
+    "synthetic_feedback_events": 3,
+    "correct_and_wrong_and_not_node_scenarios_tested": true,
+    "latest_evaluation": {
+      "reviewed": 3,
+      "top1": 1,
+      "false_positive": 1,
+      "complete": true
+    },
+    "production_node_feedback_objects_after_test": 0,
+    "live_production_test_labels_written": 0,
+    "warning": "All canary feedback labels are deliberately synthetic; do not ingest into gold."
+  },
+  "caveats": [
+    "The three initial identities are user-provided gold labels; the panel boxes are approximate manual annotations.",
+    "Two event references derive from this identical input screenshot; this test cannot establish performance on unseen event artwork.",
+    "Similarity is an uncalibrated score and may not be interpreted as confidence.",
+    "One positive screen and two negative controls are insufficient for general screen-type accuracy estimates.",
+    "The JPEG test is a different encoding of the same original screenshot, not a statistically independent new game scene.",
+    "No node-choice feedback automatically trains or changes the item recognition pipeline."
+  ]
+}
