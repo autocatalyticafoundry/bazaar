@@ -80,5 +80,32 @@
     "Level-up detector currently targets cyan-bordered two/three-choice pedestals; it does not yet cover every event and scene family.",
     "Original human-drawn annotations remain as audit and training ground truth but were not used to locate or identify the replay screenshot."
   ],
-  "next_goal": "Collect independent level-up screenshots and human review for held-out detection and identity evaluation; retain manual drawings for missed screen families."
+  "next_goal": "Collect independent level-up screenshots and human review for held-out detection and identity evaluation; retain manual drawings for missed screen families.",
+  "archived_screen_family_audit": {
+    "date": "2026-12-09",
+    "method": "read-only Cloudflare Images pixel-localizer against archived R2 screenshot sources; both screen-family detectors run, with existing hour-choice family prioritized",
+    "tested": 11,
+    "results": {
+      "level_up_choices": 1,
+      "hour_choice": 7,
+      "unknown": 3,
+      "unexpected_level_up_false_positives": 0
+    },
+    "identified_level_up_sha256": "8a991d594a313c0846d8f8e263ceecbdfff9ad857e72c2f75cfb1d12273253f9",
+    "hour_choice_shas": [
+      "23a68baef1c1791fc5287e4f325d22cafce32846063de17b8e06de91c68fc5cf",
+      "49949199bc369c2b87600eadbb839726573e4a9819acbfb7da01d38ea3b05287",
+      "71b4a6700fd7fa3332b30d46aa35c1aaab030ab70223456e2ca1466a9ecdfa11",
+      "c542a09f5470b2897434990e62e5756d24211640256a0bb379e15fab24fad66a",
+      "ce89509ba16f96873c4f898a64d87e7a7df1b054d96328d5bb0530b84d5542e8",
+      "df9e2fff41c37f8d91da34a003a2e7a4c65772904f5874a5c4258ebb1a0e4921",
+      "fac7a298fdeedd64028efe6ef79f75ad0f2c09cbd61b16ac5ff21bae5234e6e5"
+    ],
+    "unknown_shas": [
+      "3f31fb94d45370f808baf2fa2618b5f7d188cb87e734e309c3058874fbd76367",
+      "85d18926d171c216f05142ab0f3d9afca78cc1f10f5ba94d63951ab33d1adc3b",
+      "cd3fa35a00ba9d021c75575d4a8642584284051e479324c2853b51134d88a09a"
+    ],
+    "limitations": "Archived fixtures include related captures and the one manually reviewed level-up image; these counts are not a held-out accuracy estimate."
+  }
 }
