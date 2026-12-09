@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_node_convolution_pde_v3_canary_and_production_gate",
+  "recorded_on": "2026-12-09",
+  "algorithm": "node_fullcatalog_4x4_gaussian_pde_hog_16_32_cover_v3",
+  "implementation_sources": [
+    "src/recognition/fullcatalog-convolution-v1.js on experiment/dense-rarity-20261023",
+    "src/recognition/convolution-affine-pde-v1.js on experiment/dense-rarity-20261023",
+    "src/recognition/coarse-cover-aware-v6.js on main"
+  ],
+  "node_worker_module": "apps/bazaar-node-choices/convolution-node-v3.js",
+  "candidate_flow": {
+    "coarse": "4x4 full-catalogue, cover/stretch and shifts",
+    "detailed": "up to 64 identity-eligible references per portrait, 16px and 32px Gaussian/PDE/HOG",
+    "score_weights": {
+      "gaussian_correlation": 0.28,
+      "chroma_correlation": 0.22,
+      "gaussian_hog": 0.24,
+      "pde_hog": 0.13,
+      "pde_correlation": 0.13
+    },
+    "multiscale": {
+      "px16": 0.4,
+      "px32": 0.6
+    },
+    "anti_leakage": "Exclude both screenshot-derived event seeds from live inference; leave cross-scene human exemplar guard",
+    "calibrated": false
+  },
+  "reference_bank": {
+    "source_game_art_eligible_ids": 206,
+    "visual_reference_art_aliases_excluded": 36
+  },
+  "reviewed_scenes": [
+    {
+      "sha256": "49949199bc369c2b87600eadbb839726573e4a9819acbfb7da01d38ea3b05287",
+      "correct_baseline": 0,
+      "correct_v3": 0,
+      "labeled": 1,
+      "notes": "Quixel outside 64 detailed matches"
+    },
+    {
+      "sha256": "71b4a6700fd7fa3332b30d46aa35c1aaab030ab70223456e2ca1466a9ecdfa11",
+      "correct_baseline": 1,
+      "correct_v3": 2,
+      "labeled": 2,
+      "correct_v3_ids": [
+        "bazaar:merchant:aila",
+        "bazaar:trainer:pip"
+      ]
+    },
+    {
+      "sha256": "c542a09f5470b2897434990e62e5756d24211640256a0bb379e15fab24fad66a",
+      "correct_baseline": 0,
+      "correct_v3": 1,
+      "labeled": 3,
+      "correct_v3_ids": [
+        "bazaar:event:mandala"
+      ],
+      "notes": "Snack Time has no unique visual art and Orion is not top-1"
+    }
+  ],
+  "total": {
+    "distinct_human_reviewed_scenes": 3,
+    "reviewed_nodes": 6,
+    "covered_by_source_art": 5,
+    "baseline_top1": 1,
+    "convolution_top1": 3,
+    "baseline_top3": 1,
+    "convolution_top3": 3,
+    "gain_top1": 2
+  },
+  "other_fixtures": {
+    "original_node_scene": "23a68baef1c1791fc5287e4f325d22cafce32846063de17b8e06de91c68fc5cf",
+    "reencoding": "ce89509ba16f96873c4f898a64d87e7a7df1b054d96328d5bb0530b84d5542e8",
+    "all_three_known_identities_in_both": true,
+    "known_identities": [
+      "bazaar:merchant:kina",
+      "bazaar:event:a-strange-mushroom",
+      "bazaar:event:security-center"
+    ],
+    "negative_screens": [
+      "85d18926d171c216f05142ab0f3d9afca78cc1f10f5ba94d63951ab33d1adc3b",
+      "cd3fa35a00ba9d021c75575d4a8642584284051e479324c2853b51134d88a09a"
+    ],
+    "negative_detected_choice_counts": [
+      0,
+      0
+    ],
+    "additional_unreviewed_choice_screens": 1,
+    "processing_failures": 0
+  },
+  "r2_result_prefixes": [
+    "eval/node-convolution-v3/",
+    "debug/node-convolution-v3-smoke/results/"
+  ],
+  "no_ground_truth_in_inference": true,
+  "card_recognizer_untouched": true,
+  "production_node_predictions_remain_unverified": true,
+  "caveats": [
+    "Only 3 non-reencoded reviewed scenes; not an independently sampled representative holdout",
+    "Original fixture 3/3 is seen-source performance, not independent validation",
+    "Quixel not in the 64 detailed candidates; coarse recall still incomplete",
+    "Event Snack Time shares placeholder image and is excluded from unique visual bank",
+    "Raw convolution scores may be high for incorrect identities; no calibration/acceptance authority"
+  ]
+}
