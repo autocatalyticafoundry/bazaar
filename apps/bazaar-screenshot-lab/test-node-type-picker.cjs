@@ -88,5 +88,5 @@ const req=body=>({text:async()=>JSON.stringify({sha256:sha,slot:"left",...body})
  const event=[...storage].find(([key])=>key.includes("/events/"))?.[1];
  assert.equal(JSON.parse(event).actual_kind,"event");
  assert.ok([...storage.keys()].every(k=>!k.includes("/discoveries/")),"No type-mismatch discovery written");
- console.log("Node catalogue 165 entries, dropdown parity, type-safe server correction tests passed");
+ console.log("Node catalogue "+publicIndex.entries.length+" entries, dropdown parity, type-safe server correction tests passed");
 })().catch(e=>{console.error(e);process.exit(1)});
