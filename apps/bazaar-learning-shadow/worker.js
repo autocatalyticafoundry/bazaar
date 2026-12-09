@@ -132,6 +132,13 @@ async function readReviews(env){
   const typed=await json(env,"catalogue/canonical-entity-types-v1.json");
   if(!typed?.records)throw Error("canonical catalogue absent");
   const legal=new Set(typed.records.filter(x=>x.entity_type==="item").map(x=>x.canonical_entity_id));
+  // Ground truth may include externally verified newer items absent from old art corpus.
+  // An overlay identity is eligible for learning ONLY after human-labelled pixels exist.
+  const overlay=await json(env,"catalogue/verified-item-id-overlay-v1.json");
+  if(overlay?.schema_version===1&&overlay.kind==="externally_verified_item_id_overlay_v1"&&Array.isArray(overlay.records))
+    for(const x of overlay.records)
+      if(x?.verified===true&&x.entity_type==="item"&&ID.test(x.canonical_entity_id))
+        legal.add(x.canonical_entity_id);
   const accepted=[],excluded=[],screenshots=[];
   for(const key of indexKeys.sort()){
     const sha=key.slice((FEEDBACK+"indexes/").length).replace(/\.json$/,"");

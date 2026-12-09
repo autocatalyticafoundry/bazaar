@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "kind": "externally_verified_item_id_overlay_v1",
+  "purpose": "Canonical item IDs independently verified but not yet backed by a local art descriptor. This overlay is valid for ground-truth corrections and shadow training, not production visual candidate generation.",
+  "records": [
+    {
+      "canonical_entity_id": "bazaar:item:starfish",
+      "entity_type": "item",
+      "label": "Starfish",
+      "verified": true,
+      "game_added_patch": "14.0",
+      "game_added_date": "2026-05-06",
+      "reference_art_status": "not_ingested",
+      "sources": [
+        "https://bazaardb.gg/card/f0c1phydy5dfzg9xc3fczklspz/Starfish",
+        "https://bazaarhub.gg/items/starfish"
+      ]
+    }
+  ]
+}
