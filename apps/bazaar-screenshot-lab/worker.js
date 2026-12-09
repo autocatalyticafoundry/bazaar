@@ -865,7 +865,7 @@ async function nodeMissingPost(req,env,ctx){
        return err("This drawing overlaps another saved node. Select the correct slot or redraw.",400);
    }
  }
- const recorded_at=new Date().toISOString(),event_id=crypto.randomUUID();
+ const previousTime=prior.reduce((mx,e)=>Math.max(mx,Date.parse(e.recorded_at)||0),0);\n const recorded_at=new Date(Math.max(Date.now(),previousTime+1)).toISOString(),event_id=crypto.randomUUID();
  const record={schema_version:1,kind:"human_node_choice_missing_region_v1",
    screenshot_sha256:sha,source:"authenticated_screenshot_lab",
    action,slot,slot_index:NODE_MISSING_SLOTS.indexOf(slot),
