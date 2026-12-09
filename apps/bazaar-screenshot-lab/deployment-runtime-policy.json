@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "purpose": "Prevent Cloudflare Images input() runtime failure after Worker source uploads",
+  "compatibility_date": "2023-01-01",
+  "minimum_streams_date": "2022-11-30",
+  "compatibility_flags": [],
+  "workers": {
+    "bazaar-screenshot-lab-20261203": {
+      "main_module": "worker.js",
+      "required_bindings": [
+        "ACCESS_HASH",
+        "BENCHMARK_R2",
+        "IMAGES",
+        "LEARNING_QUEUE",
+        "NODE_QUEUE",
+        "REGION_QUEUE",
+        "SINGLE_CROP_QUEUE"
+      ]
+    },
+    "bazaar-learning-shadow-v1-20261208": {
+      "main_module": "worker.js",
+      "required_bindings": [
+        "BENCHMARK_R2",
+        "IMAGES"
+      ]
+    }
+  },
+  "notes": "Every Worker PUT metadata must include the compatibility_date explicitly, even if prior GET settings shows a date. Reuse ALL live bindings without exposing secrets. Do not upload source with only main_module and bindings."
+}
