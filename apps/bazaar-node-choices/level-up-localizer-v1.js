@@ -60,7 +60,7 @@ function proposeLevelUpPedestals(rgb,w,h){
  if(w!==512||!rgb||rgb.length!==w*h*3)
   return {screen_type:"unknown",reason:"levelup_invalid_pixels",proposals:[]};
  const gold=levelIntegralMask(rgb,w,h,"gold"),head=levelHeaderEvidence(gold,w,h);
- if(head.gold_title_fraction<.07||head.horizontal_gold_line_fraction<.20)
+ if(head.gold_title_fraction<.50||head.horizontal_gold_line_fraction<.50)
   return {screen_type:"unknown",reason:"levelup_gold_header_not_found",header_evidence:head,proposals:[]};
  const cyan=levelIntegralMask(rgb,w,h,"cyan"),ranked=[];
  const fwSet=[58,66,74,82,90,98],fhSet=[48,56,64,72,80];
