@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_node_choice_human_learning_v1_release_verification",
+  "release_date_et": "2026-12-08",
+  "github": {
+    "repository": "autocatalyticafoundry/bazaar",
+    "pull_request": 1,
+    "merge_commit": "5f0191fa71b5bfe11c02967f839c356a92964690",
+    "source_paths": [
+      "apps/bazaar-node-choices/worker.js",
+      "apps/bazaar-screenshot-lab/worker.js",
+      "apps/bazaar-screenshot-lab/node-choice-v1.js",
+      "apps/bazaar-screenshot-lab/node-choice-ui-v1.js"
+    ],
+    "test_workflow": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48215761765",
+    "test_status": "success",
+    "unit_tests": 7
+  },
+  "production": {
+    "node_worker": "bazaar-node-choice-v1-20261208",
+    "recognizer_version": "node_choice_multi_reference_v1_7_human_bank_scene_guard",
+    "screenshot_lab": "bazaar-screenshot-lab-20261203",
+    "lab_version": "2.1",
+    "bindings_preserved": [
+      "ACCESS_HASH",
+      "BENCHMARK_R2",
+      "IMAGES",
+      "LEARNING_QUEUE",
+      "NODE_QUEUE",
+      "REGION_QUEUE",
+      "SINGLE_CROP_QUEUE"
+    ],
+    "fixture_sha256": "ce89509ba16f96873c4f898a64d87e7a7df1b054d96328d5bb0530b84d5542e8",
+    "fixture_screen_type": "hour_choice",
+    "fixture_choices": 3,
+    "fixture_identifications": [
+      "bazaar:merchant:kina",
+      "bazaar:event:a-strange-mushroom",
+      "bazaar:event:security-center"
+    ],
+    "ordinary_negative_sha256": "cd3fa35a00ba9d021c75575d4a8642584284051e479324c2853b51134d88a09a",
+    "ordinary_negative_screen_type": "unknown",
+    "ordinary_negative_choice_count": 0,
+    "auth_negative_check": {
+      "endpoint": "GET /api/node-catalog",
+      "response": "Private access key required."
+    },
+    "feedback_learning_trigger": "after_authenticated_node_feedback",
+    "no_production_synthetic_feedback": true,
+    "default_card_recognizer_modified": false
+  },
+  "isolated_canary": {
+    "positive_original_and_jpeg_same_scene_both_identified": true,
+    "ordinary_negative_controls": 2,
+    "negative_controls_returned_zero_nodes": 2,
+    "synthetic_feedback_learn_job_wrote_r2_reference": true,
+    "source_scene_example_excluded_for_original": true,
+    "source_scene_example_excluded_for_jpeg_reencoding": true,
+    "synthetic_new_event_discovery_canonical_id": "bazaar:event:synthetic-test-node",
+    "synthetic_new_event_reference_write": true,
+    "synthetic_data_prefix": "debug/node-choice-human-canary-20261208/",
+    "synthetic_feedback_never_promoted_to_production": true,
+    "evidence_scope": "code_path_and_data_integrity_not_independent_identity_accuracy"
+  },
+  "limitations": [
+    "Only one human-labeled hour-choice scene is available; the original and its JPEG re-encoding are not independent test cases.",
+    "Two successful event identities rely on reference crops from the very same source scene.",
+    "Human examples may make future unseen-scene recognition better, but their effectiveness remains unmeasured until genuinely distinct screenshots are labeled.",
+    "New canonical node identities are based on authenticated user input and must not be confused with externally validated game catalogue entries.",
+    "The Lab editor rendered and passed syntax checks, but a user-authenticated correction UI interaction was not performed in production during this release smoke test."
+  ]
+}
