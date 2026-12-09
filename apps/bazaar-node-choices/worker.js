@@ -440,41 +440,59 @@ async function ingestNodeArt(env,id){
  await putJSON(env,loc.key,descriptor);
  return {status:"ingested",entity_id:id,composite_sha256:checksum,png_bytes:image.byteLength};
 }
+const NODE_ART_SHARDS=16;
+const NODE_ART_SHARD_ROOT="catalogue/node-art-final-shards-v2/";
+const nodeArtShardKey=i=>NODE_ART_SHARD_ROOT+String(i).padStart(2,"0")+".json";
+async function finalizeNodeArtShard(env,index){
+ if(!Number.isInteger(index)||index<0||index>=NODE_ART_SHARDS)throw Error("Invalid bounded art shard");
+ const manifest=await getJSON(env,NODE_ART_MANIFEST);
+ if(manifest?.kind!=="bazaar_node_art_source_manifest_v2"||!Array.isArray(manifest.records))
+   throw Error("Node art source manifest unavailable");
+ const rows=[],missing=[];
+ for(let i=index;i<manifest.records.length;i+=NODE_ART_SHARDS){
+  const record=manifest.records[i],loc=nodeArtLocator(record.entity_id);
+  if(!loc||!nodeArtSourceOk(record)){missing.push(record.entity_id||"invalid");continue}
+  const row=await getJSON(env,loc.key);
+  if(row?.kind!=="bazaar_node_external_game_art_v2"||
+     row.entity_id!==record.entity_id||row.node_kind!==record.kind||
+     row.source_asset_hash!==record.asset_hash||unb64(row.rgb32||"").length!==3072||
+     !await env.BENCHMARK_R2.head(loc.image_key)){
+     missing.push(record.entity_id);continue;
+  }
+  rows.push({entity_id:row.entity_id,name:row.name,kind:row.node_kind,
+    reference_id:row.reference_id,reference_kind:row.reference_kind,rgb32:row.rgb32,
+    composite_sha256:row.composite_sha256,composite_image_key:loc.image_key,
+    source_page:row.source_page,source_asset_hash:row.source_asset_hash});
+ }
+ const doc={schema_version:2,kind:"bazaar_node_external_art_bank_shard_v2",
+   shard:index,source_manifest_count:manifest.records.length,reference_count:rows.length,
+   missing,rows,generated_at:new Date().toISOString()};
+ await putJSON(env,nodeArtShardKey(index),doc);
+ return {status:"shard_finalized",shard:index,refs:rows.length,missing:missing.length};
+}
 async function finalizeNodeArtBank(env){
  const manifest=await getJSON(env,NODE_ART_MANIFEST);
  if(manifest?.kind!=="bazaar_node_art_source_manifest_v2"||!Array.isArray(manifest.records))
-   throw Error("Source manifest unavailable");
- const page=await env.BENCHMARK_R2.list({prefix:NODE_ART_PREFIX,limit:1000});
- if(page.truncated)throw Error("More than 1000 public art descriptors; cannot finalize partial bank");
- const keys=(page.objects||[]).map(x=>x.key);
- const records=[];
- for(let start=0;start<keys.length;start+=16){
-  const batch=await Promise.all(keys.slice(start,start+16).map(k=>getJSON(env,k)));
-  for(const row of batch){
-   if(row?.kind!=="bazaar_node_external_game_art_v2"||
-      !nodeArtLocator(row.entity_id)||!NODE_ART_KINDS.includes(row.node_kind)||
-      !row.entity_id.startsWith("bazaar:"+row.node_kind+":")||
-      unb64(row.rgb32||"").length!==3072)continue;
-   const source=manifest.records.find(x=>x.entity_id===row.entity_id);
-   if(!nodeArtSourceOk(source)||source.asset_hash!==row.source_asset_hash)continue;
-   if(!await env.BENCHMARK_R2.head(row.composite_image_key))continue;
-   records.push({entity_id:row.entity_id,name:row.name,kind:row.node_kind,
-      reference_id:row.reference_id,reference_kind:row.reference_kind,rgb32:row.rgb32,
-      composite_sha256:row.composite_sha256,composite_image_key:row.composite_image_key,
-      source_page:row.source_page,source_asset_hash:row.source_asset_hash});
-  }
- }
- records.sort((a,b)=>a.entity_id.localeCompare(b.entity_id));
- const distinct=new Map(records.map(r=>[r.entity_id,r]));
- const rows=[...distinct.values()];
+   throw Error("Node art source manifest unavailable");
+ // Sixteen compact R2 reads rather than hundreds in a single Free Worker request.
+ const shards=await Promise.all(Array.from({length:NODE_ART_SHARDS},(_,i)=>
+   getJSON(env,nodeArtShardKey(i))));
+ if(shards.some((s,i)=>s?.kind!=="bazaar_node_external_art_bank_shard_v2"||
+   s.shard!==i||s.source_manifest_count!==manifest.records.length))
+   throw Error("One or more validated node art shards are missing; cannot publish bank");
+ const all=shards.flatMap(x=>x.rows||[]);
+ const byId=new Map(all.map(x=>[x.entity_id,x]));
+ if(byId.size!==all.length)throw Error("Duplicate identity across bank shards");
+ const rows=[...byId.values()].sort((a,b)=>a.entity_id.localeCompare(b.entity_id));
+ const missing=manifest.records.filter(x=>!byId.has(x.entity_id)).map(x=>x.entity_id);
  const bank={schema_version:2,kind:"bazaar_node_external_art_bank_v2",
   created_at:new Date().toISOString(),source_manifest:NODE_ART_MANIFEST,
   reference_count:rows.length,source_manifest_count:manifest.records.length,
-  missing_references:manifest.records.filter(r=>!distinct.has(r.entity_id)).map(r=>r.entity_id),
+  shard_count:NODE_ART_SHARDS,missing_references:missing,
   counts:Object.fromEntries(NODE_ART_KINDS.map(k=>[k,rows.filter(x=>x.kind===k).length])),
   provenance:"independent_public_game_art_not_human_screenshot",rows};
  await putJSON(env,NODE_ART_BANK,bank);
- return {status:"finalized",references:rows.length,missing:bank.missing_references.length,counts:bank.counts};
+ return {status:"finalized",references:rows.length,missing:missing.length,counts:bank.counts};
 }
 async function readNodeArtBank(env){
  const bank=await getJSON(env,NODE_ART_BANK);
@@ -700,13 +718,17 @@ export default {
   for(const msg of batch.messages){
    try{
     const b=msg.body||{},sha=String(b.sha256||""),key=String(b.input_key||"");
-    const artJob=b.kind==="node_art_ingest_v2"||b.kind==="node_art_finalize_v2";
+    const artJob=["node_art_ingest_v2","node_art_finalize_shard_v2","node_art_finalize_v2"].includes(b.kind);
     let result;
     if(artJob){
      result=b.kind==="node_art_ingest_v2"?
-       await ingestNodeArt(env,String(b.entity_id||"")):await finalizeNodeArtBank(env);
+       await ingestNodeArt(env,String(b.entity_id||"")):
+       b.kind==="node_art_finalize_shard_v2"?
+       await finalizeNodeArtShard(env,Number(b.shard_index)):await finalizeNodeArtBank(env);
      const completion=b.kind==="node_art_ingest_v2"?
        "debug/node-art-ingest-v2/jobs/"+String(b.entity_id||"").replace(/[^a-z0-9-]+/gi,"-")+".json":
+       b.kind==="node_art_finalize_shard_v2"?
+       "debug/node-art-ingest-v2/shards/"+String(b.shard_index)+".json":
        "debug/node-art-ingest-v2/finalize-latest.json";
      await putJSON(env,completion,result);
     }else{
@@ -727,7 +749,7 @@ export default {
    }catch(e){
     const b=msg.body||{},sha=IMG_RE.test(b.sha256)?b.sha256:"unknown";
     const failure=b.kind?.startsWith("node_art_")?
-     "debug/node-art-ingest-v2/errors/"+String(b.entity_id||b.kind).replace(/[^a-z0-9-]+/gi,"-")+".json":
+     "debug/node-art-ingest-v2/errors/"+String(b.entity_id||(b.kind+"-"+b.shard_index)).replace(/[^a-z0-9-]+/gi,"-")+".json":
      ROOT+"jobs/"+sha+"/error-latest.json";
     try{await putJSON(env,failure,{error:String(e),stack:String(e?.stack||"").slice(0,1600),kind:b.kind,at:new Date().toISOString()})}catch(_){}
     console.error("node-choice analysis failed",String(e));
