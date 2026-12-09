@@ -263,6 +263,17 @@ async function screenshotCrop(env,key,box){
  if(png.width!==32||png.height!==32)throw Error("unexpected crop size");
  return png.rgb;
 }
+async function writePrivateThumbnail(env,sha,key){
+ const src=await env.BENCHMARK_R2.get(key);
+ if(!src)throw Error("screenshot missing");
+ const t=await env.IMAGES.input(src.body)
+   .transform({width:768})
+   .output({format:"image/jpeg"});
+ const bytes=await t.response().arrayBuffer();
+ const out="debug/node-choice-private-thumbnails/"+sha+".jpg";
+ await env.BENCHMARK_R2.put(out,bytes,{httpMetadata:{contentType:"image/jpeg"}});
+ return {status:"thumbnail_written",key:out,bytes:bytes.byteLength};
+}
 async function buildSeeds(env,sha,key){
  const fixture=await getJSON(env,ROOT+"fixtures/"+sha+".json");
  if(!fixture?.nodes||fixture.nodes.length!==3)throw Error("missing seed fixture");
@@ -349,6 +360,8 @@ export default {
       ?await buildSeeds(env,sha,key)
       :b.kind==="node_choice_analyze_v1"
       ?await analyze(env,sha,key)
+      :b.kind==="node_choice_private_thumbnail_v1"
+      ?await writePrivateThumbnail(env,sha,key)
       :(()=>{throw Error("unknown job")})();
     await putJSON(env,ROOT+"jobs/"+sha+"/"+b.kind+"-complete.json",result);
     msg.ack();
