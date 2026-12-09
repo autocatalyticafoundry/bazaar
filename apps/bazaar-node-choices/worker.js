@@ -1057,7 +1057,7 @@ function proposeLevelUpPedestals(rgb,w,h){
    if(y+fh>h*.55)continue;
    for(let x=Math.round(w*.20);x+fw<Math.round(w*.87);x+=4){
     const c=levelFrameScore(cyan,w,h,x,y,fw,fh);
-    if(c.score<.15||c.outline<.095||c.badge<.11||
+    if(c.score<.15||c.outline<.095||c.badge<.22||
        c.left<.055||c.right<.055||c.top<.025||c.bottom<.025)continue;
     ranked.push(c);
    }
