@@ -593,9 +593,16 @@ async function buildHumanExemplars(env,sha,key){
  if(digest!==sha)throw Error("Node learning source checksum mismatch");
  const events=await nodeFeedbackHistory(env,sha),latest=latestNodeLabels(events,sha);
  if(!latest.size)return {status:"no_human_node_feedback",count:0};
- const [merchants,seeds,discovered]=await Promise.all([getJSON(env,CATALOG_KEY),getJSON(env,EVENT_KEY),discoveredNodeEntities(env)]);
- const entities=[...(merchants?.rows||[]),...(seeds?.rows||[]),...discovered];
- const canonical=new Set(entities.map(x=>x.entity_id));
+ const [merchants,seeds,discovered,publicNames]=await Promise.all([
+   getJSON(env,CATALOG_KEY),getJSON(env,EVENT_KEY),discoveredNodeEntities(env),
+   getJSON(env,"catalogue/node-name-catalogue-v2.json")
+ ]);
+ const named=publicNames?.kind==="bazaar_node_name_catalogue_v2"&&Array.isArray(publicNames.entries)
+   ?publicNames.entries.map(x=>({entity_id:x.id,name:x.name,kind:x.kind})):[];
+ const entities=[...(merchants?.rows||[]),...(seeds?.rows||[]),...discovered,...named]
+   .filter(x=>NODE_ART_ID.test(x?.entity_id||"")&&x.kind===x.entity_id.split(":")[1]);
+ const byCanonical=new Map(entities.map(x=>[x.entity_id,x]));
+ const canonical=new Set(byCanonical.keys());
  const original=run.image_dimensions;
  const low=await resized(env,key,IMAGE_WIDTH);
  const fingerprint=sceneFingerprint(low.rgb,low.width,low.height),rows=[];
@@ -605,7 +612,7 @@ async function buildHumanExemplars(env,sha,key){
   const id=event.actual_canonical_id;
   if(!id||!canonical.has(id)||!validArtworkBox(choice.art_bbox,original.width,original.height))continue;
   const rgb=await screenshotCrop(env,key,choice.art_bbox);
-  const entity=entities.find(x=>x.entity_id===id);
+  const entity=byCanonical.get(id);
   rows.push({entity_id:id,name:entity.name,kind:entity.kind,reference_id:"human-"+sha.slice(0,16)+"-"+choice.slot,
     source_screenshot_sha256:sha,source_scene_fingerprint:fingerprint,
     source_feedback_event_id:event.event_id,source_slot:choice.slot,
