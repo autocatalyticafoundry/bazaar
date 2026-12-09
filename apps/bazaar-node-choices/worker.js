@@ -695,6 +695,7 @@ async function analyze(env,sha,key){
     independent_external_game_art_references:publicArt.count,
     external_game_art_manifest_count:publicArt.source_manifest_count||0,
     external_game_art_missing:publicArt.missing||0,
+    excluded_shared_art_identities:publicArt.excluded_shared_art_count||0,
     human_verified_references:human.refs.length,
     excluded_same_scene_human_references:human.excluded,
     reference_screenshots:human.reference_screenshots||0,total:refs.length,
