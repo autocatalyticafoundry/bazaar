@@ -580,7 +580,7 @@ async function nodeFeedbackGet(req,env){
  const data=await nodeFeedbackState(env,sha);
  return data?send({ok:true,...data}):err("Hour-choice output not found.",404);
 }
-async function nodeFeedbackPost(req,env){
+async function nodeFeedbackPost(req,env,ctx){
  const raw=await req.text();
  if(raw.length>8192)return err("Node feedback payload too large.",413);
  let value;try{value=JSON.parse(raw)}catch{return err("Invalid JSON.",400)}
@@ -618,6 +618,16 @@ async function nodeFeedbackPost(req,env){
  await env.BENCHMARK_R2.put(NODE_EVENTS+sha+"/evaluation-latest.json",JSON.stringify(state.evaluation,null,2),{
    httpMetadata:{contentType:"application/json"}
  });
+ // New human corrections become provenance-tagged visual references on the isolated node track.
+ if(env.NODE_QUEUE){
+  const sourceKey=await nodeInput(env,sha);
+  if(sourceKey){
+   const pending=env.NODE_QUEUE.send({kind:"node_choice_learn_from_feedback_v1",sha256:sha,
+     input_key:sourceKey,trigger_event_id:event_id});
+   if(ctx?.waitUntil)ctx.waitUntil(pending.catch(e=>console.error("Node learning enqueue failed",String(e))));
+   else await pending;
+  }
+ }
  return send({ok:true,saved:true,event_key:key,evaluation_key:evaluationKey,...state});
 }
 async function nodeCatalogueApi(req,env){
@@ -650,7 +660,7 @@ export default {
    if(path==="/api/node-choices/preview"&&req.method==="GET")return await nodePreview(req,env);
    if(path==="/api/node-catalog"&&req.method==="GET")return await nodeCatalogueApi(req,env);
    if(path==="/api/node-feedback"&&req.method==="GET")return await nodeFeedbackGet(req,env);
-   if(path==="/api/node-feedback"&&req.method==="POST")return await nodeFeedbackPost(req,env);
+   if(path==="/api/node-feedback"&&req.method==="POST")return await nodeFeedbackPost(req,env,ctx);
    return err("Unsupported endpoint.",404);
   }catch(e){console.error("Bazaar Screenshot Lab error",String(e));return err("Server processing error. The screenshot may remain saved; try again.",500)}
  }
