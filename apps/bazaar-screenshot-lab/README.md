@@ -1,3 +1,5 @@
+> **2026-12-09 JPEG upload fix:** Cloudflare Worker source updates MUST include `compatibility_date: "2023-01-01"` in upload metadata; omitting it disabled stream constructors and broke the Images JPEG→PNG conversion path. The live site and shadow learner compatibility dates were restored. The source now exposes `image_streams_ready` in `/api/health`. See [deployment guard/runbook](DEPLOYMENT.md). Existing recognizers and all bindings are unchanged.
+
 # Bazaar Screenshot Lab — web upload and Cloudflare recognition
 
 **Deployed:** 2026-12-08 · v2.0: three selectable hour-choice nodes + separate feedback, v6 full-board recognizer unchanged
