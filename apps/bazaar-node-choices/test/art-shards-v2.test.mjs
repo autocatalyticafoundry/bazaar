@@ -34,12 +34,15 @@ test("16 bounded shards build exactly 242 sourced references within Free Worker 
  }
  r2calls=0;
  const result=await finalizeNodeArtBank(env);
- assert.equal(result.references,242);assert.equal(result.missing,0);
- assert.equal(result.counts.event,166);assert.equal(result.counts.merchant,52);
+ assert.equal(result.references,206);assert.equal(result.missing,0);
+ assert.equal(result.excluded_shared_art,36);
+ assert.equal(result.counts.event,130);assert.equal(result.counts.merchant,52);
  assert.equal(result.counts.trainer,24);assert.equal(result.counts.location,0);
  assert.ok(r2calls<25,"Master finalization exceeds bounded R2 operations");
  const bank=objects.get("catalogue/node-art-bank-v2.json");
- assert.equal(bank.rows.length,242);assert.equal(bank.shard_count,16);
+ assert.equal(bank.rows.length,206);assert.equal(bank.shard_count,16);
+ assert.equal(bank.excluded_shared_art_count,36);
+ assert.equal(bank.eligible_visual_identity_count,206);
  // Missing shard must fail rather than create a false-complete bank.
  objects.delete("catalogue/node-art-final-shards-v2/03.json");
  await assert.rejects(()=>finalizeNodeArtBank(env),/missing/);
