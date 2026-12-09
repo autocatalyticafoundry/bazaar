@@ -616,6 +616,15 @@ function nodeDrawNormalizedBox(b,w,h){
    width:Number((b.width/w).toFixed(6)),height:Number((b.height/h).toFixed(6))};
 }
 
+function nodeRegionIoU(a,b){
+ if(!a||!b||![a.x,a.y,a.width,a.height,b.x,b.y,b.width,b.height]
+    .every(Number.isFinite))return 0;
+ const width=Math.max(0,Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x)),
+   height=Math.max(0,Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y)),
+   intersection=width*height,
+   union=a.width*a.height+b.width*b.height-intersection;
+ return union>0?intersection/union:0;
+}
 async function buildHumanExemplars(env,sha,key){
  const run=await getJSON(env,ROOT+"results/"+sha+"/result.json");
  if(run?.screenshot_sha256!==sha||!run.image_dimensions)
@@ -686,11 +695,26 @@ async function buildHumanExemplars(env,sha,key){
  const path=HUMAN_EXEMPLARS+sha+"/"+safeStamp+"-"+last.event_id+".json";
  await putJSON(env,path,doc);
  const metricsKey="eval/node-human-localization-v1/"+sha+".json";
- await putJSON(env,metricsKey,{schema_version:1,source_sha256:sha,
-   status:"human_ground_truth_not_model_accuracy",
+ const detections=run.choices||[];
+ const localizationResults=manualRows.map(item=>{
+   const matches=detections.map(c=>({slot:c.slot,
+     iou:nodeRegionIoU(item.source_art_bbox,c.art_bbox)}))
+     .sort((a,b)=>b.iou-a.iou);
+   const top=matches[0]||null;
+   return {manual_slot:item.source_slot,ground_truth_bbox:item.source_art_bbox,
+     nearest_detection_slot:top?.slot||null,
+     best_detection_iou:Number((top?.iou||0).toFixed(5)),
+     localized_iou_50:!!top&&top.iou>=.5,
+     localized_iou_25:!!top&&top.iou>=.25};
+ });
+ await putJSON(env,metricsKey,{schema_version:2,source_sha256:sha,
+   status:"human_ground_truth_localization_evaluation_not_live_prediction",
    original_screen_type:run.screen_type,
-   independently_detected_regions:(run.choices||[]).length,
+   independently_detected_regions:detections.length,
    human_drawn_regions:manualRows.length,
+   localized_at_iou_50:localizationResults.filter(x=>x.localized_iou_50).length,
+   localized_at_iou_25:localizationResults.filter(x=>x.localized_iou_25).length,
+   localization_results:localizationResults,
    localization_gold:doc.localization_gold,
    source_example_bank_key:path});
  return {status:"human_exemplars_written",count:rows.length,
@@ -1164,4 +1188,4 @@ export default {
   }
  }
 };
-export {sceneFingerprint,hexDistance,latestNodeLabels,latestReferenceRevisions,validArtworkBox,rankNodeCandidates,rankNodeCandidatesConvolutionV3,nodeConvGrid,nodeConvSummary,nodeConvCompare,nodeArtSourceOk,nodeArtRgb32,finalizeNodeArtShard,finalizeNodeArtBank,nodeLearningIdentityMap,nodeDrawHistory,latestNodeDrawings,buildHumanExemplars};
+export {sceneFingerprint,hexDistance,latestNodeLabels,latestReferenceRevisions,validArtworkBox,rankNodeCandidates,rankNodeCandidatesConvolutionV3,nodeConvGrid,nodeConvSummary,nodeConvCompare,nodeArtSourceOk,nodeArtRgb32,finalizeNodeArtShard,finalizeNodeArtBank,nodeLearningIdentityMap,nodeDrawHistory,latestNodeDrawings,buildHumanExemplars,nodeRegionIoU};
