@@ -66,9 +66,32 @@ async function nodeMissingPost(req,env,ctx){
    if(!nodeMissingBoxValid(bbox,run.image_dimensions))
      return err("Draw a valid portrait rectangle within the actual screenshot.",400);
    actual=String(input.actual_canonical_id||"");
-   const catalogue=await nodeCatalogue(env),entity=catalogue.find(x=>x.id===actual);
+   const catalogue=await nodeCatalogue(env);
+   let entity=catalogue.find(x=>x.id===actual);
+   const proposed=typeof input.new_entity_name==="string"?input.new_entity_name.trim().replace(/\\s+/g," "):"";
+   if(!entity&&proposed){
+     kind=String(input.new_entity_kind||"");
+     const slug=proposed.normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"")
+       .toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+     const normal=x=>String(x||"").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+     if(!NODE_KINDS.includes(kind)||proposed.length<2||proposed.length>80||
+        slug.length<2||slug.length>64||catalogue.some(x=>normal(x.name)===normal(proposed)))
+       return err("Use an existing name from the dropdown, or enter a valid genuinely missing node name.",400);
+     actual="bazaar:"+kind+":"+slug;
+     if(catalogue.some(x=>x.id===actual))return err("This canonical identity already exists. Select it.",400);
+     const discoveryKey=NODE_DISCOVERIES+kind+"/"+slug+".json";
+     const prior=await readJSON(env.BENCHMARK_R2,discoveryKey);
+     if(prior&&(prior.entity_id!==actual||prior.name!==proposed))
+       return err("Conflicting previously discovered name.",409);
+     if(!prior)await env.BENCHMARK_R2.put(discoveryKey,JSON.stringify({
+       schema_version:1,record_type:"authenticated_node_entity_discovery_v1",
+       entity_id:actual,name:proposed,kind,first_source_screenshot_sha256:sha,
+       recorded_at:new Date().toISOString(),validation_status:"human_named_not_independently_verified"
+     }),{httpMetadata:{contentType:"application/json"}});
+     entity={id:actual,kind,name:proposed};
+   }
    if(!entity||nodeIdKind(actual)!==entity.kind)
-     return err("Choose a real node identity from the typed catalogue.",400);
+     return err("Choose a known node identity or propose a new missing name and its type.",400);
    kind=entity.kind;name=entity.name;
    for(const [otherSlot,old] of current){
      if(otherSlot!==slot&&old.action==="save"&&
