@@ -1,0 +1,30 @@
+name: Verified item catalogue overlay
+on:
+  pull_request:
+    paths:
+      - 'apps/bazaar-screenshot-lab/**'
+      - 'apps/bazaar-learning-shadow/**'
+      - 'catalogue/verified-item-id-overlay-v1.json'
+      - '.github/workflows/item-catalog-overlay-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'apps/bazaar-screenshot-lab/**'
+      - 'apps/bazaar-learning-shadow/**'
+      - 'catalogue/verified-item-id-overlay-v1.json'
+      - '.github/workflows/item-catalog-overlay-tests.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check Worker and module syntax
+        run: |
+          node --check apps/bazaar-screenshot-lab/worker.js
+          node --check apps/bazaar-screenshot-lab/feedback-v1.js
+          node --check apps/bazaar-learning-shadow/worker.js
+      - name: Verify Starfish catalogue overlay invariants
+        run: node apps/bazaar-screenshot-lab/test-verified-overlay.cjs
