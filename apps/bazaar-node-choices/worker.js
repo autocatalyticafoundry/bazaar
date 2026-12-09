@@ -176,13 +176,20 @@ function proposeFrames(rgb,w,h){
  return {screen_type:"hour_choice",quality:Number(best.quality.toFixed(5)),
    group:best.group,proposals:peaks.slice(0,10),detector_version:SCREEN_VERSION};
 }
-function panelBox(candidate,srcW,srcH){
- const factor=srcW/IMAGE_WIDTH,
-   ww=clip(Math.round(candidate.w*1.20*factor),130,Math.round(srcW*.20)),
-   hh=clip(Math.round(candidate.h*1.20*factor),115,Math.round(srcH*.30)),
-   cx=(candidate.center_x)*factor,cy=(candidate.center_y)*factor,
-   x=clip(Math.round(cx-ww/2),0,srcW-ww),
-   y=clip(Math.round(cy-hh/2-srcW*.010),0,srcH-hh);
+function panelBox(candidate,group,idx,srcW,srcH){
+ const f=srcW/IMAGE_WIDTH,sorted=(values)=>[...values].sort((a,b)=>a-b);
+ const medW=sorted(group.map(v=>v.w))[1],medH=sorted(group.map(v=>v.h))[1];
+ // Use median FRAME family size rather than one noisy template's dimensions.
+ const ww=clip(Math.round(medW*1.12*f),130,Math.round(srcW*.20)),
+   hh=clip(Math.round(medH*.96*f),115,Math.round(srcH*.30));
+ let cx=candidate.center_x;
+ // Three choices share a horizontal alignment: stabilize center with neighbors.
+ if(idx===1){
+   const estimated=(group[0].center_x+group[2].center_x)/2;
+   if(Math.abs(estimated-cx)<32)cx=.2*cx+.8*estimated;
+ }
+ const x=clip(Math.round(cx*f-ww/2),0,srcW-ww),
+   y=clip(Math.round(candidate.center_y*f-hh/2),0,srcH-hh);
  return {x,y,width:ww,height:hh};
 }
 function artworkBox(box,srcW,srcH){
@@ -289,7 +296,7 @@ async function analyze(env,sha,key){
   report.reference_catalogue={merchant_references:merchantRefs.rows.length,event_references:eventRefs?.rows?.length||0,
     total:refs.length,known_missing_event_coverage:true};
   for(let idx=0;idx<local.group.length;idx++){
-   const frame=local.group[idx],bbox=panelBox(frame,width,height),artwork=artworkBox(bbox,width,height);
+   const frame=local.group[idx],bbox=panelBox(frame,local.group,idx,width,height),artwork=artworkBox(bbox,width,height);
    const img=await screenshotCrop(env,key,artwork);
    const scores=refs.map(ref=>({canonical_id:ref.entity_id,name:ref.name,kind:ref.kind,
        reference_id:ref.reference_id,source:ref.reference_kind,
@@ -323,7 +330,7 @@ export default {
   for(const msg of batch.messages){
    try{
     const b=msg.body||{},sha=String(b.sha256||""),key=String(b.input_key||"");
-    if(!IMG_RE.test(sha)||!key.startsWith(ROOT+"inputs/"))throw Error("invalid input locator");
+    if(!IMG_RE.test(sha)||!(key.startsWith(ROOT+"inputs/")||key.startsWith("perception/inputs/")))throw Error("invalid input locator");
     const result=b.kind==="node_choice_seed_v1"
       ?await buildSeeds(env,sha,key)
       :b.kind==="node_choice_analyze_v1"
