@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-09",
+  "incident": "Screenshot Lab new upload failed: Cloudflare was unable to convert this JPEG for recognition",
+  "root_cause": "Lab Worker deployment metadata omitted compatibility_date, resulting in compatibility_date:'' and missing streams_enable_constructors; Cloudflare Images input().output() attempted ReadableStream constructor and failed before decoding",
+  "reproduced_error": "To use the new ReadableStream() constructor, enable the streams_enable_constructors compatibility flag.",
+  "fix": {
+    "compatibility_date": "2023-01-01",
+    "worker_scripts": [
+      "bazaar-screenshot-lab-20261203",
+      "bazaar-learning-shadow-v1-20261208"
+    ],
+    "preserved_lab_bindings": [
+      "ACCESS_HASH",
+      "BENCHMARK_R2",
+      "IMAGES",
+      "LEARNING_QUEUE",
+      "NODE_QUEUE",
+      "REGION_QUEUE",
+      "SINGLE_CROP_QUEUE"
+    ],
+    "preserved_shadow_bindings": [
+      "BENCHMARK_R2",
+      "IMAGES"
+    ],
+    "matcher_code_changed": false,
+    "recog_queue_routing_changed": false
+  },
+  "proof": {
+    "isolated_worker": "bazaar-image-transform-probe-20261209",
+    "prior_valid_real_user_jpeg_from_r2": true,
+    "converted_png_size": 8426376,
+    "converted_dimensions": {
+      "width": 2802,
+      "height": 1780
+    },
+    "health_endpoint": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/api/health",
+    "live_health": {
+      "ok": true,
+      "image_streams_ready": true,
+      "has_bindings": true,
+      "learning_shadow_queue_connected": true,
+      "node_queue_connected": true
+    },
+    "runtime_readback_date": "2023-01-01",
+    "production_lab_version_id": "8c9d1824-ad9c-41b5-ac58-6b5a47a4c182",
+    "temporary_probe_removed": true
+  },
+  "guard": {
+    "github_pr": "https://github.com/autocatalyticafoundry/bazaar/pull/3",
+    "merge_commit": "12b6407f10f5145928f72adc75a0aa47303bcc03",
+    "deployment_policy": "apps/bazaar-screenshot-lab/deployment-runtime-policy.json",
+    "deployment_metadata_builder": "apps/bazaar-screenshot-lab/build-deployment-metadata.cjs",
+    "regression_test": "apps/bazaar-screenshot-lab/test-cloudflare-stream-runtime.cjs",
+    "pr_ci": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48233441706",
+    "main_ci": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48233552330",
+    "conversion_error_classification": "stream_ctor, Images 9422 quota, Images 9516 decoder, generic Images code"
+  },
+  "limitation": "An authenticated new production screenshot upload was not replayed; the original failed JPEG was not stored and the user's bearer key is unavailable. Isolated real JPEG re-encoding plus runtime and live health are verified. User may retry the original screenshot.",
+  "sources": [
+    "https://developers.cloudflare.com/workers/configuration/compatibility-flags/",
+    "https://developers.cloudflare.com/images/pricing/"
+  ]
+}
