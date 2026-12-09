@@ -6,11 +6,14 @@ on:
       - feature/node-choice-human-exemplars-20261208
     paths:
       - 'apps/bazaar-node-choices/**'
+      - 'apps/bazaar-screenshot-lab/**'
+      - 'catalogue/node-name-catalogue-v2.json'
       - '.github/workflows/node-choice-tests.yml'
   pull_request:
     paths:
       - 'apps/bazaar-node-choices/**'
       - 'apps/bazaar-screenshot-lab/**'
+      - 'catalogue/node-name-catalogue-v2.json'
       - '.github/workflows/node-choice-tests.yml'
 jobs:
   test:
@@ -27,3 +30,5 @@ jobs:
           node --check apps/bazaar-screenshot-lab/worker.js
       - name: Test scene/feedback integrity invariants
         run: node --test apps/bazaar-node-choices/test/learning-v1.test.mjs
+      - name: Test complete typed-name dropdown and backend validation
+        run: node apps/bazaar-screenshot-lab/test-node-type-picker.cjs
