@@ -3,6 +3,7 @@
 const FEEDBACK_ROOT="annotations/feedback-v1/";
 const FEEDBACK_ENGINE="bazaar-recognition-coarse-v6-20261204";
 const FEEDBACK_CATALOG="catalogue/canonical-entity-types-v1.json";
+const FEEDBACK_VERIFIED_OVERLAY="catalogue/verified-item-id-overlay-v1.json";
 const FEEDBACK_MAX_BATCH=40;
 // Immutable recognition artifacts and canonical IDs can be reused across feedback requests.
 // Keep bounded per-isolate caches, never cache mutable human labels/evaluations.
@@ -25,8 +26,18 @@ async function feedbackCatalog(env){
    const doc=await readJSON(env.BENCHMARK_R2,FEEDBACK_CATALOG);
    if(!doc?.records)throw new Error("Canonical catalogue unavailable");
    const items=doc.records.filter(x=>x.entity_type==="item"&&FEEDBACK_ID.test(x.canonical_entity_id));
-   const list=items.map(x=>({id:x.canonical_entity_id,label:feedbackPretty(x.canonical_entity_id)})).sort((a,b)=>a.label.localeCompare(b.label));
-   return {items:list,ids:new Set(list.map(x=>x.id))};
+   const byId=new Map(items.map(x=>[x.canonical_entity_id,{id:x.canonical_entity_id,label:feedbackPretty(x.canonical_entity_id)}]));
+   // Independently verified new game items may predate the visual-art corpus.
+   // These IDs are valid human corrections, but not extra production matcher references.
+   const overlay=await readJSON(env.BENCHMARK_R2,FEEDBACK_VERIFIED_OVERLAY);
+   if(overlay?.schema_version===1&&overlay.kind==="externally_verified_item_id_overlay_v1"&&Array.isArray(overlay.records)){
+     for(const x of overlay.records){
+       if(x?.verified===true&&x.entity_type==="item"&&FEEDBACK_ID.test(x.canonical_entity_id)&&!byId.has(x.canonical_entity_id))
+         byId.set(x.canonical_entity_id,{id:x.canonical_entity_id,label:typeof x.label==="string"&&x.label.trim()?x.label.trim():feedbackPretty(x.canonical_entity_id)});
+     }
+   }
+   const list=[...byId.values()].sort((a,b)=>a.label.localeCompare(b.label));
+   return {items:list,ids:new Set(byId.keys())};
  })().catch(e=>{FEEDBACK_CATALOG_CACHE=null;throw e});
  return FEEDBACK_CATALOG_CACHE;
 }
