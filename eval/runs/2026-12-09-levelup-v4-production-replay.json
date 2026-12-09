@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_levelup_pedestal_v4_production_replay",
+  "date": "2026-12-09",
+  "status": "complete_and_verified_on_known_fixture",
+  "repository": "autocatalyticafoundry/bazaar",
+  "implementation_pr": "https://github.com/autocatalyticafoundry/bazaar/pull/12",
+  "merge_commit": "d7c1468cf63ee6db7d2fd770017958f4d6081088",
+  "screenshot_sha256": "8a991d594a313c0846d8f8e263ceecbdfff9ad857e72c2f75cfb1d12273253f9",
+  "producer": {
+    "node_worker": "bazaar-node-choice-v1-20261208",
+    "node_worker_version": "cee841cb-72ef-43ba-8f67-3463000636e2",
+    "screenshot_lab_worker": "bazaar-screenshot-lab-20261203",
+    "lab_version": "0b288ea8-6321-4740-b7a8-f6a353f43d55",
+    "all_existing_bindings_preserved": true,
+    "lab_health_ok": true,
+    "node_queue_connected": true
+  },
+  "production_replay": {
+    "queued_at": "2026-12-09T19:19:48.928Z",
+    "generated_at": "2026-12-09T19:19:51.086Z",
+    "job_status": "complete",
+    "screen_type": "level_up_choices",
+    "recognizer_version": "node_choice_multifamily_convolution_pde_v4_unverified",
+    "localizer_version": "levelup_cyan_pedestal_border_pair_v1",
+    "quality": 0.59955,
+    "automatic_localization_count": 2,
+    "human_feedback_source_sha_excluded": 2,
+    "identities_from_inference_not_human_overrides": true,
+    "choices": [
+      {
+        "slot": "left",
+        "prediction": "bazaar:event:mossy-ridge",
+        "name": "Mossy Ridge",
+        "top1_similarity": 0.787376,
+        "drawn_box_ground_truth_iou": 0.8506966042430355,
+        "box": {
+          "x": 1136,
+          "y": 459,
+          "width": 425,
+          "height": 367
+        },
+        "accepted_identity": null
+      },
+      {
+        "slot": "middle",
+        "prediction": "bazaar:event:celestial-conduit",
+        "name": "Celestial Conduit",
+        "top1_similarity": 0.810242,
+        "drawn_box_ground_truth_iou": 0.8683477987780506,
+        "box": {
+          "x": 1710,
+          "y": 493,
+          "width": 379,
+          "height": 321
+        },
+        "accepted_identity": null
+      }
+    ],
+    "image_dimensions": {
+      "width": 2938,
+      "height": 1874
+    },
+    "result_key": "perception/node-choice/results/8a991d594a313c0846d8f8e263ceecbdfff9ad857e72c2f75cfb1d12273253f9/result.json",
+    "queue_completion_key": "perception/node-choice/jobs/8a991d594a313c0846d8f8e263ceecbdfff9ad857e72c2f75cfb1d12273253f9/node_choice_analyze_v1-complete.json"
+  },
+  "verification": {
+    "github_main_ci_node_learning": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48384373318",
+    "github_main_ci_card_overlay": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48384373473",
+    "both_ci_succeeded": true,
+    "production_r2_readback": true,
+    "lab_api_healthy": true,
+    "live_ui_private_api_mock_tested": true,
+    "real_authenticated_human_review_not_performed": true,
+    "identity_accuracy_claim": "2/2 top-1 on one human-reviewed, non-held-out scene; not a general performance estimate"
+  },
+  "limitations": [
+    "Independent unseen level-up scenes still required for precision and recall estimation.",
+    "Model candidates are unverified; similarities are not calibrated probabilities.",
+    "Level-up detector currently targets cyan-bordered two/three-choice pedestals; it does not yet cover every event and scene family.",
+    "Original human-drawn annotations remain as audit and training ground truth but were not used to locate or identify the replay screenshot."
+  ],
+  "next_goal": "Collect independent level-up screenshots and human review for held-out detection and identity evaluation; retain manual drawings for missed screen families."
+}
