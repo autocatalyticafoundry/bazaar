@@ -34,5 +34,7 @@ jobs:
         run: node --test apps/bazaar-node-choices/test/learning-v1.test.mjs
       - name: Test public artwork corpus and kind-aware matching
         run: node --test apps/bazaar-node-choices/test/art-corpus-v2.test.mjs
+      - name: Test 16 bounded art-bank shards
+        run: node --test apps/bazaar-node-choices/test/art-shards-v2.test.mjs
       - name: Test complete typed-name dropdown and backend validation
         run: node apps/bazaar-screenshot-lab/test-node-type-picker.cjs
