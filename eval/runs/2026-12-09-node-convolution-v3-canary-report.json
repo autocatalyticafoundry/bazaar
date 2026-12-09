@@ -102,5 +102,31 @@
     "Quixel not in the 64 detailed candidates; coarse recall still incomplete",
     "Event Snack Time shares placeholder image and is excluded from unique visual bank",
     "Raw convolution scores may be high for incorrect identities; no calibration/acceptance authority"
-  ]
+  ],
+  "production": {
+    "status": "deployed",
+    "node_worker": "bazaar-node-choice-v1-20261208",
+    "version_id": "6ee06288-8201-4cd8-b81a-20babf3380b5",
+    "deployed_at": "2026-12-09T17:06:42.788235Z",
+    "github_merge_sha": "7e525f467aac76bfa1811493b8ccd8fa4ffe7400",
+    "worker_source_sha": "355ef0741ae42253757d5baa2169956fdb86ea13",
+    "github_pr": "https://github.com/autocatalyticafoundry/bazaar/pull/9",
+    "main_ci_run": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48357498039",
+    "ci_conclusion": "success",
+    "compatibility_date": "2026-11-01",
+    "bindings_preserved": [
+      "BENCHMARK_R2",
+      "IMAGES"
+    ],
+    "queue_consumer_preserved": true,
+    "lab_health": {
+      "ok": true,
+      "image_streams_ready": true,
+      "node_queue_connected": true,
+      "version": "2.1"
+    },
+    "item_card_worker_untouched": true,
+    "original_results_not_overwritten": true,
+    "source_image_corpus_untouched": true
+  }
 }
