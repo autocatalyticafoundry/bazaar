@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_node_art_corpus_v2_deployment_evidence",
+  "recorded_at": "2026-12-09",
+  "objective": "Create source-backed external node visual reference corpus, connect to existing category-aware server-side screenshot matcher, retain human scene-guarded feedback",
+  "repository": "autocatalyticafoundry/bazaar",
+  "github": {
+    "art_corpus_pr": "https://github.com/autocatalyticafoundry/bazaar/pull/5",
+    "art_corpus_merge": "b092be1977657e38671835465eb863bd687e076b",
+    "shard_finalization_pr": "https://github.com/autocatalyticafoundry/bazaar/pull/6",
+    "shard_merge": "3556b1da234cc41f410e78a2ab5346c043537fa5",
+    "source_alias_filter_pr": "https://github.com/autocatalyticafoundry/bazaar/pull/7",
+    "alias_filter_merge": "3eb40387addda43aa0c6b90cbc43400cd0e71db0",
+    "human_feedback_pr": "https://github.com/autocatalyticafoundry/bazaar/pull/8",
+    "human_feedback_merge": "e40956a3a2cdba20cdcf9320bdb01d5c35b3421b"
+  },
+  "source_manifest": {
+    "r2_key": "catalogue/node-art-source-manifest-v2.json",
+    "total_named_art_entries": 242,
+    "source": "bazaardb.gg Patch 20.3 encounter artwork foreground+background layers",
+    "counts": {
+      "event": 166,
+      "merchant": 52,
+      "trainer": 24,
+      "location": 0
+    },
+    "contents": "Canonical IDs, kind, exact source page, original source background and foreground URLs, source asset hash; no user screenshot art"
+  },
+  "storage": {
+    "descriptor_prefix": "catalogue/node-art-descriptors-v2/",
+    "composite_prefix": "catalogue/node-art-composites-v2/",
+    "ingested_descriptors": 242,
+    "failed_ingestions": 0,
+    "composite_dimensions": "128 x 128 PNG",
+    "rgb_descriptor_size": 3072
+  },
+  "shared_art_audit": {
+    "r2_exclusion_source": "catalogue/node-shared-art-exclusions-v1.json (GitHub audit; finalizer recomputes from manifest)",
+    "shared_hash_groups": 6,
+    "identities_excluded": 36,
+    "source_records_retained": true,
+    "why": "Distinct canonical event names share identical source art; unavailable as unique visual evidence"
+  },
+  "finalized_bank": {
+    "key": "catalogue/node-art-bank-v2.json",
+    "bytes": 969492,
+    "shards": 16,
+    "shard_prefix": "catalogue/node-art-final-shards-v2/",
+    "reference_count": 206,
+    "unique_ids": 206,
+    "eligible_source_entities": 206,
+    "missing_references": 0,
+    "invalid_rows": 0,
+    "counts": {
+      "event": 130,
+      "merchant": 52,
+      "trainer": 24,
+      "location": 0
+    },
+    "finalization_status": "finalized"
+  },
+  "matcher": {
+    "version": "node_choice_art_bank_v2_category_ranking_v1_8",
+    "production_worker": "bazaar-node-choice-v1-20261208",
+    "script_version_id": "444fff88-b404-4615-a785-79788e9bc9ac",
+    "compatibility_date": "2026-11-01",
+    "bindings_preserved": [
+      "BENCHMARK_R2",
+      "IMAGES"
+    ],
+    "queue": "bazaar-node-choice-v1-20261208",
+    "prediction_features": [
+      "Original merchant game art",
+      "Independent external composited art",
+      "Original two event screenshot seeds tagged as such",
+      "Scene-guarded authenticated human visual exemplars",
+      "Dedupe by canonical ID",
+      "Top candidates by node kind",
+      "Raw per-category scores and rank margins"
+    ],
+    "untouched": "v6/v6.1 playable-item/card pipeline"
+  },
+  "learning": {
+    "expanded_legal_canonical_ids": "catalogue/node-name-catalogue-v2.json",
+    "typed_name_count": 255,
+    "corrections_trainable": true,
+    "scene_duplicate_guard": true,
+    "screenshot_sha_integrity_check": true,
+    "original_art_not_from_screenshots": true
+  },
+  "tests": {
+    "source_manifest_validation": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48343798683",
+    "free_tier_shards": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48344802846",
+    "shared_art_guard": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48345319076",
+    "expanded_feedback": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48346050427",
+    "real_r2_readback": {
+      "references": 206,
+      "unique_ids": 206,
+      "missing": 0,
+      "invalid_rows": 0,
+      "exclusions": 36
+    },
+    "real_node_queue": "242 descriptors ingested and 16 shards finalized with zero recorded errors"
+  },
+  "evaluation": {
+    "kind": "independent_public_art_visual_matching_on_user_reviewed_node_labels",
+    "r2_key": "eval/node-external-art-v2/latest.json",
+    "scenes": 3,
+    "reviewed_labeled_nodes": 6,
+    "identities_with_source_art": 5,
+    "top1_correct": 1,
+    "top3_contains_truth": 1,
+    "per_kind": {
+      "event": {
+        "reviewed": 2,
+        "covered": 1,
+        "top1": 0,
+        "top3": 0
+      },
+      "merchant": {
+        "reviewed": 3,
+        "covered": 3,
+        "top1": 1,
+        "top3": 1
+      },
+      "trainer": {
+        "reviewed": 1,
+        "covered": 1,
+        "top1": 0,
+        "top3": 0
+      }
+    },
+    "interpretation": "Source art availability improved but ranker is not yet reliable. This opportunistic small benchmark is not a generalization estimate. Historical scene-derived visual exemplars excluded from this benchmark."
+  },
+  "end_to_end_smoke": {
+    "isolated_worker": "bazaar-node-art-canary-20261209",
+    "scenes_executed": 3,
+    "three_regions_detected_in_each": true,
+    "isolation_prefix": "debug/node-art-v2-smoke/results/",
+    "authored_source_is_production_worker": true,
+    "production_history_overwritten": false,
+    "identity_accuracy_claim": false
+  },
+  "limitations": [
+    "Location source art not independently catalogued; zero location visual references.",
+    "36 event identities share ambiguous art and are conservatively withheld.",
+    "Historical results are not overwritten: newly uploaded screenshots are processed by the new matcher; previously saved run records may still reflect the earlier matcher.",
+    "No independent large held-out screenshot benchmark; first 6 labels indicate visual matcher still performs poorly.",
+    "Raw resemblance scores are not calibrated probabilities or reliable automatic identity acceptance.",
+    "Screenshot Lab authentication was preserved; no user credentials copied to repository or temporary canary."
+  ],
+  "required_next_research": "Improve cross-domain visual feature representation and score robustness on additional independent human-reviewed scenes, without tuning solely to the first 3 scenes."
+}
