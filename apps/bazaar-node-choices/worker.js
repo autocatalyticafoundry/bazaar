@@ -1031,7 +1031,7 @@ function levelFrameScore(cyan,w,h,x,y,fw,fh){
        top=levelFraction(cyan,w,h,x+fw*.10,y,fw*.80,bh),
        bottom=levelFraction(cyan,w,h,x+fw*.08,y+fh-bh,fw*.84,bh);
  // Blue '?' badge is centered immediately below each portrait.
- const badge=levelFraction(cyan,w,h,x+fw*.35,y+fh-1,fw*.30,Math.max(11,fh*.26));
+ const badge=levelFraction(cyan,w,h,x+fw*.35,y+fh+4,fw*.30,Math.max(11,fh*.24));
  const outline=(left+right+top+bottom)/4;
  const score=.21*left+.21*right+.15*top+.13*bottom+.30*badge;
  return {x,y,w:fw,h:fh,score:Number(score.toFixed(5)),
