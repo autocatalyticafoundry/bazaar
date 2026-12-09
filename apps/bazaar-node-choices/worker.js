@@ -7,7 +7,7 @@ const CATALOG_KEY="catalogue/encounter-game-art-v1.json";
 const EVENT_KEY="catalogue/node-event-seeds-v1.json";
 const IMG_RE=/^[0-9a-f]{64}$/;
 const SCREEN_VERSION="hour_choice_frame_pentagon_v1";
-const RECOGNIZER_VERSION="node_choice_art_bank_v2_category_ranking_v1_8";
+const RECOGNIZER_VERSION="node_choice_fullcatalog_convolution_pde_v3_unverified";
 async function getJSON(env,key){const x=await env.BENCHMARK_R2.get(key);return x?JSON.parse(await x.text()):null}
 async function putJSON(env,key,x){await env.BENCHMARK_R2.put(key,JSON.stringify(x,null,2),{httpMetadata:{contentType:"application/json"}})}
 const unb64=s=>{const t=atob(s),b=new Uint8Array(t.length);for(let i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return b};
@@ -922,9 +922,13 @@ async function analyze(env,sha,key){
     getJSON(env,CATALOG_KEY),getJSON(env,EVENT_KEY),
     readHumanExemplars(env,sha,sceneFingerprint(low.rgb,low.width,low.height)),
     readNodeArtBank(env)]);
-  const refs=referenceList(merchantRefs,eventRefs,[...human.refs,...publicArt.refs]);
+  // Legacy event seeds came from labelled screenshot pixels and can overfit
+  // the original capture. External source artwork now covers those identities:
+  // do not inject seeds into new inference, even when the SHA differs.
+  const refs=referenceList(merchantRefs,null,[...human.refs,...publicArt.refs]);
   report.reference_catalogue={merchant_references:merchantRefs?.rows?.length||0,
     legacy_event_seed_references:eventRefs?.rows?.length||0,
+    excluded_screenshot_derived_event_seed_references:eventRefs?.rows?.length||0,
     independent_external_game_art_references:publicArt.count,
     external_game_art_manifest_count:publicArt.source_manifest_count||0,
     external_game_art_missing:publicArt.missing||0,
@@ -933,13 +937,16 @@ async function analyze(env,sha,key){
     excluded_same_scene_human_references:human.excluded,
     reference_screenshots:human.reference_screenshots||0,total:refs.length,
     independently_sourced_art_bank_ready:publicArt.count>0,
+    visual_matching_method:NODE_CONV_VERSION,
     location_visual_coverage_missing:!publicArt.refs.some(x=>x.kind==="location")};
   if(human.warning)report.warnings.push(human.warning);
   if(publicArt.warning)report.warnings.push(publicArt.warning);
   for(let idx=0;idx<local.group.length;idx++){
    const frame=local.group[idx],bbox=panelBox(frame,local.group,idx,width,height),artwork=artworkBox(bbox,width,height);
    const img=await screenshotCrop(env,key,artwork);
-   const {scores,type_rankings,kind_scores,kind_margin}=rankNodeCandidates(img,refs);
+   const oldRank=rankNodeCandidates(img,refs);
+   const {scores,type_rankings,kind_scores,kind_margin,diagnostics}=
+     rankNodeCandidatesConvolutionV3(img,refs,artwork);
    const top=scores[0]||null;
    report.choices.push({slot_index:idx,slot:["left","middle","right"][idx],
      bbox,art_bbox:artwork,frame_score:frame.score,
@@ -949,6 +956,9 @@ async function analyze(env,sha,key){
      predicted_reference_kind:top?.source||null,
      ranked_candidates:scores.slice(0,8),
      ranked_candidates_by_kind:type_rankings,
+     convolution_pde_diagnostics:diagnostics,
+     previous_rgb_candidates:oldRank.scores.slice(0,5),
+     score_is_calibrated_probability:false,
      candidate_kind_scores:kind_scores,kind_margin,
      unknown_or_ambiguous:!top||top.similarity<.56,
      validation_status:"unverified_candidate"});
