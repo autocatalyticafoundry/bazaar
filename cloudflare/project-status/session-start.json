@@ -39,10 +39,11 @@
   "development_policy": {
     "on_no_image": "Continue a measurable, reversible experiment using latest held-out fixture, code and diagnostic stage metrics; preserve benchmark gold and production.",
     "immediate_backlog": [
-      "Use the automatic 31-example shadow snapshot to design an isolated v7 candidate-injection retriever while keeping original 16px/32px scoring and original v6 workers unchanged.",
-      "Collect new independently labeled Slushee/Cornucopia and rare-item examples; prevent near-duplicate screenshots from invalidating heldout metrics.",
-      "Require a frozen, unmodified gold evaluation set and zero unacceptable prior-correct regressions before promoting any learned rule; 31/31 tuned on same sample is not sufficient.",
-      "Keep last successful shadow snapshot, trace failures via learning/shadow-v1/status-latest.json, and monitor Cloudflare free-tier usage."
+      "Collect several independent hour-choice screenshots and confirm all three node identities in Screenshot Lab v2.0; distinguish merchant vs event vs location/encounter.",
+      "Expand independent reference art for selectable events, trainers and locations beyond 39 merchants and two same-screen event seeds.",
+      "Evaluate node detection across varied hero themes, backgrounds and multi-node layouts while preserving unknown for unsupported screens and known no-false-positive controls.",
+      "Create a node-only shadow-learning loop that consumes annotations/node-choice-v1, with heldout and no-regression checks before promotion.",
+      "Keep v6/v6.1 item recognition and existing item shadow-learning infrastructure untouched."
     ]
   },
   "no_false_blocker_rule": "Before stating that infrastructure is unavailable, inspect the live tool inventory and execute the exact read-only preflight from the runbook. Report the precise failing API operation with evidence and exhaust established connector path.",
@@ -55,7 +56,9 @@
     "current_site": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
     "reference_repair": "https://github.com/autocatalyticafoundry/bazaar/blob/main/apps/bazaar-reference-audit/README.md",
     "learning_runbook": "https://github.com/autocatalyticafoundry/bazaar/blob/main/apps/bazaar-learning-shadow/README.md",
-    "learning_regression": "https://github.com/autocatalyticafoundry/bazaar/blob/main/eval/runs/2026-12-08-feedback-learning-shadow-v1.json"
+    "learning_regression": "https://github.com/autocatalyticafoundry/bazaar/blob/main/eval/runs/2026-12-08-feedback-learning-shadow-v1.json",
+    "node_runbook": "https://github.com/autocatalyticafoundry/bazaar/blob/main/apps/bazaar-node-choices/README.md",
+    "node_regression": "https://github.com/autocatalyticafoundry/bazaar/blob/main/eval/runs/2026-12-08-hour-choice-nodes-v1-regression.json"
   },
   "current_pipeline": {
     "website_version": "1.4",
@@ -162,7 +165,7 @@
     "feedback_system": {
       "enabled": true,
       "version": "feedback-r2-v1",
-      "website_version": "1.9",
+      "website_version": "2.0",
       "events_prefix": "annotations/feedback-v1/<png-sha>/events/",
       "per_run_evaluation": "annotations/feedback-v1/<png-sha>/evaluation-latest.json",
       "aggregate": "annotations/feedback-v1/corpus-summary-latest.json",
@@ -243,8 +246,8 @@
         ]
       }
     },
-    "site_version": "1.9",
-    "site_website_version": "1.9",
+    "site_version": "2.0",
+    "site_website_version": "2.0",
     "single_card_crop_recovery": {
       "recorded_at": "2026-12-04",
       "site_version": "1.8",
@@ -272,7 +275,7 @@
     },
     "learning_system": {
       "version": "shadow-v1",
-      "site_version": "1.9",
+      "site_version": "2.0",
       "worker": "bazaar-learning-shadow-v1-20261208",
       "queue": "bazaar-feedback-learning-shadow-v1-20261208",
       "queue_id": "9b03cfca5cd644de8f5066dff2638c8a",
@@ -299,6 +302,69 @@
       "v6_and_v61_unchanged": true,
       "report": "eval/runs/2026-12-08-feedback-learning-shadow-v1.json",
       "runbook": "apps/bazaar-learning-shadow/README.md"
+    },
+    "node_choice_system": {
+      "feature": "hour_choice_three_selectable_nodes_v1",
+      "deployed_on": "2026-12-08",
+      "website_version": "2.0",
+      "worker": "bazaar-node-choice-v1-20261208",
+      "queue": "bazaar-node-choice-v1-20261208",
+      "queue_id": "6f5aa9dc2c0144c1a588ecdbfde0147e",
+      "site_binding": "NODE_QUEUE",
+      "algorithm": "frame_pentagon_edge_template+warm_backdrop_context_guard+32px_portrait_game_art_matching",
+      "version": "node_choice_multi_reference_v1_6_context_guard",
+      "schema": {
+        "screen_type": "hour_choice|unknown",
+        "choices": [
+          "slot",
+          "bbox",
+          "art_bbox",
+          "predicted_id",
+          "predicted_kind",
+          "ranked_candidates",
+          "validation_status"
+        ],
+        "no_slot_identity_hardcode": true
+      },
+      "reference_merchants_original_game_art": 39,
+      "reference_events_from_this_fixture": 2,
+      "screenshot_sha256": "ce89509ba16f96873c4f898a64d87e7a7df1b054d96328d5bb0530b84d5542e8",
+      "screenshot_source": "perception/node-choice/inputs/<sha>.webp",
+      "fixture": "eval/fixtures/2026-12-08-hour-choice-kina-mushroom-security-v1.json",
+      "output_prefix": "perception/node-choice/results/",
+      "node_annotations_root": "annotations/node-choice-v1/",
+      "site_feedback_api": [
+        "GET /api/node-catalog",
+        "GET /api/node-choices?sha",
+        "POST /api/node-choices/start",
+        "GET /api/node-choices/preview?sha",
+        "GET /api/node-feedback?sha",
+        "POST /api/node-feedback"
+      ],
+      "positive_fixture_top1": 3,
+      "positive_fixture_labeled": 3,
+      "approximate_iou_mean": 0.9324,
+      "negative_control_count": 2,
+      "negative_controls_unknown": 2,
+      "jpeg_upload_parity": true,
+      "live_browser_original_image_dimensions": [
+        2048,
+        1253
+      ],
+      "live_site_node_boxes": 3,
+      "live_site_feedback_buttons": 9,
+      "test_node_annotations_in_production": 0,
+      "caveats": [
+        "2 event references seeded from same screenshot",
+        "Only one new hour-choice screen evaluated",
+        "Other layouts may return unknown by design",
+        "Similarity raw, not calibrated probability",
+        "Node feedback recorded but no automatic node learning yet"
+      ],
+      "old_card_queues_unchanged": true,
+      "old_item_shadow_learning_unchanged": true,
+      "evidence": "eval/runs/2026-12-08-hour-choice-nodes-v1-regression.json",
+      "runbook": "apps/bazaar-node-choices/README.md"
     }
   },
   "last_operational_update": "2026-12-04T18:10:00Z",
