@@ -7,7 +7,7 @@ const CATALOG_KEY="catalogue/encounter-game-art-v1.json";
 const EVENT_KEY="catalogue/node-event-seeds-v1.json";
 const IMG_RE=/^[0-9a-f]{64}$/;
 const SCREEN_VERSION="hour_choice_frame_pentagon_v1";
-const RECOGNIZER_VERSION="node_choice_multi_reference_v1_4_border_probe";
+const RECOGNIZER_VERSION="node_choice_multi_reference_v1_5_backdrop_probe";
 async function getJSON(env,key){const x=await env.BENCHMARK_R2.get(key);return x?JSON.parse(await x.text()):null}
 async function putJSON(env,key,x){await env.BENCHMARK_R2.put(key,JSON.stringify(x,null,2),{httpMetadata:{contentType:"application/json"}})}
 const unb64=s=>{const t=atob(s),b=new Uint8Array(t.length);for(let i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return b};
@@ -171,6 +171,21 @@ function frameBorderEvidence(edge,w,h,box){
  return {left:Number(vert(px).toFixed(3)),right:Number(vert(px+bw).toFixed(3)),
    bottom:Number(horizontal(py+bh).toFixed(3))};
 }
+function choiceBackdropEvidence(rgb,w,h){
+ const x0=Math.round(w*.25),x1=Math.round(w*.75),
+   y0=Math.round(h*.36),y1=Math.round(h*.45);
+ let warm=0,cool=0,red=0,green=0,blue=0,n=0;
+ for(let y=y0;y<y1;y+=2)for(let x=x0;x<x1;x+=2){
+  const k=(y*w+x)*3,r=rgb[k],g=rgb[k+1],b=rgb[k+2];
+  if(r>b*1.17&&g>b*1.0&&g>60)warm++;
+  if(b>r*1.25)cool++;
+  red+=r;green+=g;blue+=b;n++;
+ }
+ return {warm_neutral_fraction:Number((warm/n).toFixed(4)),
+  cool_fraction:Number((cool/n).toFixed(4)),
+  average_rgb:[red/n,green/n,blue/n].map(v=>Math.round(v)),
+  sample_count:n,geometry:"middle_horizontal_band_36_to_45_percent_height"};
+}
 function proposeFrames(rgb,w,h){
  if(w!==IMAGE_WIDTH)return {screen_type:"unknown",reason:"unexpected analysis width",proposals:[]};
  const edge=scorePattern(rgb,w,h),found=[];
@@ -225,7 +240,7 @@ function proposeFrames(rgb,w,h){
  if(!best||best.quality<.58)return {screen_type:"unknown",reason:"three_node_frame_group_not_found",proposals:peaks.slice(0,8),detector_version:SCREEN_VERSION};
  const border_evidence=best.group.map((g,i)=>frameBorderEvidence(edge.edge,w,h,panelBox(g,best.group,i,w,h)));
  return {screen_type:"hour_choice",quality:Number(best.quality.toFixed(5)),
-   group:best.group,border_evidence,badge_evidence:best.badge_evidence,frame_aspect:best.familyAspect,
+   group:best.group,backdrop_evidence:choiceBackdropEvidence(rgb,w,h),border_evidence,badge_evidence:best.badge_evidence,frame_aspect:best.familyAspect,
    proposals:peaks.slice(0,10),detector_version:SCREEN_VERSION};
 }
 function panelBox(candidate,group,idx,srcW,srcH){
@@ -349,7 +364,7 @@ async function analyze(env,sha,key){
    screenshot_sha256:sha,source_key:key,recognizer_version:RECOGNIZER_VERSION,generated_at:new Date().toISOString(),
    localizer_version:SCREEN_VERSION,screen_type:local.screen_type,
    image_dimensions:{width,height},source_pixel_integrity_verified:true,
-   detector:local.screen_type==="hour_choice"?{quality:local.quality,selected_frame_peaks:local.group,border_evidence:local.border_evidence,badge_evidence:local.badge_evidence,frame_aspect:local.frame_aspect,raw_frame_peaks:local.proposals}: {reason:local.reason,raw_frame_peaks:local.proposals},
+   detector:local.screen_type==="hour_choice"?{quality:local.quality,selected_frame_peaks:local.group,backdrop_evidence:local.backdrop_evidence,border_evidence:local.border_evidence,badge_evidence:local.badge_evidence,frame_aspect:local.frame_aspect,raw_frame_peaks:local.proposals}: {reason:local.reason,raw_frame_peaks:local.proposals},
    choices:[],warnings:[],identity_accuracy_verified:false,
    constructed_from_fixture_labels:false,
    gold_labels_not_used_for_inference:true};
