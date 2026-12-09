@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_manual_node_drawing_production_release",
+  "date": "2026-12-09",
+  "status": "deployed",
+  "pull_request": "https://github.com/autocatalyticafoundry/bazaar/pull/11",
+  "merge_commit": "62ce261969136c322cb921230b98aeb607da92be",
+  "production": {
+    "screenshot_lab_worker": "bazaar-screenshot-lab-20261203",
+    "lab_worker_version": "5bbdf271-b9d2-42e1-b541-f09ff9d2e481",
+    "node_worker": "bazaar-node-choice-v1-20261208",
+    "node_worker_version": "d17b293e-44a0-4013-a052-454c5a9ac9e2",
+    "lab_worker_bindings_preserved": [
+      "ACCESS_HASH",
+      "BENCHMARK_R2",
+      "IMAGES",
+      "LEARNING_QUEUE",
+      "NODE_QUEUE",
+      "REGION_QUEUE",
+      "SINGLE_CROP_QUEUE"
+    ],
+    "node_worker_bindings_preserved": [
+      "BENCHMARK_R2",
+      "IMAGES"
+    ],
+    "screenshot_lab_url": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
+    "card_worker_unchanged": true
+  },
+  "user_workflow": {
+    "entry": "Draw missing node button in Selectable Nodes panel after screening, including not_hour_choice",
+    "steps": [
+      "drag rectangle around the visible node portrait",
+      "select left/middle/right slot",
+      "choose canonical event/merchant/trainer/location from type-filtered names or propose a real missing name",
+      "save; replace or remove in a later revision"
+    ],
+    "server_endpoint": "GET/POST /api/node-missing",
+    "feedback_prefix": "annotations/node-choice-missing-v1/<sha>/events/",
+    "immutable_event_kind": "human_node_choice_missing_region_v1",
+    "approval_source": "authenticated_screenshot_lab"
+  },
+  "learning": {
+    "queue_job": "node_choice_learn_from_feedback_v1",
+    "read_original_sha256_verified": true,
+    "crop_engine": "server-side Cloudflare Images",
+    "visual_descriptor": "32x32 RGB, 3072 bytes",
+    "human_reference_prefix": "catalogue/node-human-exemplars-v1/<sha>/",
+    "same_scene_and_near_duplicate_exclusion": true,
+    "manual_crop_overrides_old_automated_crop_for_slot": true,
+    "normalized_region_geometry_recorded": true,
+    "per_screenshot_localization_evaluation": "eval/node-human-localization-v1/<sha>.json",
+    "localization_iou_thresholds": [
+      0.25,
+      0.5
+    ],
+    "immediate_effect": "Human-drawn examples can participate in visual identity matching on other independently detected scenes.",
+    "caveat": "Does not auto-retrain or override screen detection on unknown layouts; positive manually drawn boxes are stored as localization gold for subsequent tuning."
+  },
+  "verification": {
+    "main_branch_ci": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48376981237",
+    "ci_status": "success",
+    "lab_health_ok": true,
+    "production_browser_mocked_private_api": {
+      "result": "success",
+      "node_panel_visible": true,
+      "draw_posted": true,
+      "overlay_persisted_in_mock": true,
+      "page_errors": 0,
+      "submitted_slot": "middle",
+      "submitted_bbox": {
+        "x": 1209,
+        "y": 576,
+        "width": 345,
+        "height": 494
+      }
+    },
+    "cloudflare_canary_real_pixels_test": {
+      "result": "success",
+      "source_screen_type": "unknown",
+      "synthetic_reference_saved_to_real_r2": false,
+      "rgb_length_bytes": 3072,
+      "manual_reference_count": 1,
+      "same_scene_reference_count": 0,
+      "different_scene_reference_count": 1,
+      "normalized_box_recorded": true
+    },
+    "authenticated_persistent_production_user_annotation_tested": false,
+    "original_screenshot_not_written_or_modified": true
+  },
+  "no_accuracy_claim": "No new unseen human-reviewed scenes were labeled in this deployment; cannot measure localization recall or matching gain yet."
+}
