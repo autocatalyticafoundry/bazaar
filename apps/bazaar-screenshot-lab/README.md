@@ -1,6 +1,6 @@
 # Bazaar Screenshot Lab — web upload and Cloudflare recognition
 
-**Deployed:** 2026-12-08 · v1.9: automatic shadow feedback learning; v6 full-board recognizer unchanged
+**Deployed:** 2026-12-08 · v2.0: three selectable hour-choice nodes + separate feedback, v6 full-board recognizer unchanged
 
 **Site:** https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/
 
@@ -145,3 +145,11 @@ Single-card cropped images now take a **separate, strictly gated provisional pat
 Each real user-approved Correct/Incorrect card annotation now automatically schedules a Cloudflare learning job **after the R2 feedback event is saved**; the UI fast-response path is unchanged. The new binding `LEARNING_QUEUE` points to `bazaar-feedback-learning-shadow-v1-20261208`. Its consumer `bazaar-learning-shadow-v1-20261208` reads only production feedback, crops original game screenshots server-side to compact 16x16 and 4x4 visual descriptors, and builds immutable example snapshots under `learning/shadow-v1/`. Each snapshot is automatically evaluated with its own screenshot excluded from the training set.
 
 Initial 31-label regression: v6 29/31, naive example-only 8/31, tuned high-similarity/margin shadow hypothesis 31/31 (2 Slushee rescues, no regressions on those 31); an earlier independent human-verified 10-card screenshot stayed 10/10, no changed prediction. The Slushee screenshots may be near-duplicates; the rule was selected on the same examples and **has not been promoted to live inference**. Shadow Worker queue finished successfully with no backlog; production ordinary queue/Worker, v6.1 portrait queue/Worker, original 1,078 references, private feedback records and 1MB upload cap are unchanged. [Learning runbook](../bazaar-learning-shadow/README.md) · [Evaluation report](../../eval/runs/2026-12-08-feedback-learning-shadow-v1.json).
+
+## v2.0: three selectable hour-choice nodes, independent of items — 2026-12-08
+
+The normal JPEG≤1MB upload process now launches the existing v6 card recognizer **and** the new isolated `NODE_QUEUE=bazaar-node-choice-v1-20261208` in parallel. Node recognizer `bazaar-node-choice-v1-20261208` screens for centered, staggered portrait frames against an open parchment selection area, returns `unknown` instead of guesses for unsupported screens, and matches each portrait against 39 independent merchant game-art references plus 2 event art seeds. Output `perception/node-choice/results/<sha>/result.json`; errors `perception/node-choice/jobs/<sha>/error-latest.json`. Reference seed events are tied to the original screenshot and not independently validated.
+
+The website has a separate node-review panel with image boxes and per-node ranked candidates, Correct / Incorrect (canonical merchant/event name search, spaces/Enter) / Not a node, plus private, append-only R2 events and evaluation revisions at `annotations/node-choice-v1/`. Access key, original three recognition/learning queues, 1,078-item catalogue, and all card feedback are preserved. Existing API routes remain; new authenticated `GET /api/node-choices?sha`, `POST /api/node-choices/start`, `GET /api/node-choices/preview?sha`, `GET /api/node-catalog`, and `GET/POST /api/node-feedback`. Users can review the first saved image using `?node_sha=ce89509ba16f96873c4f898a64d87e7a7df1b054d96328d5bb0530b84d5542e8`.
+
+The [first regression](../../eval/runs/2026-12-08-hour-choice-nodes-v1-regression.json) confirms 3/3 labeled fixture IDs, mean approximate annotated geometry overlap 0.93, two negative screens returned unknown, website JPEG re-encoding preserved three predictions, browser proof of original 2048×1253 image and 9 feedback controls, and canary's 3 synthetic feedback events isolated from production. [Node runbook](../bazaar-node-choices/README.md). Do not generalize from same-screen seeded event art. Next: more independent node-event reference artwork and screenshot labels.
