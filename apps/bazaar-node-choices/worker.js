@@ -758,4 +758,4 @@ export default {
   }
  }
 };
-export {sceneFingerprint,hexDistance,latestNodeLabels,latestReferenceRevisions,validArtworkBox,rankNodeCandidates,nodeArtSourceOk,nodeArtRgb32};
+export {sceneFingerprint,hexDistance,latestNodeLabels,latestReferenceRevisions,validArtworkBox,rankNodeCandidates,nodeArtSourceOk,nodeArtRgb32,finalizeNodeArtShard,finalizeNodeArtBank};
