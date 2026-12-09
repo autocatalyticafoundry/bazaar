@@ -621,7 +621,7 @@ function rankNodeCandidates(img,refs){
  const type_rankings=Object.fromEntries(NODE_ART_KINDS.map(kind=>[kind,
    scores.filter(x=>x.kind===kind).slice(0,5)]));
  const kind_scores=NODE_ART_KINDS.filter(k=>type_rankings[k].length)
-   .map(kind=>({kind,best_similarity:type_rankings[k][0].similarity,
+   .map(kind=>({kind,best_similarity:type_rankings[kind][0].similarity,
     candidate_count:scores.filter(x=>x.kind===kind).length}))
    .sort((a,b)=>b.best_similarity-a.best_similarity||a.kind.localeCompare(b.kind));
  const kind_margin=kind_scores.length>1?
