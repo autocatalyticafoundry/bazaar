@@ -1,0 +1,346 @@
+// Bazaar hour-choice recognition v1. All image processing runs in Cloudflare.
+// No slot-to-name mappings are used in inference; fixture labels remain isolated.
+// This is a shadow recognizer. No production card Worker is changed.
+const ROOT="perception/node-choice/";
+const IMAGE_WIDTH=512;
+const CATALOG_KEY="catalogue/encounter-game-art-v1.json";
+const EVENT_KEY="catalogue/node-event-seeds-v1.json";
+const IMG_RE=/^[0-9a-f]{64}$/;
+const SCREEN_VERSION="hour_choice_frame_pentagon_v1";
+const RECOGNIZER_VERSION="node_choice_multi_reference_v1";
+async function getJSON(env,key){const x=await env.BENCHMARK_R2.get(key);return x?JSON.parse(await x.text()):null}
+async function putJSON(env,key,x){await env.BENCHMARK_R2.put(key,JSON.stringify(x,null,2),{httpMetadata:{contentType:"application/json"}})}
+const unb64=s=>{const t=atob(s),b=new Uint8Array(t.length);for(let i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return b};
+const b64=b=>{let s="";for(let i=0;i<b.length;i+=4096)s+=String.fromCharCode(...b.subarray(i,i+4096));return btoa(s)};
+async function parsePNG(arrayBuffer){
+ const b=new Uint8Array(arrayBuffer),sig=[137,80,78,71,13,10,26,10];
+ if(b.length<40||sig.some((v,i)=>b[i]!==v))throw Error("invalid PNG image");
+ const u32=i=>((b[i]<<24)|(b[i+1]<<16)|(b[i+2]<<8)|b[i+3])>>>0;
+ let off=8,w=0,h=0,depth=0,type=0,interlace=0,parts=[];
+ while(off+12<=b.length){
+  const len=u32(off);off+=4;const name=String.fromCharCode(...b.subarray(off,off+4));off+=4;
+  if(off+len+4>b.length)throw Error("truncated PNG");
+  if(name==="IHDR"){w=u32(off);h=u32(off+4);depth=b[off+8];type=b[off+9];interlace=b[off+12]}
+  if(name==="IDAT")parts.push(b.subarray(off,off+len));
+  off+=len+4;if(name==="IEND")break;
+ }
+ const nch={0:1,2:3,4:2,6:4}[type];
+ if(!nch||depth!==8||interlace!==0||w<8||w>2048||h<8||h>2048)throw Error("unsupported PNG format");
+ const n=parts.reduce((v,p)=>v+p.length,0),compressed=new Uint8Array(n);let at=0;
+ for(const p of parts){compressed.set(p,at);at+=p.length}
+ const raw=new Uint8Array(await new Response(new Blob([compressed]).stream()
+    .pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
+ const stride=w*nch,data=new Uint8Array(h*stride);
+ const paeth=(a,b,c)=>{const p=a+b-c,da=Math.abs(p-a),db=Math.abs(p-b),dc=Math.abs(p-c);return da<=db&&da<=dc?a:db<=dc?b:c};
+ let ix=0;
+ for(let y=0;y<h;y++){
+  const filter=raw[ix++],row=y*stride;
+  for(let x=0;x<stride;x++){
+   const a=x>=nch?data[row+x-nch]:0,
+     b=y?data[row-stride+x]:0,
+     c=y&&x>=nch?data[row-stride+x-nch]:0;
+   const f=filter===0?0:filter===1?a:filter===2?b:filter===3?Math.floor((a+b)/2):filter===4?paeth(a,b,c):null;
+   if(f===null)throw Error("PNG unsupported scanline filter");
+   data[row+x]=(raw[ix++]+f)&255;
+  }
+ }
+ const rgb=new Uint8Array(w*h*3);
+ for(let i=0;i<w*h;i++){
+  const t=i*nch,k=i*3,alpha=(type===6?data[t+3]:type===4?data[t+1]:255)/255;
+  if(type===2||type===6){for(let j=0;j<3;j++)rgb[k+j]=Math.round(data[t+j]*alpha)}
+  else{for(let j=0;j<3;j++)rgb[k+j]=Math.round(data[t]*alpha)}
+ }
+ return {width:w,height:h,rgb};
+}
+async function resized(env,key,width,height=null,trim=null){
+ const src=await env.BENCHMARK_R2.get(key);if(!src)throw Error("screenshot source missing: "+key);
+ let inp=env.IMAGES.input(src.body);
+ if(trim)inp=inp.transform({trim});
+ const tr=height?{width,height,fit:"squeeze"}:{width};
+ const pic=await inp.transform(tr).output({format:"image/png"});
+ return parsePNG(await pic.response().arrayBuffer());
+}
+const clip=(v,a,b)=>Math.max(a,Math.min(b,v));
+function scorePattern(rgb,w,h){
+ const n=w*h,lum=new Float32Array(n),sat=new Float32Array(n),blur=new Float32Array(n);
+ for(let i=0;i<n;i++){
+  const k=i*3,r=rgb[k],g=rgb[k+1],b=rgb[k+2],hi=Math.max(r,g,b),lo=Math.min(r,g,b);
+  lum[i]=.299*r+.587*g+.114*b;sat[i]=hi?255*(hi-lo)/hi:0;
+ }
+ // 3x3 Gaussian approximation before Canny-style gradient nonmax suppression.
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+  const i=y*w+x;blur[i]=(lum[i-w-1]+2*lum[i-w]+lum[i-w+1]+2*lum[i-1]+4*lum[i]+2*lum[i+1]+lum[i+w-1]+2*lum[i+w]+lum[i+w+1])/16;
+ }
+ const gx=new Float32Array(n),gy=new Float32Array(n),mag=new Float32Array(n),thin=new Uint8Array(n);
+ for(let y=2;y<h-2;y++)for(let x=2;x<w-2;x++){
+  const i=y*w+x;
+  const dx=(blur[i-w+1]+2*blur[i+1]+blur[i+w+1])-(blur[i-w-1]+2*blur[i-1]+blur[i+w-1]);
+  const dy=(blur[i+w-1]+2*blur[i+w]+blur[i+w+1])-(blur[i-w-1]+2*blur[i-w]+blur[i-w+1]);
+  gx[i]=dx;gy[i]=dy;mag[i]=Math.abs(dx)+Math.abs(dy);
+ }
+ for(let y=3;y<h-3;y++)for(let x=3;x<w-3;x++){
+  const i=y*w+x,dx=gx[i],dy=gy[i],absx=Math.abs(dx),absy=Math.abs(dy),m=mag[i];
+  if(m<55)continue;
+  let a,b;
+  if(absy*.4142>=absx){a=mag[i-w];b=mag[i+w]}
+  else if(absx*.4142>=absy){a=mag[i-1];b=mag[i+1]}
+  else if(dx*dy>0){a=mag[i-w-1];b=mag[i+w+1]}
+  else{a=mag[i-w+1];b=mag[i+w-1]}
+  if(m>=a&&m>=b)thin[i]=m>=140?2:1;
+ }
+ // Canny hysteresis; store 1 for retained edge pixels.
+ const stack=[];for(let i=0;i<n;i++)if(thin[i]===2)stack.push(i);
+ for(let t=0;t<stack.length;t++){
+  const i=stack[t];
+  for(const off of [-w-1,-w,-w+1,-1,1,w-1,w,w+1]){
+   const j=i+off;
+   if(j<0||j>=n||thin[j]!==1)continue;
+   thin[j]=2;stack.push(j);
+  }
+ }
+ const edge=new Uint8Array(n);
+ for(let y=3;y<h-3;y++)for(let x=3;x<w-3;x++){
+  const i=y*w+x;if(thin[i]!==2)continue;
+  for(let yy=-1;yy<=1;yy++)for(let xx=-1;xx<=1;xx++)edge[i+yy*w+xx]=1;
+ }
+ // Integral images for color/texture verification of filled portrait panels.
+ const stride=w+1,N=(w+1)*(h+1),si=new Float64Array(N),li=new Float64Array(N),li2=new Float64Array(N);
+ for(let y=1;y<=h;y++)for(let x=1;x<=w;x++){
+  const i=(y-1)*w+x-1,k=y*stride+x,bright=lum[i];
+  si[k]=sat[i]+si[k-stride]+si[k-1]-si[k-stride-1];
+  li[k]=bright+li[k-stride]+li[k-1]-li[k-stride-1];
+  li2[k]=bright*bright+li2[k-stride]+li2[k-1]-li2[k-stride-1];
+ }
+ const rect=(a,x,y,wid,hei)=>{
+  const x1=clip(x,0,w),y1=clip(y,0,h),x2=clip(x+wid,0,w),y2=clip(y+hei,0,h);
+  return a[y2*stride+x2]-a[y1*stride+x2]-a[y2*stride+x1]+a[y1*stride+x1];
+ };
+ return {edge,fill:(x,y,ww,hh)=>{
+   const xa=x+7,ya=y+7,bw=ww-14,bh=hh-14;
+   if(bw<8||bh<8)return {sat:0,std:0};
+   const area=bw*bh,sa=rect(si,xa,ya,bw,bh)/area,
+     av=rect(li,xa,ya,bw,bh)/area,
+     av2=rect(li2,xa,ya,bw,bh)/area;
+   return {sat:sa,std:Math.sqrt(Math.max(0,av2-av*av))};
+ }};
+}
+const TEMPLATE_WIDTHS=[58,64,70,76,82,90],TEMPLATE_HEIGHTS=[52,60,68,76,84];
+function pathPoints(w,h){
+ const pts=[],append=(x1,y1,x2,y2)=>{
+  const n=Math.ceil(Math.hypot(x2-x1,y2-y1)/2);
+  for(let i=0;i<=n;i++){const t=i/n;pts.push([Math.round(x1+(x2-x1)*t),Math.round(y1+(y2-y1)*t)])}
+ };
+ const a=Math.round(h*.13);
+ append(2,a,w/2,2);append(w/2,2,w-2,a);
+ append(2,a,2,h-4);append(w-2,a,w-2,h-4);
+ append(2,h-4,w-2,h-4);
+ return pts;
+}
+function proposeFrames(rgb,w,h){
+ if(w!==IMAGE_WIDTH)return {screen_type:"unknown",reason:"unexpected analysis width",proposals:[]};
+ const edge=scorePattern(rgb,w,h),found=[];
+ for(const ww of TEMPLATE_WIDTHS)for(const hh of TEMPLATE_HEIGHTS){
+  const pts=pathPoints(ww,hh),n=pts.length;
+  for(let y=8;y<Math.min(78,Math.floor(h*.26));y+=3){
+   if(y+hh>=h*.49)continue;
+   for(let x=Math.floor(w*.10);x+ww<Math.floor(w*.92);x+=3){
+    const f=edge.fill(x,y,ww,hh);
+    if(f.sat<65||f.std<20)continue;
+    let votes=0;
+    for(const [dx,dy]of pts)votes+=edge.edge[(y+dy)*w+x+dx];
+    const score=votes/n*(.65+Math.min(f.sat/120,1.5)*.25+Math.min(f.std/60,1.5)*.1);
+    if(score>.19)found.push({score:Number(score.toFixed(5)),x,y,w:ww,h:hh,center_x:x+ww/2,center_y:y+hh/2,saturation:Number(f.sat.toFixed(1)),texture:Number(f.std.toFixed(1))});
+   }
+  }
+ }
+ found.sort((a,b)=>b.score-a.score);
+ const peaks=[];
+ for(const c of found){
+  if(peaks.some(p=>Math.abs(p.center_x-c.center_x)<32&&Math.abs(p.center_y-c.center_y)<24))continue;
+  peaks.push(c);
+  if(peaks.length>=30)break;
+ }
+ // Three independently found frame peaks should share a row/arc and regular spacing.
+ let best=null;
+ for(let i=0;i<peaks.length;i++)for(let j=0;j<peaks.length;j++)for(let k=0;k<peaks.length;k++){
+  const group=[peaks[i],peaks[j],peaks[k]].sort((a,b)=>a.center_x-b.center_x);
+  if(new Set(group).size<3)continue;
+  const dx1=group[1].center_x-group[0].center_x,dx2=group[2].center_x-group[1].center_x;
+  if(dx1<55||dx1>134||dx2<55||dx2>134)continue;
+  if(Math.abs(dx1-dx2)>55)continue;
+  if(Math.max(...group.map(g=>g.center_y))-Math.min(...group.map(g=>g.center_y))>52)continue;
+  const quality=group.reduce((n,g)=>n+g.score,0)-Math.abs(dx1-dx2)*.00035;
+  if(!best||quality>best.quality)best={group,quality};
+ }
+ if(!best||best.quality<.58)return {screen_type:"unknown",reason:"three_node_frame_group_not_found",proposals:peaks.slice(0,8),detector_version:SCREEN_VERSION};
+ const scale=2048/w; // General relative UI width: frame width is about 14% of screenshot.
+ const originalW=rgb.original_width||2048; // Coordinate transform uses caller's actual input width below.
+ return {screen_type:"hour_choice",quality:Number(best.quality.toFixed(5)),
+   group:best.group,proposals:peaks.slice(0,10),detector_version:SCREEN_VERSION};
+}
+function panelBox(candidate,srcW,srcH){
+ const factor=srcW/IMAGE_WIDTH,
+   ww=clip(Math.round(candidate.w*1.20*factor),130,Math.round(srcW*.20)),
+   hh=clip(Math.round(candidate.h*1.20*factor),115,Math.round(srcH*.30)),
+   cx=(candidate.center_x)*factor,cy=(candidate.center_y)*factor,
+   x=clip(Math.round(cx-ww/2),0,srcW-ww),
+   y=clip(Math.round(cy-hh/2-srcW*.010),0,srcH-hh);
+ return {x,y,width:ww,height:hh};
+}
+function artworkBox(box,srcW,srcH){
+ const x=box.x+Math.round(box.width*.075),y=box.y+Math.round(box.height*.16),
+   width=Math.round(box.width*.85),height=Math.round(box.height*.69);
+ return {x:clip(x,0,srcW-2),y:clip(y,0,srcH-2),
+   width:Math.min(width,srcW-x),height:Math.min(height,srcH-y)};
+}
+function rgbaToRGB(s){
+ const r=unb64(s),o=new Uint8Array(3072);
+ if(r.length!==4096)throw Error("wrong 32x32 RGBA ref");
+ for(let i=0;i<1024;i++){
+  const a=r[i*4+3]/255;for(let c=0;c<3;c++)o[i*3+c]=Math.round(r[i*4+c]*a);
+ }
+ return o;
+}
+function similarity(target,ref){
+ if(target.length!==3072||ref.length!==3072)return 0;
+ let sa=0,sb=0,sa2=0,sb2=0,sab=0,abs=0;
+ const n=target.length;
+ for(let i=0;i<n;i++){
+  const a=target[i],b=ref[i];
+  sa+=a;sb+=b;sa2+=a*a;sb2+=b*b;sab+=a*b;abs+=Math.abs(a-b);
+ }
+ const den=Math.sqrt((n*sa2-sa*sa)*(n*sb2-sb*sb));
+ const corr=den>0?(n*sab-sa*sb)/den:0;
+ let edgeA=0,edgeB=0,edgeA2=0,edgeB2=0,edgeAB=0,eN=0;
+ const l=(a,i)=>.299*a[i*3]+.587*a[i*3+1]+.114*a[i*3+2];
+ for(let y=1;y<31;y+=2)for(let x=1;x<31;x+=2){
+  const idx=y*32+x;
+  for(const dir of [1,32]){
+   const a=l(target,idx+dir)-l(target,idx-dir),
+     b=l(ref,idx+dir)-l(ref,idx-dir);
+   edgeA+=a;edgeB+=b;edgeA2+=a*a;edgeB2+=b*b;edgeAB+=a*b;eN++;
+  }
+ }
+ const edDen=Math.sqrt((eN*edgeA2-edgeA*edgeA)*(eN*edgeB2-edgeB*edgeB));
+ const edgeCorr=edDen>0?(eN*edgeAB-edgeA*edgeB)/edDen:0;
+ return Number((.47*(corr+1)/2+.43*(edgeCorr+1)/2+.10*(1-abs/(n*255))).toFixed(6));
+}
+function referenceList(merchants,events){
+ const out=[];
+ for(const e of merchants.rows||[]){
+  if(e.kind!=="merchant"||!e.entity_id||!e.rgba32)continue;
+  out.push({entity_id:e.entity_id,name:e.name,kind:e.kind,reference_id:e.reference_id,
+    reference_kind:"source_game_art",source_sha256:e.source_sha256,rgb:rgbaToRGB(e.rgba32)});
+ }
+ for(const e of events?.rows||[]){
+  if(!e.entity_id||!e.rgb32)continue;
+  out.push({entity_id:e.entity_id,name:e.name,kind:e.kind,reference_id:e.reference_id,
+    reference_kind:"seed_from_human_labeled_screenshot",seed_sha256:e.seed_sha256,rgb:unb64(e.rgb32)});
+ }
+ return out;
+}
+async function screenshotCrop(env,key,box){
+ const png=await resized(env,key,32,32,{left:box.x,top:box.y,width:box.width,height:box.height});
+ if(png.width!==32||png.height!==32)throw Error("unexpected crop size");
+ return png.rgb;
+}
+async function buildSeeds(env,sha,key){
+ const fixture=await getJSON(env,ROOT+"fixtures/"+sha+".json");
+ if(!fixture?.nodes||fixture.nodes.length!==3)throw Error("missing seed fixture");
+ const rows=[];
+ for(const entry of fixture.nodes){
+  if(entry.kind!=="event")continue;
+  const rgb=await screenshotCrop(env,key,entry.art_bbox);
+  rows.push({reference_id:"event-seed-"+entry.canonical_id.split(":").at(-1),
+    entity_id:entry.canonical_id,kind:entry.kind,name:entry.display_name,
+    rgb32:b64(rgb),seed_sha256:sha,seed_bbox:entry.art_bbox,
+    provenance:"user_confirmed_identity_screenshot_artwork",
+    validation:"not_independent_of_seed_screenshot"});
+ }
+ const doc={schema_version:1,kind:"bazaar_event_node_art_seed_catalogue_v1",
+  seed_source_sha256:sha,source_key:key,reference_count:rows.length,
+  limitations:["Training art comes from the same labeled screenshot; this proves only seed retrieval, not generalization.",
+    "Additional independent event artwork or screenshots are required before trustworthy accuracy claims."],
+  rows};
+ await putJSON(env,EVENT_KEY,doc);
+ return {status:"seed_catalogue_built",count:rows.length,ids:rows.map(x=>x.entity_id)};
+}
+async function analyze(env,sha,key){
+ const original=await env.BENCHMARK_R2.get(key);
+ if(!original)throw Error("screenshot unavailable");
+ const buf=await original.arrayBuffer(),u8=new Uint8Array(buf);
+ const sig=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",u8)),x=>x.toString(16).padStart(2,"0")).join("");
+ if(sig!==sha)throw Error("screenshot SHA-256 mismatch");
+ // Infer original dimensions from Images (not filename or fixture).
+ const low=await resized(env,key,IMAGE_WIDTH);
+ const srcW=Number(original.customMetadata?.source_width)||Math.round(low.width*(original.customMetadata?.source_scale||4));
+ const srcH=Number(original.customMetadata?.source_height)||Math.round(low.height*(srcW/low.width));
+ const size=await env.IMAGES.info(new Blob([u8])); // Supported Images info optional.
+ const width=size?.width||srcW,height=size?.height||srcH;
+ const local=proposeFrames(low.rgb,low.width,low.height);
+ const report={schema_version:1,kind:"bazaar_node_choice_recognition_v1",
+   screenshot_sha256:sha,source_key:key,recognizer_version:RECOGNIZER_VERSION,
+   localizer_version:SCREEN_VERSION,screen_type:local.screen_type,
+   image_dimensions:{width,height},source_pixel_integrity_verified:true,
+   detector:local.screen_type==="hour_choice"?{quality:local.quality,raw_frame_peaks:local.proposals}: {reason:local.reason,raw_frame_peaks:local.proposals},
+   choices:[],warnings:[],identity_accuracy_verified:false,
+   constructed_from_fixture_labels:false,
+   gold_labels_not_used_for_inference:true};
+ if(local.screen_type==="hour_choice"){
+  const [merchantRefs,eventRefs]=await Promise.all([getJSON(env,CATALOG_KEY),getJSON(env,EVENT_KEY)]);
+  const refs=referenceList(merchantRefs,eventRefs);
+  report.reference_catalogue={merchant_references:merchantRefs.rows.length,event_references:eventRefs?.rows?.length||0,
+    total:refs.length,known_missing_event_coverage:true};
+  for(let idx=0;idx<local.group.length;idx++){
+   const frame=local.group[idx],bbox=panelBox(frame,width,height),artwork=artworkBox(bbox,width,height);
+   const img=await screenshotCrop(env,key,artwork);
+   const scores=refs.map(ref=>({canonical_id:ref.entity_id,name:ref.name,kind:ref.kind,
+       reference_id:ref.reference_id,source:ref.reference_kind,
+       similarity:similarity(img,ref.rgb)}))
+     .sort((a,b)=>b.similarity-a.similarity||a.canonical_id.localeCompare(b.canonical_id));
+   const top=scores[0]||null;
+   report.choices.push({slot_index:idx,slot:["left","middle","right"][idx],
+     bbox,art_bbox:artwork,frame_score:frame.score,
+     selected:false,selectable:true,
+     predicted_id:top?.canonical_id||null,predicted_name:top?.name||null,
+     predicted_kind:top?.kind||null,accepted_identity:null,
+     predicted_reference_kind:top?.source||null,
+     ranked_candidates:scores.slice(0,8),
+     unknown_or_ambiguous:!top||top.similarity<.56,
+     validation_status:"unverified_candidate"});
+  }
+ }
+ const out=ROOT+"results/"+sha+"/result.json";
+ await putJSON(env,out,report);
+ return {status:"complete",screen_type:report.screen_type,region_count:report.choices.length,
+  predictions:report.choices.map(x=>({slot:x.slot,id:x.predicted_id,similarity:x.ranked_candidates[0]?.similarity})),result_key:out};
+}
+export default {
+ async fetch(request){
+  if(new URL(request.url).pathname==="/health")
+   return new Response(JSON.stringify({ok:true,track:"hour_choice_nodes",model:RECOGNIZER_VERSION,
+     does_not_modify_card_recognition:true}),{headers:{"content-type":"application/json"}});
+  return new Response("Not found",{status:404});
+ },
+ async queue(batch,env){
+  for(const msg of batch.messages){
+   try{
+    const b=msg.body||{},sha=String(b.sha256||""),key=String(b.input_key||"");
+    if(!IMG_RE.test(sha)||!key.startsWith(ROOT+"inputs/"))throw Error("invalid input locator");
+    const result=b.kind==="node_choice_seed_v1"
+      ?await buildSeeds(env,sha,key)
+      :b.kind==="node_choice_analyze_v1"
+      ?await analyze(env,sha,key)
+      :(()=>{throw Error("unknown job")})();
+    await putJSON(env,ROOT+"jobs/"+sha+"/"+b.kind+"-complete.json",result);
+    msg.ack();
+   }catch(e){
+    const b=msg.body||{},sha=IMG_RE.test(b.sha256)?b.sha256:"unknown";
+    try{await putJSON(env,ROOT+"jobs/"+sha+"/error-latest.json",
+      {error:String(e),stack:String(e?.stack||"").slice(0,1600),kind:b.kind,at:new Date().toISOString()})}catch(_){}
+    console.error("node-choice analysis failed",String(e));
+    msg.retry();
+   }
+  }
+ }
+};
