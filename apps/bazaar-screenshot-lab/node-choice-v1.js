@@ -91,6 +91,7 @@ async function nodeStatus(req,env){
    });
    return send({ok:true,sha256:sha,phase:"not_hour_choice",screen_type:"unknown",
      reason:result.detector?.reason||"No supported hour-choice layout detected.",choices:[],
+     width:result.image_dimensions?.width,height:result.image_dimensions?.height,
      recognizer_version:result.recognizer_version});
  }
  const error=await readJSON(env.BENCHMARK_R2,NODE_ROOT+"jobs/"+sha+"/error-latest.json");

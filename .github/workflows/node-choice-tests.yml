@@ -42,5 +42,7 @@ jobs:
         run: node --test apps/bazaar-node-choices/test/convolution-v3.test.mjs
       - name: Test persistent node panel and real retry behavior
         run: node --test apps/bazaar-screenshot-lab/test-node-panel-visible.mjs
+      - name: Test manual node draw-and-learn workflow
+        run: node --test apps/bazaar-screenshot-lab/test-node-drawing.mjs
       - name: Test complete typed-name dropdown and backend validation
         run: node apps/bazaar-screenshot-lab/test-node-type-picker.cjs

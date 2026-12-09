@@ -591,46 +591,135 @@ function nodeLearningIdentityMap(merchants,seeds,discovered,publicNames){
    .filter(x=>NODE_ART_ID.test(x?.entity_id||"")&&x.kind===x.entity_id.split(":")[1]);
  return new Map(entities.map(x=>[x.entity_id,x]));
 }
+// Read authenticated manual node-art rectangles from an append-only R2 event log.
+// This is *training input only*. No human labels are loaded by the image matcher.
+const NODE_DRAW_ROOT="annotations/node-choice-missing-v1/";
+const NODE_DRAW_SLOTS=["left","middle","right"];
+async function nodeDrawHistory(env,sha){
+ const page=await env.BENCHMARK_R2.list({prefix:NODE_DRAW_ROOT+sha+"/events/",limit:1000});
+ if(page.truncated)throw Error("Node-draw learning events exceeded bounded R2 list");
+ const events=await Promise.all((page.objects||[]).map(x=>getJSON(env,x.key)));
+ return events.filter(x=>x?.kind==="human_node_choice_missing_region_v1"&&
+   x.source==="authenticated_screenshot_lab"&&x.screenshot_sha256===sha&&
+   NODE_DRAW_SLOTS.includes(x.slot)&&["save","clear"].includes(x.action)&&
+   typeof x.recorded_at==="string"&&typeof x.event_id==="string");
+}
+function latestNodeDrawings(events,sha){
+ const out=new Map();
+ for(const e of [...events].filter(x=>x?.screenshot_sha256===sha)
+     .sort((a,b)=>a.recorded_at.localeCompare(b.recorded_at)||a.event_id.localeCompare(b.event_id)))
+   out.set(e.slot,e);
+ return out;
+}
+function nodeDrawNormalizedBox(b,w,h){
+ return {x:Number((b.x/w).toFixed(6)),y:Number((b.y/h).toFixed(6)),
+   width:Number((b.width/w).toFixed(6)),height:Number((b.height/h).toFixed(6))};
+}
+
+function nodeRegionIoU(a,b){
+ if(!a||!b||![a.x,a.y,a.width,a.height,b.x,b.y,b.width,b.height]
+    .every(Number.isFinite))return 0;
+ const width=Math.max(0,Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x)),
+   height=Math.max(0,Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y)),
+   intersection=width*height,
+   union=a.width*a.height+b.width*b.height-intersection;
+ return union>0?intersection/union:0;
+}
 async function buildHumanExemplars(env,sha,key){
  const run=await getJSON(env,ROOT+"results/"+sha+"/result.json");
- if(run?.screen_type!=="hour_choice"||run.screenshot_sha256!==sha)throw Error("No matching hour-choice recognition result");
- const object=await env.BENCHMARK_R2.get(key);if(!object)throw Error("Missing screenshot for node learning");
+ if(run?.screenshot_sha256!==sha||!run.image_dimensions)
+   throw Error("No matching SHA-backed node-screen analysis");
+ const object=await env.BENCHMARK_R2.get(key);
+ if(!object)throw Error("Missing screenshot for node learning");
  const bytes=await object.arrayBuffer();
- const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),v=>v.toString(16).padStart(2,"0")).join("");
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),
+   v=>v.toString(16).padStart(2,"0")).join("");
  if(digest!==sha)throw Error("Node learning source checksum mismatch");
- const events=await nodeFeedbackHistory(env,sha),latest=latestNodeLabels(events,sha);
- if(!latest.size)return {status:"no_human_node_feedback",count:0};
+ const [normalEvents,manualEvents]=await Promise.all([
+   nodeFeedbackHistory(env,sha),nodeDrawHistory(env,sha)]);
+ const latest=latestNodeLabels(normalEvents,sha),
+       manual=latestNodeDrawings(manualEvents,sha);
+ if(!latest.size&&!manual.size)return {status:"no_human_node_feedback",count:0};
  const [merchants,seeds,discovered,publicNames]=await Promise.all([
    getJSON(env,CATALOG_KEY),getJSON(env,EVENT_KEY),discoveredNodeEntities(env),
    getJSON(env,"catalogue/node-name-catalogue-v2.json")
  ]);
  const byCanonical=nodeLearningIdentityMap(merchants,seeds,discovered,publicNames);
- const canonical=new Set(byCanonical.keys());
- const original=run.image_dimensions;
- const low=await resized(env,key,IMAGE_WIDTH);
- const fingerprint=sceneFingerprint(low.rgb,low.width,low.height),rows=[];
- for(const choice of run.choices||[]){
-  const event=latest.get(choice.slot);
-  if(!event||event.verdict==="not_node")continue;
-  const id=event.actual_canonical_id;
-  if(!id||!canonical.has(id)||!validArtworkBox(choice.art_bbox,original.width,original.height))continue;
-  const rgb=await screenshotCrop(env,key,choice.art_bbox);
-  const entity=byCanonical.get(id);
-  rows.push({entity_id:id,name:entity.name,kind:entity.kind,reference_id:"human-"+sha.slice(0,16)+"-"+choice.slot,
+ const original=run.image_dimensions,low=await resized(env,key,IMAGE_WIDTH),
+   fingerprint=sceneFingerprint(low.rgb,low.width,low.height),rows=[];
+ for(const slot of NODE_DRAW_SLOTS){
+  const override=manual.get(slot);
+  const isManual=override?.action==="save";
+  // An explicit cleared manual box restores the ordinary per-slot feedback,
+  // if any; a saved manual crop takes precedence over the model-derived crop.
+  const choice=(run.choices||[]).find(x=>x.slot===slot);
+  const normal=latest.get(slot);
+  if(!isManual&&(!choice||!normal||normal.verdict==="not_node"))continue;
+  const e=isManual?override:normal,
+    id=e.actual_canonical_id,
+    bbox=isManual?e.source_art_bbox:choice.art_bbox;
+  if(!byCanonical.has(id)||!validArtworkBox(bbox,original.width,original.height))
+    continue;
+  const rgb=await screenshotCrop(env,key,bbox),entity=byCanonical.get(id);
+  rows.push({entity_id:id,name:entity.name,kind:entity.kind,
+    reference_id:"human-"+sha.slice(0,16)+"-"+slot,
     source_screenshot_sha256:sha,source_scene_fingerprint:fingerprint,
-    source_feedback_event_id:event.event_id,source_slot:choice.slot,
-    reference_kind:"authenticated_human_feedback",rgb32:b64(rgb)});
+    source_feedback_event_id:e.event_id,source_slot:slot,
+    reference_kind:"authenticated_human_feedback",
+    source_crop_kind:isManual?"manually_drawn_node_art":"programmatic_crop_reviewed_identity",
+    source_art_bbox:bbox,
+    source_art_bbox_normalized:nodeDrawNormalizedBox(bbox,original.width,original.height),
+    source_screen_type:run.screen_type,
+    source_detector_reason:run.detector?.reason||null,
+    rgb32:b64(rgb)});
  }
- const last=[...latest.values()].sort((a,b)=>b.recorded_at.localeCompare(a.recorded_at)||b.event_id.localeCompare(a.event_id))[0];
- const doc={schema_version:1,kind:"bazaar_node_human_exemplars_v1",source_screenshot_sha256:sha,
-   source_key:key,source_scene_fingerprint:fingerprint,revision_at:last.recorded_at,revision_id:last.event_id,
-   grounded_in:"authenticated_immutable_node_feedback",rows,reference_count:rows.length,
+ const revisions=[...latest.values(),...manual.values()]
+   .filter(x=>typeof x?.recorded_at==="string"&&typeof x?.event_id==="string")
+   .sort((a,b)=>b.recorded_at.localeCompare(a.recorded_at)||b.event_id.localeCompare(a.event_id));
+ const last=revisions[0];
+ if(!last)return {status:"no_human_node_feedback",count:0};
+ const manualRows=rows.filter(x=>x.source_crop_kind==="manually_drawn_node_art");
+ const doc={schema_version:2,kind:"bazaar_node_human_exemplars_v1",
+   source_screenshot_sha256:sha,source_key:key,source_scene_fingerprint:fingerprint,
+   revision_at:last.recorded_at,revision_id:last.event_id,
+   grounded_in:"authenticated_immutable_node_feedback",
+   rows,reference_count:rows.length,
+   manually_localized_region_count:manualRows.length,
+   localization_gold:manualRows.map(x=>({slot:x.source_slot,
+     bbox:x.source_art_bbox,normalized_bbox:x.source_art_bbox_normalized,
+     entity_id:x.entity_id,original_detector_reason:x.source_detector_reason})),
+   localization_gold_is_training_not_model_prediction:true,
    validation_status:"human_labelled_training_not_independent_evaluation",
-   warning:"Do not evaluate on the same screenshot or a perceptual near-duplicate."};
+   warning:"Never evaluate with source screenshot or perceptual near-duplicate."};
  const safeStamp=last.recorded_at.replace(/[^0-9TZ-]/g,"-");
  const path=HUMAN_EXEMPLARS+sha+"/"+safeStamp+"-"+last.event_id+".json";
  await putJSON(env,path,doc);
- return {status:"human_exemplars_written",count:rows.length,reference_key:path,source_scene_fingerprint:fingerprint};
+ const metricsKey="eval/node-human-localization-v1/"+sha+".json";
+ const detections=run.choices||[];
+ const localizationResults=manualRows.map(item=>{
+   const matches=detections.map(c=>({slot:c.slot,
+     iou:nodeRegionIoU(item.source_art_bbox,c.art_bbox)}))
+     .sort((a,b)=>b.iou-a.iou);
+   const top=matches[0]||null;
+   return {manual_slot:item.source_slot,ground_truth_bbox:item.source_art_bbox,
+     nearest_detection_slot:top?.slot||null,
+     best_detection_iou:Number((top?.iou||0).toFixed(5)),
+     localized_iou_50:!!top&&top.iou>=.5,
+     localized_iou_25:!!top&&top.iou>=.25};
+ });
+ await putJSON(env,metricsKey,{schema_version:2,source_sha256:sha,
+   status:"human_ground_truth_localization_evaluation_not_live_prediction",
+   original_screen_type:run.screen_type,
+   independently_detected_regions:detections.length,
+   human_drawn_regions:manualRows.length,
+   localized_at_iou_50:localizationResults.filter(x=>x.localized_iou_50).length,
+   localized_at_iou_25:localizationResults.filter(x=>x.localized_iou_25).length,
+   localization_results:localizationResults,
+   localization_gold:doc.localization_gold,
+   source_example_bank_key:path});
+ return {status:"human_exemplars_written",count:rows.length,
+   manually_drawn:manualRows.length,reference_key:path,
+   localization_gold_key:metricsKey,source_scene_fingerprint:fingerprint};
 }
 async function readHumanExemplars(env,sha,sceneHash){
  const page=await env.BENCHMARK_R2.list({prefix:HUMAN_EXEMPLARS,limit:1000});
@@ -1099,4 +1188,4 @@ export default {
   }
  }
 };
-export {sceneFingerprint,hexDistance,latestNodeLabels,latestReferenceRevisions,validArtworkBox,rankNodeCandidates,rankNodeCandidatesConvolutionV3,nodeConvGrid,nodeConvSummary,nodeConvCompare,nodeArtSourceOk,nodeArtRgb32,finalizeNodeArtShard,finalizeNodeArtBank,nodeLearningIdentityMap};
+export {sceneFingerprint,hexDistance,latestNodeLabels,latestReferenceRevisions,validArtworkBox,rankNodeCandidates,rankNodeCandidatesConvolutionV3,nodeConvGrid,nodeConvSummary,nodeConvCompare,nodeArtSourceOk,nodeArtRgb32,finalizeNodeArtShard,finalizeNodeArtBank,nodeLearningIdentityMap,nodeDrawHistory,latestNodeDrawings,buildHumanExemplars,nodeRegionIoU};
