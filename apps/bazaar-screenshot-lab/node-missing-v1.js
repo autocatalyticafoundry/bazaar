@@ -68,10 +68,10 @@ async function nodeMissingPost(req,env,ctx){
    actual=String(input.actual_canonical_id||"");
    const catalogue=await nodeCatalogue(env);
    let entity=catalogue.find(x=>x.id===actual);
-   const proposed=typeof input.new_entity_name==="string"?input.new_entity_name.trim().replace(/\\s+/g," "):"";
+   const proposed=typeof input.new_entity_name==="string"?input.new_entity_name.trim().replace(/\s+/g," "):"";
    if(!entity&&proposed){
      kind=String(input.new_entity_kind||"");
-     const slug=proposed.normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"")
+     const slug=proposed.normalize("NFKD").replace(/[\u0300-\u036f]/g,"")
        .toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
      const normal=x=>String(x||"").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
      if(!NODE_KINDS.includes(kind)||proposed.length<2||proposed.length>80||
