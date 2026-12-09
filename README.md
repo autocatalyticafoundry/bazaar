@@ -1,5 +1,9 @@
 # Bazaar
 
+## New: v2.0 hour-choice node recognition (December 8, 2026)
+
+Screenshot Lab now recognizes **three selectable nodes** on a new-hour choice screen using an independent Cloudflare Worker/queue, while keeping existing card recognition and item learning unchanged. First fixture (Kina / A Strange Mushroom / Security Center) yields all three identities, with 2 ordinary screens rejected. The event references are currently seeded from this same screenshot, so this is a smoke test, not independent event accuracy. [Node recognizer/runbook](apps/bazaar-node-choices/README.md) · [Real regression results](eval/runs/2026-12-08-hour-choice-nodes-v1-regression.json). [Review the original three-choice screenshot](https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/?node_sha=ce89509ba16f96873c4f898a64d87e7a7df1b054d96328d5bb0530b84d5542e8).
+
 ## Current recognition and automatic feedback learning — 2026-12-08
 
 [Screenshot Lab](https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/) **v1.9** still runs the proven **v6 full-board matcher**, v6.1 isolated single-card-crop fallback, 1,078-item reference catalogue, and 1MB JPEG limit. A new **server-side shadow learning loop** automatically turns saved card feedback into versioned visual exemplars and leave-one-screenshot-out evaluations, via queue `bazaar-feedback-learning-shadow-v1-20261208` and Worker `bazaar-learning-shadow-v1-20261208`. The first experiment used 31 real user-reviewed cards: existing v6 29/31, naive nearest-image 8/31, exploratory gated shadow 31/31, and an independent 10-card gold fixture unchanged at 10/10. **No learned predictions have been enabled in production**; the gate was selected on a tiny possibly duplicate sample. [Implementation and safety](apps/bazaar-learning-shadow/README.md) · [Experiment results](eval/runs/2026-12-08-feedback-learning-shadow-v1.json).
