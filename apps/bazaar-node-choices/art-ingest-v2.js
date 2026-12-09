@@ -25,7 +25,7 @@ function nodeArtSourceOk(row){
 }
 async function nodeArtFetch(url){
  if(!NODE_ART_URL.test(url))throw Error("Non-allowlisted artwork URL");
- const response=await fetch(url,{redirect:"error",signal:AbortSignal.timeout(12000)});
+ const response=await fetch(url,{redirect:"manual",signal:AbortSignal.timeout(12000)});
  if(!response.ok)throw Error("Artwork CDN returned HTTP "+response.status);
  const declared=Number(response.headers.get("content-length")||0);
  if(declared>1500000)throw Error("Artwork source exceeds 1.5 MB");
