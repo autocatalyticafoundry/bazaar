@@ -169,6 +169,14 @@ function proposeFrames(rgb,w,h){
   if(dx1<55||dx1>134||dx2<55||dx2>134)continue;
   if(Math.abs(dx1-dx2)>55)continue;
   if(Math.max(...group.map(g=>g.center_y))-Math.min(...group.map(g=>g.center_y))>52)continue;
+  // These are the centered, U-shaped hour-choice portraits, not the lower
+  // side-aligned cards or merchant/shop frames of other game screens.
+  // This is screen-family geometry; it does NOT map positions to identities.
+  if(group[0].center_x<w*.31||group[0].center_x>w*.46)continue;
+  if(group[1].center_x<w*.45||group[1].center_x>w*.64)continue;
+  if(group[2].center_x<w*.64||group[2].center_x>w*.83)continue;
+  const centerDrop=group[1].center_y-(group[0].center_y+group[2].center_y)/2;
+  if(centerDrop<16||centerDrop>55)continue;
   const quality=group.reduce((n,g)=>n+g.score,0)-Math.abs(dx1-dx2)*.00035;
   if(!best||quality>best.quality)best={group,quality};
  }
