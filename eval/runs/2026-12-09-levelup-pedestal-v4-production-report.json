@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_levelup_pedestal_detector_v4_release",
+  "release_date": "2026-12-09",
+  "release_status": "merged_deployed_and_production_replayed",
+  "goal": "Identify selectable level-up reward pedestals from screenshot pixels without user box input.",
+  "pull_request": "https://github.com/autocatalyticafoundry/bazaar/pull/12",
+  "merge_commit": "d7c1468cf63ee6db7d2fd770017958f4d6081088",
+  "files": {
+    "node_worker": "apps/bazaar-node-choices/worker.js",
+    "pixel_localizer": "apps/bazaar-node-choices/level-up-localizer-v1.js",
+    "lab_ui": "apps/bazaar-screenshot-lab/node-choice-ui-v1.js",
+    "lab_api": "apps/bazaar-screenshot-lab/node-choice-v1.js",
+    "compiled_lab": "apps/bazaar-screenshot-lab/worker.js",
+    "synthetic_regressions": "apps/bazaar-node-choices/test/level-up-localizer-v1.test.mjs"
+  },
+  "detector": {
+    "screen_type": "level_up_choices",
+    "model_version": "node_choice_multifamily_convolution_pde_v4_unverified",
+    "localizer_version": "levelup_cyan_pedestal_border_pair_v1",
+    "visual_cues": [
+      "gold Level Up header and horizontal separator",
+      "two or three aligned cyan portrait borders",
+      "cyan question-mark badges separately below frame bottoms"
+    ],
+    "input": "full screenshot resized to width 512 by server-side Cloudflare Images",
+    "output": "2-3 independently detected artwork bounding rectangles, then full-catalogue Gaussian/PDE/HOG node identity ranking",
+    "no_human_boxes_used_to_detect": true,
+    "classifier_order": "Existing hour-choice first. Only when unknown is the level-up detector attempted.",
+    "ui_support": "Complete editable two-/three-node results, bounding overlays, Correct/Incorrect/Not a node, and preserved manual boxes.",
+    "card_workers_modified": false
+  },
+  "before": {
+    "screenshot_sha256": "8a991d594a313c0846d8f8e263ceecbdfff9ad857e72c2f75cfb1d12273253f9",
+    "original_screen_type": "unknown",
+    "reason": "hour_choice_context_not_present",
+    "automatic_node_count": 0,
+    "human_drawn_boxes": 2
+  },
+  "after": {
+    "source": "actual production node queue replay",
+    "source_screenshot_sha256": "8a991d594a313c0846d8f8e263ceecbdfff9ad857e72c2f75cfb1d12273253f9",
+    "generated_at": "2026-12-09T19:19:51.086Z",
+    "screen_type": "level_up_choices",
+    "localizer_version": "levelup_cyan_pedestal_border_pair_v1",
+    "detector_quality": 0.59955,
+    "auto_regions": 2,
+    "independent_crop_iou_at_least_0_5": 2,
+    "recognized_top1_against_existing_human_labels": 2,
+    "choices": [
+      {
+        "slot": "left",
+        "canonical_id": "bazaar:event:mossy-ridge",
+        "name": "Mossy Ridge",
+        "bbox": {
+          "x": 1136,
+          "y": 459,
+          "width": 425,
+          "height": 367
+        },
+        "human_box_iou": 0.8506966042430355,
+        "similarity": 0.787376
+      },
+      {
+        "slot": "middle",
+        "canonical_id": "bazaar:event:celestial-conduit",
+        "name": "Celestial Conduit",
+        "bbox": {
+          "x": 1710,
+          "y": 493,
+          "width": 379,
+          "height": 321
+        },
+        "human_box_iou": 0.8683477987780506,
+        "similarity": 0.810242
+      }
+    ],
+    "output_key": "perception/node-choice/results/8a991d594a313c0846d8f8e263ceecbdfff9ad857e72c2f75cfb1d12273253f9/result.json",
+    "queue_result_key": "perception/node-choice/jobs/8a991d594a313c0846d8f8e263ceecbdfff9ad857e72c2f75cfb1d12273253f9/node_choice_analyze_v1-complete.json",
+    "original_annotations_preserved": true,
+    "known_screenshot_training_leakage_guard": "Exact/near-duplicate scene human exemplars excluded",
+    "disclaimer": "2/2 is on one previously human-annotated development screenshot. Similarity scores are not probabilities; accuracy on independent held-out level-up screens is not established."
+  },
+  "negative_controls": {
+    "predeployment_canary_archive": [
+      "3f31fb94d45370f808baf2fa2618b5f7d188cb87e734e309c3058874fbd76367",
+      "85d18926d171c216f05142ab0f3d9afca78cc1f10f5ba94d63951ab33d1adc3b"
+    ],
+    "result": "unknown; no level-up pedestal pair",
+    "old_hour_choice_screens": "original screen detector retains priority, independent from new level-up localizer",
+    "synthetic_tests": [
+      "2-frame positive",
+      "3-frame positive",
+      "no gold header negative",
+      "one-or-zero frame negative",
+      "no independent badge negative",
+      "geometry mapping"
+    ],
+    "regression_ci": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48384373318",
+    "item_catalogue_ci": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48384373473",
+    "both_ci_conclusion": "success"
+  },
+  "deployment": {
+    "production_node_worker": "bazaar-node-choice-v1-20261208",
+    "node_version": "cee841cb-72ef-43ba-8f67-3463000636e2",
+    "production_lab_worker": "bazaar-screenshot-lab-20261203",
+    "lab_version": "0b288ea8-6321-4740-b7a8-f6a353f43d55",
+    "lab_health_ok": true,
+    "node_queue_connected": true,
+    "bindings_preserved": [
+      "ACCESS_HASH",
+      "BENCHMARK_R2",
+      "IMAGES",
+      "LEARNING_QUEUE",
+      "NODE_QUEUE",
+      "REGION_QUEUE",
+      "SINGLE_CROP_QUEUE"
+    ],
+    "browser_ui_canary": {
+      "two_predicted_cards_visible": true,
+      "two_manual_overlays_visible": true,
+      "review_correct_post_valid": true,
+      "javascript_errors": 0
+    },
+    "temporary_image_and_canary_workers_removed": true,
+    "no_client_side_image_matching": true
+  },
+  "remaining_limits": "Additional independent positive and negative screenshots needed for generalizable recall/precision; non-level-up selection layouts remain manual-draw fallback."
+}
