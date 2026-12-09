@@ -9,11 +9,19 @@ async function nodeInput(env,sha){
  for(const key of nodeInputKeys(sha))if(await env.BENCHMARK_R2.head(key))return key;
  return null;
 }
+const NODE_DISCOVERIES="catalogue/node-human-discoveries-v1/";
+async function nodeDiscoveredEntities(env){
+ const page=await env.BENCHMARK_R2.list({prefix:NODE_DISCOVERIES,limit:1000});
+ if(page.truncated)throw Error("Node discovery catalogue too large for bounded read");
+ const rows=await Promise.all((page.objects||[]).map(o=>readJSON(env.BENCHMARK_R2,o.key)));
+ return rows.filter(x=>x?.record_type==="authenticated_node_entity_discovery_v1"&&x.entity_id&&x.name
+   &&["event","merchant","location","trainer"].includes(x.kind));
+}
 async function nodeCatalogue(env){
- const [merchants,events]=await Promise.all([
+ const [merchants,events,discovered]=await Promise.all([
    readJSON(env.BENCHMARK_R2,"catalogue/encounter-game-art-v1.json"),
-   readJSON(env.BENCHMARK_R2,"catalogue/node-event-seeds-v1.json")]);
- const rows=[...(merchants?.rows||[]),...(events?.rows||[])].filter(x=>x.entity_id&&x.name);
+   readJSON(env.BENCHMARK_R2,"catalogue/node-event-seeds-v1.json"),nodeDiscoveredEntities(env)]);
+ const rows=[...(merchants?.rows||[]),...(events?.rows||[]),...discovered].filter(x=>x.entity_id&&x.name);
  const byId=new Map(rows.map(x=>[x.entity_id,{id:x.entity_id,name:x.name,kind:x.kind||"unknown",
    reference_source:x.provenance||x.source_kind||"unknown"}]));
  return [...byId.values()].sort((a,b)=>a.name.localeCompare(b.name));
@@ -145,15 +153,37 @@ async function nodeFeedbackPost(req,env,ctx){
  if(!choice)return err("Unknown choice slot.",400);
  const catalogue=await nodeCatalogue(env);
  const ids=new Set(catalogue.map(x=>x.id));
+ const typedName=typeof value.new_entity_name==="string"?value.new_entity_name.trim().replace(/\s+/g," "):"";
+ const creating=verdict==="incorrect"&&typedName.length>0;
+ const newKind=String(value.new_entity_kind||"event");
+ const slug=typedName.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
+   .replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ if(creating&&(!["merchant","event","location","trainer"].includes(newKind)||typedName.length<2||
+   typedName.length>80||slug.length<2||slug.length>64))return err("Enter a valid new node name and type.",400);
+ const newId=creating?"bazaar:"+newKind+":"+slug:null;
  const actual=verdict==="correct"?choice.predicted_id:
-   verdict==="incorrect"?String(value.actual_canonical_id||""):null;
- if(verdict!=="not_node"&&!ids.has(actual))return err("Choose a recognized canonical node identity.",400);
+   verdict==="incorrect"?(creating?newId:String(value.actual_canonical_id||"")):null;
+ if(creating&&ids.has(actual))return err("This node is already in the catalogue. Select the existing identity.",400);
+ if(verdict!=="not_node"&&!ids.has(actual)&&!creating)
+   return err("Choose a canonical node identity or create a new one.",400);
  if(verdict==="incorrect"&&actual===choice.predicted_id)
    return err("The entered identity is already predicted; mark Correct.",400);
+ if(creating){
+  const path=NODE_DISCOVERIES+newKind+"/"+slug+".json";
+  const existing=await readJSON(env.BENCHMARK_R2,path);
+  if(existing&&(existing.entity_id!==actual||existing.name!==typedName))
+   return err("Conflicting existing node name; select its canonical entry.",409);
+  if(!existing)await env.BENCHMARK_R2.put(path,JSON.stringify({
+   schema_version:1,record_type:"authenticated_node_entity_discovery_v1",
+   entity_id:actual,name:typedName,kind:newKind,first_source_screenshot_sha256:sha,
+   recorded_at:new Date().toISOString(),validation_status:"human_named_not_independently_verified"
+  }),{httpMetadata:{contentType:"application/json"}});
+ }
  const event_id=crypto.randomUUID(),recorded_at=new Date().toISOString();
  const event={schema_version:1,kind:"human_node_choice_feedback_v1",event_id,recorded_at,
    screenshot_sha256:sha,slot,slot_index:choice.slot_index,verdict,
    actual_canonical_id:actual,predicted_canonical_id:choice.predicted_id,
+   new_entity_name:creating?typedName:null,new_entity_kind:creating?newKind:null,
    predicted_reference_kind:choice.predicted_reference_kind,
    source_bbox:choice.bbox,source_art_bbox:choice.art_bbox,
    candidate_ranking:choice.ranked_candidates,
