@@ -1,0 +1,2256 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_node_name_catalogue_v2",
+  "generated_on": "2026-12-09",
+  "scope": "Public community reference node names, not a proof that all live-game encounters are represented; source visual recognition remains separate.",
+  "sources": [
+    {
+      "id": "bazaar-builds-2026",
+      "url": "https://bazaar-builds.net/db/merchants/",
+      "note": "47 named merchant entries, publicly indexed"
+    },
+    {
+      "id": "bazaar-builds-2026",
+      "url": "https://bazaar-builds.net/db/trainers/",
+      "note": "23 named trainer entries"
+    },
+    {
+      "id": "bazaar-builds-2026",
+      "url": "https://bazaar-builds.net/db/events/",
+      "note": "49 named event entries"
+    },
+    {
+      "id": "wiki-category-event-2026",
+      "url": "https://thebazaar.wiki.gg/wiki/Category:Event",
+      "note": "64 publicly indexed event pages"
+    },
+    {
+      "id": "bazaardb-20.3",
+      "url": "https://bazaardb.gg/search?by=Name&c=events",
+      "additional_urls": [
+        "https://bazaardb.gg/search?by=Name&c=merchants",
+        "https://bazaardb.gg/search?by=Name&c=trainers"
+      ],
+      "note": "Current Patch 20.3 catalogue: 345 event variants, 54 merchant results, 24 trainers, loaded via full on-page pagination; duplicate tier variants merged by canonical name."
+    }
+  ],
+  "counts": {
+    "event": 178,
+    "merchant": 53,
+    "location": 0,
+    "trainer": 24
+  },
+  "entries": [
+    {
+      "id": "bazaar:event:a-strange-mushroom",
+      "name": "A Strange Mushroom",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:abandoned-property",
+      "name": "Abandoned Property",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:advanced-training",
+      "name": "Advanced Training",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:aerodrome",
+      "name": "Aerodrome",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:alchemy-lab",
+      "name": "Alchemy Lab",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:aldric",
+      "name": "Aldric",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:ammo-cache",
+      "name": "Ammo Cache",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:apothecary",
+      "name": "Apothecary",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:arcane-abyss",
+      "name": "Arcane Abyss",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:armory",
+      "name": "Armory",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:arms-locker",
+      "name": "Arms Locker",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:artisan-dunes",
+      "name": "Artisan Dunes",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:aurora-dome",
+      "name": "Aurora Dome",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:b1-b2",
+      "name": "B1&B2",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:battlefield",
+      "name": "Battlefield",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:bazaarcon",
+      "name": "BazaarCON",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:befriend",
+      "name": "BeFriend",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:bex",
+      "name": "Bex",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:bladeborn-badlands",
+      "name": "Bladeborn Badlands",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:block-party",
+      "name": "Block Party",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:botanical-gardens",
+      "name": "Botanical Gardens",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:botul",
+      "name": "Botul",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:bountiful-harvest",
+      "name": "Bountiful Harvest",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:bounty-hunters",
+      "name": "Bounty Hunters",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:burning-caldera",
+      "name": "Burning Caldera",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:burning-library",
+      "name": "Burning Library",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:cabin-fishing",
+      "name": "Cabin Fishing",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:candy-stash",
+      "name": "Candy Stash",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:cargo-hold",
+      "name": "Cargo Hold",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:catalyst",
+      "name": "Catalyst",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:celestial-conduit",
+      "name": "Celestial Conduit",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:chef-brolin",
+      "name": "Chef Brolin",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:cinder-chase",
+      "name": "Cinder Chase",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:command-nexus",
+      "name": "Command Nexus",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:concert-hall",
+      "name": "Concert Hall",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:core-initialization",
+      "name": "Core Initialization",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:crash-site-expedition",
+      "name": "Crash Site Expedition",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:crystal-growth-chamber",
+      "name": "Crystal Growth Chamber",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:cupboard",
+      "name": "Cupboard",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:d-flek",
+      "name": "D'flek",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:dabora",
+      "name": "Dabora",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:deadly-duel",
+      "name": "Deadly Duel",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:deep-sea-fishing",
+      "name": "Deep Sea Fishing",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:dino-trapping",
+      "name": "Dino Trapping",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:dooley-s-crib",
+      "name": "Dooley's Crib",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:dooley-s-workshop",
+      "name": "Dooley’s Workshop",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026"
+      ]
+    },
+    {
+      "id": "bazaar:event:dooley-s-workshop-start-run",
+      "name": "Dooley's Workshop (Start Run)",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026"
+      ]
+    },
+    {
+      "id": "bazaar:event:dragon-up",
+      "name": "Dragon Up",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:eating-contest",
+      "name": "Eating Contest",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:economic-seminar",
+      "name": "Economic Seminar",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:epic-battle",
+      "name": "Epic Battle",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:equipment-van",
+      "name": "Equipment Van",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:ethergy-nexus",
+      "name": "Ethergy Nexus",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:excavation",
+      "name": "Excavation",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:extract-extract",
+      "name": "Extract Extract",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:family-reunion",
+      "name": "Family Reunion",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:farai",
+      "name": "Farai",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:farmer-s-market",
+      "name": "Farmer's Market",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:finn-s-big-bite",
+      "name": "Finn's Big Bite",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:flambe",
+      "name": "Flambe",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:forja",
+      "name": "Forja",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:form",
+      "name": "Form",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:freezer",
+      "name": "Freezer",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:frog-hollow",
+      "name": "Frog Hollow",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:frozen-tomb",
+      "name": "Frozen Tomb",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026"
+      ]
+    },
+    {
+      "id": "bazaar:event:furnace",
+      "name": "Furnace",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:futura",
+      "name": "Futura",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026"
+      ]
+    },
+    {
+      "id": "bazaar:event:genie-lamp-event",
+      "name": "Genie Lamp Event",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026"
+      ]
+    },
+    {
+      "id": "bazaar:event:get-bronze-item",
+      "name": "Get Bronze item",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:get-bronze-loot",
+      "name": "Get Bronze Loot",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:get-diamond-item",
+      "name": "Get Diamond item",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:get-diamond-loot",
+      "name": "Get Diamond Loot",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:get-gold-item",
+      "name": "Get Gold item",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:get-gold-loot",
+      "name": "Get Gold Loot",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:get-silver-item",
+      "name": "Get Silver item",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:get-silver-loot",
+      "name": "Get Silver Loot",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:go-fishing",
+      "name": "Go Fishing",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:grand-opening",
+      "name": "Grand Opening",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:grandmaster",
+      "name": "Grandmaster",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:gravity-s-altar",
+      "name": "Gravity's Altar",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:guard-locker",
+      "name": "Guard Locker",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:guardian-s-gorge",
+      "name": "Guardian's Gorge",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:gumball-machine",
+      "name": "Gumball Machine",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:gumball-machine-event",
+      "name": "Gumball Machine Event",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026"
+      ]
+    },
+    {
+      "id": "bazaar:event:gunpowder-cache",
+      "name": "Gunpowder Cache",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:haddy",
+      "name": "Haddy",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:hidden-lake",
+      "name": "Hidden Lake",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:hospital",
+      "name": "Hospital",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:house-party",
+      "name": "House Party",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:instrument-up",
+      "name": "Instrument Up",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:invest-in-yourself",
+      "name": "Invest in Yourself",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:investment-pitch",
+      "name": "Investment Pitch",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:jules-cafe",
+      "name": "Jules' Cafe",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:jungle-ruins",
+      "name": "Jungle Ruins",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:languid-dunes",
+      "name": "Languid Dunes",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:launch-tower",
+      "name": "Launch Tower",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:laurel-s-night-terrors",
+      "name": "Laurel's Night Terrors",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:ledger",
+      "name": "Ledger",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:library",
+      "name": "Library",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:likit",
+      "name": "Likit",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:load-up",
+      "name": "Load Up",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:look-for-spare-change",
+      "name": "Look for Spare Change",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:lost-and-found",
+      "name": "Lost and Found",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:mad-maddie",
+      "name": "Mad Maddie",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:mag-storage",
+      "name": "Mag Storage",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:mak-s-laboratory-start-run",
+      "name": "Mak's Laboratory (Start Run)",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026"
+      ]
+    },
+    {
+      "id": "bazaar:event:mandala",
+      "name": "Mandala",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:meal-prep",
+      "name": "Meal Prep",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:medicine-cabinet",
+      "name": "Medicine Cabinet",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:monster-ranch",
+      "name": "Monster Ranch",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:moonlit-meadow",
+      "name": "Moonlit Meadow",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:mossy-ridge",
+      "name": "Mossy Ridge",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:mountain-pass",
+      "name": "Mountain Pass",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:murkwood-bayou",
+      "name": "Murkwood Bayou",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:mysterious-portal",
+      "name": "Mysterious Portal",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:mystery-box",
+      "name": "Mystery Box",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:obstacle-course",
+      "name": "Obstacle Course",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:partner-portal",
+      "name": "Partner Portal",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:pearl-s-dig-site",
+      "name": "Pearl's Dig Site",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:photo-booth",
+      "name": "Photo Booth",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:piano",
+      "name": "Piano",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:plains-of-edin",
+      "name": "Plains of Edin",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:potion-rack",
+      "name": "Potion Rack",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:power-up",
+      "name": "Power Up",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:procure-medkit",
+      "name": "Procure Medkit",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:pygmalien-s-loft-start-run",
+      "name": "Pygmalien's Loft (Start Run)",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026"
+      ]
+    },
+    {
+      "id": "bazaar:event:pyre",
+      "name": "Pyre",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:racetrack",
+      "name": "Racetrack",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:rageforge",
+      "name": "Rageforge",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:reagent-harvesting",
+      "name": "Reagent Harvesting",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:reagent-shelf",
+      "name": "Reagent Shelf",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:recycling-center",
+      "name": "Recycling Center",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:reflecting-pool",
+      "name": "Reflecting Pool",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:regenerative-tincture",
+      "name": "Regenerative Tincture",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:rest",
+      "name": "Rest",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:robotics-factory",
+      "name": "Robotics Factory",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:salvage-yard",
+      "name": "Salvage Yard",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:sanguine-valley",
+      "name": "Sanguine Valley",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:scrap-salvage",
+      "name": "Scrap Salvage",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:security-center",
+      "name": "Security Center",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:sharpening-kit",
+      "name": "Sharpening Kit",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:shrouded-figure",
+      "name": "Shrouded Figure",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:shrouded-figure-s-chest",
+      "name": "Shrouded Figure's Chest",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:sirocco-steppe",
+      "name": "Sirocco Steppe",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:snack-time",
+      "name": "Snack Time",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026"
+      ]
+    },
+    {
+      "id": "bazaar:event:sprout",
+      "name": "Sprout",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:start-of-run",
+      "name": "Start of Run",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026"
+      ]
+    },
+    {
+      "id": "bazaar:event:sterling",
+      "name": "Sterling",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:street-festival",
+      "name": "Street Festival",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:study",
+      "name": "Study",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:take-flight",
+      "name": "Take Flight",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:tech-salvage",
+      "name": "Tech Salvage",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:temple-expedition",
+      "name": "Temple Expedition",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:temple-reliquary",
+      "name": "Temple Reliquary",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:temple-vault",
+      "name": "Temple Vault",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:tempo-up",
+      "name": "Tempo Up",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:the-artist",
+      "name": "The Artist",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:the-cult",
+      "name": "The Cult",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:the-docks",
+      "name": "The Docks",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:the-dragons-hideout",
+      "name": "The Dragons' Hideout",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:the-lost-crate",
+      "name": "The Lost Crate",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:the-travel-agent",
+      "name": "The Travel Agent",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:thieves-guild",
+      "name": "Thieves Guild",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "wiki-category-event-2026"
+      ]
+    },
+    {
+      "id": "bazaar:event:tiny-furry-monster",
+      "name": "Tiny Furry Monster",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:tiny-world-expedition",
+      "name": "Tiny World Expedition",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:tomb-of-the-ancients",
+      "name": "Tomb of the Ancients",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:tool-up",
+      "name": "Tool Up",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:tranquil-spring",
+      "name": "Tranquil Spring",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:treasure-chest",
+      "name": "Treasure Chest",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:truffle-farming",
+      "name": "Truffle Farming",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:underground-resistance",
+      "name": "Underground Resistance",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:utility-box",
+      "name": "Utility Box",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:vanessa-s-quarters-start-run",
+      "name": "Vanessa's Quarters (Start Run)",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026"
+      ]
+    },
+    {
+      "id": "bazaar:event:where-am-i",
+      "name": "Where am I?",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:wink",
+      "name": "Wink",
+      "kind": "event",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:wishing-fountain",
+      "name": "Wishing Fountain",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:workshop",
+      "name": "Workshop",
+      "kind": "event",
+      "sources": [
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:yetarian-tomb",
+      "name": "Yetarian Tomb",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:aero",
+      "name": "Aero",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:aila",
+      "name": "Aila",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:aimbot",
+      "name": "Aimbot",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:ande",
+      "name": "Ande",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:barkun",
+      "name": "Barkun",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:chronos",
+      "name": "Chronos",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:cobweb",
+      "name": "Cobweb",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:colt",
+      "name": "Colt",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:curio",
+      "name": "Curio",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:dooley",
+      "name": "Dooley",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:dryad",
+      "name": "Dryad",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:eli",
+      "name": "Eli",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:flex",
+      "name": "Flex",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:freiya",
+      "name": "Freiya",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:gaseo",
+      "name": "Gaseo",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:gastro",
+      "name": "Gastro",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:goldie",
+      "name": "Goldie",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:hef",
+      "name": "Hef",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:herma",
+      "name": "Herma",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:jay-jay",
+      "name": "Jay Jay",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:jules",
+      "name": "Jules",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:karnok",
+      "name": "Karnok",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:kev-s-armory",
+      "name": "Kev's Armory",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:kina",
+      "name": "Kina",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:knightshade",
+      "name": "Knightshade",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:laurel",
+      "name": "Laurel",
+      "kind": "merchant",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:luxe",
+      "name": "Luxe",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:mak",
+      "name": "Mak",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:midsworth",
+      "name": "Midsworth",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:mittel",
+      "name": "Mittel",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:mr-morland",
+      "name": "Mr. Morland",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:nautica",
+      "name": "Nautica",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:orion",
+      "name": "Orion",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:pinfeather",
+      "name": "Pinfeather",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:pol",
+      "name": "Pol",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:private-pitchfork",
+      "name": "Private Pitchfork",
+      "kind": "merchant",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:prospero",
+      "name": "Prospero",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:pygmalien",
+      "name": "Pygmalien",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:quixel",
+      "name": "Quixel",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:serafina",
+      "name": "Serafina",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:shelter-shelby",
+      "name": "Shelter Shelby",
+      "kind": "merchant",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:silvia",
+      "name": "Silvia",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:stelle",
+      "name": "Stelle",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:stickybeans",
+      "name": "Stickybeans",
+      "kind": "merchant",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:tatiana",
+      "name": "Tatiana",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:the-antiquarian",
+      "name": "The Antiquarian",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:the-dragons",
+      "name": "The Dragons",
+      "kind": "merchant",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:the-tester",
+      "name": "The Tester",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:tinker",
+      "name": "Tinker",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:tok-s-clocks",
+      "name": "Tok's Clocks",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:uitar-center",
+      "name": "Uitar Center",
+      "kind": "merchant",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:valpak",
+      "name": "Valpak",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:vanessa",
+      "name": "Vanessa",
+      "kind": "merchant",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:adira",
+      "name": "Adira",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:argenta",
+      "name": "Argenta",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:bjorn",
+      "name": "Bjorn",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:c4",
+      "name": "C4",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:cymon",
+      "name": "Cymon",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:fortis",
+      "name": "Fortis",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:kelsa",
+      "name": "Kelsa",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:malafang",
+      "name": "Malafang",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:mama-bear",
+      "name": "Mama Bear",
+      "kind": "trainer",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:mr-tuskari",
+      "name": "Mr. Tuskari",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:nonna",
+      "name": "Nonna",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:nufu",
+      "name": "Nufu",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:old-zane",
+      "name": "Old Zane",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:orlin",
+      "name": "Orlin",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:pip",
+      "name": "Pip",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:professor-riggle",
+      "name": "Professor Riggle",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:regenald",
+      "name": "Regenald",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:ryukon",
+      "name": "Ryukon",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:slohmor-lumbra",
+      "name": "Slohmor Lumbra",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:uncle-odi",
+      "name": "Uncle Odi",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:vermir",
+      "name": "Vermir",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:zara",
+      "name": "Zara",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:zosima",
+      "name": "Zosima",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:zurphin-s-safari",
+      "name": "Zurphin's Safari",
+      "kind": "trainer",
+      "sources": [
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    }
+  ],
+  "location_policy": "No independent verified location-name list was found; do not infer location from place-sounding event names."
+}

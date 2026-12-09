@@ -91,65 +91,116 @@ function nodeCorrectionEditor(choice,card){
  document.querySelectorAll(".node-correction").forEach(x=>x.remove());
  const panel=document.createElement("div");panel.className="node-correction";
  panel.onclick=e=>e.stopPropagation();panel.onkeydown=e=>e.stopPropagation();
- const input=document.createElement("input");input.type="text";input.className="feedback-input";
- input.autocomplete="off";input.placeholder="Search, or type a new merchant/event name…";
- const caption=nodeText("Select an existing identity, or create a new human-labeled node.","feedback-help");
- const matches=document.createElement("div");matches.className="feedback-suggestions";
- const creation=document.createElement("div");creation.className="feedback-actions";
- const kinds=document.createElement("select");kinds.className="feedback-input";kinds.setAttribute("aria-label","New node type");
+ const kinds=document.createElement("select");kinds.className="feedback-input";
+ kinds.setAttribute("aria-label","Node type");
  for(const value of ["event","merchant","location","trainer"]){
-  const option=document.createElement("option");option.value=value;option.textContent=value;kinds.append(option);
+   const option=document.createElement("option");option.value=value;
+   option.textContent=value.charAt(0).toUpperCase()+value.slice(1);kinds.append(option);
  }
- let selected=null;
- const submitSelected=()=>{
-  if(!selected)return;
-  if(selected.isNew){nodeSubmitFeedback(choice.slot,"incorrect",null,
-    {new_entity_name:selected.name,new_entity_kind:selected.kind});return}
-  nodeSubmitFeedback(choice.slot,selected.id===choice.predicted_id?"correct":"incorrect",
-    selected.id===choice.predicted_id?null:selected.id);
- };
- const create=nodeButton("Use new name",()=>{
-  const name=input.value.trim().replace(/\s+/g," ");
-  if(name.length<2||name.length>80)return;
-  selected={name,kind:kinds.value,isNew:true};matches.replaceChildren();save.disabled=false;
-  caption.textContent="New "+kinds.value+": "+name+" — will be added as a human-labeled node";
- });
- create.disabled=true;
- creation.append(kinds,create);
+ if(["event","merchant","location","trainer"].includes(choice.predicted_kind))kinds.value=choice.predicted_kind;
+ const heading=nodeText("Node type","feedback-help","label");
+ const nameLabel=nodeText("Browse all names in this type","feedback-help","label");
+ const dropdown=document.createElement("select");dropdown.className="feedback-input";
+ dropdown.setAttribute("aria-label","All known node names for selected type");
+ const searchLabel=nodeText("Filter names (optional)","feedback-help","label");
+ const input=document.createElement("input");input.type="search";input.className="feedback-input";
+ input.autocomplete="off";input.placeholder="Search, or leave blank to browse every name";
+ const caption=nodeText("Choose a type, then open the complete name dropdown.","feedback-help");
+ const counts=nodeText("Loading node names…","feedback-help");
+ const proposed=nodeText("Missing from the list? Propose a new name. It will be marked provisional.","feedback-help");
  const actions=document.createElement("div");actions.className="feedback-actions";
- const save=nodeButton("Save correction",submitSelected);save.disabled=true;
+ const save=nodeButton("Save selected identity",()=>submit());save.disabled=true;
+ const create=nodeButton("Propose missing name",()=>makeNew());create.disabled=true;
+ const clear=nodeButton("Clear search",()=>{input.value="";updateOptions();input.focus()});
  const cancel=nodeButton("Cancel",()=>panel.remove());
- actions.append(save,cancel);
- panel.append(input,caption,matches,creation,actions);card.append(panel);
- const norm=x=>String(x).toLowerCase().replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
- const select=item=>{
-  selected=item;input.value=item.name;matches.replaceChildren();save.disabled=false;
-  caption.textContent="Selected "+item.name+" ("+item.kind+")";
- };
- const search=()=>{
-  selected=null;save.disabled=true;matches.replaceChildren();
-  const q=norm(input.value);
-  create.disabled=input.value.trim().length<2||input.value.trim().length>80;
-  if(!q)return;
-  const exact=(nodeCatalogueEntries||[]).find(x=>norm(x.name)===q||
-    norm(x.id.replace(/^bazaar:(merchant|event|location|trainer):/,""))===q);
-  if(exact){select(exact);return}
-  for(const item of (nodeCatalogueEntries||[]).filter(x=>norm(x.name).includes(q)).slice(0,8)){
-   const button=nodeButton(item.name+" · "+item.kind,()=>select(item),"candidate-option");
-   matches.append(button);
-  }
- };
- input.addEventListener("input",search);
- kinds.addEventListener("change",()=>{if(selected?.isNew){selected.kind=kinds.value;
-   caption.textContent="New "+kinds.value+": "+selected.name+" — will be added as a human-labeled node"}});
- input.addEventListener("keydown",e=>{
-  e.stopPropagation();if(e.key!=="Enter")return;e.preventDefault();
-  if(selected){submitSelected();return}
-  const first=matches.querySelector(".candidate-option");
-  if(first)first.click();else if(!create.disabled)create.click();
+ actions.append(save,create,clear,cancel);
+ panel.append(heading,kinds,nameLabel,dropdown,searchLabel,input,counts,caption,proposed,actions);
+ card.append(panel);
+ let selected=null,loaded=false;
+ const norm=x=>String(x||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"")
+   .toLowerCase().replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
+ function matchesByType(){return (nodeCatalogueEntries||[]).filter(x=>x.kind===kinds.value)}
+ function submit(){
+   if(!selected)return;
+   if(selected.isNew){
+     nodeSubmitFeedback(choice.slot,"incorrect",null,
+       {new_entity_name:selected.name,new_entity_kind:selected.kind,selected_kind:selected.kind});return;
+   }
+   const correct=selected.id===choice.predicted_id;
+   nodeSubmitFeedback(choice.slot,correct?"correct":"incorrect",
+     correct?null:selected.id,{selected_kind:selected.kind});
+ }
+ function selectExisting(item){
+   selected=item;dropdown.value=item.id;save.disabled=false;create.disabled=true;
+   save.textContent=item.id===choice.predicted_id?"Confirm correct identity":"Save corrected identity";
+   caption.textContent="Selected "+item.name+" ("+item.kind+").";
+ }
+ function makeNew(){
+   if(create.disabled)return;
+   const name=input.value.trim().replace(/\s+/g," ");
+   selected={isNew:true,name,kind:kinds.value};
+   save.disabled=false;create.disabled=true;dropdown.selectedIndex=0;
+   caption.textContent="Provisional "+kinds.value+" name: "+name+
+     ". Save only if this is a real "+kinds.value+" encounter.";
+ }
+ function updateOptions(){
+   const typed=norm(input.value),kind=kinds.value;
+   const subset=matchesByType();
+   const filtered=typed?subset.filter(x=>norm(x.name).includes(typed)):subset;
+   selected=null;save.disabled=true;save.textContent="Save selected identity";
+   dropdown.replaceChildren();
+   const placeholder=document.createElement("option");placeholder.value="";
+   placeholder.textContent="Choose from "+filtered.length+" "+kind+" name"+(filtered.length===1?"":"s")+"…";
+   dropdown.append(placeholder);
+   for(const item of filtered){
+     const o=document.createElement("option");o.value=item.id;o.textContent=item.name;
+     dropdown.append(o);
+   }
+   dropdown.value="";dropdown.disabled=!filtered.length;
+   counts.textContent=subset.length+" "+kind+" names available · "+
+     (typed?filtered.length+" match search":"all shown in the dropdown")+
+     " · source list may not cover every game patch.";
+   caption.textContent=filtered.length?"Open the dropdown to see every matching "+kind+" name.":
+     "No matching "+kind+" names. Clear the search or propose a truly missing name.";
+   const exact=(nodeCatalogueEntries||[]).filter(x=>norm(x.name)===typed);
+   const same=exact.find(x=>x.kind===kind);
+   const other=exact.filter(x=>x.kind!==kind);
+   const newName=input.value.trim().replace(/\s+/g," ");
+   create.disabled=!loaded||newName.length<2||newName.length>80||
+     !norm(newName)||exact.length>0;
+   if(other.length&&!same){
+     caption.textContent="\""+newName+"\" is catalogued as "+[...new Set(other.map(x=>x.kind))].join(" / ")+
+       ", not "+kind+". Change the type to use that name.";
+   }
+   if(same){selectExisting(same)}
+   if(subset.length===0&&!typed)caption.textContent="No independently catalogued "+kind+
+     " identities yet. You may propose a genuinely missing name as provisional.";
+ }
+ dropdown.addEventListener("change",()=>{
+   const item=matchesByType().find(x=>x.id===dropdown.value);
+   if(item)selectExisting(item);
+   else {selected=null;save.disabled=true}
  });
- nodeLoadCatalogue().then(search).catch(e=>{caption.textContent="Catalogue unavailable: "+e.message+
-   ". You can still create a new human-labeled node."});
+ input.addEventListener("input",updateOptions);
+ kinds.addEventListener("change",updateOptions);
+ input.addEventListener("keydown",e=>{
+   e.stopPropagation();
+   if(e.key!=="Enter")return;
+   e.preventDefault();
+   if(selected)submit();
+   else if(dropdown.options.length===2){
+     const only=matchesByType().find(x=>x.id===dropdown.options[1].value);
+     if(only)selectExisting(only);
+   }
+ });
+ nodeLoadCatalogue().then(items=>{
+   if(!panel.isConnected)return;
+   loaded=true;updateOptions();
+ }).catch(e=>{
+   counts.textContent="Node catalogue unavailable: "+e.message;
+   caption.textContent="Cannot safely select or create a node without the validated catalogue.";
+   create.disabled=true;save.disabled=true;dropdown.disabled=true;
+ });
  input.focus();
 }
 function nodeRender(){

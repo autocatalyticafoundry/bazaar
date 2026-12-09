@@ -10,21 +10,46 @@ async function nodeInput(env,sha){
  return null;
 }
 const NODE_DISCOVERIES="catalogue/node-human-discoveries-v1/";
+const NODE_PUBLIC_NAMES="catalogue/node-name-catalogue-v2.json";
+const NODE_KINDS=["event","merchant","location","trainer"];
+const NODE_ID_RE=/^bazaar:(event|merchant|location|trainer):[a-z0-9][a-z0-9-]{1,63}$/;
+function nodeIdKind(id){return NODE_ID_RE.exec(String(id||""))?.[1]||null}
+function nodeNormalizeName(text){
+ return String(text||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"")
+   .toLowerCase().replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
+}
 async function nodeDiscoveredEntities(env){
  const page=await env.BENCHMARK_R2.list({prefix:NODE_DISCOVERIES,limit:1000});
  if(page.truncated)throw Error("Node discovery catalogue too large for bounded read");
  const rows=await Promise.all((page.objects||[]).map(o=>readJSON(env.BENCHMARK_R2,o.key)));
  return rows.filter(x=>x?.record_type==="authenticated_node_entity_discovery_v1"&&x.entity_id&&x.name
-   &&["event","merchant","location","trainer"].includes(x.kind));
+   &&NODE_KINDS.includes(x.kind)&&nodeIdKind(x.entity_id)===x.kind);
 }
 async function nodeCatalogue(env){
- const [merchants,events,discovered]=await Promise.all([
+ const [merchants,events,discovered,publicNames]=await Promise.all([
    readJSON(env.BENCHMARK_R2,"catalogue/encounter-game-art-v1.json"),
-   readJSON(env.BENCHMARK_R2,"catalogue/node-event-seeds-v1.json"),nodeDiscoveredEntities(env)]);
- const rows=[...(merchants?.rows||[]),...(events?.rows||[]),...discovered].filter(x=>x.entity_id&&x.name);
- const byId=new Map(rows.map(x=>[x.entity_id,{id:x.entity_id,name:x.name,kind:x.kind||"unknown",
-   reference_source:x.provenance||x.source_kind||"unknown"}]));
- return [...byId.values()].sort((a,b)=>a.name.localeCompare(b.name));
+   readJSON(env.BENCHMARK_R2,"catalogue/node-event-seeds-v1.json"),
+   nodeDiscoveredEntities(env),
+   readJSON(env.BENCHMARK_R2,NODE_PUBLIC_NAMES)
+ ]);
+ if(publicNames?.kind!=="bazaar_node_name_catalogue_v2"||!Array.isArray(publicNames.entries))
+   throw Error("Curated node name catalogue unavailable; refusing an incomplete type picker");
+ const byId=new Map();
+ function add(row,origin){
+   const id=String(row?.id||row?.entity_id||"");
+   const kind=String(row?.kind||"");
+   const name=String(row?.name||"").trim().replace(/\s+/g," ");
+   if(!NODE_KINDS.includes(kind)||nodeIdKind(id)!==kind||name.length<2||name.length>80)return;
+   const old=byId.get(id);
+   if(old){if(origin==="original_game_art"||origin==="original_event_seed")old.name=name;
+     old.sources.push(origin);
+   }else byId.set(id,{id,name,kind,sources:[origin]});
+ }
+ for(const row of publicNames.entries)add(row,"curated_name_index");
+ for(const row of merchants?.rows||[])add(row,"original_game_art");
+ for(const row of events?.rows||[])add(row,"original_event_seed");
+ for(const row of discovered)add(row,"human_provisional_discovery");
+ return [...byId.values()].sort((a,b)=>a.kind.localeCompare(b.kind)||a.name.localeCompare(b.name));
 }
 async function nodeStart(req,env){
  const value=await req.json().catch(()=>({})),sha=String(value.sha256||"");
@@ -152,20 +177,32 @@ async function nodeFeedbackPost(req,env,ctx){
  const choice=(run.choices||[]).find(x=>x.slot===slot);
  if(!choice)return err("Unknown choice slot.",400);
  const catalogue=await nodeCatalogue(env);
- const ids=new Set(catalogue.map(x=>x.id));
+ const byId=new Map(catalogue.map(x=>[x.id,x]));
+ const ids=new Set(byId.keys());
  const typedName=typeof value.new_entity_name==="string"?value.new_entity_name.trim().replace(/\s+/g," "):"";
  const creating=verdict==="incorrect"&&typedName.length>0;
- const newKind=String(value.new_entity_kind||"event");
+ const newKind=String(value.new_entity_kind||"");
+ const selectedKind=String(value.selected_kind||"");
  const slug=typedName.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
    .replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
- if(creating&&(!["merchant","event","location","trainer"].includes(newKind)||typedName.length<2||
-   typedName.length>80||slug.length<2||slug.length>64))return err("Enter a valid new node name and type.",400);
+ if(creating&&(!NODE_KINDS.includes(newKind)||typedName.length<2||
+   typedName.length>80||slug.length<2||slug.length>64))
+   return err("Enter a valid new node name and type.",400);
+ if(creating){
+   const sameName=catalogue.filter(x=>nodeNormalizeName(x.name)===nodeNormalizeName(typedName));
+   const sameKind=sameName.find(x=>x.kind===newKind);
+   if(sameKind)return err("This "+newKind+" already exists. Select it from the "+newKind+" dropdown.",400);
+   if(sameName.length)return err("This name belongs to "+[...new Set(sameName.map(x=>x.kind))].join(" or ")+
+     ", not "+newKind+". Change the node type.",400);
+ }
  const newId=creating?"bazaar:"+newKind+":"+slug:null;
  const actual=verdict==="correct"?choice.predicted_id:
    verdict==="incorrect"?(creating?newId:String(value.actual_canonical_id||"")):null;
- if(creating&&ids.has(actual))return err("This node is already in the catalogue. Select the existing identity.",400);
- if(verdict!=="not_node"&&!ids.has(actual)&&!creating)
-   return err("Choose a canonical node identity or create a new one.",400);
+ const found=byId.get(actual);
+ if(verdict!=="not_node"&&!creating&&!found)
+   return err("Choose an identity from the matching type dropdown.",400);
+ if(!creating&&selectedKind&&(!NODE_KINDS.includes(selectedKind)||found?.kind!==selectedKind))
+   return err("The chosen name does not belong to the selected node type.",400);
  if(verdict==="incorrect"&&actual===choice.predicted_id)
    return err("The entered identity is already predicted; mark Correct.",400);
  if(creating){
@@ -182,7 +219,7 @@ async function nodeFeedbackPost(req,env,ctx){
  const event_id=crypto.randomUUID(),recorded_at=new Date().toISOString();
  const event={schema_version:1,kind:"human_node_choice_feedback_v1",event_id,recorded_at,
    screenshot_sha256:sha,slot,slot_index:choice.slot_index,verdict,
-   actual_canonical_id:actual,predicted_canonical_id:choice.predicted_id,
+   actual_canonical_id:actual,actual_kind:creating?newKind:byId.get(actual)?.kind||null,predicted_canonical_id:choice.predicted_id,
    new_entity_name:creating?typedName:null,new_entity_kind:creating?newKind:null,
    predicted_reference_kind:choice.predicted_reference_kind,
    source_bbox:choice.bbox,source_art_bbox:choice.art_bbox,
@@ -214,5 +251,6 @@ async function nodeFeedbackPost(req,env,ctx){
 }
 async function nodeCatalogueApi(req,env){
  const values=await nodeCatalogue(env);
- return send({schema_version:1,entry_count:values.length,items:values});
+ const counts=Object.fromEntries(NODE_KINDS.map(kind=>[kind,values.filter(x=>x.kind===kind).length]));
+ return send({schema_version:2,entry_count:values.length,counts,types:NODE_KINDS,scope:"complete_browsable_known_catalogue_not_complete_game",items:values});
 }
