@@ -16,7 +16,7 @@ function image({count=2,header=true,badges=true,frames=true}={}){
   fill(120,7,300,58,[224,171,50]);
   fill(72,66,380,5,[251,180,41]);
  }
- const xcoords=count===3?[142,234,326]:[197,296],y=81,w=76,h=64;
+ const xcoords=count===3?[142,234,326]:count===1?[197]:[197,296],y=81,w=76,h=64;
  if(frames)for(const x of xcoords){
   const cyan=[55,201,240];
   fill(x,y,6,h,cyan);fill(x+w-6,y,6,h,cyan);
