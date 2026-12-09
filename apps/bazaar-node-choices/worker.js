@@ -176,7 +176,13 @@ function proposeFrames(rgb,w,h){
   if(group[1].center_x<w*.45||group[1].center_x>w*.64)continue;
   if(group[2].center_x<w*.64||group[2].center_x>w*.83)continue;
   const centerDrop=group[1].center_y-(group[0].center_y+group[2].center_y)/2;
-  if(centerDrop<16||centerDrop>55)continue;
+  if(centerDrop<19||centerDrop>55)continue;
+  // In a real hour-choice arch, the outer portrait frames share a baseline,
+  // while the center portrait is lower. Flat/side-aligned shop UI differs.
+  if(Math.abs(group[0].center_y-group[2].center_y)>10)continue;
+  const widths=group.map(g=>g.w).sort((a,b)=>a-b),heights=group.map(g=>g.h).sort((a,b)=>a-b);
+  const familyAspect=widths[1]/heights[1];
+  if(familyAspect<.78||familyAspect>1.12)continue;
   const quality=group.reduce((n,g)=>n+g.score,0)-Math.abs(dx1-dx2)*.00035;
   if(!best||quality>best.quality)best={group,quality};
  }
