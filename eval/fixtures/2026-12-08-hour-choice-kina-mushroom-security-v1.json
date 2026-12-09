@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_hour_choice_gold_v1",
+  "snapshot_created_at_utc": "2026-12-08",
+  "screenshot": {
+    "sha256": "ce89509ba16f96873c4f898a64d87e7a7df1b054d96328d5bb0530b84d5542e8",
+    "source_mime": "image/webp",
+    "width": 2048,
+    "height": 1253,
+    "bytes": 169602,
+    "r2_key": "perception/node-choice/inputs/ce89509ba16f96873c4f898a64d87e7a7df1b054d96328d5bb0530b84d5542e8.webp",
+    "immutable_integrity": "sha256_verified_cloudflare_r2"
+  },
+  "screen_state": {
+    "screen_type": "hour_choice",
+    "screen_type_provenance": "user_described",
+    "node_count": 3,
+    "choice_order": "left_to_right",
+    "selected_node": null,
+    "node_selection_visible": false,
+    "hud_clock_glyph": "2",
+    "hud_clock_semantics": "not_yet_resolved"
+  },
+  "nodes": [
+    {
+      "slot_index": 0,
+      "slot": "left",
+      "display_name": "Kina",
+      "canonical_id": "bazaar:merchant:kina",
+      "kind": "merchant",
+      "identity_provenance": "user_confirmed",
+      "panel_bbox": {
+        "x": 619,
+        "y": 88,
+        "width": 289,
+        "height": 252
+      },
+      "art_bbox": {
+        "x": 644,
+        "y": 121,
+        "width": 239,
+        "height": 188
+      },
+      "box_provenance": "assistant_approximate_annotation_from_uploaded_pixels",
+      "reference_available_in_existing_game_art_catalogue": true
+    },
+    {
+      "slot_index": 1,
+      "slot": "middle",
+      "display_name": "A Strange Mushroom",
+      "canonical_id": "bazaar:event:a-strange-mushroom",
+      "kind": "event",
+      "identity_provenance": "user_confirmed",
+      "panel_bbox": {
+        "x": 977,
+        "y": 190,
+        "width": 285,
+        "height": 236
+      },
+      "art_bbox": {
+        "x": 995,
+        "y": 222,
+        "width": 248,
+        "height": 182
+      },
+      "box_provenance": "assistant_approximate_annotation_from_uploaded_pixels",
+      "reference_available_in_existing_game_art_catalogue": false
+    },
+    {
+      "slot_index": 2,
+      "slot": "right",
+      "display_name": "Security Center",
+      "canonical_id": "bazaar:event:security-center",
+      "kind": "event",
+      "identity_provenance": "user_confirmed",
+      "panel_bbox": {
+        "x": 1328,
+        "y": 77,
+        "width": 286,
+        "height": 268
+      },
+      "art_bbox": {
+        "x": 1349,
+        "y": 117,
+        "width": 242,
+        "height": 193
+      },
+      "box_provenance": "assistant_approximate_annotation_from_uploaded_pixels",
+      "reference_available_in_existing_game_art_catalogue": false
+    }
+  ],
+  "expected_relationships": [
+    "all_three_nodes_are_selectable_mutually_exclusive_hour_choices"
+  ],
+  "known_limitations": [
+    "The three identities and screen phase were supplied by the user; art/panel boxes are initial approximate assistant annotations, not independently confirmed geometry.",
+    "These are three catalog entries in a much larger set of merchants and event nodes.",
+    "If a screenshot crop itself is used to generate a reference, a correct match on this same screenshot is not an independent identity-accuracy test.",
+    "Visible items and HUD values are not included in the node-only gold labels."
+  ],
+  "required_pipeline_invariants": {
+    "no_hardcoded_slot_to_entity_id": true,
+    "frame_detection_before_matching": true,
+    "canonical_reference_lookup": true,
+    "unknown_entity_must_remain_unknown": true,
+    "normal_card_recognizer_unchanged": true
+  }
+}
