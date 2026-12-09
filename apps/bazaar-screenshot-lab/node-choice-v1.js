@@ -58,17 +58,27 @@ async function nodeStart(req,env){
  const key=await nodeInput(env,sha);
  if(!key)return err("Original screenshot not found.",404);
  const result=await readJSON(env.BENCHMARK_R2,nodeResultKey(sha));
- if(result)return send({ok:true,phase:result.screen_type==="hour_choice"?"complete":"not_hour_choice",sha256:sha,already_processed:true});
- const request={schema_version:1,sha256:sha,source_key:key,kind:"node_choice_analyze_v1",queued_at:new Date().toISOString()};
+ const force=value.force===true&&result?.screen_type!=="hour_choice";
+ if(result&&!force)return send({ok:true,phase:result.screen_type==="hour_choice"?"complete":"not_hour_choice",sha256:sha,already_processed:true});
+ const request={schema_version:1,sha256:sha,source_key:key,kind:"node_choice_analyze_v1",
+   force_reanalysis:force,queued_at:new Date().toISOString()};
  await env.NODE_QUEUE.send({kind:"node_choice_analyze_v1",sha256:sha,input_key:key});
  await env.BENCHMARK_R2.put(nodeRequestKey(sha),JSON.stringify(request),{httpMetadata:{contentType:"application/json"}});
- return send({ok:true,phase:"queued",sha256:sha});
+ return send({ok:true,phase:"queued",sha256:sha,forced:force});
 }
 async function nodeStatus(req,env){
  const sha=new URL(req.url).searchParams.get("sha")||"";
  if(!idok(sha))return err("Invalid screenshot ID.",400);
- const result=await readJSON(env.BENCHMARK_R2,nodeResultKey(sha));
- if(result){
+ const [result,request]=await Promise.all([
+   readJSON(env.BENCHMARK_R2,nodeResultKey(sha)),
+   readJSON(env.BENCHMARK_R2,nodeRequestKey(sha))
+ ]);
+ // A forced retry must not immediately return an older "unknown" result:
+ // expose the queued state until the replacement run has been written.
+ const stale=result&&request?.force_reanalysis===true&&
+   Number.isFinite(Date.parse(request.queued_at))&&
+   Date.parse(request.queued_at)>Date.parse(result.generated_at||"");
+ if(result&&!stale){
    if(result.screen_type==="hour_choice")return send({
      ok:true,sha256:sha,phase:"complete",screen_type:"hour_choice",
      recognizer_version:result.recognizer_version,
@@ -76,20 +86,40 @@ async function nodeStatus(req,env){
      references:result.reference_catalogue,
      choices:result.choices||[],
      ground_truth_confirmed:false,
-     message:"Node identities are unverified model predictions. Event references are seeded from one labeled screenshot.",
-     evaluation_scope:"smoke_test_until_new_independent_hour_choice_screens_are_labeled"
+     message:"Node identities are unverified model predictions from reference artwork.",
+     evaluation_scope:"human_review_required_for_accuracy"
    });
    return send({ok:true,sha256:sha,phase:"not_hour_choice",screen_type:"unknown",
-     reason:result.detector?.reason||"No supported hour-choice layout detected.",choices:[]});
+     reason:result.detector?.reason||"No supported hour-choice layout detected.",choices:[],
+     recognizer_version:result.recognizer_version});
  }
- const [request,error]=await Promise.all([
-   readJSON(env.BENCHMARK_R2,nodeRequestKey(sha)),
-   readJSON(env.BENCHMARK_R2,NODE_ROOT+"jobs/"+sha+"/error-latest.json")
- ]);
+ const error=await readJSON(env.BENCHMARK_R2,NODE_ROOT+"jobs/"+sha+"/error-latest.json");
  if(error&&(!request?.queued_at||!error.at||error.at>=request.queued_at))
    return send({ok:true,sha256:sha,phase:"failed",terminal:true,
      reason:String(error.error||"Node processing failed.").slice(0,200)});
- return send({ok:true,sha256:sha,phase:request?"queued":"not_started",choices:[]});
+ return send({ok:true,sha256:sha,phase:request?"queued":"not_started",choices:[],
+   reanalysis_pending:!!stale});
+}
+const NODE_SCREEN_MISSES="annotations/node-choice-screen-misses-v1/";
+async function nodeReportScreenMiss(req,env){
+ const value=await req.json().catch(()=>({})),sha=String(value.sha256||"");
+ if(!idok(sha))return err("Invalid screenshot ID.",400);
+ const run=await readJSON(env.BENCHMARK_R2,nodeResultKey(sha));
+ if(!run)return err("Node screening has not finished.",409);
+ if(run.screen_type==="hour_choice")return err("This screen already has a node-review interface.",409);
+ if(!await nodeInput(env,sha))return err("Original screenshot unavailable.",404);
+ const recorded_at=new Date().toISOString(),id=crypto.randomUUID();
+ const record={schema_version:1,kind:"human_reported_node_screen_false_negative_v1",
+   screenshot_sha256:sha,reported_at:recorded_at,event_id:id,
+   claim:"user_reports_three_selectable_nodes_visible",
+   source:"authenticated_screenshot_lab",reported_model:run.recognizer_version,
+   original_detector_reason:run.detector?.reason||"unknown",
+   labels_and_node_identities_provided:false,
+   automatic_identity_override:false};
+ const key=NODE_SCREEN_MISSES+sha+"/"+recorded_at.replace(/[:.]/g,"-")+"-"+id+".json";
+ await env.BENCHMARK_R2.put(key,JSON.stringify(record),{httpMetadata:{contentType:"application/json"}});
+ return send({ok:true,saved:true,screenshot_sha256:sha,
+   message:"Missed node-choice screen recorded for localization review; no node identities were invented."});
 }
 async function nodePreview(req,env){
  const sha=new URL(req.url).searchParams.get("sha")||"";
