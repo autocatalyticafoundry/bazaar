@@ -7,7 +7,7 @@ const CATALOG_KEY="catalogue/encounter-game-art-v1.json";
 const EVENT_KEY="catalogue/node-event-seeds-v1.json";
 const IMG_RE=/^[0-9a-f]{64}$/;
 const SCREEN_VERSION="hour_choice_frame_pentagon_v1";
-const RECOGNIZER_VERSION="node_choice_multi_reference_v1_2_staggered_frames";
+const RECOGNIZER_VERSION="node_choice_multi_reference_v1_3_badge_probe";
 async function getJSON(env,key){const x=await env.BENCHMARK_R2.get(key);return x?JSON.parse(await x.text()):null}
 async function putJSON(env,key,x){await env.BENCHMARK_R2.put(key,JSON.stringify(x,null,2),{httpMetadata:{contentType:"application/json"}})}
 const unb64=s=>{const t=atob(s),b=new Uint8Array(t.length);for(let i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return b};
@@ -136,6 +136,17 @@ function pathPoints(w,h){
  append(2,h-4,w-2,h-4);
  return pts;
 }
+function cyanBadgeEvidence(rgb,w,h,frame,medianH){
+ const cx=Math.round(frame.center_x),bottom=Math.round(frame.center_y+medianH*.48);
+ let cyan=0,pixels=0;
+ for(let y=Math.max(0,bottom-14);y<=Math.min(h-1,bottom+5);y++)
+  for(let x=Math.max(0,cx-12);x<=Math.min(w-1,cx+12);x++){
+   const k=(y*w+x)*3,r=rgb[k],g=rgb[k+1],b=rgb[k+2];
+   if(b>95&&g>70&&b>r*1.25&&g>r*1.2)cyan++;
+   pixels++;
+  }
+ return {cyan_pixels:cyan,sampled_pixels:pixels,screen_x:cx,screen_bottom:bottom};
+}
 function proposeFrames(rgb,w,h){
  if(w!==IMAGE_WIDTH)return {screen_type:"unknown",reason:"unexpected analysis width",proposals:[]};
  const edge=scorePattern(rgb,w,h),found=[];
@@ -183,12 +194,14 @@ function proposeFrames(rgb,w,h){
   const widths=group.map(g=>g.w).sort((a,b)=>a-b),heights=group.map(g=>g.h).sort((a,b)=>a-b);
   const familyAspect=widths[1]/heights[1];
   if(familyAspect<.78||familyAspect>1.12)continue;
+  const badge_evidence=group.map(g=>cyanBadgeEvidence(rgb,w,h,g,heights[1]));
   const quality=group.reduce((n,g)=>n+g.score,0)-Math.abs(dx1-dx2)*.00035;
-  if(!best||quality>best.quality)best={group,quality};
+  if(!best||quality>best.quality)best={group,quality,badge_evidence,familyAspect};
  }
  if(!best||best.quality<.58)return {screen_type:"unknown",reason:"three_node_frame_group_not_found",proposals:peaks.slice(0,8),detector_version:SCREEN_VERSION};
  return {screen_type:"hour_choice",quality:Number(best.quality.toFixed(5)),
-   group:best.group,proposals:peaks.slice(0,10),detector_version:SCREEN_VERSION};
+   group:best.group,badge_evidence:best.badge_evidence,frame_aspect:best.familyAspect,
+   proposals:peaks.slice(0,10),detector_version:SCREEN_VERSION};
 }
 function panelBox(candidate,group,idx,srcW,srcH){
  const f=srcW/IMAGE_WIDTH,sorted=(values)=>[...values].sort((a,b)=>a-b);
@@ -311,7 +324,7 @@ async function analyze(env,sha,key){
    screenshot_sha256:sha,source_key:key,recognizer_version:RECOGNIZER_VERSION,generated_at:new Date().toISOString(),
    localizer_version:SCREEN_VERSION,screen_type:local.screen_type,
    image_dimensions:{width,height},source_pixel_integrity_verified:true,
-   detector:local.screen_type==="hour_choice"?{quality:local.quality,selected_frame_peaks:local.group,raw_frame_peaks:local.proposals}: {reason:local.reason,raw_frame_peaks:local.proposals},
+   detector:local.screen_type==="hour_choice"?{quality:local.quality,selected_frame_peaks:local.group,badge_evidence:local.badge_evidence,frame_aspect:local.frame_aspect,raw_frame_peaks:local.proposals}: {reason:local.reason,raw_frame_peaks:local.proposals},
    choices:[],warnings:[],identity_accuracy_verified:false,
    constructed_from_fixture_labels:false,
    gold_labels_not_used_for_inference:true};
