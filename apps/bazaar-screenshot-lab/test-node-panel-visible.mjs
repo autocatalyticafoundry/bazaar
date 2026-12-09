@@ -34,7 +34,7 @@ test("latest verified negative choice classification remains visible and explain
  const ui=fs.readFileSync(new URL("node-choice-ui-v1.js",import.meta.url),"utf8");
  assert.ok(html.includes(JSON.stringify(ui).slice(1,-1)),"Compiled Lab must embed the complete current node UI");
  assert.ok(ui.includes('nodeLastPhase="not_hour_choice"'));
- assert.ok(ui.includes('nodeMessage("No selectable hour-choice nodes detected.'));
+ assert.ok(ui.includes('nodeMessage("No selectable choices detected in the supported hour-choice or level-up pedestal layouts.'));
  assert.ok(ui.includes('$("nodepanel").classList.remove("hidden");'));
  assert.ok(ui.includes("Report missed node choices"));
  assert.ok(!ui.includes('}else if(r.phase==="not_hour_choice"){\n    $("nodepanel").classList.add("hidden")'));
