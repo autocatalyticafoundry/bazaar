@@ -7,7 +7,7 @@ const CATALOG_KEY="catalogue/encounter-game-art-v1.json";
 const EVENT_KEY="catalogue/node-event-seeds-v1.json";
 const IMG_RE=/^[0-9a-f]{64}$/;
 const SCREEN_VERSION="hour_choice_frame_pentagon_v1";
-const RECOGNIZER_VERSION="node_choice_multi_reference_v1_7_human_bank_scene_guard";
+const RECOGNIZER_VERSION="node_choice_art_bank_v2_category_ranking_v1_8";
 async function getJSON(env,key){const x=await env.BENCHMARK_R2.get(key);return x?JSON.parse(await x.text()):null}
 async function putJSON(env,key,x){await env.BENCHMARK_R2.put(key,JSON.stringify(x,null,2),{httpMetadata:{contentType:"application/json"}})}
 const unb64=s=>{const t=atob(s),b=new Uint8Array(t.length);for(let i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return b};
@@ -357,6 +357,141 @@ async function buildSeeds(env,sha,key){
  return {status:"seed_catalogue_built",count:rows.length,ids:rows.map(x=>x.entity_id)};
 }
 
+// External game-art references. No human screenshot is ever treated as public art.
+// Cloudflare Images does the compositing; a reference is admitted only after both
+// CDN layers were fetched, transformed, decoded, hashed and stored in R2.
+const NODE_ART_MANIFEST="catalogue/node-art-source-manifest-v2.json";
+const NODE_ART_BANK="catalogue/node-art-bank-v2.json";
+const NODE_ART_PREFIX="catalogue/node-art-descriptors-v2/";
+const NODE_ART_IMAGE_PREFIX="catalogue/node-art-composites-v2/";
+const NODE_ART_KINDS=["event","merchant","trainer","location"];
+const NODE_ART_ID=/^bazaar:(event|merchant|trainer|location):([a-z0-9][a-z0-9-]{1,63})$/;
+const NODE_ART_URL=/^https:\/\/s\.bazaardb\.gg\/v1\/z20\.0\/([a-f0-9]{40})(?:_p)?@256\.webp\?v=8$/;
+function nodeArtLocator(id){
+ const match=NODE_ART_ID.exec(id||"");
+ if(!match)return null;
+ return {kind:match[1],slug:match[2],key:NODE_ART_PREFIX+match[1]+"/"+match[2]+".json",
+ image_key:NODE_ART_IMAGE_PREFIX+match[1]+"/"+match[2]+".png"};
+}
+function nodeArtSourceOk(row){
+ const loc=nodeArtLocator(row?.entity_id);
+ if(!loc||row.kind!==loc.kind||typeof row.name!=="string"||row.name.length<2||
+    typeof row.asset_hash!=="string")return false;
+ const bg=NODE_ART_URL.exec(row.background_url||"");
+ const fg=NODE_ART_URL.exec(row.foreground_url||"");
+ return !!(bg&&fg&&bg[1]===row.asset_hash&&fg[1]===row.asset_hash&&
+   !row.background_url.includes("_p@")&&row.foreground_url.includes("_p@"));
+}
+async function nodeArtFetch(url){
+ if(!NODE_ART_URL.test(url))throw Error("Non-allowlisted artwork URL");
+ const response=await fetch(url,{redirect:"error",signal:AbortSignal.timeout(12000)});
+ if(!response.ok)throw Error("Artwork CDN returned HTTP "+response.status);
+ const declared=Number(response.headers.get("content-length")||0);
+ if(declared>1500000)throw Error("Artwork source exceeds 1.5 MB");
+ const data=await response.arrayBuffer();
+ if(data.byteLength<64||data.byteLength>1500000)throw Error("Artwork bytes not valid");
+ return data;
+}
+function nodeArtRgb32(rgb,w,h){
+ if(w!==128||h!==128||rgb.length!==128*128*3)throw Error("Unexpected normalized art dimensions");
+ const output=new Uint8Array(3072);
+ for(let y=0;y<32;y++)for(let x=0;x<32;x++){
+  let sr=0,sg=0,sb=0;
+  for(let yy=0;yy<4;yy++)for(let xx=0;xx<4;xx++){
+   const j=((y*4+yy)*128+x*4+xx)*3;
+   sr+=rgb[j];sg+=rgb[j+1];sb+=rgb[j+2];
+  }
+  const i=(y*32+x)*3;
+  output[i]=Math.round(sr/16);output[i+1]=Math.round(sg/16);output[i+2]=Math.round(sb/16);
+ }
+ return output;
+}
+async function ingestNodeArt(env,id){
+ const loc=nodeArtLocator(id);
+ if(!loc)throw Error("Invalid canonical art entity ID");
+ const manifest=await getJSON(env,NODE_ART_MANIFEST);
+ if(manifest?.kind!=="bazaar_node_art_source_manifest_v2"||!Array.isArray(manifest.records))throw Error("Node art source manifest unavailable");
+ const row=manifest.records.find(x=>x.entity_id===id);
+ if(!nodeArtSourceOk(row))throw Error("Node artwork source missing or invalid: "+id);
+ const previous=await getJSON(env,loc.key);
+ if(previous?.source_asset_hash===row.asset_hash&&previous?.rgb32&&await env.BENCHMARK_R2.head(loc.image_key))
+   return {status:"already_ingested",entity_id:id};
+ const [bg,fg]=await Promise.all([nodeArtFetch(row.background_url),nodeArtFetch(row.foreground_url)]);
+ const output=await env.IMAGES.input(new Blob([bg],{type:"image/webp"}).stream())
+  .draw(env.IMAGES.input(new Blob([fg],{type:"image/webp"}).stream()),{left:0,top:0})
+  .transform({width:128,height:128,fit:"squeeze"})
+  .output({format:"image/png"});
+ const image=await output.response().arrayBuffer();
+ const pixels=await parsePNG(image);
+ const rgb32=nodeArtRgb32(pixels.rgb,pixels.width,pixels.height);
+ const checksum=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",image)),
+   x=>x.toString(16).padStart(2,"0")).join("");
+ await env.BENCHMARK_R2.put(loc.image_key,image,{
+  httpMetadata:{contentType:"image/png"},
+  customMetadata:{entity_id:id,source_asset_hash:row.asset_hash,origin:"public_bazaardb_game_art"}});
+ const descriptor={schema_version:2,kind:"bazaar_node_external_game_art_v2",
+  entity_id:id,name:row.name,node_kind:row.kind,
+  reference_id:"public-art-"+row.asset_hash,reference_kind:"source_game_art_composited",
+  source_page:row.source_page,background_url:row.background_url,foreground_url:row.foreground_url,
+  source_asset_hash:row.asset_hash,composite_sha256:checksum,
+  composite_image_key:loc.image_key,composite_width:128,composite_height:128,
+  rgb32:b64(rgb32),grounded_in:"independent_external_game_art_not_user_screenshot",
+  source_screenshot_sha256:null,created_at:new Date().toISOString()};
+ await putJSON(env,loc.key,descriptor);
+ return {status:"ingested",entity_id:id,composite_sha256:checksum,png_bytes:image.byteLength};
+}
+async function finalizeNodeArtBank(env){
+ const manifest=await getJSON(env,NODE_ART_MANIFEST);
+ if(manifest?.kind!=="bazaar_node_art_source_manifest_v2"||!Array.isArray(manifest.records))
+   throw Error("Source manifest unavailable");
+ const page=await env.BENCHMARK_R2.list({prefix:NODE_ART_PREFIX,limit:1000});
+ if(page.truncated)throw Error("More than 1000 public art descriptors; cannot finalize partial bank");
+ const keys=(page.objects||[]).map(x=>x.key);
+ const records=[];
+ for(let start=0;start<keys.length;start+=16){
+  const batch=await Promise.all(keys.slice(start,start+16).map(k=>getJSON(env,k)));
+  for(const row of batch){
+   if(row?.kind!=="bazaar_node_external_game_art_v2"||
+      !nodeArtLocator(row.entity_id)||!NODE_ART_KINDS.includes(row.node_kind)||
+      !row.entity_id.startsWith("bazaar:"+row.node_kind+":")||
+      unb64(row.rgb32||"").length!==3072)continue;
+   const source=manifest.records.find(x=>x.entity_id===row.entity_id);
+   if(!nodeArtSourceOk(source)||source.asset_hash!==row.source_asset_hash)continue;
+   if(!await env.BENCHMARK_R2.head(row.composite_image_key))continue;
+   records.push({entity_id:row.entity_id,name:row.name,kind:row.node_kind,
+      reference_id:row.reference_id,reference_kind:row.reference_kind,rgb32:row.rgb32,
+      composite_sha256:row.composite_sha256,composite_image_key:row.composite_image_key,
+      source_page:row.source_page,source_asset_hash:row.source_asset_hash});
+  }
+ }
+ records.sort((a,b)=>a.entity_id.localeCompare(b.entity_id));
+ const distinct=new Map(records.map(r=>[r.entity_id,r]));
+ const rows=[...distinct.values()];
+ const bank={schema_version:2,kind:"bazaar_node_external_art_bank_v2",
+  created_at:new Date().toISOString(),source_manifest:NODE_ART_MANIFEST,
+  reference_count:rows.length,source_manifest_count:manifest.records.length,
+  missing_references:manifest.records.filter(r=>!distinct.has(r.entity_id)).map(r=>r.entity_id),
+  counts:Object.fromEntries(NODE_ART_KINDS.map(k=>[k,rows.filter(x=>x.kind===k).length])),
+  provenance:"independent_public_game_art_not_human_screenshot",rows};
+ await putJSON(env,NODE_ART_BANK,bank);
+ return {status:"finalized",references:rows.length,missing:bank.missing_references.length,counts:bank.counts};
+}
+async function readNodeArtBank(env){
+ const bank=await getJSON(env,NODE_ART_BANK);
+ if(bank?.kind!=="bazaar_node_external_art_bank_v2"||!Array.isArray(bank.rows))
+   return {refs:[],count:0,warning:"external_node_art_bank_not_ready"};
+ const refs=[];
+ for(const row of bank.rows){
+  if(!nodeArtLocator(row?.entity_id)||row.entity_id.split(":")[1]!==row.kind)continue;
+  const rgb=unb64(row.rgb32||"");if(rgb.length!==3072)continue;
+  refs.push({entity_id:row.entity_id,name:row.name,kind:row.kind,
+    reference_id:row.reference_id,reference_kind:"source_game_art_composited",
+    source_sha256:row.composite_sha256,rgb});
+ }
+ return {refs,count:refs.length,source_manifest_count:bank.source_manifest_count,
+  missing:bank.missing_references?.length||0};
+}
+
 const HUMAN_EXEMPLARS="catalogue/node-human-exemplars-v1/";
 const NODE_ANNOTATIONS="annotations/node-choice-v1/";
 function sceneFingerprint(rgb,w,h){
@@ -470,6 +605,29 @@ async function readHumanExemplars(env,sha,sceneHash){
  return {refs,excluded,reference_screenshots:revisions.length};
 }
 
+function rankNodeCandidates(img,refs){
+ const byEntity=new Map();
+ for(const ref of refs){
+  if(!NODE_ART_ID.test(ref.entity_id||"")||!NODE_ART_KINDS.includes(ref.kind)||
+     !ref.entity_id.startsWith("bazaar:"+ref.kind+":")||!ref.rgb||ref.rgb.length!==3072)continue;
+  const candidate={canonical_id:ref.entity_id,name:ref.name,kind:ref.kind,
+    reference_id:ref.reference_id,source:ref.reference_kind,
+    similarity:similarity(img,ref.rgb)};
+  const existing=byEntity.get(ref.entity_id);
+  if(!existing||candidate.similarity>existing.similarity)byEntity.set(ref.entity_id,candidate);
+ }
+ const scores=[...byEntity.values()].sort((a,b)=>b.similarity-a.similarity||
+   a.canonical_id.localeCompare(b.canonical_id));
+ const type_rankings=Object.fromEntries(NODE_ART_KINDS.map(kind=>[kind,
+   scores.filter(x=>x.kind===kind).slice(0,5)]));
+ const kind_scores=NODE_ART_KINDS.filter(k=>type_rankings[k].length)
+   .map(kind=>({kind,best_similarity:type_rankings[k][0].similarity,
+    candidate_count:scores.filter(x=>x.kind===kind).length}))
+   .sort((a,b)=>b.best_similarity-a.best_similarity||a.kind.localeCompare(b.kind));
+ const kind_margin=kind_scores.length>1?
+   Number((kind_scores[0].best_similarity-kind_scores[1].best_similarity).toFixed(6)):null;
+ return {scores,type_rankings,kind_scores,kind_margin};
+}
 async function analyze(env,sha,key){
  const original=await env.BENCHMARK_R2.get(key);
  if(!original)throw Error("screenshot unavailable");
@@ -491,20 +649,27 @@ async function analyze(env,sha,key){
    constructed_from_fixture_labels:false,
    gold_labels_not_used_for_inference:true};
  if(local.screen_type==="hour_choice"){
-  const [merchantRefs,eventRefs,human]=await Promise.all([getJSON(env,CATALOG_KEY),getJSON(env,EVENT_KEY),
-    readHumanExemplars(env,sha,sceneFingerprint(low.rgb,low.width,low.height))]);
-  const refs=referenceList(merchantRefs,eventRefs,human.refs);
-  report.reference_catalogue={merchant_references:merchantRefs?.rows?.length||0,event_references:eventRefs?.rows?.length||0,
-    human_verified_references:human.refs.length,excluded_same_scene_human_references:human.excluded,
-    reference_screenshots:human.reference_screenshots||0,total:refs.length,known_missing_event_coverage:true};
+  const [merchantRefs,eventRefs,human,publicArt]=await Promise.all([
+    getJSON(env,CATALOG_KEY),getJSON(env,EVENT_KEY),
+    readHumanExemplars(env,sha,sceneFingerprint(low.rgb,low.width,low.height)),
+    readNodeArtBank(env)]);
+  const refs=referenceList(merchantRefs,eventRefs,[...human.refs,...publicArt.refs]);
+  report.reference_catalogue={merchant_references:merchantRefs?.rows?.length||0,
+    legacy_event_seed_references:eventRefs?.rows?.length||0,
+    independent_external_game_art_references:publicArt.count,
+    external_game_art_manifest_count:publicArt.source_manifest_count||0,
+    external_game_art_missing:publicArt.missing||0,
+    human_verified_references:human.refs.length,
+    excluded_same_scene_human_references:human.excluded,
+    reference_screenshots:human.reference_screenshots||0,total:refs.length,
+    independently_sourced_art_bank_ready:publicArt.count>0,
+    location_visual_coverage_missing:!publicArt.refs.some(x=>x.kind==="location")};
   if(human.warning)report.warnings.push(human.warning);
+  if(publicArt.warning)report.warnings.push(publicArt.warning);
   for(let idx=0;idx<local.group.length;idx++){
    const frame=local.group[idx],bbox=panelBox(frame,local.group,idx,width,height),artwork=artworkBox(bbox,width,height);
    const img=await screenshotCrop(env,key,artwork);
-   const scores=refs.map(ref=>({canonical_id:ref.entity_id,name:ref.name,kind:ref.kind,
-       reference_id:ref.reference_id,source:ref.reference_kind,
-       similarity:similarity(img,ref.rgb)}))
-     .sort((a,b)=>b.similarity-a.similarity||a.canonical_id.localeCompare(b.canonical_id));
+   const {scores,type_rankings,kind_scores,kind_margin}=rankNodeCandidates(img,refs);
    const top=scores[0]||null;
    report.choices.push({slot_index:idx,slot:["left","middle","right"][idx],
      bbox,art_bbox:artwork,frame_score:frame.score,
@@ -513,6 +678,8 @@ async function analyze(env,sha,key){
      predicted_kind:top?.kind||null,accepted_identity:null,
      predicted_reference_kind:top?.source||null,
      ranked_candidates:scores.slice(0,8),
+     ranked_candidates_by_kind:type_rankings,
+     candidate_kind_scores:kind_scores,kind_margin,
      unknown_or_ambiguous:!top||top.similarity<.56,
      validation_status:"unverified_candidate"});
   }
@@ -533,26 +700,40 @@ export default {
   for(const msg of batch.messages){
    try{
     const b=msg.body||{},sha=String(b.sha256||""),key=String(b.input_key||"");
-    if(!IMG_RE.test(sha)||!(key.startsWith(ROOT+"inputs/")||key.startsWith("perception/inputs/")))throw Error("invalid input locator");
-    const result=b.kind==="node_choice_learn_from_feedback_v1"
-      ?await buildHumanExemplars(env,sha,key)
-      :b.kind==="node_choice_seed_v1"
-      ?await buildSeeds(env,sha,key)
-      :b.kind==="node_choice_analyze_v1"
-      ?await analyze(env,sha,key)
-      :b.kind==="node_choice_private_thumbnail_v1"
-      ?await writePrivateThumbnail(env,sha,key)
-      :(()=>{throw Error("unknown job")})();
-    await putJSON(env,ROOT+"jobs/"+sha+"/"+b.kind+"-complete.json",result);
+    const artJob=b.kind==="node_art_ingest_v2"||b.kind==="node_art_finalize_v2";
+    let result;
+    if(artJob){
+     result=b.kind==="node_art_ingest_v2"?
+       await ingestNodeArt(env,String(b.entity_id||"")):await finalizeNodeArtBank(env);
+     const completion=b.kind==="node_art_ingest_v2"?
+       "debug/node-art-ingest-v2/jobs/"+String(b.entity_id||"").replace(/[^a-z0-9-]+/gi,"-")+".json":
+       "debug/node-art-ingest-v2/finalize-latest.json";
+     await putJSON(env,completion,result);
+    }else{
+     if(!IMG_RE.test(sha)||!(key.startsWith(ROOT+"inputs/")||key.startsWith("perception/inputs/")))
+       throw Error("invalid input locator");
+     result=b.kind==="node_choice_learn_from_feedback_v1"
+       ?await buildHumanExemplars(env,sha,key)
+       :b.kind==="node_choice_seed_v1"
+       ?await buildSeeds(env,sha,key)
+       :b.kind==="node_choice_analyze_v1"
+       ?await analyze(env,sha,key)
+       :b.kind==="node_choice_private_thumbnail_v1"
+       ?await writePrivateThumbnail(env,sha,key)
+       :(()=>{throw Error("unknown job")})();
+     await putJSON(env,ROOT+"jobs/"+sha+"/"+b.kind+"-complete.json",result);
+    }
     msg.ack();
    }catch(e){
     const b=msg.body||{},sha=IMG_RE.test(b.sha256)?b.sha256:"unknown";
-    try{await putJSON(env,ROOT+"jobs/"+sha+"/error-latest.json",
-      {error:String(e),stack:String(e?.stack||"").slice(0,1600),kind:b.kind,at:new Date().toISOString()})}catch(_){}
+    const failure=b.kind?.startsWith("node_art_")?
+     "debug/node-art-ingest-v2/errors/"+String(b.entity_id||b.kind).replace(/[^a-z0-9-]+/gi,"-")+".json":
+     ROOT+"jobs/"+sha+"/error-latest.json";
+    try{await putJSON(env,failure,{error:String(e),stack:String(e?.stack||"").slice(0,1600),kind:b.kind,at:new Date().toISOString()})}catch(_){}
     console.error("node-choice analysis failed",String(e));
     msg.retry();
    }
   }
  }
 };
-export {sceneFingerprint,hexDistance,latestNodeLabels,latestReferenceRevisions,validArtworkBox};
+export {sceneFingerprint,hexDistance,latestNodeLabels,latestReferenceRevisions,validArtworkBox,rankNodeCandidates,nodeArtSourceOk,nodeArtRgb32};
