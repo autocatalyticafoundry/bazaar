@@ -23,13 +23,22 @@
       "id": "wiki-category-event-2026",
       "url": "https://thebazaar.wiki.gg/wiki/Category:Event",
       "note": "64 publicly indexed event pages"
+    },
+    {
+      "id": "bazaardb-20.3",
+      "url": "https://bazaardb.gg/search?by=Name&c=events",
+      "additional_urls": [
+        "https://bazaardb.gg/search?by=Name&c=merchants",
+        "https://bazaardb.gg/search?by=Name&c=trainers"
+      ],
+      "note": "Current Patch 20.3 catalogue: 345 event variants, 54 merchant results, 24 trainers, loaded via full on-page pagination; duplicate tier variants merged by canonical name."
     }
   ],
   "counts": {
-    "event": 95,
-    "merchant": 47,
+    "event": 178,
+    "merchant": 53,
     "location": 0,
-    "trainer": 23
+    "trainer": 24
   },
   "entries": [
     {
@@ -37,7 +46,16 @@
       "name": "A Strange Mushroom",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:abandoned-property",
+      "name": "Abandoned Property",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -45,7 +63,8 @@
       "name": "Advanced Training",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -53,7 +72,16 @@
       "name": "Aerodrome",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:alchemy-lab",
+      "name": "Alchemy Lab",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -61,7 +89,48 @@
       "name": "Aldric",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:ammo-cache",
+      "name": "Ammo Cache",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:apothecary",
+      "name": "Apothecary",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:arcane-abyss",
+      "name": "Arcane Abyss",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:armory",
+      "name": "Armory",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:arms-locker",
+      "name": "Arms Locker",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -69,7 +138,32 @@
       "name": "Artisan Dunes",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:aurora-dome",
+      "name": "Aurora Dome",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:b1-b2",
+      "name": "B1&B2",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:battlefield",
+      "name": "Battlefield",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -77,7 +171,16 @@
       "name": "BazaarCON",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:befriend",
+      "name": "BeFriend",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -85,7 +188,32 @@
       "name": "Bex",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:bladeborn-badlands",
+      "name": "Bladeborn Badlands",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:block-party",
+      "name": "Block Party",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:botanical-gardens",
+      "name": "Botanical Gardens",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -93,7 +221,16 @@
       "name": "Botul",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:bountiful-harvest",
+      "name": "Bountiful Harvest",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -101,7 +238,40 @@
       "name": "Bounty Hunters",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:burning-caldera",
+      "name": "Burning Caldera",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:burning-library",
+      "name": "Burning Library",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:cabin-fishing",
+      "name": "Cabin Fishing",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:candy-stash",
+      "name": "Candy Stash",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -109,7 +279,24 @@
       "name": "Cargo Hold",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:catalyst",
+      "name": "Catalyst",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:celestial-conduit",
+      "name": "Celestial Conduit",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -117,7 +304,16 @@
       "name": "Chef Brolin",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:cinder-chase",
+      "name": "Cinder Chase",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -125,7 +321,24 @@
       "name": "Command Nexus",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:concert-hall",
+      "name": "Concert Hall",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:core-initialization",
+      "name": "Core Initialization",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -133,7 +346,8 @@
       "name": "Crash Site Expedition",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -141,7 +355,16 @@
       "name": "Crystal Growth Chamber",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:cupboard",
+      "name": "Cupboard",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -149,7 +372,8 @@
       "name": "D'flek",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -158,7 +382,8 @@
       "kind": "event",
       "sources": [
         "bazaar-builds-2026",
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -166,7 +391,8 @@
       "name": "Deadly Duel",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -174,7 +400,16 @@
       "name": "Deep Sea Fishing",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:dino-trapping",
+      "name": "Dino Trapping",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -182,7 +417,8 @@
       "name": "Dooley's Crib",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -202,12 +438,21 @@
       ]
     },
     {
+      "id": "bazaar:event:dragon-up",
+      "name": "Dragon Up",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
       "id": "bazaar:event:eating-contest",
       "name": "Eating Contest",
       "kind": "event",
       "sources": [
         "bazaar-builds-2026",
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -216,7 +461,8 @@
       "kind": "event",
       "sources": [
         "bazaar-builds-2026",
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -224,7 +470,32 @@
       "name": "Epic Battle",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:equipment-van",
+      "name": "Equipment Van",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:ethergy-nexus",
+      "name": "Ethergy Nexus",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:excavation",
+      "name": "Excavation",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -232,7 +503,8 @@
       "name": "Extract Extract",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -240,7 +512,24 @@
       "name": "Family Reunion",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:farai",
+      "name": "Farai",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:farmer-s-market",
+      "name": "Farmer's Market",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -249,7 +538,8 @@
       "kind": "event",
       "sources": [
         "bazaar-builds-2026",
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -257,7 +547,8 @@
       "name": "Flambe",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -265,7 +556,8 @@
       "name": "Forja",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -274,7 +566,8 @@
       "kind": "event",
       "sources": [
         "bazaar-builds-2026",
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -282,7 +575,16 @@
       "name": "Freezer",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:frog-hollow",
+      "name": "Frog Hollow",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -298,7 +600,8 @@
       "name": "Furnace",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -318,11 +621,100 @@
       ]
     },
     {
+      "id": "bazaar:event:get-bronze-item",
+      "name": "Get Bronze item",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:get-bronze-loot",
+      "name": "Get Bronze Loot",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:get-diamond-item",
+      "name": "Get Diamond item",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:get-diamond-loot",
+      "name": "Get Diamond Loot",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:get-gold-item",
+      "name": "Get Gold item",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:get-gold-loot",
+      "name": "Get Gold Loot",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:get-silver-item",
+      "name": "Get Silver item",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:get-silver-loot",
+      "name": "Get Silver Loot",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:go-fishing",
+      "name": "Go Fishing",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:grand-opening",
+      "name": "Grand Opening",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
       "id": "bazaar:event:grandmaster",
       "name": "Grandmaster",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:gravity-s-altar",
+      "name": "Gravity's Altar",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -330,7 +722,8 @@
       "name": "Guard Locker",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -338,7 +731,8 @@
       "name": "Guardian's Gorge",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -346,7 +740,8 @@
       "name": "Gumball Machine",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -358,12 +753,21 @@
       ]
     },
     {
+      "id": "bazaar:event:gunpowder-cache",
+      "name": "Gunpowder Cache",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
       "id": "bazaar:event:haddy",
       "name": "Haddy",
       "kind": "event",
       "sources": [
         "bazaar-builds-2026",
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -371,7 +775,8 @@
       "name": "Hidden Lake",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -379,7 +784,8 @@
       "name": "Hospital",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -387,7 +793,16 @@
       "name": "House Party",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:instrument-up",
+      "name": "Instrument Up",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -395,7 +810,8 @@
       "name": "Invest in Yourself",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -404,7 +820,8 @@
       "kind": "event",
       "sources": [
         "bazaar-builds-2026",
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -413,7 +830,8 @@
       "kind": "event",
       "sources": [
         "bazaar-builds-2026",
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -422,7 +840,8 @@
       "kind": "event",
       "sources": [
         "bazaar-builds-2026",
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -430,7 +849,16 @@
       "name": "Languid Dunes",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:launch-tower",
+      "name": "Launch Tower",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -438,7 +866,24 @@
       "name": "Laurel's Night Terrors",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:ledger",
+      "name": "Ledger",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:library",
+      "name": "Library",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -447,7 +892,16 @@
       "kind": "event",
       "sources": [
         "bazaar-builds-2026",
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:load-up",
+      "name": "Load Up",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -455,7 +909,8 @@
       "name": "Look for Spare Change",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -463,7 +918,8 @@
       "name": "Lost and Found",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -471,7 +927,16 @@
       "name": "Mad Maddie",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:mag-storage",
+      "name": "Mag Storage",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -488,7 +953,16 @@
       "kind": "event",
       "sources": [
         "bazaar-builds-2026",
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:meal-prep",
+      "name": "Meal Prep",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -496,7 +970,8 @@
       "name": "Medicine Cabinet",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -504,7 +979,24 @@
       "name": "Monster Ranch",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:moonlit-meadow",
+      "name": "Moonlit Meadow",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:mossy-ridge",
+      "name": "Mossy Ridge",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -512,7 +1004,8 @@
       "name": "Mountain Pass",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -520,7 +1013,8 @@
       "name": "Murkwood Bayou",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -528,7 +1022,16 @@
       "name": "Mysterious Portal",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:mystery-box",
+      "name": "Mystery Box",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -536,7 +1039,16 @@
       "name": "Obstacle Course",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:partner-portal",
+      "name": "Partner Portal",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -545,7 +1057,48 @@
       "kind": "event",
       "sources": [
         "bazaar-builds-2026",
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:photo-booth",
+      "name": "Photo Booth",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:piano",
+      "name": "Piano",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:plains-of-edin",
+      "name": "Plains of Edin",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:potion-rack",
+      "name": "Potion Rack",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:power-up",
+      "name": "Power Up",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -553,7 +1106,8 @@
       "name": "Procure Medkit",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -569,7 +1123,8 @@
       "name": "Pyre",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -577,7 +1132,32 @@
       "name": "Racetrack",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:rageforge",
+      "name": "Rageforge",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:reagent-harvesting",
+      "name": "Reagent Harvesting",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:reagent-shelf",
+      "name": "Reagent Shelf",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -585,7 +1165,8 @@
       "name": "Recycling Center",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -593,7 +1174,8 @@
       "name": "Reflecting Pool",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -602,7 +1184,32 @@
       "kind": "event",
       "sources": [
         "bazaar-builds-2026",
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:rest",
+      "name": "Rest",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:robotics-factory",
+      "name": "Robotics Factory",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:salvage-yard",
+      "name": "Salvage Yard",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -610,7 +1217,8 @@
       "name": "Sanguine Valley",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -618,7 +1226,8 @@
       "name": "Scrap Salvage",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -626,7 +1235,8 @@
       "name": "Security Center",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -634,7 +1244,8 @@
       "name": "Sharpening Kit",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -643,7 +1254,16 @@
       "kind": "event",
       "sources": [
         "bazaar-builds-2026",
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:shrouded-figure-s-chest",
+      "name": "Shrouded Figure's Chest",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -651,7 +1271,8 @@
       "name": "Sirocco Steppe",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -663,6 +1284,14 @@
       ]
     },
     {
+      "id": "bazaar:event:sprout",
+      "name": "Sprout",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
       "id": "bazaar:event:start-of-run",
       "name": "Start of Run",
       "kind": "event",
@@ -671,12 +1300,21 @@
       ]
     },
     {
+      "id": "bazaar:event:sterling",
+      "name": "Sterling",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
       "id": "bazaar:event:street-festival",
       "name": "Street Festival",
       "kind": "event",
       "sources": [
         "bazaar-builds-2026",
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -684,7 +1322,24 @@
       "name": "Study",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:take-flight",
+      "name": "Take Flight",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:tech-salvage",
+      "name": "Tech Salvage",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -692,7 +1347,8 @@
       "name": "Temple Expedition",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -700,7 +1356,8 @@
       "name": "Temple Reliquary",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -708,7 +1365,16 @@
       "name": "Temple Vault",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:tempo-up",
+      "name": "Tempo Up",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -716,7 +1382,8 @@
       "name": "The Artist",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -725,7 +1392,8 @@
       "kind": "event",
       "sources": [
         "bazaar-builds-2026",
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -734,7 +1402,16 @@
       "kind": "event",
       "sources": [
         "bazaar-builds-2026",
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:the-dragons-hideout",
+      "name": "The Dragons' Hideout",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -742,7 +1419,8 @@
       "name": "The Lost Crate",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -750,7 +1428,8 @@
       "name": "The Travel Agent",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -767,7 +1446,32 @@
       "name": "Tiny Furry Monster",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:tiny-world-expedition",
+      "name": "Tiny World Expedition",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:tomb-of-the-ancients",
+      "name": "Tomb of the Ancients",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:tool-up",
+      "name": "Tool Up",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -775,7 +1479,8 @@
       "name": "Tranquil Spring",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -783,7 +1488,32 @@
       "name": "Treasure Chest",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:truffle-farming",
+      "name": "Truffle Farming",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:underground-resistance",
+      "name": "Underground Resistance",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:utility-box",
+      "name": "Utility Box",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -795,11 +1525,28 @@
       ]
     },
     {
+      "id": "bazaar:event:where-am-i",
+      "name": "Where am I?",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
+      ]
+    },
+    {
       "id": "bazaar:event:wink",
       "name": "Wink",
       "kind": "event",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:wishing-fountain",
+      "name": "Wishing Fountain",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -807,7 +1554,16 @@
       "name": "Workshop",
       "kind": "event",
       "sources": [
-        "wiki-category-event-2026"
+        "wiki-category-event-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:event:yetarian-tomb",
+      "name": "Yetarian Tomb",
+      "kind": "event",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -815,7 +1571,8 @@
       "name": "Aero",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -823,7 +1580,8 @@
       "name": "Aila",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -831,7 +1589,8 @@
       "name": "Aimbot",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -839,7 +1598,8 @@
       "name": "Ande",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -847,7 +1607,8 @@
       "name": "Barkun",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -855,7 +1616,8 @@
       "name": "Chronos",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -863,7 +1625,8 @@
       "name": "Cobweb",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -871,7 +1634,8 @@
       "name": "Colt",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -879,7 +1643,8 @@
       "name": "Curio",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -887,7 +1652,8 @@
       "name": "Dooley",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -903,7 +1669,8 @@
       "name": "Eli",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -911,7 +1678,8 @@
       "name": "Flex",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -919,7 +1687,8 @@
       "name": "Freiya",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -927,7 +1696,8 @@
       "name": "Gaseo",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -935,7 +1705,8 @@
       "name": "Gastro",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -943,7 +1714,8 @@
       "name": "Goldie",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -951,7 +1723,8 @@
       "name": "Hef",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -959,7 +1732,8 @@
       "name": "Herma",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -967,7 +1741,8 @@
       "name": "Jay Jay",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -975,7 +1750,8 @@
       "name": "Jules",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -983,7 +1759,8 @@
       "name": "Karnok",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -991,7 +1768,8 @@
       "name": "Kev's Armory",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -999,7 +1777,8 @@
       "name": "Kina",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1007,7 +1786,16 @@
       "name": "Knightshade",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:laurel",
+      "name": "Laurel",
+      "kind": "merchant",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1015,7 +1803,8 @@
       "name": "Luxe",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1023,7 +1812,8 @@
       "name": "Mak",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1031,7 +1821,8 @@
       "name": "Midsworth",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1039,7 +1830,8 @@
       "name": "Mittel",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1047,7 +1839,8 @@
       "name": "Mr. Morland",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1055,7 +1848,8 @@
       "name": "Nautica",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1063,7 +1857,8 @@
       "name": "Orion",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1071,7 +1866,8 @@
       "name": "Pinfeather",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1079,7 +1875,16 @@
       "name": "Pol",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:private-pitchfork",
+      "name": "Private Pitchfork",
+      "kind": "merchant",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1087,7 +1892,8 @@
       "name": "Prospero",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1095,7 +1901,8 @@
       "name": "Pygmalien",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1103,7 +1910,8 @@
       "name": "Quixel",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1111,7 +1919,16 @@
       "name": "Serafina",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:shelter-shelby",
+      "name": "Shelter Shelby",
+      "kind": "merchant",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1119,7 +1936,8 @@
       "name": "Silvia",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1127,7 +1945,16 @@
       "name": "Stelle",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:stickybeans",
+      "name": "Stickybeans",
+      "kind": "merchant",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1135,7 +1962,8 @@
       "name": "Tatiana",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1143,7 +1971,16 @@
       "name": "The Antiquarian",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:the-dragons",
+      "name": "The Dragons",
+      "kind": "merchant",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1151,7 +1988,8 @@
       "name": "The Tester",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1159,7 +1997,8 @@
       "name": "Tinker",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1167,7 +2006,16 @@
       "name": "Tok's Clocks",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:merchant:uitar-center",
+      "name": "Uitar Center",
+      "kind": "merchant",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1175,7 +2023,8 @@
       "name": "Valpak",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1183,7 +2032,8 @@
       "name": "Vanessa",
       "kind": "merchant",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1191,7 +2041,8 @@
       "name": "Adira",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1199,7 +2050,8 @@
       "name": "Argenta",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1207,7 +2059,8 @@
       "name": "Bjorn",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1215,7 +2068,8 @@
       "name": "C4",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1223,7 +2077,8 @@
       "name": "Cymon",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1231,7 +2086,8 @@
       "name": "Fortis",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1239,7 +2095,8 @@
       "name": "Kelsa",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1247,7 +2104,16 @@
       "name": "Malafang",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
+      ]
+    },
+    {
+      "id": "bazaar:trainer:mama-bear",
+      "name": "Mama Bear",
+      "kind": "trainer",
+      "sources": [
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1255,7 +2121,8 @@
       "name": "Mr. Tuskari",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1263,7 +2130,8 @@
       "name": "Nonna",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1271,7 +2139,8 @@
       "name": "Nufu",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1279,7 +2148,8 @@
       "name": "Old Zane",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1287,7 +2157,8 @@
       "name": "Orlin",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1295,7 +2166,8 @@
       "name": "Pip",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1303,7 +2175,8 @@
       "name": "Professor Riggle",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1311,7 +2184,8 @@
       "name": "Regenald",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1319,7 +2193,8 @@
       "name": "Ryukon",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1327,7 +2202,8 @@
       "name": "Slohmor Lumbra",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1335,7 +2211,8 @@
       "name": "Uncle Odi",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1343,7 +2220,8 @@
       "name": "Vermir",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1351,7 +2229,8 @@
       "name": "Zara",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1359,7 +2238,8 @@
       "name": "Zosima",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     },
     {
@@ -1367,7 +2247,8 @@
       "name": "Zurphin's Safari",
       "kind": "trainer",
       "sources": [
-        "bazaar-builds-2026"
+        "bazaar-builds-2026",
+        "bazaardb-20.3"
       ]
     }
   ],
