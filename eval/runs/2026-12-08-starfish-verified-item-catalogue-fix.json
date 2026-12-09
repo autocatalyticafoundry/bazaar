@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "run": "2026-12-08-starfish-verified-item-catalogue-fix",
+  "finding": "Starfish exists in game since patch 14.0 (2026-05-06) but is missing from legacy R2 canonical asset-to-type map",
+  "evidence_urls": [
+    "https://bazaardb.gg/card/f0c1phydy5dfzg9xc3fczklspz/Starfish",
+    "https://bazaarhub.gg/items/starfish"
+  ],
+  "before": {
+    "original_canonical_map_records": 1533,
+    "original_item_references": 1078,
+    "contains_starfish": false
+  },
+  "after": {
+    "r2_overlay_key": "catalogue/verified-item-id-overlay-v1.json",
+    "overlay_verified": true,
+    "overlay_id": "bazaar:item:starfish",
+    "lab_correction_catalogue_expected_items": 1079,
+    "visual_references_unchanged": 1078,
+    "shadow_learner_accepts_future_human_labeled_starfish": true,
+    "matcher_starfish_recognition_improved": false
+  },
+  "implementation": {
+    "pull_request": "https://github.com/autocatalyticafoundry/bazaar/pull/2",
+    "merge_commit": "8eabee50d8aaa079b738e438b3331019155ca876",
+    "lab_worker": "bazaar-screenshot-lab-20261203",
+    "learner_worker": "bazaar-learning-shadow-v1-20261208",
+    "bindings_preserved": true
+  },
+  "verification": {
+    "branch_ci": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48225883361",
+    "main_ci": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48225942612",
+    "unit_overlay_merges_correctly": true,
+    "unit_unverified_rejected": true,
+    "unit_duplicate_rejected": true,
+    "unit_missing_overlay_safe": true,
+    "live_overlay_r2_readback": {
+      "valid": true,
+      "original_item_count": 1078,
+      "expected_picker_count": 1079,
+      "reference_art_status": "not_ingested"
+    },
+    "lab_health": {
+      "version": "2.1",
+      "has_bindings": true,
+      "learning_shadow_queue_connected": true,
+      "node_queue_connected": true,
+      "recognizer": "crop-aware-cover-v6",
+      "item_reference_count": 1078
+    },
+    "catalogue_requires_auth": true,
+    "authenticated_live_catalogue_browser_roundtrip_tested": false,
+    "temporary_workers_removed": true
+  },
+  "notes": "The overlay allows selecting Starfish as a canonical identity in human feedback and permits shadow learning from future truly labeled screenshots. It does not add reference pixels or silently change production predictions. The legacy asset map remains immutable and accurate for its source corpus."
+}
