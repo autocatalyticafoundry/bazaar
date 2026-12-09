@@ -22,7 +22,7 @@ test("near-duplicate fingerprint Hamming distance",()=>{
 });
 test("human feedback uses newest verdict per slot, not other screenshots",()=>{
  const event=(id,slot,verdict,time,source=sha)=>({
-  kind:"human_node_choice_feedback_v1",screenshot_sha256:source,slot,verdict,
+  kind:"human_node_choice_feedback_v1",source:"authenticated_screenshot_lab",screenshot_sha256:source,slot,verdict,
   recorded_at:time,event_id:id
  });
  const labels=latestNodeLabels([
@@ -54,4 +54,13 @@ test("artwork boxes must be fully inside verified source image",()=>{
  assert.equal(validArtworkBox({x:1,y:1,width:32,height:32},100,100),true);
  assert.equal(validArtworkBox({x:80,y:1,width:32,height:32},100,100),false);
  assert.equal(validArtworkBox({x:0,y:0,width:3,height:32},100,100),false);
+});
+
+test("untrusted test feedback never enters production human labels",()=>{
+ const labels=latestNodeLabels([{
+  kind:"human_node_choice_feedback_v1",source:"synthetic_canary_test_only",
+  screenshot_sha256:sha,slot:"left",verdict:"correct",
+  recorded_at:"2026-12-08T01:00:00Z",event_id:"fake"
+ }],sha);
+ assert.equal(labels.size,0);
 });
