@@ -42,3 +42,18 @@ The Cloudflare canary checks a positive, its re-encoding, two negative ordinary 
 - Commands: `node --test apps/bazaar-node-choices/test/art-corpus-v2.test.mjs apps/bazaar-node-choices/test/art-shards-v2.test.mjs apps/bazaar-node-choices/test/typed-human-learning-v2.test.mjs`. GitHub Actions tests all paths. Deploy Worker with explicit `compatibility_date: "2026-11-01"` and preserve the live R2 + Images bindings; never reset compatibility date.
 
 Source manifest provenance and asset-alias exclusions must remain traceable in every future corpus refresh. New source art must pass canonical **kind** validation before being eligible for visual matching.
+
+
+## Card-style full-catalogue convolution/PDE matcher v3 (2026-12-09)
+
+The new source module apps/bazaar-node-choices/convolution-node-v3.js is embedded in the deployed node Worker. It is a direct mathematical adaptation of the card method preserved on experiment/dense-rarity-20261023 (src/recognition/fullcatalog-convolution-v1.js, src/recognition/convolution-affine-pde-v1.js) plus the crop-aware coarse retrieval src/recognition/coarse-cover-aware-v6.js. No neural model or OCR is used.
+
+Algorithm: A 4x4 color sweep examines every eligible node reference in stretch, cover-center and +/-16% crop modes. Candidate selection protects 36 strongest cover-aware, 12 legacy-stretch and 8 old-RGB candidates, adds four from each node kind where possible, and limits expensive comparison to 64 references per portrait. The 16x16 and 32x32 comparisons apply 3x3 Gaussian convolution, four explicit Perona-Malik anisotropic diffusion steps (dt 0.16, kappa 0.09), spatial HOG (4x6 cells, eight bins), and chroma correlation. Component weights copy the card implementation: 28% Gaussian correlation, 22% chroma correlation, 24% Gaussian HOG, 13% PDE HOG, 13% PDE correlation. The final multiscale fusion is 40% at 16px and 60% at 32px. Rankings deduplicate canonical entities and expose per-kind alternatives and the old RGB top candidates.
+
+Same-scene screenshot-derived event seed references are excluded entirely, since both original seeded events now have independent source artwork. Cross-scene authenticated human feedback remains subject to the scene fingerprint guard. Scores are not calibrated probabilities; candidates remain unverified and never become accepted identities solely from a score.
+
+**Live isolated evaluation:** Three separately reviewed hour-choice scenes, six independently labeled nodes, five represented in the visual reference bank. Old RGB-only: 1/6 top-1 and top-3. New Gaussian/PDE: 3/6 top-1 and top-3. The new correct identities are Aila, Pip and Mandala; Quixel and Orion remain incorrect, while Snack Time cannot be uniquely recognized from its shared source art. Benchmark artifacts: R2 prefix eval/node-convolution-v3/. In this evaluation, labels are loaded only after candidate inference and all screenshot-derived visual references are excluded.
+
+**Additional canary controls:** The previously reviewed Kina / A Strange Mushroom / Security Center choice screenshot and its re-encoded equivalent each return 3/3 correct identities using the new method; this is not an independent validation sample. Two non-choice gameplay screenshots remain unknown with zero choices. A fifth hour-choice screenshot completed successfully without confirmed labels. No processing failures across seven archived screenshot tests.
+
+The 3/6 result is a small convenience benchmark, not a claim of general accuracy. Obtain additional held-out, human-reviewed new scenes before adjusting thresholds or declaring reliable node recognition. Card v6/v6.1, Lab upload, correction UX, queue bindings and trust-verification policy are unchanged.

@@ -38,5 +38,7 @@ jobs:
         run: node --test apps/bazaar-node-choices/test/art-shards-v2.test.mjs
       - name: Test category-safe learning from newly catalogued node names
         run: node --test apps/bazaar-node-choices/test/typed-human-learning-v2.test.mjs
+      - name: Test card-style full-catalogue Gaussian/PDE/HOG node matching
+        run: node --test apps/bazaar-node-choices/test/convolution-v3.test.mjs
       - name: Test complete typed-name dropdown and backend validation
         run: node apps/bazaar-screenshot-lab/test-node-type-picker.cjs
