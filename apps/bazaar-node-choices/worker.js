@@ -377,7 +377,7 @@ function hexDistance(a,b){
 }
 function latestNodeLabels(events,sha){
  const state=new Map();
- for(const e of [...events].filter(e=>e?.kind==="human_node_choice_feedback_v1"&&e.screenshot_sha256===sha
+ for(const e of [...events].filter(e=>e?.kind==="human_node_choice_feedback_v1"&&e.source==="authenticated_screenshot_lab"&&e.screenshot_sha256===sha
    &&["left","middle","right"].includes(e.slot)&&["correct","incorrect","not_node"].includes(e.verdict)
    &&typeof e.recorded_at==="string"&&typeof e.event_id==="string")
    .sort((a,b)=>a.recorded_at.localeCompare(b.recorded_at)||a.event_id.localeCompare(b.event_id))){
