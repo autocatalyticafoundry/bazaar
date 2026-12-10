@@ -30,7 +30,7 @@ function getFeedbackHarness(){
    send:(value,status=200)=>Response.json(value,{status}),
    err:(message,status)=>Response.json({error:message},{status}),
    idok:value=>value===sha,
-   readJSON:async(env,key)=>{const v=await env.BENCHMARK_R2.get(key);return v?JSON.parse(await v.text()):null}
+   readJSON:async(bucket,key)=>{const v=await bucket.get(key);return v?JSON.parse(await v.text()):null}
  };
  vm.createContext(sandbox);
  vm.runInContext(core+`
