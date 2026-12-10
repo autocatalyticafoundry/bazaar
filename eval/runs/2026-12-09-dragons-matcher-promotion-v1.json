@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "dragons_visual_reference_promotion_release_v1",
+  "release_date_local": "2026-12-09",
+  "baseline_reference_count": 1078,
+  "added_independent_dragons_item_references": 117,
+  "promoted_reference_count": 1195,
+  "promoted_typed_entity_count": 1650,
+  "active_catalogue_keys": {
+    "fingerprint_16": "catalogue/visual-catalogue-screen-native-dragons-active-v1.json",
+    "item_art_32": "catalogue/item-native-rgba32-dragons-active-v1.json",
+    "canonical_types": "catalogue/canonical-entity-types-dragons-active-v1.json"
+  },
+  "retained_rollback_keys": {
+    "fingerprint_16": "catalogue/visual-catalogue-screen-native-repaired-v3.json",
+    "item_art_32": "catalogue/item-native-rgba32-repaired-v2.json",
+    "canonical_types": "catalogue/canonical-entity-types-v1.json"
+  },
+  "benchmark": {
+    "report": "eval/runs/2026-12-09-dragons-augmented-shadow-real-screens-v1.json",
+    "source": "immutable human feedback on independent gameplay screenshots, evaluated after inference",
+    "screenshots": 8,
+    "reviewed_detected_regions": 52,
+    "baseline_correct_top1": 44,
+    "augmented_correct_top1": 48,
+    "previously_correct_preserved": 44,
+    "newly_correct": 4,
+    "regressions": 0,
+    "recovered_new_dragons": [
+      "Panpipes",
+      "Arcade Machine",
+      "Dragon Statue",
+      "Trumpet"
+    ],
+    "still_incorrect": 4
+  },
+  "restrictions": [
+    "The paired benchmark is not a calibrated future-accuracy estimate.",
+    "Only independently visually discriminable Dragons artwork is active.",
+    "Shared-art packages remain quarantined and selectable for user corrections.",
+    "The latest screenshot still has a manually marked Safe card missed by localization.",
+    "Original production screenshots and historical rankings are not overwritten.",
+    "Source code comes from currently deployed Worker and is patched with exact guarded substitutions."
+  ],
+  "source_commit_at_creation": "0d632cff9474c7fb255ed796d3d7389343da9ae2",
+  "deploy_status": "release_prepared_pending_live_verification"
+}
