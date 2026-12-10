@@ -43,5 +43,25 @@
     "Source code comes from currently deployed Worker and is patched with exact guarded substitutions."
   ],
   "source_commit_at_creation": "0d632cff9474c7fb255ed796d3d7389343da9ae2",
-  "deploy_status": "release_prepared_pending_live_verification"
+  "deploy_status": "deployed_and_verified",
+  "production_deployed_at_utc": "2026-12-10T03:58:34Z",
+  "pr_merged_url": "https://github.com/autocatalyticafoundry/bazaar/pull/16",
+  "pr_merge_commit": "73fdbd94ec3a208d2e0ba9c44b952c7fae17c36e",
+  "live_versions": {
+    "coarse_worker": "ad66ccb2-2024-4d12-8b3f-7e7ff4baa116",
+    "singlecrop_worker": "60be027c-fe72-46b7-8c72-6f077a4f4a67",
+    "screenshot_lab": "d01757a2-d18d-460d-8a81-b7e74e465237"
+  },
+  "live_health": {
+    "endpoint": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/api/health",
+    "http_status": 200,
+    "ok": true,
+    "reference_corpus": "dragons-active-v1",
+    "item_reference_count": 1195,
+    "has_bindings": true,
+    "learning_shadow_queue_connected": true,
+    "node_queue_connected": true
+  },
+  "deployment_validation": "All three Workers deployed 100%, prior bindings retained, R2 active artifact invariants verified, both main feature CI suites green on PR merge.",
+  "test_limitation": "Paired shadow recognition regression on 52 archived labels; no fresh, previously unseen Dragons screenshot processed through the new production entrypoint yet."
 }
