@@ -42,3 +42,5 @@ jobs:
         run: node --test apps/bazaar-screenshot-lab/test/dragons-gameplay-previews-v1.test.mjs
       - name: Verify Starfish and Dragons catalogue overlay invariants
         run: node apps/bazaar-screenshot-lab/test-verified-overlay.cjs
+      - name: Test wrong-item negative-only feedback and shadow learning safety
+        run: node --test apps/bazaar-screenshot-lab/test/unknown-identity-negative-feedback.test.mjs
