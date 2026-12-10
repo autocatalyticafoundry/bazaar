@@ -497,7 +497,8 @@ async function feedbackEvaluation(req,env){
  const run=await feedbackRun(env,sha);if(!run)return err("Recognition run unavailable.",404);
  return send(await feedbackEvaluate(env,sha,run,await feedbackEvents(env,sha)));
 }
-// Screenshot Lab node-choice recognition; independent of item feedback.
+// Bazaar node-choice integration v1: isolated screen recognition, human feedback.
+// This module is embedded into the Screenshot Lab Worker. It never changes v6 item output.
 const NODE_ROOT="perception/node-choice/";
 const NODE_EVENTS="annotations/node-choice-v1/";
 function nodeRecognizedScreen(t){return t==="hour_choice"||t==="level_up_choices"}
