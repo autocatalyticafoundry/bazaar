@@ -34,5 +34,7 @@ jobs:
         run: node --check apps/bazaar-screenshot-lab/dragons-art-import-v1.js
       - name: Verify complete Dragons patch-20.3 source inventory and art isolation
         run: node --test apps/bazaar-screenshot-lab/test/dragons-patch203-import.test.mjs
+      - name: Test staged reference bank preserves 1,078 legacy references
+        run: node --test apps/bazaar-screenshot-lab/test/dragons-augmented-bank-v1.test.mjs
       - name: Verify Starfish and Dragons catalogue overlay invariants
         run: node apps/bazaar-screenshot-lab/test-verified-overlay.cjs
