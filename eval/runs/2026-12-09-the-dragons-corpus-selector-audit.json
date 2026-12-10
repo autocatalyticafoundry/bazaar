@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_the_dragons_corpus_and_selector_audit",
+  "audited_at": "2026-12-10T01:24:00Z",
+  "scope": "Actual Cloudflare R2 catalogues and deployed Screenshot Lab source, compared with independently documented BazaarDB The Dragons items/events (patch 20.3, Dec 1 2026).",
+  "latest_run": {
+    "source_sha256": "fc6b0c2a5b7da51d5a105b3454a7582f673df1b5aa97fc52cc5ce78a573c4ff8",
+    "generated_at": "2026-12-10T01:22:19.644Z",
+    "screen_type": "hour_choice",
+    "node_predictions": [
+      "Bladeborn Badlands",
+      "The Lost Crate",
+      "Invest in Yourself"
+    ],
+    "user_feedback": [
+      "left: incorrect -> Valpak (merchant)",
+      "middle: correct -> The Lost Crate",
+      "right: correct -> Invest in Yourself"
+    ]
+  },
+  "item_corpus": {
+    "canonical_map": "catalogue/canonical-entity-types-v1.json",
+    "native_art": "catalogue/item-native-rgba32-repaired-v2.json",
+    "items_in_source": 1078,
+    "skill_types": 413,
+    "unresolved_types": 42,
+    "image_provider": "bazaarplanner",
+    "card_feedback_selector": "/api/catalog (feedbackCatalog in apps/bazaar-screenshot-lab/worker.js)",
+    "selector_policy": "Only canonical item IDs from canonical-entity-types-v1 plus verified-item-id-overlay-v1; rejects unknown IDs on correction.",
+    "verified_item_overlay": "catalogue/verified-item-id-overlay-v1.json",
+    "verified_overlay_count": 1,
+    "overlay_entry": "Starfish",
+    "dragon_named_legacy_art_assets": [
+      "DragonHeart",
+      "Dragonmelon",
+      "DragonsBreath",
+      "DragonSteak",
+      "DragonTooth",
+      "DragonWhelp",
+      "DragonWing"
+    ],
+    "dragon_named_legacy_asset_count": 7,
+    "independently_documented_dragons_items_absent_from_item_corpus": [
+      "Event Poster",
+      "Patch",
+      "Mecha Dragon",
+      "Photo Booth",
+      "Tour Schedule",
+      "Light Drone",
+      "Cobweb Chibi",
+      "Tour Bus",
+      "C Note",
+      "Multimeter",
+      "Smokey",
+      "Turner",
+      "Mini Disc Launcher"
+    ],
+    "absent_count_in_targeted_sample": 13,
+    "targeted_sample_count": 13,
+    "important_qualifier": "These are targeted examples and do not measure total Dragons hero coverage; the seven Dragon-named legacy assets do not independently establish Dragons hero ownership."
+  },
+  "node_corpus": {
+    "name_catalogue": "catalogue/node-name-catalogue-v2.json",
+    "node_names": 255,
+    "active_visual_bank": "catalogue/node-art-bank-v2.json",
+    "active_visual_identities": 206,
+    "excluded_shared_art_identities": 36,
+    "selector": "/api/node-catalog; kinds event merchant trainer location; excludes playable items and skills",
+    "documented_dragons_related_events_checked": [
+      "Dragon Up",
+      "Tempo Up",
+      "Instrument Up",
+      "Concert Hall",
+      "Equipment Van",
+      "The Dragons' Hideout",
+      "Tech Salvage",
+      "Security Center",
+      "House Party",
+      "Tool Up",
+      "Power Up",
+      "D'flek",
+      "Aldric",
+      "Photo Booth"
+    ],
+    "present_as_node_names": 14,
+    "active_visual_reference_present": 9,
+    "shared_source_art_excluded": [
+      "Dragon Up",
+      "Tempo Up",
+      "Instrument Up",
+      "Tool Up",
+      "Power Up"
+    ],
+    "art_exclusion_reason": "Visual source art is non-discriminative/shared and was excluded from independent identity bank; labels still selectable."
+  },
+  "public_sources": [
+    "https://bazaardb.gg/card/c7q0yvk7cssmfp50z6235bnc3w/Event-Poster",
+    "https://bazaardb.gg/card/133wn7wj5jh8pvsd0w5kf72v74f/Patch",
+    "https://bazaardb.gg/card/pj23pz55zzzyjt7tk15pbh2ztm/Mecha-Dragon",
+    "https://bazaardb.gg/card/ycf50xzs047vs1596mzv4k8w76/Tour-Schedule",
+    "https://bazaardb.gg/card/zlhtsv6mbf98mp9g5qxcs2dcbd/Instrument-Up",
+    "https://bazaardb.gg/card/w009lxkkqjlxg2qqzmb5m8mt1f/Concert-Hall"
+  ],
+  "recommended_followup": [
+    "Build a complete independently sourced current The Dragons hero item/skill/event/merchant name and canonical ID inventory, not a sample list.",
+    "Immediately make verified but not yet visually ingested hero item IDs selectable for authenticated card correction, with separate provenance and no automatic false matcher promotion.",
+    "Ingest and verify independent item artwork and structured metadata server-side into Cloudflare/R2; update live retrieval and full catalogue after coverage checks.",
+    "Keep node selector semantically typed (events/merchants/trainers/locations); preserve shared-art ambiguity rather than invent model identities.",
+    "Create held-out The Dragons screenshot fixtures, measure card localization and exact item identity accuracy by pipeline stage."
+  ],
+  "conclusion": "Yes, several Dragon-related node identities and seven Dragon-named legacy item images exist. The item correction picker excludes all 13 independently sourced current The Dragons item examples audited, because those canonical items are absent from its fixed 1078-item source and the one-entry verified overlay. Five inspected Dragons-related events exist by name but have no independent active visual reference due shared game art. This is a real catalogue coverage blocker, not merely a UI filter glitch."
+}
