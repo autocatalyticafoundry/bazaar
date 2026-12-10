@@ -73,5 +73,28 @@
     "Complete canonical structured gameplay effects and tier statistics for all 335 sources.",
     "Independent live screenshot evidence for unseen Dragons boards.",
     "Complete hero-specific event-to-item relationship mapping."
-  ]
+  ],
+  "public_gameplay_metadata": {
+    "source_key": "catalogue/the-dragons-patch203-gameplay-previews-v1.json",
+    "item_source_records": 180,
+    "skill_source_records": 155,
+    "records_with_320_character_truncation": 2,
+    "status": "source-visible gameplay and tier snippets available in R2, not yet fully parsed into independent field/value rules",
+    "production_r2_uploaded": true
+  },
+  "validation": {
+    "github_pr_13": "https://github.com/autocatalyticafoundry/bazaar/pull/13",
+    "github_pr_14": "https://github.com/autocatalyticafoundry/bazaar/pull/14",
+    "ci_item_catalogue": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48451643381",
+    "ci_node_pipeline": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48451643396",
+    "both_passed": true,
+    "live_r2_readback": {
+      "eligible_items": 117,
+      "skill_references": 155,
+      "source_item_count": 180,
+      "source_skill_count": 155,
+      "legacy_canonical_item_id_collisions": 0
+    },
+    "production_current_recognizer_unchanged": true
+  }
 }
