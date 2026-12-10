@@ -7,6 +7,7 @@ on:
       - 'catalogue/verified-item-id-overlay-v1.json'
       - 'catalogue/the-dragons-patch203-source-v1.json'
       - 'catalogue/the-dragons-patch203-gameplay-previews-v1.json'
+      - 'eval/runs/2026-12-09-dragons-matcher-promotion-v1.json'
       - '.github/workflows/item-catalog-overlay-tests.yml'
   push:
     branches: [main]
@@ -44,3 +45,5 @@ jobs:
         run: node apps/bazaar-screenshot-lab/test-verified-overlay.cjs
       - name: Test wrong-item negative-only feedback and shadow learning safety
         run: node --test apps/bazaar-screenshot-lab/test/unknown-identity-negative-feedback.test.mjs
+      - name: Test guarded Dragons matcher promotion and rollback-safe catalogue paths
+        run: node --test apps/bazaar-screenshot-lab/test/dragons-reference-promotion.test.mjs
