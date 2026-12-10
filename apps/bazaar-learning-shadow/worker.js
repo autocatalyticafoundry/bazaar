@@ -139,7 +139,7 @@ async function readReviews(env){
     for(const x of overlay.records)
       if(x?.verified===true&&x.entity_type==="item"&&ID.test(x.canonical_entity_id))
         legal.add(x.canonical_entity_id);
-  const accepted=[],excluded=[],screenshots=[];
+  const accepted=[],negative=[],excluded=[],screenshots=[];
   for(const key of indexKeys.sort()){
     const sha=key.slice((FEEDBACK+"indexes/").length).replace(/\.json$/,"");
     if(!HEX64.test(sha))continue;
@@ -165,12 +165,26 @@ async function readReviews(env){
       }
       const truth=ev.actual_canonical_id;
       const box=normBox(ev.bbox,width,height);
+       const sourcePred=ev.prediction?.top1;
+       // Unknown identity still proves this visual crop is not the predicted item.
+       // It must never masquerade as a positive item identity.
+       if(ev.verdict==="incorrect"&&!truth){
+         if(!ID.test(sourcePred)||!legal.has(sourcePred)||!box||
+            JSON.stringify(region.bbox)!==JSON.stringify(box)||
+            JSON.stringify(ranked.bbox)!==JSON.stringify(box)){
+           excluded.push({sha,region_id:regionId,reason:"invalid_unknown_identity_rejection"});continue;
+         }
+         negative.push({screenshot_sha256:sha,region_id:regionId,
+           rejected_prediction:sourcePred,verdict:"incorrect",identity:null,
+           box,width,height,source_event_id:ev.event_id,recorded_at:ev.recorded_at,source_mode:mode});
+         continue;
+       }
       if(!ID.test(truth)||!legal.has(truth)||!box||
          JSON.stringify(region.bbox)!==JSON.stringify(box)||
          JSON.stringify(ranked.bbox)!==JSON.stringify(box)){
         excluded.push({sha,region_id:regionId,reason:"invalid_identity_or_bbox"});continue;
       }
-      const sourcePred=ev.prediction?.top1;
+      
       if(ev.verdict==="correct"&&sourcePred!==truth){
         excluded.push({sha,region_id:regionId,reason:"correct_confirmation_inconsistent"});continue;
       }
@@ -183,12 +197,13 @@ async function readReviews(env){
     }
     screenshots.push({sha,event_count:events.length,latest_region_reviews:latest.size});
   }
-  if(accepted.length>CANDIDATE_ID_LIMIT)throw Error("learning example limit exceeded");
-  return {accepted:accepted.sort((a,b)=>a.screenshot_sha256.localeCompare(b.screenshot_sha256)||a.region_id.localeCompare(b.region_id)),excluded,screenshots};
+  if(accepted.length+negative.length>CANDIDATE_ID_LIMIT)throw Error("learning example limit exceeded");
+  const byScreen=(a,b)=>a.screenshot_sha256.localeCompare(b.screenshot_sha256)||a.region_id.localeCompare(b.region_id);
+   return {accepted:accepted.sort(byScreen),negative:negative.sort(byScreen),excluded,screenshots};
 }
 async function snapshot(env){
-  const {accepted,excluded,screenshots}=await readReviews(env);
-  const rows=[];
+  const {accepted,negative,excluded,screenshots}=await readReviews(env);
+  const rows=[],negativeRows=[];
   for(const entry of accepted){
     const key=ROOT+"features/"+entry.screenshot_sha256+"/"+entry.region_id+"-"+entry.source_event_id+".json";
     let feat=await json(env,key);
@@ -204,25 +219,45 @@ async function snapshot(env){
       throw Error("feature provenance mismatch");
     rows.push({...feat,feature_key:key});
   }
-  const digest=await sha256(FEATURE_VERSION+"|"+ALGORITHM_VERSION+"|"+
-    rows.map(x=>x.screenshot_sha256+":"+x.region_id+":"+x.source_event_id+":"+x.identity).join("|"));
+  for(const entry of negative){
+     const key=ROOT+"negative-features/"+entry.screenshot_sha256+"/"+entry.region_id+"-"+entry.source_event_id+".json";
+     let feat=await json(env,key);
+     if(!feat){
+       const image=await extractRegion(env,entry.screenshot_sha256,entry.box,entry.width,entry.height);
+       feat={schema_version:1,kind:"bazaar_rejected_top1_in_game_crop_v1",
+         descriptor_version:FEATURE_VERSION,...entry,...image,
+         source:"authenticated_human_negative_feedback",
+         no_positive_identity:true,prediction_is_not_ground_truth:true};
+       await putJson(env,key,feat);
+     }
+     if(feat.source_event_id!==entry.source_event_id||
+        feat.rejected_prediction!==entry.rejected_prediction||
+        feat.identity!==null||feat.rgb16?.length<900)
+       throw Error("negative feature provenance mismatch");
+     negativeRows.push({...feat,feature_key:key});
+   }
+   const digest=await sha256(FEATURE_VERSION+"|"+ALGORITHM_VERSION+"|"+
+    rows.map(x=>x.screenshot_sha256+":"+x.region_id+":"+x.source_event_id+":"+x.identity).join("|")+
+     "|negative|"+negativeRows.map(x=>x.screenshot_sha256+":"+x.region_id+":"+x.source_event_id+":"+x.rejected_prediction).join("|"));
   const manifest={schema_version:1,kind:"bazaar_in_game_visual_examples_shadow_v1",
     version:digest,generated_at:new Date().toISOString(),
     status:"shadow_only_not_production_learning",
     descriptor_version:FEATURE_VERSION,algorithm:ALGORITHM_VERSION,
     source_feedback_root:FEEDBACK,
-    screenshot_count:new Set(rows.map(x=>x.screenshot_sha256)).size,
+    screenshot_count:new Set([...rows,...negativeRows].map(x=>x.screenshot_sha256)).size,
     labeled_card_count:rows.length,correct_feedback_examples:rows.filter(x=>x.verdict==="correct").length,
     corrected_identity_examples:rows.filter(x=>x.verdict==="incorrect").length,
+     negative_only_card_count:negativeRows.length,
+     negative_label_policy:"rejected_prediction_only_no_positive_identity_no_production_suppression",
     excluded,source_screenshots:screenshots,
-    entries:rows};
+    entries:rows,negative_entries:negativeRows};
   const snapshotKey=ROOT+"snapshots/"+digest+"/manifest.json";
   const existing=await json(env,snapshotKey);
   if(existing?.version===digest)return existing; // immutable content-hashed snapshot
   await putJson(env,snapshotKey,manifest);
   await putJson(env,ROOT+"snapshot-latest.json",{schema_version:1,version:digest,
     manifest_key:ROOT+"snapshots/"+digest+"/manifest.json",
-    labeled_card_count:rows.length,generated_at:manifest.generated_at,
+    labeled_card_count:rows.length,negative_only_card_count:negativeRows.length,generated_at:manifest.generated_at,
     promotion_status:"not_approved"});
   return manifest;
 }
