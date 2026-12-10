@@ -111,7 +111,7 @@ function feedbackDiagnostic(actual,reg,ms){
 async function feedbackEvaluate(env,sha,run,events){
  const latest=feedbackLatest(events);
  const userEntries=[];
- const counts={detected_regions:run.runs.length,reviewed_detected:0,correct_top1:0,wrong_top1:0,false_positive_boxes:0,manual_missed_cards:latest.missing.size,manual_missed_with_identity:0,true_detected_reviews:0,truth_in_top3:0,shortlist_misses:0,refinement_regressions:0};
+ const counts={detected_regions:run.runs.length,reviewed_detected:0,correct_top1:0,wrong_top1:0,wrong_identity_unknown:0,known_identity_reviews:0,false_positive_boxes:0,manual_missed_cards:latest.missing.size,manual_missed_with_identity:0,true_detected_reviews:0,truth_in_top3:0,shortlist_misses:0,refinement_regressions:0};
  const stageCounts={};
  for(const {region:r,refined:m} of run.runs){
    const ev=latest.byRegion.get(r.region_id);
@@ -123,7 +123,19 @@ async function feedbackEvaluate(env,sha,run,events){
      stageCounts.localization_false_positive=(stageCounts.localization_false_positive||0)+1;continue;
    }
    counts.true_detected_reviews++;
-   const truth=ev.actual_canonical_id;
+   // A rejection without a replacement ID is a verified negative example,
+    // never an invented positive identity or a shortlist retrieval failure.
+    if(ev.verdict==="incorrect"&&!ev.actual_canonical_id){
+      counts.wrong_top1++;counts.wrong_identity_unknown++;
+      stageCounts.top1_rejected_identity_unknown=(stageCounts.top1_rejected_identity_unknown||0)+1;
+      userEntries.push({region_id:r.region_id,verdict:"incorrect",bbox:r.bbox,
+        truth:null,known_identity:false,predicted:prediction.top1,correct:false,
+        top3_contains_truth:null,stage:"top1_rejected_identity_unknown",
+        rank16:null,rank32:null,rank_fusion:null,event_id:ev.event_id});
+      continue;
+    }
+    counts.known_identity_reviews++;
+    const truth=ev.actual_canonical_id;
    const correct=prediction.top1===truth;
    if(correct)counts.correct_top1++;else counts.wrong_top1++;
    if(prediction.top3.some(x=>x.id===truth))counts.truth_in_top3++;
@@ -142,18 +154,22 @@ async function feedbackEvaluate(env,sha,run,events){
  const coverage_confirmed=latest.coverage?.complete===true;
  const fully_reviewed=counts.reviewed_detected===counts.detected_regions;
  const all_labeled=manual.every(x=>!!x.actual_canonical_id);
- const evaluation_complete=fully_reviewed&&coverage_confirmed&&all_labeled;
+ const visual_review_complete=fully_reviewed&&coverage_confirmed;
+ const identity_label_complete=all_labeled&&counts.wrong_identity_unknown===0;
+ const evaluation_complete=visual_review_complete&&identity_label_complete;
  const denom=counts.true_detected_reviews;
  const precisionDenom=counts.reviewed_detected;
  const truthTotal=counts.true_detected_reviews+counts.manual_missed_cards;
  const metrics={
   reviewed_top1_accuracy:denom?counts.correct_top1/denom:null,
-  reviewed_top3_recall:denom?counts.truth_in_top3/denom:null,
+  reviewed_top3_recall:counts.known_identity_reviews?counts.truth_in_top3/counts.known_identity_reviews:null,
   localization_precision:fully_reviewed&&precisionDenom?counts.true_detected_reviews/precisionDenom:null,
   localization_recall:coverage_confirmed&&fully_reviewed&&truthTotal?counts.true_detected_reviews/truthTotal:null,
   all_detection_labels_present:fully_reviewed,
   coverage_confirmed,
   missing_card_labels_complete:all_labeled,
+   visual_review_complete,
+   identity_label_complete,
   evaluation_complete,
   metrics_scope:evaluation_complete?"fully_reviewed_screenshot":"partial_human_labels_not_population_accuracy"
  };
@@ -209,8 +225,9 @@ async function feedbackPost(req,env,ctx){
      const prediction=feedbackPrediction(r);
      let actual=null;
      if(verdict==="correct")actual=prediction.top1;
-     if(verdict==="incorrect")actual=String(input.actual_canonical_id||"");
-     if(verdict!=="not_card"&&!ids.has(actual))return err("Select a known canonical item ID.",400);
+     if(verdict==="incorrect")actual=input.actual_canonical_id?String(input.actual_canonical_id):null;
+     if(verdict==="correct"&&!ids.has(actual))return err("Predicted item is not in the canonical item catalogue.",400);
+     if(verdict==="incorrect"&&actual!==null&&!ids.has(actual))return err("Select a canonical item ID or leave the identity unknown.",400);
      if(verdict==="incorrect"&&actual===prediction.top1)return err("The corrected identity is already the top prediction; mark it correct.",400);
      validated.push({type,region_id:id,verdict,actual_canonical_id:actual,bbox:r.region.bbox,prediction});
    }else if(type==="missing"){
@@ -289,7 +306,7 @@ async function feedbackCorpusSummary(env){
  }));
  const summary={schema_version:1,kind:"bazaar_feedback_corpus_summary_v1",generated_at:new Date().toISOString(),
   screenshot_count:indexed.length,fully_reviewed_screenshots:0,partially_reviewed_screenshots:0,
-  reviewed_real_cards:0,reviewed_correct_top1:0,reviewed_top3_hits:0,
+  reviewed_real_cards:0,reviewed_correct_top1:0,reviewed_top3_hits:0,reviewed_known_identity_cards:0,reviewed_unknown_identity_rejections:0,
   identified_localization_false_positives:0,identified_localization_misses:0,
   complete_screenshot_true_cards:0,complete_screenshot_correct_top1:0,
   stage_failures:{},metrics:{},truncated:!!page.truncated};
@@ -301,13 +318,15 @@ async function feedbackCorpusSummary(env){
    summary.reviewed_real_cards+=c.true_detected_reviews;
    summary.reviewed_correct_top1+=c.correct_top1;
    summary.reviewed_top3_hits+=c.truth_in_top3;
+   summary.reviewed_known_identity_cards+=c.known_identity_reviews??c.true_detected_reviews;
+   summary.reviewed_unknown_identity_rejections+=c.wrong_identity_unknown||0;
    summary.identified_localization_false_positives+=c.false_positive_boxes;
    summary.identified_localization_misses+=c.manual_missed_cards;
    for(const [k,n] of Object.entries(e.stage_failures||{}))summary.stage_failures[k]=(summary.stage_failures[k]||0)+n;
  }
  summary.metrics={
   reviewed_top1_accuracy:summary.reviewed_real_cards?summary.reviewed_correct_top1/summary.reviewed_real_cards:null,
-  reviewed_top3_recall:summary.reviewed_real_cards?summary.reviewed_top3_hits/summary.reviewed_real_cards:null,
+  reviewed_top3_recall:summary.reviewed_known_identity_cards?summary.reviewed_top3_hits/summary.reviewed_known_identity_cards:null,
   completely_reviewed_top1_accuracy:summary.complete_screenshot_true_cards?summary.complete_screenshot_correct_top1/summary.complete_screenshot_true_cards:null,
   caveat:"Review-derived metrics are not unbiased estimates of general screenshot accuracy. Unreviewed cards never count as correct."
  };
