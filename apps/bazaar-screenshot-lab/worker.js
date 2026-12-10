@@ -226,7 +226,9 @@ function feedbackPrediction(runRegion){
 }
 function feedbackLatest(events){
  const byRegion=new Map(),missing=new Map();let coverage=null;
- const sorted=[...events].sort((a,b)=>String(a.recorded_at||"").localeCompare(String(b.recorded_at||""))||String(a.event_id||"").localeCompare(String(b.event_id||"")));
+ const sorted=[...events].sort((a,b)=>(Number(a.feedback_revision)||0)-(Number(b.feedback_revision)||0)||
+   (Number(a.feedback_order)||0)-(Number(b.feedback_order)||0)||
+   String(a.recorded_at||"").localeCompare(String(b.recorded_at||""))||String(a.event_id||"").localeCompare(String(b.event_id||"")));
  for(const e of sorted){
    if(e.type==="region")byRegion.set(e.region_id,e);
    if(e.type==="missing"){if(e.action==="remove")missing.delete(e.manual_id);else missing.set(e.manual_id,e);}
@@ -409,10 +411,13 @@ async function feedbackPost(req,env,ctx){
   recognition_worker:run.mode==="singlecrop-v61"?"bazaar-recognition-singlecrop-v61-20261204":FEEDBACK_ENGINE,reference_catalogue:"repaired-v3",coarse_retrieval:"crop-aware-cover-v6",
   recorded_via:"authenticated_screenshot_lab_ui",evidence_source:"human_annotation",inference_label_leakage:false};
  const keys=[];
- for(const item of validated){
+ const indexKey=FEEDBACK_ROOT+"indexes/"+sha+".json";
+ const priorIndex=await readJSON(env.BENCHMARK_R2,indexKey);
+ const feedbackRevision=(Number(priorIndex?.feedback_revision)||0)+1;
+ for(const [feedbackOrder,item] of validated.entries()){
    const timestamp=new Date().toISOString();
    const event_id=crypto.randomUUID();
-   const event={...meta,event_id,recorded_at:timestamp,...item};
+   const event={...meta,event_id,recorded_at:timestamp,feedback_revision:feedbackRevision,feedback_order:feedbackOrder,...item};
    const key=FEEDBACK_ROOT+sha+"/events/"+timestamp.replace(/[:.]/g,"-")+"-"+event_id+".json";
    await env.BENCHMARK_R2.put(key,JSON.stringify(event),{httpMetadata:{contentType:"application/json"},customMetadata:{kind:"human_ground_truth_feedback_v1",recognition_sha256:sha}});
    keys.push(key);
@@ -420,7 +425,7 @@ async function feedbackPost(req,env,ctx){
  // Acknowledging an annotation must not wait for expensive stage diagnostics
  // or a corpus-wide R2 aggregation. Those run within the Cloudflare Worker lifetime.
  const newest=new Date().toISOString();
- await env.BENCHMARK_R2.put(FEEDBACK_ROOT+"indexes/"+sha+".json",JSON.stringify({sha256:sha,latest_feedback_at:newest,latest_event_key:keys.at(-1)}),{httpMetadata:{contentType:"application/json"}});
+ await env.BENCHMARK_R2.put(indexKey,JSON.stringify({sha256:sha,latest_feedback_at:newest,latest_event_key:keys.at(-1),feedback_revision:feedbackRevision}),{httpMetadata:{contentType:"application/json"}});
  const update=async()=>{
    const state=await feedbackPublicState(env,sha,run);
    const evaluation=state.evaluation,json=JSON.stringify(evaluation,null,2);
