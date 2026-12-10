@@ -32,11 +32,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/v0q2gh3myxcywz2cvpqkctvpjq"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/v0q2gh3myxcywz2cvpqkctvpjq"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/v0q2gh3myxcywz2cvpqkctvpjq.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/v0q2gh3myxcywz2cvpqkctvpjq.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:aila-chibi",
@@ -54,11 +62,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/34czy0fxzf6pw5zc241vm6bjd"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/34czy0fxzf6pw5zc241vm6bjd"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/34czy0fxzf6pw5zc241vm6bjd.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/34czy0fxzf6pw5zc241vm6bjd.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:amp",
@@ -76,11 +92,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/17j96hwcmgd4jt6c06s49t0cp5h"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/17j96hwcmgd4jt6c06s49t0cp5h"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/17j96hwcmgd4jt6c06s49t0cp5h.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/17j96hwcmgd4jt6c06s49t0cp5h.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:arcade-machine",
@@ -98,11 +122,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/83jy4j0gy4d7n7b2n97v5q352c"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/83jy4j0gy4d7n7b2n97v5q352c"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/83jy4j0gy4d7n7b2n97v5q352c.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/83jy4j0gy4d7n7b2n97v5q352c.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:b-note",
@@ -120,11 +152,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/nvy59l43bzztfyd89v8h88qng6"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/nvy59l43bzztfyd89v8h88qng6"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/nvy59l43bzztfyd89v8h88qng6.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/nvy59l43bzztfyd89v8h88qng6.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:backstage-pass",
@@ -142,11 +182,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/fpy4fd69s8fbtkvp2gw0dxhsfn"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/fpy4fd69s8fbtkvp2gw0dxhsfn"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/fpy4fd69s8fbtkvp2gw0dxhsfn.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/fpy4fd69s8fbtkvp2gw0dxhsfn.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:backup-dancer",
@@ -164,11 +212,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/w5sw5vccszvppzxxyc7qv0ffgz"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/w5sw5vccszvppzxxyc7qv0ffgz"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/w5sw5vccszvppzxxyc7qv0ffgz.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/w5sw5vccszvppzxxyc7qv0ffgz.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:bandana",
@@ -186,11 +242,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/1b2p055f8y3w25333gz2z4mcx0w"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/1b2p055f8y3w25333gz2z4mcx0w"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/1b2p055f8y3w25333gz2z4mcx0w.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/1b2p055f8y3w25333gz2z4mcx0w.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:bangles",
@@ -208,11 +272,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/19yf9v7n82cyv8755j6gbkzlmlh"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/19yf9v7n82cyv8755j6gbkzlmlh"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/19yf9v7n82cyv8755j6gbkzlmlh.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/19yf9v7n82cyv8755j6gbkzlmlh.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:bass",
@@ -230,11 +302,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/mpwvxcv2lhx970gq73kc8l75g"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/mpwvxcv2lhx970gq73kc8l75g"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/mpwvxcv2lhx970gq73kc8l75g.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/mpwvxcv2lhx970gq73kc8l75g.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:bedazzler",
@@ -252,11 +332,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/kdsk4x0t719413plcm0l03z1zy"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/kdsk4x0t719413plcm0l03z1zy"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/kdsk4x0t719413plcm0l03z1zy.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/kdsk4x0t719413plcm0l03z1zy.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:black-lipstick",
@@ -274,11 +362,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/mnw3z25kvk4dhjh24md1qwf84s"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/mnw3z25kvk4dhjh24md1qwf84s"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/mnw3z25kvk4dhjh24md1qwf84s.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/mnw3z25kvk4dhjh24md1qwf84s.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:blades",
@@ -296,11 +392,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/gnz5nksxych97x2bq7s2z42t62"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/gnz5nksxych97x2bq7s2z42t62"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/gnz5nksxych97x2bq7s2z42t62.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/gnz5nksxych97x2bq7s2z42t62.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:bomber-jacket",
@@ -318,11 +422,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/10bhbvfsb2z210lmctd1y9276lx"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/10bhbvfsb2z210lmctd1y9276lx"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/10bhbvfsb2z210lmctd1y9276lx.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/10bhbvfsb2z210lmctd1y9276lx.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:bongos",
@@ -340,11 +452,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/179m1mtklsc05l2pc6tvbgjm3z5"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/179m1mtklsc05l2pc6tvbgjm3z5"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/179m1mtklsc05l2pc6tvbgjm3z5.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/179m1mtklsc05l2pc6tvbgjm3z5.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:boom-mic",
@@ -362,11 +482,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/mt9xv7xfnkd2hyl87jm3dby6qp"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/mt9xv7xfnkd2hyl87jm3dby6qp"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/mt9xv7xfnkd2hyl87jm3dby6qp.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/mt9xv7xfnkd2hyl87jm3dby6qp.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:boombox",
@@ -384,11 +512,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/d11v7dgf7bfsckk3nttm662ktv"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/d11v7dgf7bfsckk3nttm662ktv"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/d11v7dgf7bfsckk3nttm662ktv.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/d11v7dgf7bfsckk3nttm662ktv.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:bubble-gum",
@@ -406,11 +542,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/jt2423mkc9491wqf2l9bsbn07l"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/jt2423mkc9491wqf2l9bsbn07l"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/jt2423mkc9491wqf2l9bsbn07l.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/jt2423mkc9491wqf2l9bsbn07l.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:c-note",
@@ -428,11 +572,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/14hx4291t1shsxqcvnvgkl20fnx"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/14hx4291t1shsxqcvnvgkl20fnx"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/14hx4291t1shsxqcvnvgkl20fnx.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/14hx4291t1shsxqcvnvgkl20fnx.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:choker",
@@ -450,11 +602,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/1569blf06yzc84x8l625b6fv95y"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/1569blf06yzc84x8l625b6fv95y"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/1569blf06yzc84x8l625b6fv95y.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/1569blf06yzc84x8l625b6fv95y.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:chronos-chibi",
@@ -472,11 +632,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/1927jqth9w84sm1s6l6y8b6v7l7"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/1927jqth9w84sm1s6l6y8b6v7l7"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/1927jqth9w84sm1s6l6y8b6v7l7.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/1927jqth9w84sm1s6l6y8b6v7l7.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:cobweb-chibi",
@@ -494,11 +662,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/gzjbwfynwvl7qgjfgvj1sp9nxg"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/gzjbwfynwvl7qgjfgvj1sp9nxg"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/gzjbwfynwvl7qgjfgvj1sp9nxg.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/gzjbwfynwvl7qgjfgvj1sp9nxg.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:concert-hall",
@@ -516,11 +692,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/pypq1kphw9jpkft8mphfvsh56h"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/pypq1kphw9jpkft8mphfvsh56h"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/pypq1kphw9jpkft8mphfvsh56h.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/pypq1kphw9jpkft8mphfvsh56h.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:confetti-cannon",
@@ -538,11 +722,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/19sktzpyxj13xlwjlccyg85wgd0"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/19sktzpyxj13xlwjlccyg85wgd0"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/19sktzpyxj13xlwjlccyg85wgd0.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/19sktzpyxj13xlwjlccyg85wgd0.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:cymbal",
@@ -560,11 +752,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/ktnynqw4m1sn753714x5gq1njp"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/ktnynqw4m1sn753714x5gq1njp"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/ktnynqw4m1sn753714x5gq1njp.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/ktnynqw4m1sn753714x5gq1njp.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:d-note",
@@ -582,11 +782,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/zkztjd878ztkg2f5tzqzgtk2dt"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/zkztjd878ztkg2f5tzqzgtk2dt"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/zkztjd878ztkg2f5tzqzgtk2dt.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/zkztjd878ztkg2f5tzqzgtk2dt.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:death-metal-drum-kit",
@@ -604,11 +812,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/81ms4cfvbnmz8m7l2g6wgvmlhd"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/81ms4cfvbnmz8m7l2g6wgvmlhd"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/81ms4cfvbnmz8m7l2g6wgvmlhd.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/81ms4cfvbnmz8m7l2g6wgvmlhd.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:disco-drone",
@@ -626,11 +842,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/p8vmj201ztxm4lnf1m5fspbk41"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/p8vmj201ztxm4lnf1m5fspbk41"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/p8vmj201ztxm4lnf1m5fspbk41.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/p8vmj201ztxm4lnf1m5fspbk41.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:drag-racer",
@@ -648,11 +872,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/zglmtw0xz85cvg393qfxmjl4qq"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/zglmtw0xz85cvg393qfxmjl4qq"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/zglmtw0xz85cvg393qfxmjl4qq.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/zglmtw0xz85cvg393qfxmjl4qq.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:dragon-harp",
@@ -670,11 +902,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/mlyd02d6c710wz337wj1snfy1y"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/mlyd02d6c710wz337wj1snfy1y"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/mlyd02d6c710wz337wj1snfy1y.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/mlyd02d6c710wz337wj1snfy1y.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:dragon-lighter",
@@ -692,11 +932,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/11zvx751vtgpsp831bfm30bz7mn"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/11zvx751vtgpsp831bfm30bz7mn"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/11zvx751vtgpsp831bfm30bz7mn.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/11zvx751vtgpsp831bfm30bz7mn.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:dragon-statue",
@@ -714,11 +962,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/66y559ffjy4wdssbm3g48n4zs"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/66y559ffjy4wdssbm3g48n4zs"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/66y559ffjy4wdssbm3g48n4zs.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/66y559ffjy4wdssbm3g48n4zs.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:dragon-s-breath-mints",
@@ -736,11 +992,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/1691wm13xglxnzt10xywfgv76x3"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/1691wm13xglxnzt10xywfgv76x3"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/1691wm13xglxnzt10xywfgv76x3.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/1691wm13xglxnzt10xywfgv76x3.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:dragonheart-pendant",
@@ -758,11 +1022,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/10htny624wqnvcwnbhg9td3bn95"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/10htny624wqnvcwnbhg9td3bn95"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/10htny624wqnvcwnbhg9td3bn95.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/10htny624wqnvcwnbhg9td3bn95.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:e-note",
@@ -780,11 +1052,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/150hc2ddg6vwt4nzm2pfg9v10m9"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/150hc2ddg6vwt4nzm2pfg9v10m9"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/150hc2ddg6vwt4nzm2pfg9v10m9.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/150hc2ddg6vwt4nzm2pfg9v10m9.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:energy-shot",
@@ -802,11 +1082,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/mw7gfznh50zxz9pb7g7mkzb524"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/mw7gfznh50zxz9pb7g7mkzb524"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/mw7gfznh50zxz9pb7g7mkzb524.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/mw7gfznh50zxz9pb7g7mkzb524.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:equipment-van",
@@ -824,11 +1112,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/1572wttd0spx9j844vcbcc85fvq"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/1572wttd0spx9j844vcbcc85fvq"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/1572wttd0spx9j844vcbcc85fvq.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/1572wttd0spx9j844vcbcc85fvq.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:event-poster",
@@ -846,11 +1142,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/c7q0yvk7cssmfp50z6235bnc3w"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/c7q0yvk7cssmfp50z6235bnc3w"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/c7q0yvk7cssmfp50z6235bnc3w.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/c7q0yvk7cssmfp50z6235bnc3w.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:f-note",
@@ -868,11 +1172,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/hnn0qp4zhj707p4blvntsyfl6h"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/hnn0qp4zhj707p4blvntsyfl6h"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/hnn0qp4zhj707p4blvntsyfl6h.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/hnn0qp4zhj707p4blvntsyfl6h.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:fingerless-gloves",
@@ -890,11 +1202,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/hydps64jn0dvsky2hvm2lv25jh"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/hydps64jn0dvsky2hvm2lv25jh"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/hydps64jn0dvsky2hvm2lv25jh.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/hydps64jn0dvsky2hvm2lv25jh.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:fireworks-drone",
@@ -912,11 +1232,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/17qt6c0yknwzjn9f6cn8zqp38ym"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/17qt6c0yknwzjn9f6cn8zqp38ym"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/17qt6c0yknwzjn9f6cn8zqp38ym.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/17qt6c0yknwzjn9f6cn8zqp38ym.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:flame-skirt",
@@ -934,11 +1262,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/14zqmtjtt8dzfndq5wkmd9g57yd"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/14zqmtjtt8dzfndq5wkmd9g57yd"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/14zqmtjtt8dzfndq5wkmd9g57yd.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/14zqmtjtt8dzfndq5wkmd9g57yd.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:flute",
@@ -956,11 +1292,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/tkz79pbyhg55pjtp76gk5lvkzj"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/tkz79pbyhg55pjtp76gk5lvkzj"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/tkz79pbyhg55pjtp76gk5lvkzj.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/tkz79pbyhg55pjtp76gk5lvkzj.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:g-note",
@@ -978,11 +1322,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/3k378fsqpz41f4nfg38b3c00x1"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/3k378fsqpz41f4nfg38b3c00x1"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/3k378fsqpz41f4nfg38b3c00x1.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/3k378fsqpz41f4nfg38b3c00x1.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:green-screen",
@@ -1000,11 +1352,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/hgs8lghdkc4t1473jhs15pvght"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/hgs8lghdkc4t1473jhs15pvght"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/hgs8lghdkc4t1473jhs15pvght.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/hgs8lghdkc4t1473jhs15pvght.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:guzheng",
@@ -1022,11 +1382,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/130tb9v7b3szjfflfjq0bwbfbf9"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/130tb9v7b3szjfflfjq0bwbfbf9"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/130tb9v7b3szjfflfjq0bwbfbf9.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/130tb9v7b3szjfflfjq0bwbfbf9.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:hairpins",
@@ -1044,11 +1412,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/6h83tqtvpk35zqzxnl162pqwvc"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/6h83tqtvpk35zqzxnl162pqwvc"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/6h83tqtvpk35zqzxnl162pqwvc.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/6h83tqtvpk35zqzxnl162pqwvc.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:harmonica",
@@ -1066,11 +1442,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/184p4v3jyns5sjw0lbkx6qt4kky"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/184p4v3jyns5sjw0lbkx6qt4kky"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/184p4v3jyns5sjw0lbkx6qt4kky.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/184p4v3jyns5sjw0lbkx6qt4kky.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:heels",
@@ -1088,11 +1472,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/k55zpbggk62gjbqhn6q99b7nng"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/k55zpbggk62gjbqhn6q99b7nng"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/k55zpbggk62gjbqhn6q99b7nng.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/k55zpbggk62gjbqhn6q99b7nng.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:hef-chibi",
@@ -1110,11 +1502,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/15j68db3m4cbhk5359h0whdydg3"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/15j68db3m4cbhk5359h0whdydg3"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/15j68db3m4cbhk5359h0whdydg3.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/15j68db3m4cbhk5359h0whdydg3.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:hoodie",
@@ -1132,11 +1532,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/g3c89ng02q6clxl0zws8sxlg4z"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/g3c89ng02q6clxl0zws8sxlg4z"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/g3c89ng02q6clxl0zws8sxlg4z.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/g3c89ng02q6clxl0zws8sxlg4z.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:hot-pants",
@@ -1154,11 +1562,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/x2kvsv9zpdpb141gmt22xkf7nw"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/x2kvsv9zpdpb141gmt22xkf7nw"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/x2kvsv9zpdpb141gmt22xkf7nw.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/x2kvsv9zpdpb141gmt22xkf7nw.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:hover-pad",
@@ -1176,11 +1592,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/qtmyl2chppbptwzxqb86m9wgn0"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/qtmyl2chppbptwzxqb86m9wgn0"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/qtmyl2chppbptwzxqb86m9wgn0.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/qtmyl2chppbptwzxqb86m9wgn0.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:ignitar",
@@ -1198,11 +1622,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/80dcgs305f3styygp6s6kzlkt9"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/80dcgs305f3styygp6s6kzlkt9"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/80dcgs305f3styygp6s6kzlkt9.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/80dcgs305f3styygp6s6kzlkt9.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:iso-belle",
@@ -1220,11 +1652,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/8h0fskcmd3b9fv53fw220b4dv2"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/8h0fskcmd3b9fv53fw220b4dv2"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/8h0fskcmd3b9fv53fw220b4dv2.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/8h0fskcmd3b9fv53fw220b4dv2.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:jammer",
@@ -1242,11 +1682,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/11lmf6s4f3f0d60mcx24m4tl6jh"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/11lmf6s4f3f0d60mcx24m4tl6jh"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/11lmf6s4f3f0d60mcx24m4tl6jh.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/11lmf6s4f3f0d60mcx24m4tl6jh.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:jin-chibi",
@@ -1264,11 +1712,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/t68zy5phw3wcjyqtj4t9vwmndm"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/t68zy5phw3wcjyqtj4t9vwmndm"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/t68zy5phw3wcjyqtj4t9vwmndm.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/t68zy5phw3wcjyqtj4t9vwmndm.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:keytar",
@@ -1286,11 +1742,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/15qv5ggfx7zchw09y816ftbwc88"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/15qv5ggfx7zchw09y816ftbwc88"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/15qv5ggfx7zchw09y816ftbwc88.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/15qv5ggfx7zchw09y816ftbwc88.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:kicks",
@@ -1308,11 +1772,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/19vm31v4xpp1vhdx251sydbqbz6"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/19vm31v4xpp1vhdx251sydbqbz6"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/19vm31v4xpp1vhdx251sydbqbz6.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/19vm31v4xpp1vhdx251sydbqbz6.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:laser-bow",
@@ -1330,11 +1802,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/j5cfv3vqjgw7fd3g6xyzqp324x"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/j5cfv3vqjgw7fd3g6xyzqp324x"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/j5cfv3vqjgw7fd3g6xyzqp324x.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/j5cfv3vqjgw7fd3g6xyzqp324x.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:light-drone",
@@ -1352,11 +1832,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/jhcdvg7zk4vq9zkp9cnzgxb6d2"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/jhcdvg7zk4vq9zkp9cnzgxb6d2"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/jhcdvg7zk4vq9zkp9cnzgxb6d2.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/jhcdvg7zk4vq9zkp9cnzgxb6d2.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:light-up-sneakers",
@@ -1374,11 +1862,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/9y87xdfy69s5dqhy15x3j0806n"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/9y87xdfy69s5dqhy15x3j0806n"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/9y87xdfy69s5dqhy15x3j0806n.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/9y87xdfy69s5dqhy15x3j0806n.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:lightstick",
@@ -1396,11 +1892,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/ggn96gd1sbz1wzg8snkpp5xh8v"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/ggn96gd1sbz1wzg8snkpp5xh8v"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/ggn96gd1sbz1wzg8snkpp5xh8v.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/ggn96gd1sbz1wzg8snkpp5xh8v.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:lumi",
@@ -1418,11 +1922,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/zp7vcyx3jbzf3pk1fsqx1qfw9b"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/zp7vcyx3jbzf3pk1fsqx1qfw9b"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/zp7vcyx3jbzf3pk1fsqx1qfw9b.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/zp7vcyx3jbzf3pk1fsqx1qfw9b.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:maracas",
@@ -1440,11 +1952,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/y92yyc6dt8kbq6yxpxs18zs0l3"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/y92yyc6dt8kbq6yxpxs18zs0l3"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/y92yyc6dt8kbq6yxpxs18zs0l3.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/y92yyc6dt8kbq6yxpxs18zs0l3.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:mecha-dragon",
@@ -1462,11 +1982,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/pj23pz55zzzyjt7tk15pbh2ztm"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/pj23pz55zzzyjt7tk15pbh2ztm"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/pj23pz55zzzyjt7tk15pbh2ztm.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/pj23pz55zzzyjt7tk15pbh2ztm.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:megaphone",
@@ -1484,11 +2012,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/w3x9vjph43mz8b98553l2cd8w1"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/w3x9vjph43mz8b98553l2cd8w1"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/w3x9vjph43mz8b98553l2cd8w1.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/w3x9vjph43mz8b98553l2cd8w1.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:microphone",
@@ -1506,11 +2042,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/v9xh7pzvd8s6dggq5g1gwhjst2"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/v9xh7pzvd8s6dggq5g1gwhjst2"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/v9xh7pzvd8s6dggq5g1gwhjst2.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/v9xh7pzvd8s6dggq5g1gwhjst2.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:mini-disc-launcher",
@@ -1528,11 +2072,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/b2sx9xwm8jj2zf74y83d3yjs24"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/b2sx9xwm8jj2zf74y83d3yjs24"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/b2sx9xwm8jj2zf74y83d3yjs24.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/b2sx9xwm8jj2zf74y83d3yjs24.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:mini-keyboard",
@@ -1550,11 +2102,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/gzwf4lbnb82mtxbclg47hm95tf"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/gzwf4lbnb82mtxbclg47hm95tf"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/gzwf4lbnb82mtxbclg47hm95tf.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/gzwf4lbnb82mtxbclg47hm95tf.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:multimeter",
@@ -1572,11 +2132,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/x9nnhwws6vfb5m76bxyl7kq892"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/x9nnhwws6vfb5m76bxyl7kq892"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/x9nnhwws6vfb5m76bxyl7kq892.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/x9nnhwws6vfb5m76bxyl7kq892.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:neon-sign",
@@ -1594,11 +2162,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/bbbtd67skh9158y6zfcyqgqn7f"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/bbbtd67skh9158y6zfcyqgqn7f"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/bbbtd67skh9158y6zfcyqgqn7f.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/bbbtd67skh9158y6zfcyqgqn7f.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:panpipes",
@@ -1616,11 +2192,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/107dbf1319g0m2bb7yy97g2kqt2"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/107dbf1319g0m2bb7yy97g2kqt2"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/107dbf1319g0m2bb7yy97g2kqt2.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/107dbf1319g0m2bb7yy97g2kqt2.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:patch",
@@ -1638,11 +2222,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/133wn7wj5jh8pvsd0w5kf72v74f"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/133wn7wj5jh8pvsd0w5kf72v74f"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/133wn7wj5jh8pvsd0w5kf72v74f.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/133wn7wj5jh8pvsd0w5kf72v74f.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:photo-booth",
@@ -1660,11 +2252,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/150l70vf87v24vy39nm30xxjd5c"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/150l70vf87v24vy39nm30xxjd5c"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/150l70vf87v24vy39nm30xxjd5c.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/150l70vf87v24vy39nm30xxjd5c.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:pipe-organ",
@@ -1682,11 +2282,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/b65216zxgh8zyj5csh3my5bwt8"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/b65216zxgh8zyj5csh3my5bwt8"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/b65216zxgh8zyj5csh3my5bwt8.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/b65216zxgh8zyj5csh3my5bwt8.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:power-bank",
@@ -1704,11 +2312,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/xxwfgjzl5yf9wn93k13jf25bn3"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/xxwfgjzl5yf9wn93k13jf25bn3"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/xxwfgjzl5yf9wn93k13jf25bn3.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/xxwfgjzl5yf9wn93k13jf25bn3.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:puffer-jacket",
@@ -1726,11 +2342,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/3sz1t04w49kxgh5lqg9w6p9l67"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/3sz1t04w49kxgh5lqg9w6p9l67"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/3sz1t04w49kxgh5lqg9w6p9l67.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/3sz1t04w49kxgh5lqg9w6p9l67.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:pyrotechnics",
@@ -1748,11 +2372,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/tvdl0xdm7y01nqkzlxync8n95z"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/tvdl0xdm7y01nqkzlxync8n95z"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/tvdl0xdm7y01nqkzlxync8n95z.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/tvdl0xdm7y01nqkzlxync8n95z.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:quixel-chibi",
@@ -1770,11 +2402,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/13gz4687j2k06qs7kj203908jc1"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/13gz4687j2k06qs7kj203908jc1"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/13gz4687j2k06qs7kj203908jc1.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/13gz4687j2k06qs7kj203908jc1.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:razor-bow",
@@ -1792,11 +2432,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/jfpt71p75vzvm016vxlgxxlfhp"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/jfpt71p75vzvm016vxlgxxlfhp"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/jfpt71p75vzvm016vxlgxxlfhp.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/jfpt71p75vzvm016vxlgxxlfhp.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:rhythm-sticks",
@@ -1814,11 +2462,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/hg874nf7xvvp004w3bxn753fwn"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/hg874nf7xvvp004w3bxn753fwn"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/hg874nf7xvvp004w3bxn753fwn.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/hg874nf7xvvp004w3bxn753fwn.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:rin-chibi",
@@ -1836,11 +2492,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/119y4xwppfb04dbhvpzjx0f59g"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/119y4xwppfb04dbhvpzjx0f59g"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/119y4xwppfb04dbhvpzjx0f59g.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/119y4xwppfb04dbhvpzjx0f59g.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:rings",
@@ -1858,11 +2522,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/n0pksvz1n15hqtlf1118xd6cxp"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/n0pksvz1n15hqtlf1118xd6cxp"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/n0pksvz1n15hqtlf1118xd6cxp.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/n0pksvz1n15hqtlf1118xd6cxp.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:saxophone",
@@ -1880,11 +2552,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/tmvljwd488yy7jwsyb2csmq95z"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/tmvljwd488yy7jwsyb2csmq95z"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/tmvljwd488yy7jwsyb2csmq95z.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/tmvljwd488yy7jwsyb2csmq95z.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:scaled-jacket",
@@ -1902,11 +2582,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/vv70gz9dgyxd7xyw9qh9bxx0vw"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/vv70gz9dgyxd7xyw9qh9bxx0vw"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/vv70gz9dgyxd7xyw9qh9bxx0vw.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/vv70gz9dgyxd7xyw9qh9bxx0vw.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:scorch",
@@ -1924,11 +2612,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/sv1c0p2jdh325w52tpjbbjlj96"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/sv1c0p2jdh325w52tpjbbjlj96"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/sv1c0p2jdh325w52tpjbbjlj96.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/sv1c0p2jdh325w52tpjbbjlj96.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:shelby-chibi",
@@ -1946,11 +2642,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/fdxq7qmkwmhbfm87hmp3s7fh2b"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/fdxq7qmkwmhbfm87hmp3s7fh2b"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/fdxq7qmkwmhbfm87hmp3s7fh2b.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/fdxq7qmkwmhbfm87hmp3s7fh2b.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:shredder",
@@ -1968,11 +2672,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/13chv1g1tt51z6n0q47m5gwkdp6"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/13chv1g1tt51z6n0q47m5gwkdp6"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/13chv1g1tt51z6n0q47m5gwkdp6.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/13chv1g1tt51z6n0q47m5gwkdp6.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:signal-booster",
@@ -1990,11 +2702,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/1sd26vvq6kfh8n61fs6x34092q"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/1sd26vvq6kfh8n61fs6x34092q"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/1sd26vvq6kfh8n61fs6x34092q.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/1sd26vvq6kfh8n61fs6x34092q.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:smoke-machine",
@@ -2012,11 +2732,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/g3d8wpzyvpxk7fd9ks277pv7pv"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/g3d8wpzyvpxk7fd9ks277pv7pv"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/g3d8wpzyvpxk7fd9ks277pv7pv.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/g3d8wpzyvpxk7fd9ks277pv7pv.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:smokey",
@@ -2034,11 +2762,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/110g2sbhjghphqwt9b9nqnqd8m6"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/110g2sbhjghphqwt9b9nqnqd8m6"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/110g2sbhjghphqwt9b9nqnqd8m6.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/110g2sbhjghphqwt9b9nqnqd8m6.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:sound-engineer",
@@ -2056,11 +2792,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/9pj2p23ycd8fnmx2zvwwpcf9hs"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/9pj2p23ycd8fnmx2zvwwpcf9hs"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/9pj2p23ycd8fnmx2zvwwpcf9hs.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/9pj2p23ycd8fnmx2zvwwpcf9hs.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:sparkler",
@@ -2078,11 +2822,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/19pnwyl8zp3mfflswf1x4s2q4pq"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/19pnwyl8zp3mfflswf1x4s2q4pq"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/19pnwyl8zp3mfflswf1x4s2q4pq.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/19pnwyl8zp3mfflswf1x4s2q4pq.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:spiked-jacket",
@@ -2100,11 +2852,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/10k3w9d75dg4sgtbtcmzhd2vp2x"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/10k3w9d75dg4sgtbtcmzhd2vp2x"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/10k3w9d75dg4sgtbtcmzhd2vp2x.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/10k3w9d75dg4sgtbtcmzhd2vp2x.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:spray-can",
@@ -2122,11 +2882,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/s2hjl1lsbyjzm9qgbvq6lybl9q"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/s2hjl1lsbyjzm9qgbvq6lybl9q"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/s2hjl1lsbyjzm9qgbvq6lybl9q.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/s2hjl1lsbyjzm9qgbvq6lybl9q.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:star-projector",
@@ -2144,11 +2912,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/17tl9pwmkt4t1fbnqsxjsmzjp2c"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/17tl9pwmkt4t1fbnqsxjsmzjp2c"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/17tl9pwmkt4t1fbnqsxjsmzjp2c.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/17tl9pwmkt4t1fbnqsxjsmzjp2c.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:stompers",
@@ -2166,11 +2942,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/wgzxfcm8gk091xct2hskdkznfq"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/wgzxfcm8gk091xct2hskdkznfq"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/wgzxfcm8gk091xct2hskdkznfq.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/wgzxfcm8gk091xct2hskdkznfq.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:straight-edge",
@@ -2188,11 +2972,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/bmsxp99fv99jld3q87bwkwwj3q"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/bmsxp99fv99jld3q87bwkwwj3q"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/bmsxp99fv99jld3q87bwkwwj3q.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/bmsxp99fv99jld3q87bwkwwj3q.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:strobe-grenade",
@@ -2210,11 +3002,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/16ntlxsc1xb4ynxs0f7zdq73l1p"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/16ntlxsc1xb4ynxs0f7zdq73l1p"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/16ntlxsc1xb4ynxs0f7zdq73l1p.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/16ntlxsc1xb4ynxs0f7zdq73l1p.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:superfan",
@@ -2232,11 +3032,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/2l4j4k0q9cvq5zhtx7yhnbvfbl"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/2l4j4k0q9cvq5zhtx7yhnbvfbl"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/2l4j4k0q9cvq5zhtx7yhnbvfbl.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/2l4j4k0q9cvq5zhtx7yhnbvfbl.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:synth",
@@ -2254,11 +3062,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/9bb52x683vy7ytd0hbwdzhms87"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/9bb52x683vy7ytd0hbwdzhms87"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/9bb52x683vy7ytd0hbwdzhms87.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/9bb52x683vy7ytd0hbwdzhms87.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:talon-earrings",
@@ -2276,11 +3092,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/j0p0019fdkcs3g4fx5p30g1p0f"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/j0p0019fdkcs3g4fx5p30g1p0f"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/j0p0019fdkcs3g4fx5p30g1p0f.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/j0p0019fdkcs3g4fx5p30g1p0f.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:tambourine",
@@ -2298,11 +3122,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/13nsz6bx7w4l9nb0glgx3yslcfk"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/13nsz6bx7w4l9nb0glgx3yslcfk"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/13nsz6bx7w4l9nb0glgx3yslcfk.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/13nsz6bx7w4l9nb0glgx3yslcfk.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:ticket-terra",
@@ -2320,11 +3152,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/fndmynkd08c90lv82bptsfs2fb"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/fndmynkd08c90lv82bptsfs2fb"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/fndmynkd08c90lv82bptsfs2fb.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/fndmynkd08c90lv82bptsfs2fb.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:tour-bus",
@@ -2342,11 +3182,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/12y08sk989k6bnpymywpfjdhh4z"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/12y08sk989k6bnpymywpfjdhh4z"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/12y08sk989k6bnpymywpfjdhh4z.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/12y08sk989k6bnpymywpfjdhh4z.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:tour-schedule",
@@ -2364,11 +3212,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/ycf50xzs047vs1596mzv4k8w76"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/ycf50xzs047vs1596mzv4k8w76"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/ycf50xzs047vs1596mzv4k8w76.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/ycf50xzs047vs1596mzv4k8w76.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:trumpet",
@@ -2386,11 +3242,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/m0w80kzwhf3w91cxgc3k7m907n"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/m0w80kzwhf3w91cxgc3k7m907n"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/m0w80kzwhf3w91cxgc3k7m907n.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/m0w80kzwhf3w91cxgc3k7m907n.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:tuba",
@@ -2408,11 +3272,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/s1v8mptt3p9hwzgtwwvmwj4kst"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/s1v8mptt3p9hwzgtwwvmwj4kst"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/s1v8mptt3p9hwzgtwwvmwj4kst.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/s1v8mptt3p9hwzgtwwvmwj4kst.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:turner",
@@ -2430,11 +3302,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/gnk45w2djgx84fltv55scb33k2"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/gnk45w2djgx84fltv55scb33k2"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/gnk45w2djgx84fltv55scb33k2.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/gnk45w2djgx84fltv55scb33k2.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:violin-bow",
@@ -2452,11 +3332,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/gxp338j4kk8b4727cwcy6k69kj"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/gxp338j4kk8b4727cwcy6k69kj"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/gxp338j4kk8b4727cwcy6k69kj.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/gxp338j4kk8b4727cwcy6k69kj.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:visor",
@@ -2474,11 +3362,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/yx005jzl35l3pl46ydqs6v96l6"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/yx005jzl35l3pl46ydqs6v96l6"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/yx005jzl35l3pl46ydqs6v96l6.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/yx005jzl35l3pl46ydqs6v96l6.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:vocoder",
@@ -2496,11 +3392,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/syh342xmmw6vfx7blgm8vn46v5"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/syh342xmmw6vfx7blgm8vn46v5"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/syh342xmmw6vfx7blgm8vn46v5.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/syh342xmmw6vfx7blgm8vn46v5.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:whistling-glaive",
@@ -2518,11 +3422,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/by0t0m2h64wv7qnst05782xmq5"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/by0t0m2h64wv7qnst05782xmq5"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/by0t0m2h64wv7qnst05782xmq5.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/by0t0m2h64wv7qnst05782xmq5.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:wig-closet",
@@ -2540,11 +3452,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/b1bg7990c26lvcdbq8f7t9qkbn"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/b1bg7990c26lvcdbq8f7t9qkbn"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/b1bg7990c26lvcdbq8f7t9qkbn.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/b1bg7990c26lvcdbq8f7t9qkbn.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:wings",
@@ -2562,11 +3482,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/9k5wzvfqt6l4b1yt6mg1pw627s"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/9k5wzvfqt6l4b1yt6mg1pw627s"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/9k5wzvfqt6l4b1yt6mg1pw627s.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/9k5wzvfqt6l4b1yt6mg1pw627s.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:wireless-headset",
@@ -2584,11 +3512,19 @@
       "source_pages": [
         "https://bazaardb.gg/card/16pc3y7d1hvb49c2f0bcg76q38n"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "ingested_shadow_unbenchmarked",
       "visual_variant_ambiguous": false,
       "sources": [
         "https://bazaardb.gg/card/16pc3y7d1hvb49c2f0bcg76q38n"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/16pc3y7d1hvb49c2f0bcg76q38n.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/16pc3y7d1hvb49c2f0bcg76q38n.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:aila-s-package",
@@ -2610,13 +3546,25 @@
         "https://bazaardb.gg/card/y5n0dntz6zy541l87bxgnty519",
         "https://bazaardb.gg/card/17xx7t01vblxhp232x9sqhdt2m6"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/w3l38hs2syj5kjb09pjy47njgg",
         "https://bazaardb.gg/card/y5n0dntz6zy541l87bxgnty519",
         "https://bazaardb.gg/card/17xx7t01vblxhp232x9sqhdt2m6"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/w3l38hs2syj5kjb09pjy47njgg.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/y5n0dntz6zy541l87bxgnty519.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/17xx7t01vblxhp232x9sqhdt2m6.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/w3l38hs2syj5kjb09pjy47njgg.webp",
+        "corpus/images/providers/bazaardb/items/y5n0dntz6zy541l87bxgnty519.webp",
+        "corpus/images/providers/bazaardb/items/17xx7t01vblxhp232x9sqhdt2m6.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:aimbot-s-package",
@@ -2636,12 +3584,22 @@
         "https://bazaardb.gg/card/bqt30mk772f84f0zymwv1l940m",
         "https://bazaardb.gg/card/t6qqmk5w64m81c33l72ds7cvvx"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/bqt30mk772f84f0zymwv1l940m",
         "https://bazaardb.gg/card/t6qqmk5w64m81c33l72ds7cvvx"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/bqt30mk772f84f0zymwv1l940m.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/t6qqmk5w64m81c33l72ds7cvvx.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/bqt30mk772f84f0zymwv1l940m.webp",
+        "corpus/images/providers/bazaardb/items/t6qqmk5w64m81c33l72ds7cvvx.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:ande-s-package",
@@ -2663,13 +3621,25 @@
         "https://bazaardb.gg/card/qd5w22vt5vwz5dffv220bkv62g",
         "https://bazaardb.gg/card/zdc19wy9j399gqbx2vglkqn3sm"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/dylnnqgn7f1nqzl8j6cd6lg1pd",
         "https://bazaardb.gg/card/qd5w22vt5vwz5dffv220bkv62g",
         "https://bazaardb.gg/card/zdc19wy9j399gqbx2vglkqn3sm"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/dylnnqgn7f1nqzl8j6cd6lg1pd.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/qd5w22vt5vwz5dffv220bkv62g.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/zdc19wy9j399gqbx2vglkqn3sm.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/dylnnqgn7f1nqzl8j6cd6lg1pd.webp",
+        "corpus/images/providers/bazaardb/items/qd5w22vt5vwz5dffv220bkv62g.webp",
+        "corpus/images/providers/bazaardb/items/zdc19wy9j399gqbx2vglkqn3sm.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:barkun-s-package",
@@ -2691,13 +3661,25 @@
         "https://bazaardb.gg/card/19fmmbt6wqh948l74h96y3h07hb",
         "https://bazaardb.gg/card/19s391pk837stndc2l7f8p5406s"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/16v803v2vjvhpkstfglw1zw1qgf",
         "https://bazaardb.gg/card/19fmmbt6wqh948l74h96y3h07hb",
         "https://bazaardb.gg/card/19s391pk837stndc2l7f8p5406s"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/16v803v2vjvhpkstfglw1zw1qgf.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/19fmmbt6wqh948l74h96y3h07hb.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/19s391pk837stndc2l7f8p5406s.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/16v803v2vjvhpkstfglw1zw1qgf.webp",
+        "corpus/images/providers/bazaardb/items/19fmmbt6wqh948l74h96y3h07hb.webp",
+        "corpus/images/providers/bazaardb/items/19s391pk837stndc2l7f8p5406s.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:chronos-package",
@@ -2717,12 +3699,22 @@
         "https://bazaardb.gg/card/ncgf4n4q63560gx7hxcfn9c505",
         "https://bazaardb.gg/card/1830w2cgyw37txgy21hdzb83p8d"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/ncgf4n4q63560gx7hxcfn9c505",
         "https://bazaardb.gg/card/1830w2cgyw37txgy21hdzb83p8d"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/ncgf4n4q63560gx7hxcfn9c505.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/1830w2cgyw37txgy21hdzb83p8d.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/ncgf4n4q63560gx7hxcfn9c505.webp",
+        "corpus/images/providers/bazaardb/items/1830w2cgyw37txgy21hdzb83p8d.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:cobweb-s-package",
@@ -2742,12 +3734,22 @@
         "https://bazaardb.gg/card/wfcd4scmx9j3pkbmlz6pc03370",
         "https://bazaardb.gg/card/163g8y2315csbbykvsbtl7sf0nc"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/wfcd4scmx9j3pkbmlz6pc03370",
         "https://bazaardb.gg/card/163g8y2315csbbykvsbtl7sf0nc"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/wfcd4scmx9j3pkbmlz6pc03370.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/163g8y2315csbbykvsbtl7sf0nc.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/wfcd4scmx9j3pkbmlz6pc03370.webp",
+        "corpus/images/providers/bazaardb/items/163g8y2315csbbykvsbtl7sf0nc.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:curio-s-package",
@@ -2769,13 +3771,25 @@
         "https://bazaardb.gg/card/nmw0xq330ln798gkddym9hhk2b",
         "https://bazaardb.gg/card/18690zzzjb0wlm87ympm4c54pbt"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/m0s99bw7l6kf4hyq0xmbgvxh25",
         "https://bazaardb.gg/card/nmw0xq330ln798gkddym9hhk2b",
         "https://bazaardb.gg/card/18690zzzjb0wlm87ympm4c54pbt"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/m0s99bw7l6kf4hyq0xmbgvxh25.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/nmw0xq330ln798gkddym9hhk2b.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/18690zzzjb0wlm87ympm4c54pbt.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/m0s99bw7l6kf4hyq0xmbgvxh25.webp",
+        "corpus/images/providers/bazaardb/items/nmw0xq330ln798gkddym9hhk2b.webp",
+        "corpus/images/providers/bazaardb/items/18690zzzjb0wlm87ympm4c54pbt.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:freiya-s-package",
@@ -2795,12 +3809,22 @@
         "https://bazaardb.gg/card/7m1snlcjqqvcxj06vmy1f7l8s",
         "https://bazaardb.gg/card/173tq0djxk84lwtsnmhmgf5shv4"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/7m1snlcjqqvcxj06vmy1f7l8s",
         "https://bazaardb.gg/card/173tq0djxk84lwtsnmhmgf5shv4"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/7m1snlcjqqvcxj06vmy1f7l8s.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/173tq0djxk84lwtsnmhmgf5shv4.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/7m1snlcjqqvcxj06vmy1f7l8s.webp",
+        "corpus/images/providers/bazaardb/items/173tq0djxk84lwtsnmhmgf5shv4.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:gaseo-s-package",
@@ -2820,12 +3844,22 @@
         "https://bazaardb.gg/card/d0nwqszdh6pcpm8qgglzkdjd6t",
         "https://bazaardb.gg/card/xlqj7p0yz2jqk3zmpzfcynlngv"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/d0nwqszdh6pcpm8qgglzkdjd6t",
         "https://bazaardb.gg/card/xlqj7p0yz2jqk3zmpzfcynlngv"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/d0nwqszdh6pcpm8qgglzkdjd6t.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/xlqj7p0yz2jqk3zmpzfcynlngv.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/d0nwqszdh6pcpm8qgglzkdjd6t.webp",
+        "corpus/images/providers/bazaardb/items/xlqj7p0yz2jqk3zmpzfcynlngv.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:goldie-s-package",
@@ -2847,13 +3881,25 @@
         "https://bazaardb.gg/card/j418542p7mncshc1j7bb3dmwcf",
         "https://bazaardb.gg/card/snm7048qfswm25nbwwffy7349f"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/2wc3wmj500bzmj5nz54308zmcw",
         "https://bazaardb.gg/card/j418542p7mncshc1j7bb3dmwcf",
         "https://bazaardb.gg/card/snm7048qfswm25nbwwffy7349f"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/2wc3wmj500bzmj5nz54308zmcw.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/j418542p7mncshc1j7bb3dmwcf.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/snm7048qfswm25nbwwffy7349f.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/2wc3wmj500bzmj5nz54308zmcw.webp",
+        "corpus/images/providers/bazaardb/items/j418542p7mncshc1j7bb3dmwcf.webp",
+        "corpus/images/providers/bazaardb/items/snm7048qfswm25nbwwffy7349f.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:hef-s-package",
@@ -2875,13 +3921,25 @@
         "https://bazaardb.gg/card/sv9f3flz5w0n52y0vsc0wh9wng",
         "https://bazaardb.gg/card/1248d5kqswqgq2vl3508qtb008m"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/h712blm38cpyypfd2vz1h41033",
         "https://bazaardb.gg/card/sv9f3flz5w0n52y0vsc0wh9wng",
         "https://bazaardb.gg/card/1248d5kqswqgq2vl3508qtb008m"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/h712blm38cpyypfd2vz1h41033.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/sv9f3flz5w0n52y0vsc0wh9wng.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/1248d5kqswqgq2vl3508qtb008m.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/h712blm38cpyypfd2vz1h41033.webp",
+        "corpus/images/providers/bazaardb/items/sv9f3flz5w0n52y0vsc0wh9wng.webp",
+        "corpus/images/providers/bazaardb/items/1248d5kqswqgq2vl3508qtb008m.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:jay-jay-s-package",
@@ -2901,12 +3959,22 @@
         "https://bazaardb.gg/card/mc0xjbfm3syvtxhmt3m4gtv9zv",
         "https://bazaardb.gg/card/15nw844q3q0dvp7vydm2zkb2j4n"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/mc0xjbfm3syvtxhmt3m4gtv9zv",
         "https://bazaardb.gg/card/15nw844q3q0dvp7vydm2zkb2j4n"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/mc0xjbfm3syvtxhmt3m4gtv9zv.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/15nw844q3q0dvp7vydm2zkb2j4n.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/mc0xjbfm3syvtxhmt3m4gtv9zv.webp",
+        "corpus/images/providers/bazaardb/items/15nw844q3q0dvp7vydm2zkb2j4n.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:kev-s-armory-s-package",
@@ -2926,12 +3994,22 @@
         "https://bazaardb.gg/card/426bb3vg2yty1v7mymfp2ghb6m",
         "https://bazaardb.gg/card/w2ycn8hnjgst53zfv551lxg43c"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/426bb3vg2yty1v7mymfp2ghb6m",
         "https://bazaardb.gg/card/w2ycn8hnjgst53zfv551lxg43c"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/426bb3vg2yty1v7mymfp2ghb6m.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/w2ycn8hnjgst53zfv551lxg43c.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/426bb3vg2yty1v7mymfp2ghb6m.webp",
+        "corpus/images/providers/bazaardb/items/w2ycn8hnjgst53zfv551lxg43c.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:kina-s-package",
@@ -2951,12 +4029,22 @@
         "https://bazaardb.gg/card/33g6mpvd8hzb4q8v9pl2mykw5b",
         "https://bazaardb.gg/card/zkvfkgt2s0lm5lnyv374g6g2zf"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/33g6mpvd8hzb4q8v9pl2mykw5b",
         "https://bazaardb.gg/card/zkvfkgt2s0lm5lnyv374g6g2zf"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/33g6mpvd8hzb4q8v9pl2mykw5b.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/zkvfkgt2s0lm5lnyv374g6g2zf.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/33g6mpvd8hzb4q8v9pl2mykw5b.webp",
+        "corpus/images/providers/bazaardb/items/zkvfkgt2s0lm5lnyv374g6g2zf.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:knightshade-s-package",
@@ -2976,12 +4064,22 @@
         "https://bazaardb.gg/card/12nhmjmcp091f2ygsldzhmhz98s",
         "https://bazaardb.gg/card/16thw896fbtb1bbcgxdvdvyfjxj"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/12nhmjmcp091f2ygsldzhmhz98s",
         "https://bazaardb.gg/card/16thw896fbtb1bbcgxdvdvyfjxj"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/12nhmjmcp091f2ygsldzhmhz98s.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/16thw896fbtb1bbcgxdvdvyfjxj.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/12nhmjmcp091f2ygsldzhmhz98s.webp",
+        "corpus/images/providers/bazaardb/items/16thw896fbtb1bbcgxdvdvyfjxj.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:luxe-s-package",
@@ -3003,13 +4101,25 @@
         "https://bazaardb.gg/card/d3l9q20wj4b443q8zwfcypj1dl",
         "https://bazaardb.gg/card/lsf7jdxfzd0w8y9h04hm62ktv1"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/62ch5g44mjw6c76ym1wjwphxz6",
         "https://bazaardb.gg/card/d3l9q20wj4b443q8zwfcypj1dl",
         "https://bazaardb.gg/card/lsf7jdxfzd0w8y9h04hm62ktv1"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/62ch5g44mjw6c76ym1wjwphxz6.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/d3l9q20wj4b443q8zwfcypj1dl.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/lsf7jdxfzd0w8y9h04hm62ktv1.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/62ch5g44mjw6c76ym1wjwphxz6.webp",
+        "corpus/images/providers/bazaardb/items/d3l9q20wj4b443q8zwfcypj1dl.webp",
+        "corpus/images/providers/bazaardb/items/lsf7jdxfzd0w8y9h04hm62ktv1.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:midsworth-s-package",
@@ -3031,13 +4141,25 @@
         "https://bazaardb.gg/card/114kqm8799gnsqw2c55z2cs5s7n",
         "https://bazaardb.gg/card/18ksh3y73l7qqvxqc9vgqghffwm"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/p0ykjyxwkhnh56gddmjnctg3k",
         "https://bazaardb.gg/card/114kqm8799gnsqw2c55z2cs5s7n",
         "https://bazaardb.gg/card/18ksh3y73l7qqvxqc9vgqghffwm"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/p0ykjyxwkhnh56gddmjnctg3k.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/114kqm8799gnsqw2c55z2cs5s7n.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/18ksh3y73l7qqvxqc9vgqghffwm.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/p0ykjyxwkhnh56gddmjnctg3k.webp",
+        "corpus/images/providers/bazaardb/items/114kqm8799gnsqw2c55z2cs5s7n.webp",
+        "corpus/images/providers/bazaardb/items/18ksh3y73l7qqvxqc9vgqghffwm.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:mittel-s-package",
@@ -3059,13 +4181,25 @@
         "https://bazaardb.gg/card/qmhctzwqn6cn5q1wnqf1tcssnl",
         "https://bazaardb.gg/card/17zzvtts157ggmxjpflhs2727qg"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/d9z8by7j2d6cl3d2g395zvpb7",
         "https://bazaardb.gg/card/qmhctzwqn6cn5q1wnqf1tcssnl",
         "https://bazaardb.gg/card/17zzvtts157ggmxjpflhs2727qg"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/d9z8by7j2d6cl3d2g395zvpb7.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/qmhctzwqn6cn5q1wnqf1tcssnl.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/17zzvtts157ggmxjpflhs2727qg.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/d9z8by7j2d6cl3d2g395zvpb7.webp",
+        "corpus/images/providers/bazaardb/items/qmhctzwqn6cn5q1wnqf1tcssnl.webp",
+        "corpus/images/providers/bazaardb/items/17zzvtts157ggmxjpflhs2727qg.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:orion-s-package",
@@ -3085,12 +4219,22 @@
         "https://bazaardb.gg/card/dfkspdnf3pqwszc2b806tdc6nb",
         "https://bazaardb.gg/card/17h0z69n2mqbczxptgnw7tl7pkq"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/dfkspdnf3pqwszc2b806tdc6nb",
         "https://bazaardb.gg/card/17h0z69n2mqbczxptgnw7tl7pkq"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/dfkspdnf3pqwszc2b806tdc6nb.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/17h0z69n2mqbczxptgnw7tl7pkq.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/dfkspdnf3pqwszc2b806tdc6nb.webp",
+        "corpus/images/providers/bazaardb/items/17h0z69n2mqbczxptgnw7tl7pkq.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:quixel-s-package",
@@ -3112,13 +4256,25 @@
         "https://bazaardb.gg/card/nwq2d6z8cxhphs49380dgykgkw",
         "https://bazaardb.gg/card/14mn4w4hfn2yfs6hfh6j1bm0tt4"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/mcg4mld8fmdzg4nk615lh0295b",
         "https://bazaardb.gg/card/nwq2d6z8cxhphs49380dgykgkw",
         "https://bazaardb.gg/card/14mn4w4hfn2yfs6hfh6j1bm0tt4"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/mcg4mld8fmdzg4nk615lh0295b.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/nwq2d6z8cxhphs49380dgykgkw.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/14mn4w4hfn2yfs6hfh6j1bm0tt4.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/mcg4mld8fmdzg4nk615lh0295b.webp",
+        "corpus/images/providers/bazaardb/items/nwq2d6z8cxhphs49380dgykgkw.webp",
+        "corpus/images/providers/bazaardb/items/14mn4w4hfn2yfs6hfh6j1bm0tt4.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:serafina-s-package",
@@ -3140,13 +4296,25 @@
         "https://bazaardb.gg/card/cy4hpgy1y2xnym63yvwg071mzw",
         "https://bazaardb.gg/card/f6lwwcfwd4xqcvjv5px15lhq13"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/50gcjjwth8xgyj90vt55mkmgqd",
         "https://bazaardb.gg/card/cy4hpgy1y2xnym63yvwg071mzw",
         "https://bazaardb.gg/card/f6lwwcfwd4xqcvjv5px15lhq13"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/50gcjjwth8xgyj90vt55mkmgqd.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/cy4hpgy1y2xnym63yvwg071mzw.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/f6lwwcfwd4xqcvjv5px15lhq13.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/50gcjjwth8xgyj90vt55mkmgqd.webp",
+        "corpus/images/providers/bazaardb/items/cy4hpgy1y2xnym63yvwg071mzw.webp",
+        "corpus/images/providers/bazaardb/items/f6lwwcfwd4xqcvjv5px15lhq13.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:silvia-s-package",
@@ -3168,13 +4336,25 @@
         "https://bazaardb.gg/card/6lskvf05w4w201n6gtfxk1bs53",
         "https://bazaardb.gg/card/bmcx6s5gf23hgb142n4gbhvg07"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/58mdc4pwn54x2tsg1xqxm4zh9t",
         "https://bazaardb.gg/card/6lskvf05w4w201n6gtfxk1bs53",
         "https://bazaardb.gg/card/bmcx6s5gf23hgb142n4gbhvg07"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/58mdc4pwn54x2tsg1xqxm4zh9t.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/6lskvf05w4w201n6gtfxk1bs53.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/bmcx6s5gf23hgb142n4gbhvg07.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/58mdc4pwn54x2tsg1xqxm4zh9t.webp",
+        "corpus/images/providers/bazaardb/items/6lskvf05w4w201n6gtfxk1bs53.webp",
+        "corpus/images/providers/bazaardb/items/bmcx6s5gf23hgb142n4gbhvg07.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:tatiana-s-package",
@@ -3194,12 +4374,22 @@
         "https://bazaardb.gg/card/dkw1847l39701nps9b3t1kygvj",
         "https://bazaardb.gg/card/qkm34wg75xdg06cw6zy6bd0gxq"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/dkw1847l39701nps9b3t1kygvj",
         "https://bazaardb.gg/card/qkm34wg75xdg06cw6zy6bd0gxq"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/dkw1847l39701nps9b3t1kygvj.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/qkm34wg75xdg06cw6zy6bd0gxq.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/dkw1847l39701nps9b3t1kygvj.webp",
+        "corpus/images/providers/bazaardb/items/qkm34wg75xdg06cw6zy6bd0gxq.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:tok-s-clocks-package",
@@ -3219,12 +4409,22 @@
         "https://bazaardb.gg/card/gnzhy2f01jb2k4wgzf3bzx89vt",
         "https://bazaardb.gg/card/14j16462jssf1hl7pglgvnl71gb"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/gnzhy2f01jb2k4wgzf3bzx89vt",
         "https://bazaardb.gg/card/14j16462jssf1hl7pglgvnl71gb"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/gnzhy2f01jb2k4wgzf3bzx89vt.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/14j16462jssf1hl7pglgvnl71gb.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/gnzhy2f01jb2k4wgzf3bzx89vt.webp",
+        "corpus/images/providers/bazaardb/items/14j16462jssf1hl7pglgvnl71gb.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     },
     {
       "canonical_entity_id": "bazaar:item:valpak-s-package",
@@ -3246,13 +4446,25 @@
         "https://bazaardb.gg/card/jqhjqfsl1x5pcp9j567jwv3d4d",
         "https://bazaardb.gg/card/v27h9bgs4bvx6y5ycytl729cqc"
       ],
-      "reference_art_status": "source_candidate_not_ingested",
+      "reference_art_status": "shared_art_quarantined",
       "visual_variant_ambiguous": true,
       "sources": [
         "https://bazaardb.gg/card/f51kxgpgbyjq0zqtb2n43y2k3l",
         "https://bazaardb.gg/card/jqhjqfsl1x5pcp9j567jwv3d4d",
         "https://bazaardb.gg/card/v27h9bgs4bvx6y5ycytl729cqc"
-      ]
+      ],
+      "source_art_descriptor_keys": [
+        "catalogue/the-dragons-patch203-descriptors-v1/item/f51kxgpgbyjq0zqtb2n43y2k3l.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/jqhjqfsl1x5pcp9j567jwv3d4d.json",
+        "catalogue/the-dragons-patch203-descriptors-v1/item/v27h9bgs4bvx6y5ycytl729cqc.json"
+      ],
+      "source_art_raw_keys": [
+        "corpus/images/providers/bazaardb/items/f51kxgpgbyjq0zqtb2n43y2k3l.webp",
+        "corpus/images/providers/bazaardb/items/jqhjqfsl1x5pcp9j567jwv3d4d.webp",
+        "corpus/images/providers/bazaardb/items/v27h9bgs4bvx6y5ycytl729cqc.webp"
+      ],
+      "production_visual_matcher_status": "not_yet_promoted",
+      "source_art_ingest_patch": "20.3"
     }
   ]
 }
