@@ -1,0 +1,3042 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_dragons_patch203_external_corpus_v1",
+  "source": "BazaarDB publicly filtered card pages",
+  "patch": "20.3 (Hotfix Dec 1)",
+  "captured_on": "2026-12-09",
+  "source_queries": [
+    "https://bazaardb.gg/search?q=t%3A%22the%20dragons%22%20t%3Aitem",
+    "https://bazaardb.gg/search?q=t%3A%22the%20dragons%22%20t%3Askill"
+  ],
+  "counts": {
+    "item_source_records": 180,
+    "distinct_item_names": 142,
+    "skill_source_records": 155,
+    "distinct_skill_names": 155
+  },
+  "notes": [
+    "The Dragons hero-tag and type-filtered records. Not the official publisher data.",
+    "Some package names have multiple distinct source IDs; never equate such references to one trusted visual identity.",
+    "Art URL is a valid independent source, not a trained production descriptor.",
+    "No inaccurate current item or skill ability details are fabricated."
+  ],
+  "items": [
+    {
+      "name": "A Note",
+      "source_card_id": "v0q2gh3myxcywz2cvpqkctvpjq",
+      "source_page": "https://bazaardb.gg/card/v0q2gh3myxcywz2cvpqkctvpjq",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/1f67ce3fbbaa7e6b92566779044ab53a87e1be8d@256.webp?v=8",
+      "art_hash": "1f67ce3fbbaa7e6b92566779044ab53a87e1be8d",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:a-note"
+    },
+    {
+      "name": "Aila Chibi",
+      "source_card_id": "34czy0fxzf6pw5zc241vm6bjd",
+      "source_page": "https://bazaardb.gg/card/34czy0fxzf6pw5zc241vm6bjd",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/b11f3a6a2fe8b33006943d156c1d1dc21b0da3d5@256.webp?v=8",
+      "art_hash": "b11f3a6a2fe8b33006943d156c1d1dc21b0da3d5",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:aila-chibi"
+    },
+    {
+      "name": "Amp",
+      "source_card_id": "17j96hwcmgd4jt6c06s49t0cp5h",
+      "source_page": "https://bazaardb.gg/card/17j96hwcmgd4jt6c06s49t0cp5h",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/90146a83b10420c99c65e51cca11c2072d7e35d5@256.webp?v=8",
+      "art_hash": "90146a83b10420c99c65e51cca11c2072d7e35d5",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:amp"
+    },
+    {
+      "name": "Arcade Machine",
+      "source_card_id": "83jy4j0gy4d7n7b2n97v5q352c",
+      "source_page": "https://bazaardb.gg/card/83jy4j0gy4d7n7b2n97v5q352c",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/405bfdcd4737ca61030d3607130e1373919f0113@256.webp?v=8",
+      "art_hash": "405bfdcd4737ca61030d3607130e1373919f0113",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:arcade-machine"
+    },
+    {
+      "name": "B Note",
+      "source_card_id": "nvy59l43bzztfyd89v8h88qng6",
+      "source_page": "https://bazaardb.gg/card/nvy59l43bzztfyd89v8h88qng6",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/61d803ce7efb701ad472af12b5322ce1976b4fbb@256.webp?v=8",
+      "art_hash": "61d803ce7efb701ad472af12b5322ce1976b4fbb",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:b-note"
+    },
+    {
+      "name": "Backstage Pass",
+      "source_card_id": "fpy4fd69s8fbtkvp2gw0dxhsfn",
+      "source_page": "https://bazaardb.gg/card/fpy4fd69s8fbtkvp2gw0dxhsfn",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/705c598b4326af327e23a7853563d89ab432405b@256.webp?v=8",
+      "art_hash": "705c598b4326af327e23a7853563d89ab432405b",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:backstage-pass"
+    },
+    {
+      "name": "Backup Dancer",
+      "source_card_id": "w5sw5vccszvppzxxyc7qv0ffgz",
+      "source_page": "https://bazaardb.gg/card/w5sw5vccszvppzxxyc7qv0ffgz",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/d5afdfc1f6cc1f5353841eb88e6f375156b0c4f1@256.webp?v=8",
+      "art_hash": "d5afdfc1f6cc1f5353841eb88e6f375156b0c4f1",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:backup-dancer"
+    },
+    {
+      "name": "Bandana",
+      "source_card_id": "1b2p055f8y3w25333gz2z4mcx0w",
+      "source_page": "https://bazaardb.gg/card/1b2p055f8y3w25333gz2z4mcx0w",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/672597e99d24106cf3a7340ed6e505708272330f@256.webp?v=8",
+      "art_hash": "672597e99d24106cf3a7340ed6e505708272330f",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:bandana"
+    },
+    {
+      "name": "Bangles",
+      "source_card_id": "19yf9v7n82cyv8755j6gbkzlmlh",
+      "source_page": "https://bazaardb.gg/card/19yf9v7n82cyv8755j6gbkzlmlh",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/bbfaab82d087a585bd288e73c16b8f7b603e5baf@256.webp?v=8",
+      "art_hash": "bbfaab82d087a585bd288e73c16b8f7b603e5baf",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:bangles"
+    },
+    {
+      "name": "Bass",
+      "source_card_id": "mpwvxcv2lhx970gq73kc8l75g",
+      "source_page": "https://bazaardb.gg/card/mpwvxcv2lhx970gq73kc8l75g",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/369179f42e780cda81296ab965cd556d21a033a1@256.webp?v=8",
+      "art_hash": "369179f42e780cda81296ab965cd556d21a033a1",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:bass"
+    },
+    {
+      "name": "Bedazzler",
+      "source_card_id": "kdsk4x0t719413plcm0l03z1zy",
+      "source_page": "https://bazaardb.gg/card/kdsk4x0t719413plcm0l03z1zy",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/1de3cc4bb84eeb44c2aaf3a2241453699817d0f8@256.webp?v=8",
+      "art_hash": "1de3cc4bb84eeb44c2aaf3a2241453699817d0f8",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:bedazzler"
+    },
+    {
+      "name": "Black Lipstick",
+      "source_card_id": "mnw3z25kvk4dhjh24md1qwf84s",
+      "source_page": "https://bazaardb.gg/card/mnw3z25kvk4dhjh24md1qwf84s",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/7d69159d8874733dd0c4b9d81a7660c6ace152eb@256.webp?v=8",
+      "art_hash": "7d69159d8874733dd0c4b9d81a7660c6ace152eb",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:black-lipstick"
+    },
+    {
+      "name": "Blades",
+      "source_card_id": "gnz5nksxych97x2bq7s2z42t62",
+      "source_page": "https://bazaardb.gg/card/gnz5nksxych97x2bq7s2z42t62",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/dde21ed65f7afe9f5a2dc555b9a1fec88aa52e0f@256.webp?v=8",
+      "art_hash": "dde21ed65f7afe9f5a2dc555b9a1fec88aa52e0f",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:blades"
+    },
+    {
+      "name": "Bomber Jacket",
+      "source_card_id": "10bhbvfsb2z210lmctd1y9276lx",
+      "source_page": "https://bazaardb.gg/card/10bhbvfsb2z210lmctd1y9276lx",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/b6bbec5c99da72a3435aea24fd1c5cb5d00ffbff@256.webp?v=8",
+      "art_hash": "b6bbec5c99da72a3435aea24fd1c5cb5d00ffbff",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:bomber-jacket"
+    },
+    {
+      "name": "Bongos",
+      "source_card_id": "179m1mtklsc05l2pc6tvbgjm3z5",
+      "source_page": "https://bazaardb.gg/card/179m1mtklsc05l2pc6tvbgjm3z5",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/4be2dc89351e0a2f1b6d71ba038eb48aaf19308b@256.webp?v=8",
+      "art_hash": "4be2dc89351e0a2f1b6d71ba038eb48aaf19308b",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:bongos"
+    },
+    {
+      "name": "Boom Mic",
+      "source_card_id": "mt9xv7xfnkd2hyl87jm3dby6qp",
+      "source_page": "https://bazaardb.gg/card/mt9xv7xfnkd2hyl87jm3dby6qp",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/2bdc59f05c4adf0eebc69f81eaef2cde1a2315b6@256.webp?v=8",
+      "art_hash": "2bdc59f05c4adf0eebc69f81eaef2cde1a2315b6",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:boom-mic"
+    },
+    {
+      "name": "Boombox",
+      "source_card_id": "d11v7dgf7bfsckk3nttm662ktv",
+      "source_page": "https://bazaardb.gg/card/d11v7dgf7bfsckk3nttm662ktv",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/56edab0b6517691d471fc5551489286bcfb18071@256.webp?v=8",
+      "art_hash": "56edab0b6517691d471fc5551489286bcfb18071",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:boombox"
+    },
+    {
+      "name": "Bubble Gum",
+      "source_card_id": "jt2423mkc9491wqf2l9bsbn07l",
+      "source_page": "https://bazaardb.gg/card/jt2423mkc9491wqf2l9bsbn07l",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/970b562e65bc7ea25abded92fed08bd0f652607e@256.webp?v=8",
+      "art_hash": "970b562e65bc7ea25abded92fed08bd0f652607e",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:bubble-gum"
+    },
+    {
+      "name": "C Note",
+      "source_card_id": "14hx4291t1shsxqcvnvgkl20fnx",
+      "source_page": "https://bazaardb.gg/card/14hx4291t1shsxqcvnvgkl20fnx",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/42484db1f5ff26d7a24cb66e94e9e24046196a02@256.webp?v=8",
+      "art_hash": "42484db1f5ff26d7a24cb66e94e9e24046196a02",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:c-note"
+    },
+    {
+      "name": "Choker",
+      "source_card_id": "1569blf06yzc84x8l625b6fv95y",
+      "source_page": "https://bazaardb.gg/card/1569blf06yzc84x8l625b6fv95y",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/02487ed7ddec39cb7ef657af60cb23003ab5c86c@256.webp?v=8",
+      "art_hash": "02487ed7ddec39cb7ef657af60cb23003ab5c86c",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:choker"
+    },
+    {
+      "name": "Chronos Chibi",
+      "source_card_id": "1927jqth9w84sm1s6l6y8b6v7l7",
+      "source_page": "https://bazaardb.gg/card/1927jqth9w84sm1s6l6y8b6v7l7",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/9e1567c0544379ae88305c83ce2c80c68fc3ddb6@256.webp?v=8",
+      "art_hash": "9e1567c0544379ae88305c83ce2c80c68fc3ddb6",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:chronos-chibi"
+    },
+    {
+      "name": "Cobweb Chibi",
+      "source_card_id": "gzjbwfynwvl7qgjfgvj1sp9nxg",
+      "source_page": "https://bazaardb.gg/card/gzjbwfynwvl7qgjfgvj1sp9nxg",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/1998709141b37bba4a4281d32a1cc9f1d8baeafa@256.webp?v=8",
+      "art_hash": "1998709141b37bba4a4281d32a1cc9f1d8baeafa",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:cobweb-chibi"
+    },
+    {
+      "name": "Concert Hall",
+      "source_card_id": "pypq1kphw9jpkft8mphfvsh56h",
+      "source_page": "https://bazaardb.gg/card/pypq1kphw9jpkft8mphfvsh56h",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/db71586e6148d7d5f1f3fcc6f47d8fe722aa7745@256.webp?v=8",
+      "art_hash": "db71586e6148d7d5f1f3fcc6f47d8fe722aa7745",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:concert-hall"
+    },
+    {
+      "name": "Confetti Cannon",
+      "source_card_id": "19sktzpyxj13xlwjlccyg85wgd0",
+      "source_page": "https://bazaardb.gg/card/19sktzpyxj13xlwjlccyg85wgd0",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/df3fdeeb64b1d35587d49fc392275005e0d2ecf0@256.webp?v=8",
+      "art_hash": "df3fdeeb64b1d35587d49fc392275005e0d2ecf0",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:confetti-cannon"
+    },
+    {
+      "name": "Cymbal",
+      "source_card_id": "ktnynqw4m1sn753714x5gq1njp",
+      "source_page": "https://bazaardb.gg/card/ktnynqw4m1sn753714x5gq1njp",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/d58997b60e6169ac81ed390521096c8b7de2e755@256.webp?v=8",
+      "art_hash": "d58997b60e6169ac81ed390521096c8b7de2e755",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:cymbal"
+    },
+    {
+      "name": "D Note",
+      "source_card_id": "zkztjd878ztkg2f5tzqzgtk2dt",
+      "source_page": "https://bazaardb.gg/card/zkztjd878ztkg2f5tzqzgtk2dt",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/9f536256aeaac6ed763789f04381c72bb1ac079c@256.webp?v=8",
+      "art_hash": "9f536256aeaac6ed763789f04381c72bb1ac079c",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:d-note"
+    },
+    {
+      "name": "Death Metal Drum Kit",
+      "source_card_id": "81ms4cfvbnmz8m7l2g6wgvmlhd",
+      "source_page": "https://bazaardb.gg/card/81ms4cfvbnmz8m7l2g6wgvmlhd",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/43bda4742d6371cf41edd8922fb3afe0f79b5075@256.webp?v=8",
+      "art_hash": "43bda4742d6371cf41edd8922fb3afe0f79b5075",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:death-metal-drum-kit"
+    },
+    {
+      "name": "Disco Drone",
+      "source_card_id": "p8vmj201ztxm4lnf1m5fspbk41",
+      "source_page": "https://bazaardb.gg/card/p8vmj201ztxm4lnf1m5fspbk41",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/5e68720142f20473c8530a0ad4a7823f5c800260@256.webp?v=8",
+      "art_hash": "5e68720142f20473c8530a0ad4a7823f5c800260",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:disco-drone"
+    },
+    {
+      "name": "Drag Racer",
+      "source_card_id": "zglmtw0xz85cvg393qfxmjl4qq",
+      "source_page": "https://bazaardb.gg/card/zglmtw0xz85cvg393qfxmjl4qq",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/8c65e9b1d271ec045152acc2b93b053a041b95a6@256.webp?v=8",
+      "art_hash": "8c65e9b1d271ec045152acc2b93b053a041b95a6",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:drag-racer"
+    },
+    {
+      "name": "Dragon Harp",
+      "source_card_id": "mlyd02d6c710wz337wj1snfy1y",
+      "source_page": "https://bazaardb.gg/card/mlyd02d6c710wz337wj1snfy1y",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/be879611c90f62250465eb34db481d63a0e975cf@256.webp?v=8",
+      "art_hash": "be879611c90f62250465eb34db481d63a0e975cf",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:dragon-harp"
+    },
+    {
+      "name": "Dragon Lighter",
+      "source_card_id": "11zvx751vtgpsp831bfm30bz7mn",
+      "source_page": "https://bazaardb.gg/card/11zvx751vtgpsp831bfm30bz7mn",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/121a6c9541d1ce49199c1a734e683c4bfa334365@256.webp?v=8",
+      "art_hash": "121a6c9541d1ce49199c1a734e683c4bfa334365",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:dragon-lighter"
+    },
+    {
+      "name": "Dragon Statue",
+      "source_card_id": "66y559ffjy4wdssbm3g48n4zs",
+      "source_page": "https://bazaardb.gg/card/66y559ffjy4wdssbm3g48n4zs",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/a777c28728a3b60c27f10a4c1dbe0adc406be6a0@256.webp?v=8",
+      "art_hash": "a777c28728a3b60c27f10a4c1dbe0adc406be6a0",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:dragon-statue"
+    },
+    {
+      "name": "Dragon's Breath Mints",
+      "source_card_id": "1691wm13xglxnzt10xywfgv76x3",
+      "source_page": "https://bazaardb.gg/card/1691wm13xglxnzt10xywfgv76x3",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/e1cfa4832eb3f4683d55bbd5a9121a412e4ce0b6@256.webp?v=8",
+      "art_hash": "e1cfa4832eb3f4683d55bbd5a9121a412e4ce0b6",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:dragon-s-breath-mints"
+    },
+    {
+      "name": "Dragonheart Pendant",
+      "source_card_id": "10htny624wqnvcwnbhg9td3bn95",
+      "source_page": "https://bazaardb.gg/card/10htny624wqnvcwnbhg9td3bn95",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/3efe5acadf5336f3ceb5a1fcbadab7b56c22a2ce@256.webp?v=8",
+      "art_hash": "3efe5acadf5336f3ceb5a1fcbadab7b56c22a2ce",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:dragonheart-pendant"
+    },
+    {
+      "name": "E Note",
+      "source_card_id": "150hc2ddg6vwt4nzm2pfg9v10m9",
+      "source_page": "https://bazaardb.gg/card/150hc2ddg6vwt4nzm2pfg9v10m9",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/19b007a6ccaa57e348f81736c7346427068e484f@256.webp?v=8",
+      "art_hash": "19b007a6ccaa57e348f81736c7346427068e484f",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:e-note"
+    },
+    {
+      "name": "Energy Shot",
+      "source_card_id": "mw7gfznh50zxz9pb7g7mkzb524",
+      "source_page": "https://bazaardb.gg/card/mw7gfznh50zxz9pb7g7mkzb524",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/ad030e4732472595fa181feb42a27f8ed5cfe6ec@256.webp?v=8",
+      "art_hash": "ad030e4732472595fa181feb42a27f8ed5cfe6ec",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:energy-shot"
+    },
+    {
+      "name": "Equipment Van",
+      "source_card_id": "1572wttd0spx9j844vcbcc85fvq",
+      "source_page": "https://bazaardb.gg/card/1572wttd0spx9j844vcbcc85fvq",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/3d04cc8333ccea156a1ab4b545c8b0bf57ff20e4@256.webp?v=8",
+      "art_hash": "3d04cc8333ccea156a1ab4b545c8b0bf57ff20e4",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:equipment-van"
+    },
+    {
+      "name": "Event Poster",
+      "source_card_id": "c7q0yvk7cssmfp50z6235bnc3w",
+      "source_page": "https://bazaardb.gg/card/c7q0yvk7cssmfp50z6235bnc3w",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/fbf5af02157767b6743a7038a219842c529a589e@256.webp?v=8",
+      "art_hash": "fbf5af02157767b6743a7038a219842c529a589e",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:event-poster"
+    },
+    {
+      "name": "F Note",
+      "source_card_id": "hnn0qp4zhj707p4blvntsyfl6h",
+      "source_page": "https://bazaardb.gg/card/hnn0qp4zhj707p4blvntsyfl6h",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/c1fd8fe8ad0586b3f78bec7c952f7214bc9c69c4@256.webp?v=8",
+      "art_hash": "c1fd8fe8ad0586b3f78bec7c952f7214bc9c69c4",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:f-note"
+    },
+    {
+      "name": "Fingerless Gloves",
+      "source_card_id": "hydps64jn0dvsky2hvm2lv25jh",
+      "source_page": "https://bazaardb.gg/card/hydps64jn0dvsky2hvm2lv25jh",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/7ffe3647c66cbb5f49a8683bedcb810ef56262dc@256.webp?v=8",
+      "art_hash": "7ffe3647c66cbb5f49a8683bedcb810ef56262dc",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:fingerless-gloves"
+    },
+    {
+      "name": "Fireworks Drone",
+      "source_card_id": "17qt6c0yknwzjn9f6cn8zqp38ym",
+      "source_page": "https://bazaardb.gg/card/17qt6c0yknwzjn9f6cn8zqp38ym",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/e35ff0fe726bd4eee136b0a02f8b2b84384ccc12@256.webp?v=8",
+      "art_hash": "e35ff0fe726bd4eee136b0a02f8b2b84384ccc12",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:fireworks-drone"
+    },
+    {
+      "name": "Flame Skirt",
+      "source_card_id": "14zqmtjtt8dzfndq5wkmd9g57yd",
+      "source_page": "https://bazaardb.gg/card/14zqmtjtt8dzfndq5wkmd9g57yd",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/cc092fd32ee29b982d46a8aca903f0f4d2e40eb9@256.webp?v=8",
+      "art_hash": "cc092fd32ee29b982d46a8aca903f0f4d2e40eb9",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:flame-skirt"
+    },
+    {
+      "name": "Flute",
+      "source_card_id": "tkz79pbyhg55pjtp76gk5lvkzj",
+      "source_page": "https://bazaardb.gg/card/tkz79pbyhg55pjtp76gk5lvkzj",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/a203851e847d427634c7027c272fa77a6f01c8f1@256.webp?v=8",
+      "art_hash": "a203851e847d427634c7027c272fa77a6f01c8f1",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:flute"
+    },
+    {
+      "name": "G Note",
+      "source_card_id": "3k378fsqpz41f4nfg38b3c00x1",
+      "source_page": "https://bazaardb.gg/card/3k378fsqpz41f4nfg38b3c00x1",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/64d366988b26f5c8e682e9333ef433fac3486171@256.webp?v=8",
+      "art_hash": "64d366988b26f5c8e682e9333ef433fac3486171",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:g-note"
+    },
+    {
+      "name": "Green Screen",
+      "source_card_id": "hgs8lghdkc4t1473jhs15pvght",
+      "source_page": "https://bazaardb.gg/card/hgs8lghdkc4t1473jhs15pvght",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/9b868b090d6bbc863e9ae338c582acced221e0b2@256.webp?v=8",
+      "art_hash": "9b868b090d6bbc863e9ae338c582acced221e0b2",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:green-screen"
+    },
+    {
+      "name": "Guzheng",
+      "source_card_id": "130tb9v7b3szjfflfjq0bwbfbf9",
+      "source_page": "https://bazaardb.gg/card/130tb9v7b3szjfflfjq0bwbfbf9",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/a9c10691e8353a2e49ce79a249df9cad3f4a6a87@256.webp?v=8",
+      "art_hash": "a9c10691e8353a2e49ce79a249df9cad3f4a6a87",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:guzheng"
+    },
+    {
+      "name": "Hairpins",
+      "source_card_id": "6h83tqtvpk35zqzxnl162pqwvc",
+      "source_page": "https://bazaardb.gg/card/6h83tqtvpk35zqzxnl162pqwvc",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/503feab938104482581cd15116ca83b2fe222e92@256.webp?v=8",
+      "art_hash": "503feab938104482581cd15116ca83b2fe222e92",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:hairpins"
+    },
+    {
+      "name": "Harmonica",
+      "source_card_id": "184p4v3jyns5sjw0lbkx6qt4kky",
+      "source_page": "https://bazaardb.gg/card/184p4v3jyns5sjw0lbkx6qt4kky",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/fe9b7aaed39628c74eb82133e8909cbb8d717a00@256.webp?v=8",
+      "art_hash": "fe9b7aaed39628c74eb82133e8909cbb8d717a00",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:harmonica"
+    },
+    {
+      "name": "Heels",
+      "source_card_id": "k55zpbggk62gjbqhn6q99b7nng",
+      "source_page": "https://bazaardb.gg/card/k55zpbggk62gjbqhn6q99b7nng",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/1e7988eb12df338848ebea3b92a4b89ddb10a267@256.webp?v=8",
+      "art_hash": "1e7988eb12df338848ebea3b92a4b89ddb10a267",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:heels"
+    },
+    {
+      "name": "Hef Chibi",
+      "source_card_id": "15j68db3m4cbhk5359h0whdydg3",
+      "source_page": "https://bazaardb.gg/card/15j68db3m4cbhk5359h0whdydg3",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/5113404126cdb6aae5957e9cde4f4733f2c692d5@256.webp?v=8",
+      "art_hash": "5113404126cdb6aae5957e9cde4f4733f2c692d5",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:hef-chibi"
+    },
+    {
+      "name": "Hoodie",
+      "source_card_id": "g3c89ng02q6clxl0zws8sxlg4z",
+      "source_page": "https://bazaardb.gg/card/g3c89ng02q6clxl0zws8sxlg4z",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/414adfc71a3bcccca89a03797b552f7f490fbf20@256.webp?v=8",
+      "art_hash": "414adfc71a3bcccca89a03797b552f7f490fbf20",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:hoodie"
+    },
+    {
+      "name": "Hot Pants",
+      "source_card_id": "x2kvsv9zpdpb141gmt22xkf7nw",
+      "source_page": "https://bazaardb.gg/card/x2kvsv9zpdpb141gmt22xkf7nw",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/6c51ba8c0426628429e75f29155e4c77f31f21f8@256.webp?v=8",
+      "art_hash": "6c51ba8c0426628429e75f29155e4c77f31f21f8",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:hot-pants"
+    },
+    {
+      "name": "Hover Pad",
+      "source_card_id": "qtmyl2chppbptwzxqb86m9wgn0",
+      "source_page": "https://bazaardb.gg/card/qtmyl2chppbptwzxqb86m9wgn0",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/a3abd25efd8fafa31a1aa60cce634dd0696960a7@256.webp?v=8",
+      "art_hash": "a3abd25efd8fafa31a1aa60cce634dd0696960a7",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:hover-pad"
+    },
+    {
+      "name": "Ignitar",
+      "source_card_id": "80dcgs305f3styygp6s6kzlkt9",
+      "source_page": "https://bazaardb.gg/card/80dcgs305f3styygp6s6kzlkt9",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/44d799f9584d9b6b4113845724aedafc9bed8d65@256.webp?v=8",
+      "art_hash": "44d799f9584d9b6b4113845724aedafc9bed8d65",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:ignitar"
+    },
+    {
+      "name": "ISO-Belle",
+      "source_card_id": "8h0fskcmd3b9fv53fw220b4dv2",
+      "source_page": "https://bazaardb.gg/card/8h0fskcmd3b9fv53fw220b4dv2",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/424b4e72126bfc41d02618a0ba7c884c3dfdb811@256.webp?v=8",
+      "art_hash": "424b4e72126bfc41d02618a0ba7c884c3dfdb811",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:iso-belle"
+    },
+    {
+      "name": "Jammer",
+      "source_card_id": "11lmf6s4f3f0d60mcx24m4tl6jh",
+      "source_page": "https://bazaardb.gg/card/11lmf6s4f3f0d60mcx24m4tl6jh",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/ca031ec40d27eea1d2c903af2aaf5c9ec10fb710@256.webp?v=8",
+      "art_hash": "ca031ec40d27eea1d2c903af2aaf5c9ec10fb710",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:jammer"
+    },
+    {
+      "name": "Jin Chibi",
+      "source_card_id": "t68zy5phw3wcjyqtj4t9vwmndm",
+      "source_page": "https://bazaardb.gg/card/t68zy5phw3wcjyqtj4t9vwmndm",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/c8ac823d2e5069172c07449bb31190b2a87f1893@256.webp?v=8",
+      "art_hash": "c8ac823d2e5069172c07449bb31190b2a87f1893",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:jin-chibi"
+    },
+    {
+      "name": "Keytar",
+      "source_card_id": "15qv5ggfx7zchw09y816ftbwc88",
+      "source_page": "https://bazaardb.gg/card/15qv5ggfx7zchw09y816ftbwc88",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/e67f71d003860a8e42247e85fa2afd38fa3bb7ab@256.webp?v=8",
+      "art_hash": "e67f71d003860a8e42247e85fa2afd38fa3bb7ab",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:keytar"
+    },
+    {
+      "name": "Kicks",
+      "source_card_id": "19vm31v4xpp1vhdx251sydbqbz6",
+      "source_page": "https://bazaardb.gg/card/19vm31v4xpp1vhdx251sydbqbz6",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/b67acec44b1bba13e672b0da109e06a91276a03b@256.webp?v=8",
+      "art_hash": "b67acec44b1bba13e672b0da109e06a91276a03b",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:kicks"
+    },
+    {
+      "name": "Laser Bow",
+      "source_card_id": "j5cfv3vqjgw7fd3g6xyzqp324x",
+      "source_page": "https://bazaardb.gg/card/j5cfv3vqjgw7fd3g6xyzqp324x",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/3b162645502995146b73ee7e6671763c5302d099@256.webp?v=8",
+      "art_hash": "3b162645502995146b73ee7e6671763c5302d099",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:laser-bow"
+    },
+    {
+      "name": "Light Drone",
+      "source_card_id": "jhcdvg7zk4vq9zkp9cnzgxb6d2",
+      "source_page": "https://bazaardb.gg/card/jhcdvg7zk4vq9zkp9cnzgxb6d2",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/f79768966db7dd18f021252b5b18a6c7d705a5d4@256.webp?v=8",
+      "art_hash": "f79768966db7dd18f021252b5b18a6c7d705a5d4",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:light-drone"
+    },
+    {
+      "name": "Light-Up Sneakers",
+      "source_card_id": "9y87xdfy69s5dqhy15x3j0806n",
+      "source_page": "https://bazaardb.gg/card/9y87xdfy69s5dqhy15x3j0806n",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/3e5e472d3ca94e11629186db7fdb76d99b5030c3@256.webp?v=8",
+      "art_hash": "3e5e472d3ca94e11629186db7fdb76d99b5030c3",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:light-up-sneakers"
+    },
+    {
+      "name": "Lightstick",
+      "source_card_id": "ggn96gd1sbz1wzg8snkpp5xh8v",
+      "source_page": "https://bazaardb.gg/card/ggn96gd1sbz1wzg8snkpp5xh8v",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/ce69526caeef350ffe450a25ad0be48576d94d6e@256.webp?v=8",
+      "art_hash": "ce69526caeef350ffe450a25ad0be48576d94d6e",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:lightstick"
+    },
+    {
+      "name": "Lumi",
+      "source_card_id": "zp7vcyx3jbzf3pk1fsqx1qfw9b",
+      "source_page": "https://bazaardb.gg/card/zp7vcyx3jbzf3pk1fsqx1qfw9b",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/92294bb2131ea77813200c3d6ad3a20e3c68b99c@256.webp?v=8",
+      "art_hash": "92294bb2131ea77813200c3d6ad3a20e3c68b99c",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:lumi"
+    },
+    {
+      "name": "Maracas",
+      "source_card_id": "y92yyc6dt8kbq6yxpxs18zs0l3",
+      "source_page": "https://bazaardb.gg/card/y92yyc6dt8kbq6yxpxs18zs0l3",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/b183548281cdaa28b4ea4521dbd1801a09aefc77@256.webp?v=8",
+      "art_hash": "b183548281cdaa28b4ea4521dbd1801a09aefc77",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:maracas"
+    },
+    {
+      "name": "Mecha Dragon",
+      "source_card_id": "pj23pz55zzzyjt7tk15pbh2ztm",
+      "source_page": "https://bazaardb.gg/card/pj23pz55zzzyjt7tk15pbh2ztm",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/68affd1cd1249b95c7dd17062f7b1a698e4bd202@256.webp?v=8",
+      "art_hash": "68affd1cd1249b95c7dd17062f7b1a698e4bd202",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:mecha-dragon"
+    },
+    {
+      "name": "Megaphone",
+      "source_card_id": "w3x9vjph43mz8b98553l2cd8w1",
+      "source_page": "https://bazaardb.gg/card/w3x9vjph43mz8b98553l2cd8w1",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/d54e943155b8e57f82ffb82d18ac0b5a218f1451@256.webp?v=8",
+      "art_hash": "d54e943155b8e57f82ffb82d18ac0b5a218f1451",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:megaphone"
+    },
+    {
+      "name": "Microphone",
+      "source_card_id": "v9xh7pzvd8s6dggq5g1gwhjst2",
+      "source_page": "https://bazaardb.gg/card/v9xh7pzvd8s6dggq5g1gwhjst2",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/de12256430db9ab1ef0902534ba1e39a7e3b4802@256.webp?v=8",
+      "art_hash": "de12256430db9ab1ef0902534ba1e39a7e3b4802",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:microphone"
+    },
+    {
+      "name": "Mini Disc Launcher",
+      "source_card_id": "b2sx9xwm8jj2zf74y83d3yjs24",
+      "source_page": "https://bazaardb.gg/card/b2sx9xwm8jj2zf74y83d3yjs24",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/976ed8141e6686783990c9da2d4d5c513b48d8d4@256.webp?v=8",
+      "art_hash": "976ed8141e6686783990c9da2d4d5c513b48d8d4",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:mini-disc-launcher"
+    },
+    {
+      "name": "Mini Keyboard",
+      "source_card_id": "gzwf4lbnb82mtxbclg47hm95tf",
+      "source_page": "https://bazaardb.gg/card/gzwf4lbnb82mtxbclg47hm95tf",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/6240fa46a68f3eff702b4711c8602fa166c7111d@256.webp?v=8",
+      "art_hash": "6240fa46a68f3eff702b4711c8602fa166c7111d",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:mini-keyboard"
+    },
+    {
+      "name": "Multimeter",
+      "source_card_id": "x9nnhwws6vfb5m76bxyl7kq892",
+      "source_page": "https://bazaardb.gg/card/x9nnhwws6vfb5m76bxyl7kq892",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/69aa5d8f97d84d50f898a1c73574cf1de31200a9@256.webp?v=8",
+      "art_hash": "69aa5d8f97d84d50f898a1c73574cf1de31200a9",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:multimeter"
+    },
+    {
+      "name": "Neon Sign",
+      "source_card_id": "bbbtd67skh9158y6zfcyqgqn7f",
+      "source_page": "https://bazaardb.gg/card/bbbtd67skh9158y6zfcyqgqn7f",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/6570b61d2c1f4d073cf5d6762c81db03780e8c05@256.webp?v=8",
+      "art_hash": "6570b61d2c1f4d073cf5d6762c81db03780e8c05",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:neon-sign"
+    },
+    {
+      "name": "Panpipes",
+      "source_card_id": "107dbf1319g0m2bb7yy97g2kqt2",
+      "source_page": "https://bazaardb.gg/card/107dbf1319g0m2bb7yy97g2kqt2",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/aac09153a79fc7a5cd7ee3f363b07d1e639b7d43@256.webp?v=8",
+      "art_hash": "aac09153a79fc7a5cd7ee3f363b07d1e639b7d43",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:panpipes"
+    },
+    {
+      "name": "Patch",
+      "source_card_id": "133wn7wj5jh8pvsd0w5kf72v74f",
+      "source_page": "https://bazaardb.gg/card/133wn7wj5jh8pvsd0w5kf72v74f",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/52e2f4a6f555367b2daaefc0b20843f7dc5bd8f5@256.webp?v=8",
+      "art_hash": "52e2f4a6f555367b2daaefc0b20843f7dc5bd8f5",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:patch"
+    },
+    {
+      "name": "Photo Booth",
+      "source_card_id": "150l70vf87v24vy39nm30xxjd5c",
+      "source_page": "https://bazaardb.gg/card/150l70vf87v24vy39nm30xxjd5c",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/e1e5b15c111e6446eb17acd9e6e427df89ce3f67@256.webp?v=8",
+      "art_hash": "e1e5b15c111e6446eb17acd9e6e427df89ce3f67",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:photo-booth"
+    },
+    {
+      "name": "Pipe Organ",
+      "source_card_id": "b65216zxgh8zyj5csh3my5bwt8",
+      "source_page": "https://bazaardb.gg/card/b65216zxgh8zyj5csh3my5bwt8",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/0dfc06ac9b8f9bfd3b5d0ad1a3cfdb5850633b62@256.webp?v=8",
+      "art_hash": "0dfc06ac9b8f9bfd3b5d0ad1a3cfdb5850633b62",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:pipe-organ"
+    },
+    {
+      "name": "Power Bank",
+      "source_card_id": "xxwfgjzl5yf9wn93k13jf25bn3",
+      "source_page": "https://bazaardb.gg/card/xxwfgjzl5yf9wn93k13jf25bn3",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/f71efecdbbcba3aec65e5f58d209a7ed9ff932ac@256.webp?v=8",
+      "art_hash": "f71efecdbbcba3aec65e5f58d209a7ed9ff932ac",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:power-bank"
+    },
+    {
+      "name": "Puffer Jacket",
+      "source_card_id": "3sz1t04w49kxgh5lqg9w6p9l67",
+      "source_page": "https://bazaardb.gg/card/3sz1t04w49kxgh5lqg9w6p9l67",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/b35f7e28d5998a566bf49ca39ec7b893f2ced6dd@256.webp?v=8",
+      "art_hash": "b35f7e28d5998a566bf49ca39ec7b893f2ced6dd",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:puffer-jacket"
+    },
+    {
+      "name": "Pyrotechnics",
+      "source_card_id": "tvdl0xdm7y01nqkzlxync8n95z",
+      "source_page": "https://bazaardb.gg/card/tvdl0xdm7y01nqkzlxync8n95z",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/83ae151253d0bcaac07319a30e89aff7095fb34e@256.webp?v=8",
+      "art_hash": "83ae151253d0bcaac07319a30e89aff7095fb34e",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:pyrotechnics"
+    },
+    {
+      "name": "Quixel Chibi",
+      "source_card_id": "13gz4687j2k06qs7kj203908jc1",
+      "source_page": "https://bazaardb.gg/card/13gz4687j2k06qs7kj203908jc1",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/4d339d349b16280260c211b89a2fe744e47cccea@256.webp?v=8",
+      "art_hash": "4d339d349b16280260c211b89a2fe744e47cccea",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:quixel-chibi"
+    },
+    {
+      "name": "Razor Bow",
+      "source_card_id": "jfpt71p75vzvm016vxlgxxlfhp",
+      "source_page": "https://bazaardb.gg/card/jfpt71p75vzvm016vxlgxxlfhp",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/f58495e52e28f0652d6dbaed531bd7ed3e15880f@256.webp?v=8",
+      "art_hash": "f58495e52e28f0652d6dbaed531bd7ed3e15880f",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:razor-bow"
+    },
+    {
+      "name": "Rhythm Sticks",
+      "source_card_id": "hg874nf7xvvp004w3bxn753fwn",
+      "source_page": "https://bazaardb.gg/card/hg874nf7xvvp004w3bxn753fwn",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/47ade80f4be53abc836baf77b297a5259aedd8ad@256.webp?v=8",
+      "art_hash": "47ade80f4be53abc836baf77b297a5259aedd8ad",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:rhythm-sticks"
+    },
+    {
+      "name": "Rin Chibi",
+      "source_card_id": "119y4xwppfb04dbhvpzjx0f59g",
+      "source_page": "https://bazaardb.gg/card/119y4xwppfb04dbhvpzjx0f59g",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/b1ecb62fb9cf270f406d6b3d3b5902388b1a8374@256.webp?v=8",
+      "art_hash": "b1ecb62fb9cf270f406d6b3d3b5902388b1a8374",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:rin-chibi"
+    },
+    {
+      "name": "Rings",
+      "source_card_id": "n0pksvz1n15hqtlf1118xd6cxp",
+      "source_page": "https://bazaardb.gg/card/n0pksvz1n15hqtlf1118xd6cxp",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/8eb7686df2f646d69691c76a806dee2d12bae4bf@256.webp?v=8",
+      "art_hash": "8eb7686df2f646d69691c76a806dee2d12bae4bf",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:rings"
+    },
+    {
+      "name": "Saxophone",
+      "source_card_id": "tmvljwd488yy7jwsyb2csmq95z",
+      "source_page": "https://bazaardb.gg/card/tmvljwd488yy7jwsyb2csmq95z",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/64f58334106dcf58ecc8219c363d5df481db0b10@256.webp?v=8",
+      "art_hash": "64f58334106dcf58ecc8219c363d5df481db0b10",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:saxophone"
+    },
+    {
+      "name": "Scaled Jacket",
+      "source_card_id": "vv70gz9dgyxd7xyw9qh9bxx0vw",
+      "source_page": "https://bazaardb.gg/card/vv70gz9dgyxd7xyw9qh9bxx0vw",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/2da028c9e4f50aedb32fe2b611f5431621c248ec@256.webp?v=8",
+      "art_hash": "2da028c9e4f50aedb32fe2b611f5431621c248ec",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:scaled-jacket"
+    },
+    {
+      "name": "Scorch",
+      "source_card_id": "sv1c0p2jdh325w52tpjbbjlj96",
+      "source_page": "https://bazaardb.gg/card/sv1c0p2jdh325w52tpjbbjlj96",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/abe07f7693d8e31c5111d184b0ec984a0bed9573@256.webp?v=8",
+      "art_hash": "abe07f7693d8e31c5111d184b0ec984a0bed9573",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:scorch"
+    },
+    {
+      "name": "Shelby Chibi",
+      "source_card_id": "fdxq7qmkwmhbfm87hmp3s7fh2b",
+      "source_page": "https://bazaardb.gg/card/fdxq7qmkwmhbfm87hmp3s7fh2b",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/04ede11962071d8429bb9f160011d7da6876f903@256.webp?v=8",
+      "art_hash": "04ede11962071d8429bb9f160011d7da6876f903",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:shelby-chibi"
+    },
+    {
+      "name": "Shredder",
+      "source_card_id": "13chv1g1tt51z6n0q47m5gwkdp6",
+      "source_page": "https://bazaardb.gg/card/13chv1g1tt51z6n0q47m5gwkdp6",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/6693785974fec8c624f57e465a89fdb5f35409df@256.webp?v=8",
+      "art_hash": "6693785974fec8c624f57e465a89fdb5f35409df",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:shredder"
+    },
+    {
+      "name": "Signal Booster",
+      "source_card_id": "1sd26vvq6kfh8n61fs6x34092q",
+      "source_page": "https://bazaardb.gg/card/1sd26vvq6kfh8n61fs6x34092q",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/e301649a77e583d98990653b4dc9ba349f3921cf@256.webp?v=8",
+      "art_hash": "e301649a77e583d98990653b4dc9ba349f3921cf",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:signal-booster"
+    },
+    {
+      "name": "Smoke Machine",
+      "source_card_id": "g3d8wpzyvpxk7fd9ks277pv7pv",
+      "source_page": "https://bazaardb.gg/card/g3d8wpzyvpxk7fd9ks277pv7pv",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/dd7c8b1d5fbb96b2f51955f68e51edfde6654030@256.webp?v=8",
+      "art_hash": "dd7c8b1d5fbb96b2f51955f68e51edfde6654030",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:smoke-machine"
+    },
+    {
+      "name": "Smokey",
+      "source_card_id": "110g2sbhjghphqwt9b9nqnqd8m6",
+      "source_page": "https://bazaardb.gg/card/110g2sbhjghphqwt9b9nqnqd8m6",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/f511d811b3cb4ea1f41cdb94e4f8bcfe9b937420@256.webp?v=8",
+      "art_hash": "f511d811b3cb4ea1f41cdb94e4f8bcfe9b937420",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:smokey"
+    },
+    {
+      "name": "Sound Engineer",
+      "source_card_id": "9pj2p23ycd8fnmx2zvwwpcf9hs",
+      "source_page": "https://bazaardb.gg/card/9pj2p23ycd8fnmx2zvwwpcf9hs",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/1ee9e4863dc5bcf45c49e3a8832608b5d48d208f@256.webp?v=8",
+      "art_hash": "1ee9e4863dc5bcf45c49e3a8832608b5d48d208f",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:sound-engineer"
+    },
+    {
+      "name": "Sparkler",
+      "source_card_id": "19pnwyl8zp3mfflswf1x4s2q4pq",
+      "source_page": "https://bazaardb.gg/card/19pnwyl8zp3mfflswf1x4s2q4pq",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/8ab76bd61df1e228966e05d2bd3eb71422fe994d@256.webp?v=8",
+      "art_hash": "8ab76bd61df1e228966e05d2bd3eb71422fe994d",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:sparkler"
+    },
+    {
+      "name": "Spiked Jacket",
+      "source_card_id": "10k3w9d75dg4sgtbtcmzhd2vp2x",
+      "source_page": "https://bazaardb.gg/card/10k3w9d75dg4sgtbtcmzhd2vp2x",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/35db87425c163068792f4b7aaa9802f6c672ed02@256.webp?v=8",
+      "art_hash": "35db87425c163068792f4b7aaa9802f6c672ed02",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:spiked-jacket"
+    },
+    {
+      "name": "Spray Can",
+      "source_card_id": "s2hjl1lsbyjzm9qgbvq6lybl9q",
+      "source_page": "https://bazaardb.gg/card/s2hjl1lsbyjzm9qgbvq6lybl9q",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/9d95a0f8861386628b6682f8c26ddddf62a6cf05@256.webp?v=8",
+      "art_hash": "9d95a0f8861386628b6682f8c26ddddf62a6cf05",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:spray-can"
+    },
+    {
+      "name": "Star Projector",
+      "source_card_id": "17tl9pwmkt4t1fbnqsxjsmzjp2c",
+      "source_page": "https://bazaardb.gg/card/17tl9pwmkt4t1fbnqsxjsmzjp2c",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/e5795fa658fc4a57aa7172d35ec76b635de13d4d@256.webp?v=8",
+      "art_hash": "e5795fa658fc4a57aa7172d35ec76b635de13d4d",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:star-projector"
+    },
+    {
+      "name": "Stompers",
+      "source_card_id": "wgzxfcm8gk091xct2hskdkznfq",
+      "source_page": "https://bazaardb.gg/card/wgzxfcm8gk091xct2hskdkznfq",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/cbd1d2220c60e1b8e576600f337134f8f566cf0f@256.webp?v=8",
+      "art_hash": "cbd1d2220c60e1b8e576600f337134f8f566cf0f",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:stompers"
+    },
+    {
+      "name": "Straight Edge",
+      "source_card_id": "bmsxp99fv99jld3q87bwkwwj3q",
+      "source_page": "https://bazaardb.gg/card/bmsxp99fv99jld3q87bwkwwj3q",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/eab175765951ec6dcc93106b29217fa5076c1d6e@256.webp?v=8",
+      "art_hash": "eab175765951ec6dcc93106b29217fa5076c1d6e",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:straight-edge"
+    },
+    {
+      "name": "Strobe Grenade",
+      "source_card_id": "16ntlxsc1xb4ynxs0f7zdq73l1p",
+      "source_page": "https://bazaardb.gg/card/16ntlxsc1xb4ynxs0f7zdq73l1p",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/4777856edc6889513078326c5c14af0aa771f2ee@256.webp?v=8",
+      "art_hash": "4777856edc6889513078326c5c14af0aa771f2ee",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:strobe-grenade"
+    },
+    {
+      "name": "Superfan",
+      "source_card_id": "2l4j4k0q9cvq5zhtx7yhnbvfbl",
+      "source_page": "https://bazaardb.gg/card/2l4j4k0q9cvq5zhtx7yhnbvfbl",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/b38e8f37a5d2887cbc7ca1cb8ed5d5e4b1b9800c@256.webp?v=8",
+      "art_hash": "b38e8f37a5d2887cbc7ca1cb8ed5d5e4b1b9800c",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:superfan"
+    },
+    {
+      "name": "Synth",
+      "source_card_id": "9bb52x683vy7ytd0hbwdzhms87",
+      "source_page": "https://bazaardb.gg/card/9bb52x683vy7ytd0hbwdzhms87",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/36267aaa0d3ad7c0e70ff0bc498779c088932c1a@256.webp?v=8",
+      "art_hash": "36267aaa0d3ad7c0e70ff0bc498779c088932c1a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:synth"
+    },
+    {
+      "name": "Talon Earrings",
+      "source_card_id": "j0p0019fdkcs3g4fx5p30g1p0f",
+      "source_page": "https://bazaardb.gg/card/j0p0019fdkcs3g4fx5p30g1p0f",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/568fa75c5bb89330fae2a5c6bf70ee533a34f792@256.webp?v=8",
+      "art_hash": "568fa75c5bb89330fae2a5c6bf70ee533a34f792",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:talon-earrings"
+    },
+    {
+      "name": "Tambourine",
+      "source_card_id": "13nsz6bx7w4l9nb0glgx3yslcfk",
+      "source_page": "https://bazaardb.gg/card/13nsz6bx7w4l9nb0glgx3yslcfk",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/f7c69508dca9214936aa30b26713d2e1f6f88587@256.webp?v=8",
+      "art_hash": "f7c69508dca9214936aa30b26713d2e1f6f88587",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:tambourine"
+    },
+    {
+      "name": "Ticket Terra",
+      "source_card_id": "fndmynkd08c90lv82bptsfs2fb",
+      "source_page": "https://bazaardb.gg/card/fndmynkd08c90lv82bptsfs2fb",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/025ddf79d1b906fc1e41374de459fb65e09aa5a4@256.webp?v=8",
+      "art_hash": "025ddf79d1b906fc1e41374de459fb65e09aa5a4",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:ticket-terra"
+    },
+    {
+      "name": "Tour Bus",
+      "source_card_id": "12y08sk989k6bnpymywpfjdhh4z",
+      "source_page": "https://bazaardb.gg/card/12y08sk989k6bnpymywpfjdhh4z",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/c0802e3b3da2c2d4e5b9012db90afd99913a5912@256.webp?v=8",
+      "art_hash": "c0802e3b3da2c2d4e5b9012db90afd99913a5912",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:tour-bus"
+    },
+    {
+      "name": "Tour Schedule",
+      "source_card_id": "ycf50xzs047vs1596mzv4k8w76",
+      "source_page": "https://bazaardb.gg/card/ycf50xzs047vs1596mzv4k8w76",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/2a870299715ae27a5cfceb97cad4e730b28551fc@256.webp?v=8",
+      "art_hash": "2a870299715ae27a5cfceb97cad4e730b28551fc",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:tour-schedule"
+    },
+    {
+      "name": "Trumpet",
+      "source_card_id": "m0w80kzwhf3w91cxgc3k7m907n",
+      "source_page": "https://bazaardb.gg/card/m0w80kzwhf3w91cxgc3k7m907n",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/13506cc91767c78f3944ac6f834e223124032cef@256.webp?v=8",
+      "art_hash": "13506cc91767c78f3944ac6f834e223124032cef",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:trumpet"
+    },
+    {
+      "name": "Tuba",
+      "source_card_id": "s1v8mptt3p9hwzgtwwvmwj4kst",
+      "source_page": "https://bazaardb.gg/card/s1v8mptt3p9hwzgtwwvmwj4kst",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/5f027370dbb84537b56fd4665aa9187656da15bc@256.webp?v=8",
+      "art_hash": "5f027370dbb84537b56fd4665aa9187656da15bc",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:tuba"
+    },
+    {
+      "name": "Turner",
+      "source_card_id": "gnk45w2djgx84fltv55scb33k2",
+      "source_page": "https://bazaardb.gg/card/gnk45w2djgx84fltv55scb33k2",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/2b9e7856a965a15b19af226674d35e6edd820815@256.webp?v=8",
+      "art_hash": "2b9e7856a965a15b19af226674d35e6edd820815",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:turner"
+    },
+    {
+      "name": "Violin Bow",
+      "source_card_id": "gxp338j4kk8b4727cwcy6k69kj",
+      "source_page": "https://bazaardb.gg/card/gxp338j4kk8b4727cwcy6k69kj",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/b74658da885137ff7a6dd81749e4588efc61bbcb@256.webp?v=8",
+      "art_hash": "b74658da885137ff7a6dd81749e4588efc61bbcb",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:violin-bow"
+    },
+    {
+      "name": "Visor",
+      "source_card_id": "yx005jzl35l3pl46ydqs6v96l6",
+      "source_page": "https://bazaardb.gg/card/yx005jzl35l3pl46ydqs6v96l6",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/5a9759f3df97645e4cc94d756071cd644138668e@256.webp?v=8",
+      "art_hash": "5a9759f3df97645e4cc94d756071cd644138668e",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:visor"
+    },
+    {
+      "name": "Vocoder",
+      "source_card_id": "syh342xmmw6vfx7blgm8vn46v5",
+      "source_page": "https://bazaardb.gg/card/syh342xmmw6vfx7blgm8vn46v5",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/dafc3bfd1ff012877b47625c849bf2e833f6a748@256.webp?v=8",
+      "art_hash": "dafc3bfd1ff012877b47625c849bf2e833f6a748",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:vocoder"
+    },
+    {
+      "name": "Whistling Glaive",
+      "source_card_id": "by0t0m2h64wv7qnst05782xmq5",
+      "source_page": "https://bazaardb.gg/card/by0t0m2h64wv7qnst05782xmq5",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/c703089b04b63547388afa801d59ed88d56f4c88@256.webp?v=8",
+      "art_hash": "c703089b04b63547388afa801d59ed88d56f4c88",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:whistling-glaive"
+    },
+    {
+      "name": "Wig Closet",
+      "source_card_id": "b1bg7990c26lvcdbq8f7t9qkbn",
+      "source_page": "https://bazaardb.gg/card/b1bg7990c26lvcdbq8f7t9qkbn",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/cc720951287187cb0533f8b1bebf9c5bb8c81aee@256.webp?v=8",
+      "art_hash": "cc720951287187cb0533f8b1bebf9c5bb8c81aee",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:wig-closet"
+    },
+    {
+      "name": "Wings",
+      "source_card_id": "9k5wzvfqt6l4b1yt6mg1pw627s",
+      "source_page": "https://bazaardb.gg/card/9k5wzvfqt6l4b1yt6mg1pw627s",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/42c6861fd701c42e8e8536181bcf29b1cb9eee3e@256.webp?v=8",
+      "art_hash": "42c6861fd701c42e8e8536181bcf29b1cb9eee3e",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:wings"
+    },
+    {
+      "name": "Wireless Headset",
+      "source_card_id": "16pc3y7d1hvb49c2f0bcg76q38n",
+      "source_page": "https://bazaardb.gg/card/16pc3y7d1hvb49c2f0bcg76q38n",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/c01e9e77ab4d958c9cd4b5cc086d4ff64fb387bb@256.webp?v=8",
+      "art_hash": "c01e9e77ab4d958c9cd4b5cc086d4ff64fb387bb",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:wireless-headset"
+    },
+    {
+      "name": "Aila's Package",
+      "source_card_id": "w3l38hs2syj5kjb09pjy47njgg",
+      "source_page": "https://bazaardb.gg/card/w3l38hs2syj5kjb09pjy47njgg",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:aila-s-package"
+    },
+    {
+      "name": "Aila's Package",
+      "source_card_id": "y5n0dntz6zy541l87bxgnty519",
+      "source_page": "https://bazaardb.gg/card/y5n0dntz6zy541l87bxgnty519",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/5cfa64e37c41fe1168e0fdf476d5574640492920@256.webp?v=8",
+      "art_hash": "5cfa64e37c41fe1168e0fdf476d5574640492920",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:aila-s-package"
+    },
+    {
+      "name": "Aila's Package",
+      "source_card_id": "17xx7t01vblxhp232x9sqhdt2m6",
+      "source_page": "https://bazaardb.gg/card/17xx7t01vblxhp232x9sqhdt2m6",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:aila-s-package"
+    },
+    {
+      "name": "Aimbot's Package",
+      "source_card_id": "bqt30mk772f84f0zymwv1l940m",
+      "source_page": "https://bazaardb.gg/card/bqt30mk772f84f0zymwv1l940m",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:aimbot-s-package"
+    },
+    {
+      "name": "Aimbot's Package",
+      "source_card_id": "t6qqmk5w64m81c33l72ds7cvvx",
+      "source_page": "https://bazaardb.gg/card/t6qqmk5w64m81c33l72ds7cvvx",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:aimbot-s-package"
+    },
+    {
+      "name": "Ande's Package",
+      "source_card_id": "dylnnqgn7f1nqzl8j6cd6lg1pd",
+      "source_page": "https://bazaardb.gg/card/dylnnqgn7f1nqzl8j6cd6lg1pd",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/5cfa64e37c41fe1168e0fdf476d5574640492920@256.webp?v=8",
+      "art_hash": "5cfa64e37c41fe1168e0fdf476d5574640492920",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:ande-s-package"
+    },
+    {
+      "name": "Ande's Package",
+      "source_card_id": "qd5w22vt5vwz5dffv220bkv62g",
+      "source_page": "https://bazaardb.gg/card/qd5w22vt5vwz5dffv220bkv62g",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:ande-s-package"
+    },
+    {
+      "name": "Ande's Package",
+      "source_card_id": "zdc19wy9j399gqbx2vglkqn3sm",
+      "source_page": "https://bazaardb.gg/card/zdc19wy9j399gqbx2vglkqn3sm",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:ande-s-package"
+    },
+    {
+      "name": "Barkun's Package",
+      "source_card_id": "16v803v2vjvhpkstfglw1zw1qgf",
+      "source_page": "https://bazaardb.gg/card/16v803v2vjvhpkstfglw1zw1qgf",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/5cfa64e37c41fe1168e0fdf476d5574640492920@256.webp?v=8",
+      "art_hash": "5cfa64e37c41fe1168e0fdf476d5574640492920",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:barkun-s-package"
+    },
+    {
+      "name": "Barkun's Package",
+      "source_card_id": "19fmmbt6wqh948l74h96y3h07hb",
+      "source_page": "https://bazaardb.gg/card/19fmmbt6wqh948l74h96y3h07hb",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:barkun-s-package"
+    },
+    {
+      "name": "Barkun's Package",
+      "source_card_id": "19s391pk837stndc2l7f8p5406s",
+      "source_page": "https://bazaardb.gg/card/19s391pk837stndc2l7f8p5406s",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:barkun-s-package"
+    },
+    {
+      "name": "Chronos' Package",
+      "source_card_id": "ncgf4n4q63560gx7hxcfn9c505",
+      "source_page": "https://bazaardb.gg/card/ncgf4n4q63560gx7hxcfn9c505",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:chronos-package"
+    },
+    {
+      "name": "Chronos' Package",
+      "source_card_id": "1830w2cgyw37txgy21hdzb83p8d",
+      "source_page": "https://bazaardb.gg/card/1830w2cgyw37txgy21hdzb83p8d",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:chronos-package"
+    },
+    {
+      "name": "Cobweb's Package",
+      "source_card_id": "wfcd4scmx9j3pkbmlz6pc03370",
+      "source_page": "https://bazaardb.gg/card/wfcd4scmx9j3pkbmlz6pc03370",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:cobweb-s-package"
+    },
+    {
+      "name": "Cobweb's Package",
+      "source_card_id": "163g8y2315csbbykvsbtl7sf0nc",
+      "source_page": "https://bazaardb.gg/card/163g8y2315csbbykvsbtl7sf0nc",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:cobweb-s-package"
+    },
+    {
+      "name": "Curio's Package",
+      "source_card_id": "m0s99bw7l6kf4hyq0xmbgvxh25",
+      "source_page": "https://bazaardb.gg/card/m0s99bw7l6kf4hyq0xmbgvxh25",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:curio-s-package"
+    },
+    {
+      "name": "Curio's Package",
+      "source_card_id": "nmw0xq330ln798gkddym9hhk2b",
+      "source_page": "https://bazaardb.gg/card/nmw0xq330ln798gkddym9hhk2b",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:curio-s-package"
+    },
+    {
+      "name": "Curio's Package",
+      "source_card_id": "18690zzzjb0wlm87ympm4c54pbt",
+      "source_page": "https://bazaardb.gg/card/18690zzzjb0wlm87ympm4c54pbt",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/5cfa64e37c41fe1168e0fdf476d5574640492920@256.webp?v=8",
+      "art_hash": "5cfa64e37c41fe1168e0fdf476d5574640492920",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:curio-s-package"
+    },
+    {
+      "name": "Freiya's Package",
+      "source_card_id": "7m1snlcjqqvcxj06vmy1f7l8s",
+      "source_page": "https://bazaardb.gg/card/7m1snlcjqqvcxj06vmy1f7l8s",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:freiya-s-package"
+    },
+    {
+      "name": "Freiya's Package",
+      "source_card_id": "173tq0djxk84lwtsnmhmgf5shv4",
+      "source_page": "https://bazaardb.gg/card/173tq0djxk84lwtsnmhmgf5shv4",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:freiya-s-package"
+    },
+    {
+      "name": "Gaseo's Package",
+      "source_card_id": "d0nwqszdh6pcpm8qgglzkdjd6t",
+      "source_page": "https://bazaardb.gg/card/d0nwqszdh6pcpm8qgglzkdjd6t",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:gaseo-s-package"
+    },
+    {
+      "name": "Gaseo's Package",
+      "source_card_id": "xlqj7p0yz2jqk3zmpzfcynlngv",
+      "source_page": "https://bazaardb.gg/card/xlqj7p0yz2jqk3zmpzfcynlngv",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:gaseo-s-package"
+    },
+    {
+      "name": "Goldie's Package",
+      "source_card_id": "2wc3wmj500bzmj5nz54308zmcw",
+      "source_page": "https://bazaardb.gg/card/2wc3wmj500bzmj5nz54308zmcw",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:goldie-s-package"
+    },
+    {
+      "name": "Goldie's Package",
+      "source_card_id": "j418542p7mncshc1j7bb3dmwcf",
+      "source_page": "https://bazaardb.gg/card/j418542p7mncshc1j7bb3dmwcf",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:goldie-s-package"
+    },
+    {
+      "name": "Goldie's Package",
+      "source_card_id": "snm7048qfswm25nbwwffy7349f",
+      "source_page": "https://bazaardb.gg/card/snm7048qfswm25nbwwffy7349f",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/5cfa64e37c41fe1168e0fdf476d5574640492920@256.webp?v=8",
+      "art_hash": "5cfa64e37c41fe1168e0fdf476d5574640492920",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:goldie-s-package"
+    },
+    {
+      "name": "Hef's Package",
+      "source_card_id": "h712blm38cpyypfd2vz1h41033",
+      "source_page": "https://bazaardb.gg/card/h712blm38cpyypfd2vz1h41033",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:hef-s-package"
+    },
+    {
+      "name": "Hef's Package",
+      "source_card_id": "sv9f3flz5w0n52y0vsc0wh9wng",
+      "source_page": "https://bazaardb.gg/card/sv9f3flz5w0n52y0vsc0wh9wng",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:hef-s-package"
+    },
+    {
+      "name": "Hef's Package",
+      "source_card_id": "1248d5kqswqgq2vl3508qtb008m",
+      "source_page": "https://bazaardb.gg/card/1248d5kqswqgq2vl3508qtb008m",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/5cfa64e37c41fe1168e0fdf476d5574640492920@256.webp?v=8",
+      "art_hash": "5cfa64e37c41fe1168e0fdf476d5574640492920",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:hef-s-package"
+    },
+    {
+      "name": "Jay Jay's Package",
+      "source_card_id": "mc0xjbfm3syvtxhmt3m4gtv9zv",
+      "source_page": "https://bazaardb.gg/card/mc0xjbfm3syvtxhmt3m4gtv9zv",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/5cfa64e37c41fe1168e0fdf476d5574640492920@256.webp?v=8",
+      "art_hash": "5cfa64e37c41fe1168e0fdf476d5574640492920",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:jay-jay-s-package"
+    },
+    {
+      "name": "Jay Jay's Package",
+      "source_card_id": "15nw844q3q0dvp7vydm2zkb2j4n",
+      "source_page": "https://bazaardb.gg/card/15nw844q3q0dvp7vydm2zkb2j4n",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:jay-jay-s-package"
+    },
+    {
+      "name": "Kev's Armory's Package",
+      "source_card_id": "426bb3vg2yty1v7mymfp2ghb6m",
+      "source_page": "https://bazaardb.gg/card/426bb3vg2yty1v7mymfp2ghb6m",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:kev-s-armory-s-package"
+    },
+    {
+      "name": "Kev's Armory's Package",
+      "source_card_id": "w2ycn8hnjgst53zfv551lxg43c",
+      "source_page": "https://bazaardb.gg/card/w2ycn8hnjgst53zfv551lxg43c",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:kev-s-armory-s-package"
+    },
+    {
+      "name": "Kina's Package",
+      "source_card_id": "33g6mpvd8hzb4q8v9pl2mykw5b",
+      "source_page": "https://bazaardb.gg/card/33g6mpvd8hzb4q8v9pl2mykw5b",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:kina-s-package"
+    },
+    {
+      "name": "Kina's Package",
+      "source_card_id": "zkvfkgt2s0lm5lnyv374g6g2zf",
+      "source_page": "https://bazaardb.gg/card/zkvfkgt2s0lm5lnyv374g6g2zf",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:kina-s-package"
+    },
+    {
+      "name": "Knightshade's Package",
+      "source_card_id": "12nhmjmcp091f2ygsldzhmhz98s",
+      "source_page": "https://bazaardb.gg/card/12nhmjmcp091f2ygsldzhmhz98s",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:knightshade-s-package"
+    },
+    {
+      "name": "Knightshade's Package",
+      "source_card_id": "16thw896fbtb1bbcgxdvdvyfjxj",
+      "source_page": "https://bazaardb.gg/card/16thw896fbtb1bbcgxdvdvyfjxj",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:knightshade-s-package"
+    },
+    {
+      "name": "Luxe's Package",
+      "source_card_id": "62ch5g44mjw6c76ym1wjwphxz6",
+      "source_page": "https://bazaardb.gg/card/62ch5g44mjw6c76ym1wjwphxz6",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:luxe-s-package"
+    },
+    {
+      "name": "Luxe's Package",
+      "source_card_id": "d3l9q20wj4b443q8zwfcypj1dl",
+      "source_page": "https://bazaardb.gg/card/d3l9q20wj4b443q8zwfcypj1dl",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:luxe-s-package"
+    },
+    {
+      "name": "Luxe's Package",
+      "source_card_id": "lsf7jdxfzd0w8y9h04hm62ktv1",
+      "source_page": "https://bazaardb.gg/card/lsf7jdxfzd0w8y9h04hm62ktv1",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/5cfa64e37c41fe1168e0fdf476d5574640492920@256.webp?v=8",
+      "art_hash": "5cfa64e37c41fe1168e0fdf476d5574640492920",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:luxe-s-package"
+    },
+    {
+      "name": "Midsworth's Package",
+      "source_card_id": "p0ykjyxwkhnh56gddmjnctg3k",
+      "source_page": "https://bazaardb.gg/card/p0ykjyxwkhnh56gddmjnctg3k",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:midsworth-s-package"
+    },
+    {
+      "name": "Midsworth's Package",
+      "source_card_id": "114kqm8799gnsqw2c55z2cs5s7n",
+      "source_page": "https://bazaardb.gg/card/114kqm8799gnsqw2c55z2cs5s7n",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/5cfa64e37c41fe1168e0fdf476d5574640492920@256.webp?v=8",
+      "art_hash": "5cfa64e37c41fe1168e0fdf476d5574640492920",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:midsworth-s-package"
+    },
+    {
+      "name": "Midsworth's Package",
+      "source_card_id": "18ksh3y73l7qqvxqc9vgqghffwm",
+      "source_page": "https://bazaardb.gg/card/18ksh3y73l7qqvxqc9vgqghffwm",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:midsworth-s-package"
+    },
+    {
+      "name": "Mittel's Package",
+      "source_card_id": "d9z8by7j2d6cl3d2g395zvpb7",
+      "source_page": "https://bazaardb.gg/card/d9z8by7j2d6cl3d2g395zvpb7",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:mittel-s-package"
+    },
+    {
+      "name": "Mittel's Package",
+      "source_card_id": "qmhctzwqn6cn5q1wnqf1tcssnl",
+      "source_page": "https://bazaardb.gg/card/qmhctzwqn6cn5q1wnqf1tcssnl",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/5cfa64e37c41fe1168e0fdf476d5574640492920@256.webp?v=8",
+      "art_hash": "5cfa64e37c41fe1168e0fdf476d5574640492920",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:mittel-s-package"
+    },
+    {
+      "name": "Mittel's Package",
+      "source_card_id": "17zzvtts157ggmxjpflhs2727qg",
+      "source_page": "https://bazaardb.gg/card/17zzvtts157ggmxjpflhs2727qg",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:mittel-s-package"
+    },
+    {
+      "name": "Orion's Package",
+      "source_card_id": "dfkspdnf3pqwszc2b806tdc6nb",
+      "source_page": "https://bazaardb.gg/card/dfkspdnf3pqwszc2b806tdc6nb",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:orion-s-package"
+    },
+    {
+      "name": "Orion's Package",
+      "source_card_id": "17h0z69n2mqbczxptgnw7tl7pkq",
+      "source_page": "https://bazaardb.gg/card/17h0z69n2mqbczxptgnw7tl7pkq",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:orion-s-package"
+    },
+    {
+      "name": "Quixel's Package",
+      "source_card_id": "mcg4mld8fmdzg4nk615lh0295b",
+      "source_page": "https://bazaardb.gg/card/mcg4mld8fmdzg4nk615lh0295b",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:quixel-s-package"
+    },
+    {
+      "name": "Quixel's Package",
+      "source_card_id": "nwq2d6z8cxhphs49380dgykgkw",
+      "source_page": "https://bazaardb.gg/card/nwq2d6z8cxhphs49380dgykgkw",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:quixel-s-package"
+    },
+    {
+      "name": "Quixel's Package",
+      "source_card_id": "14mn4w4hfn2yfs6hfh6j1bm0tt4",
+      "source_page": "https://bazaardb.gg/card/14mn4w4hfn2yfs6hfh6j1bm0tt4",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/5cfa64e37c41fe1168e0fdf476d5574640492920@256.webp?v=8",
+      "art_hash": "5cfa64e37c41fe1168e0fdf476d5574640492920",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:quixel-s-package"
+    },
+    {
+      "name": "Serafina's Package",
+      "source_card_id": "50gcjjwth8xgyj90vt55mkmgqd",
+      "source_page": "https://bazaardb.gg/card/50gcjjwth8xgyj90vt55mkmgqd",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:serafina-s-package"
+    },
+    {
+      "name": "Serafina's Package",
+      "source_card_id": "cy4hpgy1y2xnym63yvwg071mzw",
+      "source_page": "https://bazaardb.gg/card/cy4hpgy1y2xnym63yvwg071mzw",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/5cfa64e37c41fe1168e0fdf476d5574640492920@256.webp?v=8",
+      "art_hash": "5cfa64e37c41fe1168e0fdf476d5574640492920",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:serafina-s-package"
+    },
+    {
+      "name": "Serafina's Package",
+      "source_card_id": "f6lwwcfwd4xqcvjv5px15lhq13",
+      "source_page": "https://bazaardb.gg/card/f6lwwcfwd4xqcvjv5px15lhq13",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:serafina-s-package"
+    },
+    {
+      "name": "Silvia's Package",
+      "source_card_id": "58mdc4pwn54x2tsg1xqxm4zh9t",
+      "source_page": "https://bazaardb.gg/card/58mdc4pwn54x2tsg1xqxm4zh9t",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:silvia-s-package"
+    },
+    {
+      "name": "Silvia's Package",
+      "source_card_id": "6lskvf05w4w201n6gtfxk1bs53",
+      "source_page": "https://bazaardb.gg/card/6lskvf05w4w201n6gtfxk1bs53",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/5cfa64e37c41fe1168e0fdf476d5574640492920@256.webp?v=8",
+      "art_hash": "5cfa64e37c41fe1168e0fdf476d5574640492920",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:silvia-s-package"
+    },
+    {
+      "name": "Silvia's Package",
+      "source_card_id": "bmcx6s5gf23hgb142n4gbhvg07",
+      "source_page": "https://bazaardb.gg/card/bmcx6s5gf23hgb142n4gbhvg07",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:silvia-s-package"
+    },
+    {
+      "name": "Tatiana's Package",
+      "source_card_id": "dkw1847l39701nps9b3t1kygvj",
+      "source_page": "https://bazaardb.gg/card/dkw1847l39701nps9b3t1kygvj",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:tatiana-s-package"
+    },
+    {
+      "name": "Tatiana's Package",
+      "source_card_id": "qkm34wg75xdg06cw6zy6bd0gxq",
+      "source_page": "https://bazaardb.gg/card/qkm34wg75xdg06cw6zy6bd0gxq",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:tatiana-s-package"
+    },
+    {
+      "name": "Tok's Clocks' Package",
+      "source_card_id": "gnzhy2f01jb2k4wgzf3bzx89vt",
+      "source_page": "https://bazaardb.gg/card/gnzhy2f01jb2k4wgzf3bzx89vt",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:tok-s-clocks-package"
+    },
+    {
+      "name": "Tok's Clocks' Package",
+      "source_card_id": "14j16462jssf1hl7pglgvnl71gb",
+      "source_page": "https://bazaardb.gg/card/14j16462jssf1hl7pglgvnl71gb",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:tok-s-clocks-package"
+    },
+    {
+      "name": "Valpak's Package",
+      "source_card_id": "f51kxgpgbyjq0zqtb2n43y2k3l",
+      "source_page": "https://bazaardb.gg/card/f51kxgpgbyjq0zqtb2n43y2k3l",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/5cfa64e37c41fe1168e0fdf476d5574640492920@256.webp?v=8",
+      "art_hash": "5cfa64e37c41fe1168e0fdf476d5574640492920",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:valpak-s-package"
+    },
+    {
+      "name": "Valpak's Package",
+      "source_card_id": "jqhjqfsl1x5pcp9j567jwv3d4d",
+      "source_page": "https://bazaardb.gg/card/jqhjqfsl1x5pcp9j567jwv3d4d",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/21f82fb7d8ef635d762f032e1dc40be3406ead01@256.webp?v=8",
+      "art_hash": "21f82fb7d8ef635d762f032e1dc40be3406ead01",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:valpak-s-package"
+    },
+    {
+      "name": "Valpak's Package",
+      "source_card_id": "v27h9bgs4bvx6y5ycytl729cqc",
+      "source_page": "https://bazaardb.gg/card/v27h9bgs4bvx6y5ycytl729cqc",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/917edb6a03da06f53642f51f8229e3ab6f235f2a@256.webp?v=8",
+      "art_hash": "917edb6a03da06f53642f51f8229e3ab6f235f2a",
+      "entity_type": "item",
+      "canonical_entity_id": "bazaar:item:valpak-s-package"
+    }
+  ],
+  "skills": [
+    {
+      "name": "A Major",
+      "source_card_id": "ky1ffmdb9jgb35ycq5hkm9fzx9",
+      "source_page": "https://bazaardb.gg/card/ky1ffmdb9jgb35ycq5hkm9fzx9",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/efa85ab22d915288173eb70be1eeef57893385f0@256.webp?v=8",
+      "art_hash": "efa85ab22d915288173eb70be1eeef57893385f0",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:a-major"
+    },
+    {
+      "name": "A Minor",
+      "source_card_id": "w4b6cfxn348vkyjk1mnwn6z8qk",
+      "source_page": "https://bazaardb.gg/card/w4b6cfxn348vkyjk1mnwn6z8qk",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/c2d4f804b9021cf1c293dfaaafbf661c914c66a0@256.webp?v=8",
+      "art_hash": "c2d4f804b9021cf1c293dfaaafbf661c914c66a0",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:a-minor"
+    },
+    {
+      "name": "Adagio",
+      "source_card_id": "10dlwy2wvl6wlh6mmf5jbkpkd9x",
+      "source_page": "https://bazaardb.gg/card/10dlwy2wvl6wlh6mmf5jbkpkd9x",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/81763c3c8bad5e713040fa15d4f4f6d4de060db4@256.webp?v=8",
+      "art_hash": "81763c3c8bad5e713040fa15d4f4f6d4de060db4",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:adagio"
+    },
+    {
+      "name": "Alacrity",
+      "source_card_id": "wmkzwqxtshn85vsml7plj5tjbs",
+      "source_page": "https://bazaardb.gg/card/wmkzwqxtshn85vsml7plj5tjbs",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/f4e6b49881419f0f51214371866135d24d1b024e@256.webp?v=8",
+      "art_hash": "f4e6b49881419f0f51214371866135d24d1b024e",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:alacrity"
+    },
+    {
+      "name": "Allegro",
+      "source_card_id": "8g9fwy5psbkk4qzkn8nzvv5cww",
+      "source_page": "https://bazaardb.gg/card/8g9fwy5psbkk4qzkn8nzvv5cww",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/b50d64ebe9dee334618304ed13be22ba7d9e0aed@256.webp?v=8",
+      "art_hash": "b50d64ebe9dee334618304ed13be22ba7d9e0aed",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:allegro"
+    },
+    {
+      "name": "Annexian Sabotage",
+      "source_card_id": "hmj02wl27nlsyjfjkqslp1mz0t",
+      "source_page": "https://bazaardb.gg/card/hmj02wl27nlsyjfjkqslp1mz0t",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/8416e36b636c931a09c3c1b8476d2e5a8bc352dd@256.webp?v=8",
+      "art_hash": "8416e36b636c931a09c3c1b8476d2e5a8bc352dd",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:annexian-sabotage"
+    },
+    {
+      "name": "Arbitrage",
+      "source_card_id": "2nx1lw663gw6y47yfhjk29zl2d",
+      "source_page": "https://bazaardb.gg/card/2nx1lw663gw6y47yfhjk29zl2d",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/6fa84af9abe36380b67062377bf62ccb6466796f@256.webp?v=8",
+      "art_hash": "6fa84af9abe36380b67062377bf62ccb6466796f",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:arbitrage"
+    },
+    {
+      "name": "Arms Dealer",
+      "source_card_id": "fgy6m6mgxtmjw0bzy9gz488dfm",
+      "source_page": "https://bazaardb.gg/card/fgy6m6mgxtmjw0bzy9gz488dfm",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/02cf0f0257887a16ea9ec51562115e234e9c2f97@256.webp?v=8",
+      "art_hash": "02cf0f0257887a16ea9ec51562115e234e9c2f97",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:arms-dealer"
+    },
+    {
+      "name": "Artillery Spotter",
+      "source_card_id": "188zsy8xkbwhzjdf9cfcd6lcdsw",
+      "source_page": "https://bazaardb.gg/card/188zsy8xkbwhzjdf9cfcd6lcdsw",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/06894ec23a2febdc9568f805b72cac14b77a066b@256.webp?v=8",
+      "art_hash": "06894ec23a2febdc9568f805b72cac14b77a066b",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:artillery-spotter"
+    },
+    {
+      "name": "B Major",
+      "source_card_id": "f2xb4fpwtvg21n58km854s0vn9",
+      "source_page": "https://bazaardb.gg/card/f2xb4fpwtvg21n58km854s0vn9",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/c8d273919e1e5063c376a911524d6e2215ad52a4@256.webp?v=8",
+      "art_hash": "c8d273919e1e5063c376a911524d6e2215ad52a4",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:b-major"
+    },
+    {
+      "name": "B Minor",
+      "source_card_id": "2bgsmj369vg6vzn0dgljnhdw0q",
+      "source_page": "https://bazaardb.gg/card/2bgsmj369vg6vzn0dgljnhdw0q",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/fdcd4f1ff298e8db4afb80506ca355a43e82937f@256.webp?v=8",
+      "art_hash": "fdcd4f1ff298e8db4afb80506ca355a43e82937f",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:b-minor"
+    },
+    {
+      "name": "Backroom Dealings",
+      "source_card_id": "18h62wmd32qyvdqh2pgdhdt9l",
+      "source_page": "https://bazaardb.gg/card/18h62wmd32qyvdqh2pgdhdt9l",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/ac19c7cb0c3d82ad451eb15cdce3816e3c43d678@256.webp?v=8",
+      "art_hash": "ac19c7cb0c3d82ad451eb15cdce3816e3c43d678",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:backroom-dealings"
+    },
+    {
+      "name": "Balanced Friendship",
+      "source_card_id": "1884d0c1nqpmbpg27011k450dl1",
+      "source_page": "https://bazaardb.gg/card/1884d0c1nqpmbpg27011k450dl1",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/a98c9db63d11103292d01b14276551c88128de86@256.webp?v=8",
+      "art_hash": "a98c9db63d11103292d01b14276551c88128de86",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:balanced-friendship"
+    },
+    {
+      "name": "Band's All Here",
+      "source_card_id": "p58vgwb7fjm9h1q6vxnp73bnpt",
+      "source_page": "https://bazaardb.gg/card/p58vgwb7fjm9h1q6vxnp73bnpt",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/5f019223032384870239fda34e3850bc79094e48@256.webp?v=8",
+      "art_hash": "5f019223032384870239fda34e3850bc79094e48",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:band-s-all-here"
+    },
+    {
+      "name": "Beautiful Friendship",
+      "source_card_id": "295lkjmcwpdmcgjldglqmdwlj4",
+      "source_page": "https://bazaardb.gg/card/295lkjmcwpdmcgjldglqmdwlj4",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/05b4acf2740edd9b9c23a93f02c37c34f8e22e75@256.webp?v=8",
+      "art_hash": "05b4acf2740edd9b9c23a93f02c37c34f8e22e75",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:beautiful-friendship"
+    },
+    {
+      "name": "Big Guns",
+      "source_card_id": "1860tbfbwc65zngjht0yckdfhns",
+      "source_page": "https://bazaardb.gg/card/1860tbfbwc65zngjht0yckdfhns",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/aea0337cd49593015d074b3a737fc9998288fe1f@256.webp?v=8",
+      "art_hash": "aea0337cd49593015d074b3a737fc9998288fe1f",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:big-guns"
+    },
+    {
+      "name": "Big Numbers",
+      "source_card_id": "hclkkpvlm8n1knd1bcyznzkvbt",
+      "source_page": "https://bazaardb.gg/card/hclkkpvlm8n1knd1bcyznzkvbt",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/f89e1bdbd892044cf174b812374be536ced2156e@256.webp?v=8",
+      "art_hash": "f89e1bdbd892044cf174b812374be536ced2156e",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:big-numbers"
+    },
+    {
+      "name": "Bold Under Pressure",
+      "source_card_id": "14bb6hc9gpcb9l1n7kjfdqdl7dz",
+      "source_page": "https://bazaardb.gg/card/14bb6hc9gpcb9l1n7kjfdqdl7dz",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/69d150d54dd1eb84a5adaa433dd54cbedf28f995@256.webp?v=8",
+      "art_hash": "69d150d54dd1eb84a5adaa433dd54cbedf28f995",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:bold-under-pressure"
+    },
+    {
+      "name": "Brawler",
+      "source_card_id": "4dyxnx2sptwdcdh5hkn60jj0d9",
+      "source_page": "https://bazaardb.gg/card/4dyxnx2sptwdcdh5hkn60jj0d9",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/083753b79da600be56b9e1be001bdfe15a6d35df@256.webp?v=8",
+      "art_hash": "083753b79da600be56b9e1be001bdfe15a6d35df",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:brawler"
+    },
+    {
+      "name": "Breakdown Interlude",
+      "source_card_id": "t4v3m0tvyzvj9x79l974h8nttv",
+      "source_page": "https://bazaardb.gg/card/t4v3m0tvyzvj9x79l974h8nttv",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/c2e40d96daaa452ab9f0d3d252a98c3457783e2c@256.webp?v=8",
+      "art_hash": "c2e40d96daaa452ab9f0d3d252a98c3457783e2c",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:breakdown-interlude"
+    },
+    {
+      "name": "Bridge",
+      "source_card_id": "20xl4pj5cdcjjlqy317xgbtqbv",
+      "source_page": "https://bazaardb.gg/card/20xl4pj5cdcjjlqy317xgbtqbv",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/46386aa1bfd3843f21a30856f4a3610e8def76c3@256.webp?v=8",
+      "art_hash": "46386aa1bfd3843f21a30856f4a3610e8def76c3",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:bridge"
+    },
+    {
+      "name": "Building Crescendo",
+      "source_card_id": "8mtz8gcc62gq0sx1c00f90fd4h",
+      "source_page": "https://bazaardb.gg/card/8mtz8gcc62gq0sx1c00f90fd4h",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/37e20a3bf8edeb21698dea303992e4be5136a446@256.webp?v=8",
+      "art_hash": "37e20a3bf8edeb21698dea303992e4be5136a446",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:building-crescendo"
+    },
+    {
+      "name": "Burn Containment",
+      "source_card_id": "13kvk61h41qkhxvk0bgq4v37m04",
+      "source_page": "https://bazaardb.gg/card/13kvk61h41qkhxvk0bgq4v37m04",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/36af088ad1dfd09625e7cb27b8bfd58f92fe3fef@256.webp?v=8",
+      "art_hash": "36af088ad1dfd09625e7cb27b8bfd58f92fe3fef",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:burn-containment"
+    },
+    {
+      "name": "Burning Blade",
+      "source_card_id": "jd0xp11kjply36cslx24pdz3yb",
+      "source_page": "https://bazaardb.gg/card/jd0xp11kjply36cslx24pdz3yb",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/07c3202635234e3323acb272d5072e6b6beb2157@256.webp?v=8",
+      "art_hash": "07c3202635234e3323acb272d5072e6b6beb2157",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:burning-blade"
+    },
+    {
+      "name": "C Major",
+      "source_card_id": "ztxthjjy58k88049lgm4ph78cp",
+      "source_page": "https://bazaardb.gg/card/ztxthjjy58k88049lgm4ph78cp",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/8f5d61be159b7607adaaec5d4f7d870ded831228@256.webp?v=8",
+      "art_hash": "8f5d61be159b7607adaaec5d4f7d870ded831228",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:c-major"
+    },
+    {
+      "name": "C Minor",
+      "source_card_id": "32wb63g560k8jpsk12xgw28zqf",
+      "source_page": "https://bazaardb.gg/card/32wb63g560k8jpsk12xgw28zqf",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/e1d03591be528302eee579d64c21c0dc130a3619@256.webp?v=8",
+      "art_hash": "e1d03591be528302eee579d64c21c0dc130a3619",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:c-minor"
+    },
+    {
+      "name": "Calming Heals",
+      "source_card_id": "fmypzy63gdhycq2l836mgdytww",
+      "source_page": "https://bazaardb.gg/card/fmypzy63gdhycq2l836mgdytww",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/b5625e84c1b3be44f83c4fcb8cf74c98575a6141@256.webp?v=8",
+      "art_hash": "b5625e84c1b3be44f83c4fcb8cf74c98575a6141",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:calming-heals"
+    },
+    {
+      "name": "Conflagration",
+      "source_card_id": "18n8d926sp320dqx8g642ns3sww",
+      "source_page": "https://bazaardb.gg/card/18n8d926sp320dqx8g642ns3sww",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/14b05678390c9a1608b03b631075f2566aa7fa22@256.webp?v=8",
+      "art_hash": "14b05678390c9a1608b03b631075f2566aa7fa22",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:conflagration"
+    },
+    {
+      "name": "Creeping Chill",
+      "source_card_id": "4f2xjd23jm60s0fljllldczdw7",
+      "source_page": "https://bazaardb.gg/card/4f2xjd23jm60s0fljllldczdw7",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/e5728d43861d4a699fda55a031ecb36a52279b04@256.webp?v=8",
+      "art_hash": "e5728d43861d4a699fda55a031ecb36a52279b04",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:creeping-chill"
+    },
+    {
+      "name": "Critical Aid",
+      "source_card_id": "2vg3g3z0p7t8m1gq1lg3qvdw17",
+      "source_page": "https://bazaardb.gg/card/2vg3g3z0p7t8m1gq1lg3qvdw17",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/404d55ea3a13c76f3cfca83d2aa9a9531fe3d3df@256.webp?v=8",
+      "art_hash": "404d55ea3a13c76f3cfca83d2aa9a9531fe3d3df",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:critical-aid"
+    },
+    {
+      "name": "Critical Fashion",
+      "source_card_id": "19519yhhv26gjj7qt6vdzvjv498",
+      "source_page": "https://bazaardb.gg/card/19519yhhv26gjj7qt6vdzvjv498",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/eb7b99b88fba9ac9ae2021c98f19677f00720e29@256.webp?v=8",
+      "art_hash": "eb7b99b88fba9ac9ae2021c98f19677f00720e29",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:critical-fashion"
+    },
+    {
+      "name": "Critical Protector",
+      "source_card_id": "hcm6h3nfl7wtz443x46lcskd1x",
+      "source_page": "https://bazaardb.gg/card/hcm6h3nfl7wtz443x46lcskd1x",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/7e1a26a296a77e736f2deefd991d77a5d43524ce@256.webp?v=8",
+      "art_hash": "7e1a26a296a77e736f2deefd991d77a5d43524ce",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:critical-protector"
+    },
+    {
+      "name": "Critical Sound",
+      "source_card_id": "19ph6mp4q73cmzg7286nzn34g6q",
+      "source_page": "https://bazaardb.gg/card/19ph6mp4q73cmzg7286nzn34g6q",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/24cd670e4b451401371969c21807a4f21bf4c9f3@256.webp?v=8",
+      "art_hash": "24cd670e4b451401371969c21807a4f21bf4c9f3",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:critical-sound"
+    },
+    {
+      "name": "D Major",
+      "source_card_id": "qtk5j77dvk3636bwq9dpxz2w0k",
+      "source_page": "https://bazaardb.gg/card/qtk5j77dvk3636bwq9dpxz2w0k",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/f027c88ca9f6aa031f8644d020689d9c35047a0b@256.webp?v=8",
+      "art_hash": "f027c88ca9f6aa031f8644d020689d9c35047a0b",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:d-major"
+    },
+    {
+      "name": "D Minor",
+      "source_card_id": "12cmtz5sqskmxzkl1mg1dngjt6l",
+      "source_page": "https://bazaardb.gg/card/12cmtz5sqskmxzkl1mg1dngjt6l",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/84675b88d1d280e0403fa89636d0905186a88d19@256.webp?v=8",
+      "art_hash": "84675b88d1d280e0403fa89636d0905186a88d19",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:d-minor"
+    },
+    {
+      "name": "Deadly Eye",
+      "source_card_id": "87xgm2b03kdn2ngjj58l22v8c5",
+      "source_page": "https://bazaardb.gg/card/87xgm2b03kdn2ngjj58l22v8c5",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/65e12d9fa9b0aec8cf0870d55b12d6e6958a74db@256.webp?v=8",
+      "art_hash": "65e12d9fa9b0aec8cf0870d55b12d6e6958a74db",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:deadly-eye"
+    },
+    {
+      "name": "Defender's Flames",
+      "source_card_id": "m0cfz1fh79t36mjx5hqlhnzc9c",
+      "source_page": "https://bazaardb.gg/card/m0cfz1fh79t36mjx5hqlhnzc9c",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/2e922204a49180c2cb3a5614dd6a958e8f7ff212@256.webp?v=8",
+      "art_hash": "2e922204a49180c2cb3a5614dd6a958e8f7ff212",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:defender-s-flames"
+    },
+    {
+      "name": "Defensive Stance",
+      "source_card_id": "bc9j6nncy1bgt6bgc1z2ty8jpz",
+      "source_page": "https://bazaardb.gg/card/bc9j6nncy1bgt6bgc1z2ty8jpz",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/37ccfff6080eade616b02116c5b2eb333eddfa74@256.webp?v=8",
+      "art_hash": "37ccfff6080eade616b02116c5b2eb333eddfa74",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:defensive-stance"
+    },
+    {
+      "name": "Desperate Cleanse",
+      "source_card_id": "jl9fcm8hqsjwphpvt7v4pwb4xm",
+      "source_page": "https://bazaardb.gg/card/jl9fcm8hqsjwphpvt7v4pwb4xm",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/ca2a6b4c412a9103e93ab0dfc820eefd416f4899@256.webp?v=8",
+      "art_hash": "ca2a6b4c412a9103e93ab0dfc820eefd416f4899",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:desperate-cleanse"
+    },
+    {
+      "name": "Desperate Strike",
+      "source_card_id": "252wcwk7ckpkxp0ldyh8xyt62q",
+      "source_page": "https://bazaardb.gg/card/252wcwk7ckpkxp0ldyh8xyt62q",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/3d11225b251194985231570094024c8e4a6bb815@256.webp?v=8",
+      "art_hash": "3d11225b251194985231570094024c8e4a6bb815",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:desperate-strike"
+    },
+    {
+      "name": "Disco",
+      "source_card_id": "pm9d9nt1c4j0m4pgjsmth0506s",
+      "source_page": "https://bazaardb.gg/card/pm9d9nt1c4j0m4pgjsmth0506s",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/0c348fbc005c8c25758e8296979a16624f0b1ac2@256.webp?v=8",
+      "art_hash": "0c348fbc005c8c25758e8296979a16624f0b1ac2",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:disco"
+    },
+    {
+      "name": "Dooley's Pal",
+      "source_card_id": "7df21znqz5nt8wqkhnfq2fybkn",
+      "source_page": "https://bazaardb.gg/card/7df21znqz5nt8wqkhnfq2fybkn",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/8bc5da9ad6e74499cb3668d503cc53fc05e75e05@256.webp?v=8",
+      "art_hash": "8bc5da9ad6e74499cb3668d503cc53fc05e75e05",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:dooley-s-pal"
+    },
+    {
+      "name": "Draconic Might",
+      "source_card_id": "k0tjgc4kzmc693hzj9mj4l2y1w",
+      "source_page": "https://bazaardb.gg/card/k0tjgc4kzmc693hzj9mj4l2y1w",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/0e8c0714e12ffbc14284553fc2b861d63c870663@256.webp?v=8",
+      "art_hash": "0e8c0714e12ffbc14284553fc2b861d63c870663",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:draconic-might"
+    },
+    {
+      "name": "Draconic Passion",
+      "source_card_id": "159p9txj6f804zzsp0g49syn562",
+      "source_page": "https://bazaardb.gg/card/159p9txj6f804zzsp0g49syn562",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/e486af9516943e1ba196a6a517aed7b6fe3d8e80@256.webp?v=8",
+      "art_hash": "e486af9516943e1ba196a6a517aed7b6fe3d8e80",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:draconic-passion"
+    },
+    {
+      "name": "Draconic Resolve",
+      "source_card_id": "qbmzgw9h4h6xq3x64qp1vdl578",
+      "source_page": "https://bazaardb.gg/card/qbmzgw9h4h6xq3x64qp1vdl578",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/fdcd0534a5ddd295276ea7f36acde22f86b01900@256.webp?v=8",
+      "art_hash": "fdcd0534a5ddd295276ea7f36acde22f86b01900",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:draconic-resolve"
+    },
+    {
+      "name": "E Major",
+      "source_card_id": "2v2k5h1pmzk9whhny3k5b6xtnb",
+      "source_page": "https://bazaardb.gg/card/2v2k5h1pmzk9whhny3k5b6xtnb",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/0e188a9917b230bc4d120baf6c9c5ed981bfdc93@256.webp?v=8",
+      "art_hash": "0e188a9917b230bc4d120baf6c9c5ed981bfdc93",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:e-major"
+    },
+    {
+      "name": "E Minor",
+      "source_card_id": "12pl7kgfxxlts5nl7yt7cwlwf14",
+      "source_page": "https://bazaardb.gg/card/12pl7kgfxxlts5nl7yt7cwlwf14",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/dd9c997d366d13f51a1557fb1bcf3afb0ff5d06a@256.webp?v=8",
+      "art_hash": "dd9c997d366d13f51a1557fb1bcf3afb0ff5d06a",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:e-minor"
+    },
+    {
+      "name": "Electrified Hull",
+      "source_card_id": "4p1tk4379t8d7z1hpvgc5szh1w",
+      "source_page": "https://bazaardb.gg/card/4p1tk4379t8d7z1hpvgc5szh1w",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/3876f10981ec68451cd0fc2d08af153c2c18a442@256.webp?v=8",
+      "art_hash": "3876f10981ec68451cd0fc2d08af153c2c18a442",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:electrified-hull"
+    },
+    {
+      "name": "Emergency Burn",
+      "source_card_id": "68ht4snlpthgmt3d1f3g27wz4j",
+      "source_page": "https://bazaardb.gg/card/68ht4snlpthgmt3d1f3g27wz4j",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/0e0ed70e56cf9cd1021ba5bcb9e83cd27fd06cb4@256.webp?v=8",
+      "art_hash": "0e0ed70e56cf9cd1021ba5bcb9e83cd27fd06cb4",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:emergency-burn"
+    },
+    {
+      "name": "Endurance",
+      "source_card_id": "1178826zjz4fgzqq61pjj9q2hgy",
+      "source_page": "https://bazaardb.gg/card/1178826zjz4fgzqq61pjj9q2hgy",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/7e503e6258b516ad16ef80900e97a0f5662c6dc9@256.webp?v=8",
+      "art_hash": "7e503e6258b516ad16ef80900e97a0f5662c6dc9",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:endurance"
+    },
+    {
+      "name": "Everlasting Life",
+      "source_card_id": "17j83mhm55yzhjp24tlxm1f39gn",
+      "source_page": "https://bazaardb.gg/card/17j83mhm55yzhjp24tlxm1f39gn",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/0a784ac3bad3d18da61683970f0bdf8684826d07@256.webp?v=8",
+      "art_hash": "0a784ac3bad3d18da61683970f0bdf8684826d07",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:everlasting-life"
+    },
+    {
+      "name": "F Major",
+      "source_card_id": "4g8jl59wpjw8sm21whtppgqczj",
+      "source_page": "https://bazaardb.gg/card/4g8jl59wpjw8sm21whtppgqczj",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/41eb37aedb3ef5042dad179b8b1d67be2ee2ab48@256.webp?v=8",
+      "art_hash": "41eb37aedb3ef5042dad179b8b1d67be2ee2ab48",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:f-major"
+    },
+    {
+      "name": "F Minor",
+      "source_card_id": "8mj0nd1165hsc7cqd0cq77g4x6",
+      "source_page": "https://bazaardb.gg/card/8mj0nd1165hsc7cqd0cq77g4x6",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/cfb2d021c8f0966aa4475b8fa5b08ed6db4d91f3@256.webp?v=8",
+      "art_hash": "cfb2d021c8f0966aa4475b8fa5b08ed6db4d91f3",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:f-minor"
+    },
+    {
+      "name": "Fiery",
+      "source_card_id": "yn7vwphhqy8k99dw77zsfznbf6",
+      "source_page": "https://bazaardb.gg/card/yn7vwphhqy8k99dw77zsfznbf6",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/e035a48f6bcd9d7076996251dad9989942981fa3@256.webp?v=8",
+      "art_hash": "e035a48f6bcd9d7076996251dad9989942981fa3",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:fiery"
+    },
+    {
+      "name": "Final Flame",
+      "source_card_id": "1ztxb8t580xyg3n843nqc5qd6p",
+      "source_page": "https://bazaardb.gg/card/1ztxb8t580xyg3n843nqc5qd6p",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/70b1f10e48782e2ad364a3bc15b349a1ce2f8fba@256.webp?v=8",
+      "art_hash": "70b1f10e48782e2ad364a3bc15b349a1ce2f8fba",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:final-flame"
+    },
+    {
+      "name": "Finesse Shield",
+      "source_card_id": "pz9j1jzmdcbb1wbtjk2zz7tgpj",
+      "source_page": "https://bazaardb.gg/card/pz9j1jzmdcbb1wbtjk2zz7tgpj",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/633bf71618c934837e8c44d55c108c60a81303a4@256.webp?v=8",
+      "art_hash": "633bf71618c934837e8c44d55c108c60a81303a4",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:finesse-shield"
+    },
+    {
+      "name": "First Flames",
+      "source_card_id": "18nt1w5cn2h7wj8h86mzqnk2t2v",
+      "source_page": "https://bazaardb.gg/card/18nt1w5cn2h7wj8h86mzqnk2t2v",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/e0f7d4a411a86413bd14ced5b70448998c542e91@256.webp?v=8",
+      "art_hash": "e0f7d4a411a86413bd14ced5b70448998c542e91",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:first-flames"
+    },
+    {
+      "name": "First Responder",
+      "source_card_id": "d7yf32xz6jzzkg3fkhhdtctv79",
+      "source_page": "https://bazaardb.gg/card/d7yf32xz6jzzkg3fkhhdtctv79",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/f1748994ea07540d85aaeacdff57e25b93cafcab@256.webp?v=8",
+      "art_hash": "f1748994ea07540d85aaeacdff57e25b93cafcab",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:first-responder"
+    },
+    {
+      "name": "Flanking Criticals",
+      "source_card_id": "m51zc2wtnqwf79qy6d70qtmxjd",
+      "source_page": "https://bazaardb.gg/card/m51zc2wtnqwf79qy6d70qtmxjd",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/9ba9ee05c292e06592702363e7a519f7478780be@256.webp?v=8",
+      "art_hash": "9ba9ee05c292e06592702363e7a519f7478780be",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:flanking-criticals"
+    },
+    {
+      "name": "Flashy Mechanic",
+      "source_card_id": "b1hystdbv1qy5yhtzjkls06wtk",
+      "source_page": "https://bazaardb.gg/card/b1hystdbv1qy5yhtzjkls06wtk",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/6afd076fa8d2f5d7fab01c42e10dce19f43846fa@256.webp?v=8",
+      "art_hash": "6afd076fa8d2f5d7fab01c42e10dce19f43846fa",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:flashy-mechanic"
+    },
+    {
+      "name": "Flashy Reload",
+      "source_card_id": "1b14s6ddtd5jkh65w5tcsm2y23m",
+      "source_page": "https://bazaardb.gg/card/1b14s6ddtd5jkh65w5tcsm2y23m",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/2f1467ecb6d87f7dcea7ad8ce1ac47c7bad72ca9@256.webp?v=8",
+      "art_hash": "2f1467ecb6d87f7dcea7ad8ce1ac47c7bad72ca9",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:flashy-reload"
+    },
+    {
+      "name": "Follow-Up Care",
+      "source_card_id": "110yh7fh6p3g56zkpm0q0kvdsqg",
+      "source_page": "https://bazaardb.gg/card/110yh7fh6p3g56zkpm0q0kvdsqg",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/673945bc5e4d03c056d7fc9dfab45e67663ee815@256.webp?v=8",
+      "art_hash": "673945bc5e4d03c056d7fc9dfab45e67663ee815",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:follow-up-care"
+    },
+    {
+      "name": "Fortissimo",
+      "source_card_id": "1285n10wt0fzc9vn8kcwf85s18j",
+      "source_page": "https://bazaardb.gg/card/1285n10wt0fzc9vn8kcwf85s18j",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/52ff29673f478b221863ef01064af8ecaf00a344@256.webp?v=8",
+      "art_hash": "52ff29673f478b221863ef01064af8ecaf00a344",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:fortissimo"
+    },
+    {
+      "name": "Frontal Shielding",
+      "source_card_id": "ytnq2l255kcw0sl7p1szt5dwvq",
+      "source_page": "https://bazaardb.gg/card/ytnq2l255kcw0sl7p1szt5dwvq",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/809d3209b20e86d8429d9fbff34e05eca6ff1fc9@256.webp?v=8",
+      "art_hash": "809d3209b20e86d8429d9fbff34e05eca6ff1fc9",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:frontal-shielding"
+    },
+    {
+      "name": "Frostfire",
+      "source_card_id": "16k68cwj50tzd6cd7shgc6ycsh5",
+      "source_page": "https://bazaardb.gg/card/16k68cwj50tzd6cd7shgc6ycsh5",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/de6c93e8b39696d37e8ac12da092e2f926c73edf@256.webp?v=8",
+      "art_hash": "de6c93e8b39696d37e8ac12da092e2f926c73edf",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:frostfire"
+    },
+    {
+      "name": "G Major",
+      "source_card_id": "18gcv79m9kmqswhnzy57s89pnbn",
+      "source_page": "https://bazaardb.gg/card/18gcv79m9kmqswhnzy57s89pnbn",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/9289ecb8ef162f5fff35b57171ffd189f54f32ba@256.webp?v=8",
+      "art_hash": "9289ecb8ef162f5fff35b57171ffd189f54f32ba",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:g-major"
+    },
+    {
+      "name": "G Minor",
+      "source_card_id": "13b0zx879vp4kst17g49865ljlt",
+      "source_page": "https://bazaardb.gg/card/13b0zx879vp4kst17g49865ljlt",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/2dee610ac3c61798437e68713d5c7c05219eb2fe@256.webp?v=8",
+      "art_hash": "2dee610ac3c61798437e68713d5c7c05219eb2fe",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:g-minor"
+    },
+    {
+      "name": "Grease Fire",
+      "source_card_id": "11y0n3mzx68jg102hn1tfn6q87y",
+      "source_page": "https://bazaardb.gg/card/11y0n3mzx68jg102hn1tfn6q87y",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/617024d560c62dc2a7b728e484e47bf7e14655e5@256.webp?v=8",
+      "art_hash": "617024d560c62dc2a7b728e484e47bf7e14655e5",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:grease-fire"
+    },
+    {
+      "name": "Hardened Shield",
+      "source_card_id": "6ntqlnwlwdqtfgy7pfht9kbxkl",
+      "source_page": "https://bazaardb.gg/card/6ntqlnwlwdqtfgy7pfht9kbxkl",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/3e03bcb330cf7449381790eb4e184207c01ca588@256.webp?v=8",
+      "art_hash": "3e03bcb330cf7449381790eb4e184207c01ca588",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:hardened-shield"
+    },
+    {
+      "name": "Hardly Workin'",
+      "source_card_id": "992c5sy3f1c7sphgxcbb295p2l",
+      "source_page": "https://bazaardb.gg/card/992c5sy3f1c7sphgxcbb295p2l",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/888697e1b81c53b0f79fa3845dd11321c2aac9fa@256.webp?v=8",
+      "art_hash": "888697e1b81c53b0f79fa3845dd11321c2aac9fa",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:hardly-workin"
+    },
+    {
+      "name": "Heal Power",
+      "source_card_id": "h7wpld6ggq3fds9nbl56919x9m",
+      "source_page": "https://bazaardb.gg/card/h7wpld6ggq3fds9nbl56919x9m",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/68d02a0162086bea06799b9174defda0c027c6e0@256.webp?v=8",
+      "art_hash": "68d02a0162086bea06799b9174defda0c027c6e0",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:heal-power"
+    },
+    {
+      "name": "Healthy Heart",
+      "source_card_id": "xwdbl3bltl5cmbg2239w1607l",
+      "source_page": "https://bazaardb.gg/card/xwdbl3bltl5cmbg2239w1607l",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/633dd31012a0e334ab22e118e959781486c0bff9@256.webp?v=8",
+      "art_hash": "633dd31012a0e334ab22e118e959781486c0bff9",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:healthy-heart"
+    },
+    {
+      "name": "Healthy Jolt",
+      "source_card_id": "kx3bzzv652bz61ygt9zkkyxp7t",
+      "source_page": "https://bazaardb.gg/card/kx3bzzv652bz61ygt9zkkyxp7t",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/11d1037e143a723a60f444a37724bd5ef9ef148d@256.webp?v=8",
+      "art_hash": "11d1037e143a723a60f444a37724bd5ef9ef148d",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:healthy-jolt"
+    },
+    {
+      "name": "Heat Shield",
+      "source_card_id": "lzyj87j9q2xklwt9dxpcsyqw50",
+      "source_page": "https://bazaardb.gg/card/lzyj87j9q2xklwt9dxpcsyqw50",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/4d5e5f10890643280e476183c93fb1cdf418dff9@256.webp?v=8",
+      "art_hash": "4d5e5f10890643280e476183c93fb1cdf418dff9",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:heat-shield"
+    },
+    {
+      "name": "Heavy Firepower",
+      "source_card_id": "163f51bsvxbt7db1w7xk08tvqs6",
+      "source_page": "https://bazaardb.gg/card/163f51bsvxbt7db1w7xk08tvqs6",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/9da31735bfb377bdad154ac9790616daf6d1eb91@256.webp?v=8",
+      "art_hash": "9da31735bfb377bdad154ac9790616daf6d1eb91",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:heavy-firepower"
+    },
+    {
+      "name": "Heavy Mettle",
+      "source_card_id": "nhtgbfjn3p7phcd8pw9k7m3jl0",
+      "source_page": "https://bazaardb.gg/card/nhtgbfjn3p7phcd8pw9k7m3jl0",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/10a87b556f60bb0515ff6bca73beab6b49365734@256.webp?v=8",
+      "art_hash": "10a87b556f60bb0515ff6bca73beab6b49365734",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:heavy-mettle"
+    },
+    {
+      "name": "Honed Arsenal",
+      "source_card_id": "vf0spn2p5b8hnldwlv1q0gj3v4",
+      "source_page": "https://bazaardb.gg/card/vf0spn2p5b8hnldwlv1q0gj3v4",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/9b306fca58365245bb51b17fafd80f22cd90e1e7@256.webp?v=8",
+      "art_hash": "9b306fca58365245bb51b17fafd80f22cd90e1e7",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:honed-arsenal"
+    },
+    {
+      "name": "Honed Strike",
+      "source_card_id": "b99zwcdwz6lb82d6vm20s2psgs",
+      "source_page": "https://bazaardb.gg/card/b99zwcdwz6lb82d6vm20s2psgs",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/4d336a8a184f47ee4326ff3a29acd11ed0cac7cf@256.webp?v=8",
+      "art_hash": "4d336a8a184f47ee4326ff3a29acd11ed0cac7cf",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:honed-strike"
+    },
+    {
+      "name": "Honorary Dragons",
+      "source_card_id": "w9ltq0mnzzqbl3kfxxp7qd9b6m",
+      "source_page": "https://bazaardb.gg/card/w9ltq0mnzzqbl3kfxxp7qd9b6m",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/19fcee4da92c365409f03082d8c1d821e9eb3325@256.webp?v=8",
+      "art_hash": "19fcee4da92c365409f03082d8c1d821e9eb3325",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:honorary-dragons"
+    },
+    {
+      "name": "Hook",
+      "source_card_id": "108ntzch1c9xhyjg765n17knm3j",
+      "source_page": "https://bazaardb.gg/card/108ntzch1c9xhyjg765n17knm3j",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/e49bffd037a606461b284510e550b07773f2eb72@256.webp?v=8",
+      "art_hash": "e49bffd037a606461b284510e550b07773f2eb72",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:hook"
+    },
+    {
+      "name": "Hot Spot",
+      "source_card_id": "tpk509kgfqs3kgfn8d6l63ttpx",
+      "source_page": "https://bazaardb.gg/card/tpk509kgfqs3kgfn8d6l63ttpx",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/f8ace9c96f1fcf7633c36f0b978ba525dcde23df@256.webp?v=8",
+      "art_hash": "f8ace9c96f1fcf7633c36f0b978ba525dcde23df",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:hot-spot"
+    },
+    {
+      "name": "Ice Smasher",
+      "source_card_id": "6ct222vk17xv4kqskszy1tntb",
+      "source_page": "https://bazaardb.gg/card/6ct222vk17xv4kqskszy1tntb",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/6b981a163fdf1bf830c103f0d2ecc34f77aa3529@256.webp?v=8",
+      "art_hash": "6b981a163fdf1bf830c103f0d2ecc34f77aa3529",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:ice-smasher"
+    },
+    {
+      "name": "Immolating Spark",
+      "source_card_id": "12ptly53pjskc4vf9dxggv9zbt1",
+      "source_page": "https://bazaardb.gg/card/12ptly53pjskc4vf9dxggv9zbt1",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/33c863e498ef4d4d7aaca06a2fabe80667a5a1a8@256.webp?v=8",
+      "art_hash": "33c863e498ef4d4d7aaca06a2fabe80667a5a1a8",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:immolating-spark"
+    },
+    {
+      "name": "Improvised Burn",
+      "source_card_id": "4sksgnxbb187wgswx79snq03x6",
+      "source_page": "https://bazaardb.gg/card/4sksgnxbb187wgswx79snq03x6",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/6c947865b8b1a93c2f6c717a2840aa1710d86907@256.webp?v=8",
+      "art_hash": "6c947865b8b1a93c2f6c717a2840aa1710d86907",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:improvised-burn"
+    },
+    {
+      "name": "Improvised Protection",
+      "source_card_id": "19sdd9dg5pypdhpkjg2x75hyly4",
+      "source_page": "https://bazaardb.gg/card/19sdd9dg5pypdhpkjg2x75hyly4",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/26b5564dd653b6010068245137678782742eeab7@256.webp?v=8",
+      "art_hash": "26b5564dd653b6010068245137678782742eeab7",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:improvised-protection"
+    },
+    {
+      "name": "Improvised Weaponry",
+      "source_card_id": "89q0jjv42c013k9wpyxpsd24q5",
+      "source_page": "https://bazaardb.gg/card/89q0jjv42c013k9wpyxpsd24q5",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/b142ab91106f89fabc31a009a24d905e8e4e3a72@256.webp?v=8",
+      "art_hash": "b142ab91106f89fabc31a009a24d905e8e4e3a72",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:improvised-weaponry"
+    },
+    {
+      "name": "Initial Chill",
+      "source_card_id": "xv4hgf14t2t5dm5sx80z53nh7",
+      "source_page": "https://bazaardb.gg/card/xv4hgf14t2t5dm5sx80z53nh7",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/d87bcc5f732a541a966b77157b4000d6d1abccd3@256.webp?v=8",
+      "art_hash": "d87bcc5f732a541a966b77157b4000d6d1abccd3",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:initial-chill"
+    },
+    {
+      "name": "Invigorating Blade",
+      "source_card_id": "f80wf6kfqtyddn402qmnx3yphp",
+      "source_page": "https://bazaardb.gg/card/f80wf6kfqtyddn402qmnx3yphp",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/636d143999a2c94f64d0b46986d443cebe7e7404@256.webp?v=8",
+      "art_hash": "636d143999a2c94f64d0b46986d443cebe7e7404",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:invigorating-blade"
+    },
+    {
+      "name": "Jules' Sous Chef",
+      "source_card_id": "78k4jn6txmg7gp34qyfs0wyw69",
+      "source_page": "https://bazaardb.gg/card/78k4jn6txmg7gp34qyfs0wyw69",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/b716c67e48da73521bbca2b220cf777b1094ea7e@256.webp?v=8",
+      "art_hash": "b716c67e48da73521bbca2b220cf777b1094ea7e",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:jules-sous-chef"
+    },
+    {
+      "name": "Karnok's Crush",
+      "source_card_id": "npddqjgz8xk3csh950ljxdnqfc",
+      "source_page": "https://bazaardb.gg/card/npddqjgz8xk3csh950ljxdnqfc",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/f0b8a250966905e89dd4d829c42aaf2d1d54db6c@256.webp?v=8",
+      "art_hash": "f0b8a250966905e89dd4d829c42aaf2d1d54db6c",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:karnok-s-crush"
+    },
+    {
+      "name": "Knife Tricks",
+      "source_card_id": "y6209m15y3l111mvm25t1stbwj",
+      "source_page": "https://bazaardb.gg/card/y6209m15y3l111mvm25t1stbwj",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/872698221e215a7451d8e4d09a351303d2973105@256.webp?v=8",
+      "art_hash": "872698221e215a7451d8e4d09a351303d2973105",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:knife-tricks"
+    },
+    {
+      "name": "Large Appetites",
+      "source_card_id": "41bwkfzhd2929lsxjf6wss3hhn",
+      "source_page": "https://bazaardb.gg/card/41bwkfzhd2929lsxjf6wss3hhn",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/d3a22c0b1ae188c5da07aa70c0655a25ab0433d9@256.webp?v=8",
+      "art_hash": "d3a22c0b1ae188c5da07aa70c0655a25ab0433d9",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:large-appetites"
+    },
+    {
+      "name": "Leaping Tempo",
+      "source_card_id": "x57s1tmcbd4y49c0j920m914n3",
+      "source_page": "https://bazaardb.gg/card/x57s1tmcbd4y49c0j920m914n3",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/88d6773f568a93a07d2559f4f017680951eacdb5@256.webp?v=8",
+      "art_hash": "88d6773f568a93a07d2559f4f017680951eacdb5",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:leaping-tempo"
+    },
+    {
+      "name": "Left Eye",
+      "source_card_id": "4f8tv63bfgwzvsfm41svz8pb9",
+      "source_page": "https://bazaardb.gg/card/4f8tv63bfgwzvsfm41svz8pb9",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/4035d14b089ee337cbf41f1c490040dc1bf2abba@256.webp?v=8",
+      "art_hash": "4035d14b089ee337cbf41f1c490040dc1bf2abba",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:left-eye"
+    },
+    {
+      "name": "Left-Handed",
+      "source_card_id": "5xsfbt7xl63xpqpm0ptd76j2kv",
+      "source_page": "https://bazaardb.gg/card/5xsfbt7xl63xpqpm0ptd76j2kv",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/50f41ed676908c369d926a49183c37fe4651ff62@256.webp?v=8",
+      "art_hash": "50f41ed676908c369d926a49183c37fe4651ff62",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:left-handed"
+    },
+    {
+      "name": "Lefty Loosey",
+      "source_card_id": "jh3hqkw70cktgbhs8ks792q5jy",
+      "source_page": "https://bazaardb.gg/card/jh3hqkw70cktgbhs8ks792q5jy",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/16d7919345c2373358ea4d73d3f387d5e4bfa3d8@256.webp?v=8",
+      "art_hash": "16d7919345c2373358ea4d73d3f387d5e4bfa3d8",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:lefty-loosey"
+    },
+    {
+      "name": "Lethargy",
+      "source_card_id": "n9lv27j0ls1dfh8bxp1xq49pcy",
+      "source_page": "https://bazaardb.gg/card/n9lv27j0ls1dfh8bxp1xq49pcy",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/132fb614b179d09a9dba2c8089fe011edec09768@256.webp?v=8",
+      "art_hash": "132fb614b179d09a9dba2c8089fe011edec09768",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:lethargy"
+    },
+    {
+      "name": "Library Arsonist",
+      "source_card_id": "2qztvjctmtjwtm5cmpsnwf31cd",
+      "source_page": "https://bazaardb.gg/card/2qztvjctmtjwtm5cmpsnwf31cd",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/2008ec91ede075966f2ab2e08b9e4e4a01d43fc4@256.webp?v=8",
+      "art_hash": "2008ec91ede075966f2ab2e08b9e4e4a01d43fc4",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:library-arsonist"
+    },
+    {
+      "name": "Living Flame",
+      "source_card_id": "ww6kt2ws014xppmbcjwgzttt91",
+      "source_page": "https://bazaardb.gg/card/ww6kt2ws014xppmbcjwgzttt91",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/ce8c9e76011910d50bbadcc8e57f1ba25c701268@256.webp?v=8",
+      "art_hash": "ce8c9e76011910d50bbadcc8e57f1ba25c701268",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:living-flame"
+    },
+    {
+      "name": "Long Strides",
+      "source_card_id": "jtx5fqk3nn133bf6pnj2325v01",
+      "source_page": "https://bazaardb.gg/card/jtx5fqk3nn133bf6pnj2325v01",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/86c04828a48b06c3ca486c1f6ae72ff75c5cbf86@256.webp?v=8",
+      "art_hash": "86c04828a48b06c3ca486c1f6ae72ff75c5cbf86",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:long-strides"
+    },
+    {
+      "name": "Mak's Confidant",
+      "source_card_id": "9c80bd6yh1c0mxfxb0gxbvwdsz",
+      "source_page": "https://bazaardb.gg/card/9c80bd6yh1c0mxfxb0gxbvwdsz",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/732ecadc10f4dca95bd3743e3e74cc25785b8ea5@256.webp?v=8",
+      "art_hash": "732ecadc10f4dca95bd3743e3e74cc25785b8ea5",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:mak-s-confidant"
+    },
+    {
+      "name": "Makeshift Plate",
+      "source_card_id": "4jnq9xcs1yjtstytw4jdn6w6vj",
+      "source_page": "https://bazaardb.gg/card/4jnq9xcs1yjtstytw4jdn6w6vj",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/6dc8642b2ea0c3bc2bf7b7fc7b0432ec1a428975@256.webp?v=8",
+      "art_hash": "6dc8642b2ea0c3bc2bf7b7fc7b0432ec1a428975",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:makeshift-plate"
+    },
+    {
+      "name": "Matching Tempo",
+      "source_card_id": "g8n1l2bk4tqj7q01dk5btb3dqm",
+      "source_page": "https://bazaardb.gg/card/g8n1l2bk4tqj7q01dk5btb3dqm",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/3945acd0079ed67ae0e1f27e488304cd29df9754@256.webp?v=8",
+      "art_hash": "3945acd0079ed67ae0e1f27e488304cd29df9754",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:matching-tempo"
+    },
+    {
+      "name": "Medic's Flame",
+      "source_card_id": "msy8tj2pnvspjv1kvc95fm736y",
+      "source_page": "https://bazaardb.gg/card/msy8tj2pnvspjv1kvc95fm736y",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/d888d925c954efee1258fbdd39274702022623ac@256.webp?v=8",
+      "art_hash": "d888d925c954efee1258fbdd39274702022623ac",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:medic-s-flame"
+    },
+    {
+      "name": "Medic's Precision",
+      "source_card_id": "z0j9d8c472376879kn27z102b7",
+      "source_page": "https://bazaardb.gg/card/z0j9d8c472376879kn27z102b7",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/158fdd6ca91917bf35b497e5a4f40008aca10937@256.webp?v=8",
+      "art_hash": "158fdd6ca91917bf35b497e5a4f40008aca10937",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:medic-s-precision"
+    },
+    {
+      "name": "Medic's Shield",
+      "source_card_id": "skx0c2np4gs5vzc4pdg9k29vfm",
+      "source_page": "https://bazaardb.gg/card/skx0c2np4gs5vzc4pdg9k29vfm",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/06075401007fce28f8f3fc3ee8d754042740e5f0@256.webp?v=8",
+      "art_hash": "06075401007fce28f8f3fc3ee8d754042740e5f0",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:medic-s-shield"
+    },
+    {
+      "name": "Medic's Wrath",
+      "source_card_id": "3120p5t0cl48d9kkdlklvjsw26",
+      "source_page": "https://bazaardb.gg/card/3120p5t0cl48d9kkdlklvjsw26",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/34b1e62c35e919851c25f12481fb31f09655ed57@256.webp?v=8",
+      "art_hash": "34b1e62c35e919851c25f12481fb31f09655ed57",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:medic-s-wrath"
+    },
+    {
+      "name": "Melted Crayons",
+      "source_card_id": "2hyz4zy3hxnbcychj368mbq3kb",
+      "source_page": "https://bazaardb.gg/card/2hyz4zy3hxnbcychj368mbq3kb",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/2e1a01ba3f02ddb6638816199962212cd14c91e2@256.webp?v=8",
+      "art_hash": "2e1a01ba3f02ddb6638816199962212cd14c91e2",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:melted-crayons"
+    },
+    {
+      "name": "Mixed Message",
+      "source_card_id": "dhtft36cd5zqtbqwhp4q7v0l82",
+      "source_page": "https://bazaardb.gg/card/dhtft36cd5zqtbqwhp4q7v0l82",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/a0c06b768800109badbe0e1bae426b39394c9ac2@256.webp?v=8",
+      "art_hash": "a0c06b768800109badbe0e1bae426b39394c9ac2",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:mixed-message"
+    },
+    {
+      "name": "Moth to a Flame",
+      "source_card_id": "dyvhnxz035x5fl1h3b7w77f5m8",
+      "source_page": "https://bazaardb.gg/card/dyvhnxz035x5fl1h3b7w77f5m8",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/272ba144dcd093cc71062accfe0d48d740fd3e7f@256.webp?v=8",
+      "art_hash": "272ba144dcd093cc71062accfe0d48d740fd3e7f",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:moth-to-a-flame"
+    },
+    {
+      "name": "Net Launcher",
+      "source_card_id": "td0clmsb0t63ctmx1k9j2j202n",
+      "source_page": "https://bazaardb.gg/card/td0clmsb0t63ctmx1k9j2j202n",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/d98e4f6fd935db7c7ca38327bbc0b2e03ca14a7b@256.webp?v=8",
+      "art_hash": "d98e4f6fd935db7c7ca38327bbc0b2e03ca14a7b",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:net-launcher"
+    },
+    {
+      "name": "Noisy Cricket",
+      "source_card_id": "10n5h1bm8sqlbqtwnfcjq3lcssw",
+      "source_page": "https://bazaardb.gg/card/10n5h1bm8sqlbqtwnfcjq3lcssw",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/9191175aa3b1e9fab28870bacc014bcb35cfd6d7@256.webp?v=8",
+      "art_hash": "9191175aa3b1e9fab28870bacc014bcb35cfd6d7",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:noisy-cricket"
+    },
+    {
+      "name": "Peaceful Eye",
+      "source_card_id": "ys8vtzqht24tm10q8pfcqccdh5",
+      "source_page": "https://bazaardb.gg/card/ys8vtzqht24tm10q8pfcqccdh5",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/5422d518e7d079bd4f0d8e5c299604549945f108@256.webp?v=8",
+      "art_hash": "5422d518e7d079bd4f0d8e5c299604549945f108",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:peaceful-eye"
+    },
+    {
+      "name": "Pianissimo",
+      "source_card_id": "19nm6c8kj1cjt9cjn0zd82j5vxs",
+      "source_page": "https://bazaardb.gg/card/19nm6c8kj1cjt9cjn0zd82j5vxs",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/bd13d240bdc0332df8aa2818c1681b00655754cc@256.webp?v=8",
+      "art_hash": "bd13d240bdc0332df8aa2818c1681b00655754cc",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:pianissimo"
+    },
+    {
+      "name": "Pillow Fort",
+      "source_card_id": "28w14cvtsyh15t40f2lz7km1h2",
+      "source_page": "https://bazaardb.gg/card/28w14cvtsyh15t40f2lz7km1h2",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/92c62e704b25042c4ac3ced01752012a4ff65ba5@256.webp?v=8",
+      "art_hash": "92c62e704b25042c4ac3ced01752012a4ff65ba5",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:pillow-fort"
+    },
+    {
+      "name": "Plowshares to Swords",
+      "source_card_id": "t4cc9yxxf3j80wlmt74b745t5h",
+      "source_page": "https://bazaardb.gg/card/t4cc9yxxf3j80wlmt74b745t5h",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/4b5d120bf496494392aa8d0bb36d777fdc23a589@256.webp?v=8",
+      "art_hash": "4b5d120bf496494392aa8d0bb36d777fdc23a589",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:plowshares-to-swords"
+    },
+    {
+      "name": "Pygmalien's Client",
+      "source_card_id": "hqcbz8jx8p2jn35g9h995y2wcm",
+      "source_page": "https://bazaardb.gg/card/hqcbz8jx8p2jn35g9h995y2wcm",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/b96576657542be7b3096d06f0ece06e5318f2928@256.webp?v=8",
+      "art_hash": "b96576657542be7b3096d06f0ece06e5318f2928",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:pygmalien-s-client"
+    },
+    {
+      "name": "Quick Defenses",
+      "source_card_id": "k9tml06fxqp95ky5g9f0f8vlzd",
+      "source_page": "https://bazaardb.gg/card/k9tml06fxqp95ky5g9f0f8vlzd",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/1cb134d9dbab886681201181d8bb770ee920e49f@256.webp?v=8",
+      "art_hash": "1cb134d9dbab886681201181d8bb770ee920e49f",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:quick-defenses"
+    },
+    {
+      "name": "Quick Ignition",
+      "source_card_id": "jmn3ljlvjn47n87yxvd6yvhm5t",
+      "source_page": "https://bazaardb.gg/card/jmn3ljlvjn47n87yxvd6yvhm5t",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/f18f40be6d295417c3dc5b6a6093b19002d884f3@256.webp?v=8",
+      "art_hash": "f18f40be6d295417c3dc5b6a6093b19002d884f3",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:quick-ignition"
+    },
+    {
+      "name": "Re-Tooled",
+      "source_card_id": "12v3ghf9xgplnjb1wmq6f6nqzp1",
+      "source_page": "https://bazaardb.gg/card/12v3ghf9xgplnjb1wmq6f6nqzp1",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/cee8453ac45e8a913ce685384e265f0b97dbe1c7@256.webp?v=8",
+      "art_hash": "cee8453ac45e8a913ce685384e265f0b97dbe1c7",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:re-tooled"
+    },
+    {
+      "name": "Rear Shielding",
+      "source_card_id": "sqnd5mvpltd73h3fg2d60b0cwj",
+      "source_page": "https://bazaardb.gg/card/sqnd5mvpltd73h3fg2d60b0cwj",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/a07c44aeed89591ecbd062e92d4647c34552c73e@256.webp?v=8",
+      "art_hash": "a07c44aeed89591ecbd062e92d4647c34552c73e",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:rear-shielding"
+    },
+    {
+      "name": "Regenerative",
+      "source_card_id": "vbhd4bg4n4vk8d5g2vzy7ltskv",
+      "source_page": "https://bazaardb.gg/card/vbhd4bg4n4vk8d5g2vzy7ltskv",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/62aef87abef2e185b2b53fc9543f385d5948b442@256.webp?v=8",
+      "art_hash": "62aef87abef2e185b2b53fc9543f385d5948b442",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:regenerative"
+    },
+    {
+      "name": "Reverb",
+      "source_card_id": "13gnnl52sk1c35xxxl6t4k9djd9",
+      "source_page": "https://bazaardb.gg/card/13gnnl52sk1c35xxxl6t4k9djd9",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/8fb23cff9d5c646b0944ca72d646369b7af7947d@256.webp?v=8",
+      "art_hash": "8fb23cff9d5c646b0944ca72d646369b7af7947d",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:reverb"
+    },
+    {
+      "name": "Right Eye",
+      "source_card_id": "1865v8vb5yb1dtwbs74phyd75d0",
+      "source_page": "https://bazaardb.gg/card/1865v8vb5yb1dtwbs74phyd75d0",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/14e15e805ac756fa0a15e5f2e7ae7fcc1eee102b@256.webp?v=8",
+      "art_hash": "14e15e805ac756fa0a15e5f2e7ae7fcc1eee102b",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:right-eye"
+    },
+    {
+      "name": "Right-Handed",
+      "source_card_id": "3wl0wt8729h4cfsq1sj56ftlw7",
+      "source_page": "https://bazaardb.gg/card/3wl0wt8729h4cfsq1sj56ftlw7",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/52fb508fbe2fdf58a220658850e23b2dbec09a5f@256.webp?v=8",
+      "art_hash": "52fb508fbe2fdf58a220658850e23b2dbec09a5f",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:right-handed"
+    },
+    {
+      "name": "Righty Tighty",
+      "source_card_id": "yd7y9wwzhz45lj6811fctl22vv",
+      "source_page": "https://bazaardb.gg/card/yd7y9wwzhz45lj6811fctl22vv",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/8aca6eea2efe2a88f39cffd7bbcdbd66cee6069b@256.webp?v=8",
+      "art_hash": "8aca6eea2efe2a88f39cffd7bbcdbd66cee6069b",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:righty-tighty"
+    },
+    {
+      "name": "Running with Scissors",
+      "source_card_id": "dlcnk8ddwnk0gjpfhmsh9mmtn",
+      "source_page": "https://bazaardb.gg/card/dlcnk8ddwnk0gjpfhmsh9mmtn",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/d7d82d4fe050bd83f8e7eb9bc40fef9512389d4e@256.webp?v=8",
+      "art_hash": "d7d82d4fe050bd83f8e7eb9bc40fef9512389d4e",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:running-with-scissors"
+    },
+    {
+      "name": "Sabotage",
+      "source_card_id": "19pwcxmfy02xyftpy0fsmlnkgf1",
+      "source_page": "https://bazaardb.gg/card/19pwcxmfy02xyftpy0fsmlnkgf1",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/8056d479c4d66ca86eceff68528f2b72a57b702d@256.webp?v=8",
+      "art_hash": "8056d479c4d66ca86eceff68528f2b72a57b702d",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:sabotage"
+    },
+    {
+      "name": "Scavenger",
+      "source_card_id": "17cww9nsk6hzl13215ncs460647",
+      "source_page": "https://bazaardb.gg/card/17cww9nsk6hzl13215ncs460647",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/3baf085471a4bcbe446eaf628c74f958c379b803@256.webp?v=8",
+      "art_hash": "3baf085471a4bcbe446eaf628c74f958c379b803",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:scavenger"
+    },
+    {
+      "name": "Searing Flames",
+      "source_card_id": "f1j5fj072ct1cvvhhcb0btkml1",
+      "source_page": "https://bazaardb.gg/card/f1j5fj072ct1cvvhhcb0btkml1",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/f05cbf9348e1a36830536fb97b5d774a34f874ff@256.webp?v=8",
+      "art_hash": "f05cbf9348e1a36830536fb97b5d774a34f874ff",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:searing-flames"
+    },
+    {
+      "name": "Second Wind",
+      "source_card_id": "ct9pwwv420chs1jc902vgpv4fl",
+      "source_page": "https://bazaardb.gg/card/ct9pwwv420chs1jc902vgpv4fl",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/06a4427e0fcbf77665cb3d51637db20781a7078f@256.webp?v=8",
+      "art_hash": "06a4427e0fcbf77665cb3d51637db20781a7078f",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:second-wind"
+    },
+    {
+      "name": "Sharp Corners",
+      "source_card_id": "17q8gpbk0nkp48jkd4zgmtl91pw",
+      "source_page": "https://bazaardb.gg/card/17q8gpbk0nkp48jkd4zgmtl91pw",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/f92519a6d87351b6ee5d775a392f8231857c39b4@256.webp?v=8",
+      "art_hash": "f92519a6d87351b6ee5d775a392f8231857c39b4",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:sharp-corners"
+    },
+    {
+      "name": "Sharpshooter",
+      "source_card_id": "8vdw7zcf0d2qfbsm39vdzldm21",
+      "source_page": "https://bazaardb.gg/card/8vdw7zcf0d2qfbsm39vdzldm21",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/ab9063ea9125d337897a903e3b4bdbe294fade14@256.webp?v=8",
+      "art_hash": "ab9063ea9125d337897a903e3b4bdbe294fade14",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:sharpshooter"
+    },
+    {
+      "name": "Shield Bash",
+      "source_card_id": "kbfqhbw8n55pty7fjckb4jj10g",
+      "source_page": "https://bazaardb.gg/card/kbfqhbw8n55pty7fjckb4jj10g",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/b8c116282eb8f52392a1d967293981c86293921d@256.webp?v=8",
+      "art_hash": "b8c116282eb8f52392a1d967293981c86293921d",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:shield-bash"
+    },
+    {
+      "name": "Slow and Steady",
+      "source_card_id": "hb62593mxxnlmbs82ybl8v1hw1",
+      "source_page": "https://bazaardb.gg/card/hb62593mxxnlmbs82ybl8v1hw1",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/d2a0e7ccf7368450b6c618b40b2fd687494ca3e7@256.webp?v=8",
+      "art_hash": "d2a0e7ccf7368450b6c618b40b2fd687494ca3e7",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:slow-and-steady"
+    },
+    {
+      "name": "Slow Burn",
+      "source_card_id": "126s8kpz3b17xvydwlk0gn6z7x5",
+      "source_page": "https://bazaardb.gg/card/126s8kpz3b17xvydwlk0gn6z7x5",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/4ddbe81e462fc279c2ff71f6c5a32c6f2556eea9@256.webp?v=8",
+      "art_hash": "4ddbe81e462fc279c2ff71f6c5a32c6f2556eea9",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:slow-burn"
+    },
+    {
+      "name": "Slowed Targets",
+      "source_card_id": "35g2j4wdv4ctj6ys3pzc4vwz7f",
+      "source_page": "https://bazaardb.gg/card/35g2j4wdv4ctj6ys3pzc4vwz7f",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/edf95b60f02025c735ce0ccfb6359bdc564ccbba@256.webp?v=8",
+      "art_hash": "edf95b60f02025c735ce0ccfb6359bdc564ccbba",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:slowed-targets"
+    },
+    {
+      "name": "Static Acceleration",
+      "source_card_id": "7zhj95dq4lz9f570cx3tkyf8pg",
+      "source_page": "https://bazaardb.gg/card/7zhj95dq4lz9f570cx3tkyf8pg",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/943d50dc61417c4a6a1c3078a233e3be7310659d@256.webp?v=8",
+      "art_hash": "943d50dc61417c4a6a1c3078a233e3be7310659d",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:static-acceleration"
+    },
+    {
+      "name": "Stelle's Supplier",
+      "source_card_id": "xl29k7cjnfs306211nn72z7897",
+      "source_page": "https://bazaardb.gg/card/xl29k7cjnfs306211nn72z7897",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/906cc086fcd94fb9d1efcb0a6debe9071d7d5434@256.webp?v=8",
+      "art_hash": "906cc086fcd94fb9d1efcb0a6debe9071d7d5434",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:stelle-s-supplier"
+    },
+    {
+      "name": "Stop That!",
+      "source_card_id": "v2sfxmk7k82jb89bhb839nsjnq",
+      "source_page": "https://bazaardb.gg/card/v2sfxmk7k82jb89bhb839nsjnq",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/e5cccf4b95737e67d09fab2134b28e9974ecf748@256.webp?v=8",
+      "art_hash": "e5cccf4b95737e67d09fab2134b28e9974ecf748",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:stop-that"
+    },
+    {
+      "name": "Streamline Weapon",
+      "source_card_id": "9msh7j2t9tpjs9lwcmy54g6p3k",
+      "source_page": "https://bazaardb.gg/card/9msh7j2t9tpjs9lwcmy54g6p3k",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/0ccbd7fb8ed598a0a6589137d2da41556c9feaf3@256.webp?v=8",
+      "art_hash": "0ccbd7fb8ed598a0a6589137d2da41556c9feaf3",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:streamline-weapon"
+    },
+    {
+      "name": "Strength",
+      "source_card_id": "19gtzndjjyb09p434w6vzwxvcbd",
+      "source_page": "https://bazaardb.gg/card/19gtzndjjyb09p434w6vzwxvcbd",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/63ecb0d003abf600af5b166d58a3b6c347c860af@256.webp?v=8",
+      "art_hash": "63ecb0d003abf600af5b166d58a3b6c347c860af",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:strength"
+    },
+    {
+      "name": "Stunning Strike",
+      "source_card_id": "4sbtw1jj1g1kxbc54q9y94y726",
+      "source_page": "https://bazaardb.gg/card/4sbtw1jj1g1kxbc54q9y94y726",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/b13702536adff7848e96d093ba3422037f11ee59@256.webp?v=8",
+      "art_hash": "b13702536adff7848e96d093ba3422037f11ee59",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:stunning-strike"
+    },
+    {
+      "name": "Supply Cache",
+      "source_card_id": "f73vw2xwz2kzfk64zj0j49hym6",
+      "source_page": "https://bazaardb.gg/card/f73vw2xwz2kzfk64zj0j49hym6",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/a793b31fdc973862100ff7f9672270c3e5404ec5@256.webp?v=8",
+      "art_hash": "a793b31fdc973862100ff7f9672270c3e5404ec5",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:supply-cache"
+    },
+    {
+      "name": "Tempering",
+      "source_card_id": "32ww56d7fyldfb1dhs9fm71fzj",
+      "source_page": "https://bazaardb.gg/card/32ww56d7fyldfb1dhs9fm71fzj",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/7bfa1a49717498fd201b0593558598168e65cb11@256.webp?v=8",
+      "art_hash": "7bfa1a49717498fd201b0593558598168e65cb11",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:tempering"
+    },
+    {
+      "name": "Temporal Strike",
+      "source_card_id": "4s0w3c52gw8j9xjdxjs1kwxlhf",
+      "source_page": "https://bazaardb.gg/card/4s0w3c52gw8j9xjdxjs1kwxlhf",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/88e57275178c372ff34f72fb895effa85c6f4ab6@256.webp?v=8",
+      "art_hash": "88e57275178c372ff34f72fb895effa85c6f4ab6",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:temporal-strike"
+    },
+    {
+      "name": "Thrifted Threads",
+      "source_card_id": "wzwm7bz5fj79w7p4snq1khgp1q",
+      "source_page": "https://bazaardb.gg/card/wzwm7bz5fj79w7p4snq1khgp1q",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/093c3b67c4f3ae3d4cbaf3040d18a545564ae090@256.webp?v=8",
+      "art_hash": "093c3b67c4f3ae3d4cbaf3040d18a545564ae090",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:thrifted-threads"
+    },
+    {
+      "name": "Tiny Dancer",
+      "source_card_id": "8hb7h89zb8l79tc46635qvpmyf",
+      "source_page": "https://bazaardb.gg/card/8hb7h89zb8l79tc46635qvpmyf",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/9c5208bdc4e5548cf116730c258cc42bb58b1e5e@256.webp?v=8",
+      "art_hash": "9c5208bdc4e5548cf116730c258cc42bb58b1e5e",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:tiny-dancer"
+    },
+    {
+      "name": "Tools of the Trade",
+      "source_card_id": "jzdj61b6wx776st4v52n3pffnm",
+      "source_page": "https://bazaardb.gg/card/jzdj61b6wx776st4v52n3pffnm",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/e574178218db100bdbc6eb440ed961f50e78611b@256.webp?v=8",
+      "art_hash": "e574178218db100bdbc6eb440ed961f50e78611b",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:tools-of-the-trade"
+    },
+    {
+      "name": "Toughness",
+      "source_card_id": "6ftzs1pfdj3t4qgx9h53d6pwk0",
+      "source_page": "https://bazaardb.gg/card/6ftzs1pfdj3t4qgx9h53d6pwk0",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/62ee8d8b02805bb8e558bfc8c684232129dfbf57@256.webp?v=8",
+      "art_hash": "62ee8d8b02805bb8e558bfc8c684232129dfbf57",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:toughness"
+    },
+    {
+      "name": "Tracer Fire",
+      "source_card_id": "l6xgwy6ftvdf81y8t3jjm90w3c",
+      "source_page": "https://bazaardb.gg/card/l6xgwy6ftvdf81y8t3jjm90w3c",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/7911ccbcb7a0f5b8180384dca89f03edb57d7c9f@256.webp?v=8",
+      "art_hash": "7911ccbcb7a0f5b8180384dca89f03edb57d7c9f",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:tracer-fire"
+    },
+    {
+      "name": "Tremolo",
+      "source_card_id": "vwcy0dm4spkz1zyb1c5wj5tnzx",
+      "source_page": "https://bazaardb.gg/card/vwcy0dm4spkz1zyb1c5wj5tnzx",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/08ab56556c44f46fc97aba1f164128322cffc848@256.webp?v=8",
+      "art_hash": "08ab56556c44f46fc97aba1f164128322cffc848",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:tremolo"
+    },
+    {
+      "name": "Vanessa's Fence",
+      "source_card_id": "xktjnhjyv4d7kmvf7n8095kw4b",
+      "source_page": "https://bazaardb.gg/card/xktjnhjyv4d7kmvf7n8095kw4b",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/bd382fbf87928a9f8063d9a2dc17073fa7a73771@256.webp?v=8",
+      "art_hash": "bd382fbf87928a9f8063d9a2dc17073fa7a73771",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:vanessa-s-fence"
+    },
+    {
+      "name": "Virtuoso",
+      "source_card_id": "jdfb31bv25w5z05qycx1326bcc",
+      "source_page": "https://bazaardb.gg/card/jdfb31bv25w5z05qycx1326bcc",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/2c31e49ea8c6e6692cfca78f5c830658af7b3cd8@256.webp?v=8",
+      "art_hash": "2c31e49ea8c6e6692cfca78f5c830658af7b3cd8",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:virtuoso"
+    },
+    {
+      "name": "Workin' Hard",
+      "source_card_id": "lljnz0s32c9fct4cx1bjydf0v2",
+      "source_page": "https://bazaardb.gg/card/lljnz0s32c9fct4cx1bjydf0v2",
+      "art_url": "https://s.bazaardb.gg/v1/z20.0/12459fb4c8d67aa2ffc7f4ee23adb5be1116682b@256.webp?v=8",
+      "art_hash": "12459fb4c8d67aa2ffc7f4ee23adb5be1116682b",
+      "entity_type": "skill",
+      "canonical_entity_id": "bazaar:skill:workin-hard"
+    }
+  ]
+}
