@@ -6,6 +6,7 @@ on:
       - 'apps/bazaar-learning-shadow/**'
       - 'catalogue/verified-item-id-overlay-v1.json'
       - 'catalogue/the-dragons-patch203-source-v1.json'
+      - 'catalogue/the-dragons-patch203-gameplay-previews-v1.json'
       - '.github/workflows/item-catalog-overlay-tests.yml'
   push:
     branches: [main]
@@ -14,6 +15,7 @@ on:
       - 'apps/bazaar-learning-shadow/**'
       - 'catalogue/verified-item-id-overlay-v1.json'
       - 'catalogue/the-dragons-patch203-source-v1.json'
+      - 'catalogue/the-dragons-patch203-gameplay-previews-v1.json'
       - '.github/workflows/item-catalog-overlay-tests.yml'
 jobs:
   verify:
@@ -34,5 +36,9 @@ jobs:
         run: node --check apps/bazaar-screenshot-lab/dragons-art-import-v1.js
       - name: Verify complete Dragons patch-20.3 source inventory and art isolation
         run: node --test apps/bazaar-screenshot-lab/test/dragons-patch203-import.test.mjs
+      - name: Test staged reference bank preserves 1,078 legacy references
+        run: node --test apps/bazaar-screenshot-lab/test/dragons-augmented-bank-v1.test.mjs
+      - name: Validate all Dragons gameplay/tier source previews
+        run: node --test apps/bazaar-screenshot-lab/test/dragons-gameplay-previews-v1.test.mjs
       - name: Verify Starfish and Dragons catalogue overlay invariants
         run: node apps/bazaar-screenshot-lab/test-verified-overlay.cjs

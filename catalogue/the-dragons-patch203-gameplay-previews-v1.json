@@ -1,0 +1,3037 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_dragons_patch203_gameplay_previews_v1",
+  "source": "BazaarDB search result card text, The Dragons hero-tagged 20.3 snapshot",
+  "recorded_on": "2026-12-09",
+  "source_manifest": "catalogue/the-dragons-patch203-source-v1.json",
+  "counts": {
+    "item_source_records": 180,
+    "skill_source_records": 155,
+    "rows_truncated_320_chars": 2
+  },
+  "notes": [
+    "Transcribed source-visible action/tier text for downstream metadata parsing; entries are display snippets, NOT a fully parsed canonical effect schema.",
+    "The Dragons hero/item/skill association comes from source search query, not heuristic name guesses.",
+    "Numerical tier variations use source delimiter » and have not been interpreted as a single tier.",
+    "No absent effect or stat values are fabricated."
+  ],
+  "items": [
+    {
+      "source_card_id": "v0q2gh3myxcywz2cvpqkctvpjq",
+      "canonical_entity_id": "bazaar:item:a-note",
+      "name": "A Note",
+      "source_page": "https://bazaardb.gg/card/v0q2gh3myxcywz2cvpqkctvpjq",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "A Note DRA SILVER+ 2 tags When you sell this, get an A Note if able Then get an Enchanted small Weapon item from any Hero",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "34czy0fxzf6pw5zc241vm6bjd",
+      "canonical_entity_id": "bazaar:item:aila-chibi",
+      "name": "Aila Chibi",
+      "source_page": "https://bazaardb.gg/card/34czy0fxzf6pw5zc241vm6bjd",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Aila Chibi DRA BRONZE+ TOY WEAPON FRIEND 4.0 SEC Deal 10 » 20 » 40 » 80 Damage Adjacent items have +10 » +20 » +30 » +40",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "17j96hwcmgd4jt6c06s49t0cp5h",
+      "canonical_entity_id": "bazaar:item:amp",
+      "name": "Amp",
+      "source_page": "https://bazaardb.gg/card/17j96hwcmgd4jt6c06s49t0cp5h",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Amp DRA GOLD+ TECH TOOL +2 9.0 » 7.0 SEC Haste adjacent items 3 second(s) 4 : Double the Damage of the item to the right",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "83jy4j0gy4d7n7b2n97v5q352c",
+      "canonical_entity_id": "bazaar:item:arcade-machine",
+      "name": "Arcade Machine",
+      "source_page": "https://bazaardb.gg/card/83jy4j0gy4d7n7b2n97v5q352c",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Arcade Machine DRA BRONZE+ PROPERTY TOY TECH WEAPON +1 5.0 SEC Deal 25 » 50 » 100 » 200 Damage For each 10 Tempo you gain, this has +1 Multicast",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "nvy59l43bzztfyd89v8h88qng6",
+      "canonical_entity_id": "bazaar:item:b-note",
+      "name": "B Note",
+      "source_page": "https://bazaardb.gg/card/nvy59l43bzztfyd89v8h88qng6",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "B Note DRA SILVER+ 2 tags When you sell this, get a B Note if able Then get an Enchanted small Burn item from any Hero",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "fpy4fd69s8fbtkvp2gw0dxhsfn",
+      "canonical_entity_id": "bazaar:item:backstage-pass",
+      "name": "Backstage Pass",
+      "source_page": "https://bazaardb.gg/card/fpy4fd69s8fbtkvp2gw0dxhsfn",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Backstage Pass DRA SILVER+ When you visit a Merchant, this permanently gains 1 » 2 » 3 value When you sell this, reroll your hourly Encounters",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "w5sw5vccszvppzxxyc7qv0ffgz",
+      "canonical_entity_id": "bazaar:item:backup-dancer",
+      "name": "Backup Dancer",
+      "source_page": "https://bazaardb.gg/card/w5sw5vccszvppzxxyc7qv0ffgz",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Backup Dancer DRA SILVER+ FRIEND +3 3.0 SEC Heal 10 Shield 10 When you gain Tempo, this gains 5 » 10 » 20 Heal and 5 » 10 » 20 Shield",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "1b2p055f8y3w25333gz2z4mcx0w",
+      "canonical_entity_id": "bazaar:item:bandana",
+      "name": "Bandana",
+      "source_page": "https://bazaardb.gg/card/1b2p055f8y3w25333gz2z4mcx0w",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Bandana DRA BRONZE+ APPAREL +1 6.0 SEC Shield 20 » 40 » 80 » 160 When you Crit, reduce this item's Cooldown by 1 second",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "19yf9v7n82cyv8755j6gbkzlmlh",
+      "canonical_entity_id": "bazaar:item:bangles",
+      "name": "Bangles",
+      "source_page": "https://bazaardb.gg/card/19yf9v7n82cyv8755j6gbkzlmlh",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Bangles DRA BRONZE+ APPAREL WEAPON 6.0 SEC Deal 6 Damage When you use an adjacent Weapon, this and it gain 3 » 6 » 9 » 12 Damage",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "mpwvxcv2lhx970gq73kc8l75g",
+      "canonical_entity_id": "bazaar:item:bass",
+      "name": "Bass",
+      "source_page": "https://bazaardb.gg/card/mpwvxcv2lhx970gq73kc8l75g",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Bass DRA SILVER+ WEAPON INSTRUMENT +2 5.0 SEC Deal 50 Damage When you Slow, this gains 25 » 50 » 100",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "kdsk4x0t719413plcm0l03z1zy",
+      "canonical_entity_id": "bazaar:item:bedazzler",
+      "name": "Bedazzler",
+      "source_page": "https://bazaardb.gg/card/kdsk4x0t719413plcm0l03z1zy",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Bedazzler DRA BRONZE+ TOOL 6.0 SEC Enchant 1 » 2 » 3 » 4 non-enchanted item(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "mnw3z25kvk4dhjh24md1qwf84s",
+      "canonical_entity_id": "bazaar:item:black-lipstick",
+      "name": "Black Lipstick",
+      "source_page": "https://bazaardb.gg/card/mnw3z25kvk4dhjh24md1qwf84s",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Black Lipstick DRA BRONZE+ APPAREL At the start of each fight, gain 4 » 6 » 8 » 10 Tempo.",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "gnz5nksxych97x2bq7s2z42t62",
+      "canonical_entity_id": "bazaar:item:blades",
+      "name": "Blades",
+      "source_page": "https://bazaardb.gg/card/gnz5nksxych97x2bq7s2z42t62",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Blades DRA GOLD+ WEAPON APPAREL +2 5.0 SEC 1 : Haste 2 item(s) 1 » 2 second(s) When you Haste, deal 30 » 60 Damage",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "10bhbvfsb2z210lmctd1y9276lx",
+      "canonical_entity_id": "bazaar:item:bomber-jacket",
+      "name": "Bomber Jacket",
+      "source_page": "https://bazaardb.gg/card/10bhbvfsb2z210lmctd1y9276lx",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Bomber Jacket DRA GOLD+ APPAREL 5.0 » 4.0 SEC A Dragon gains +1 Multicast",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "179m1mtklsc05l2pc6tvbgjm3z5",
+      "canonical_entity_id": "bazaar:item:bongos",
+      "name": "Bongos",
+      "source_page": "https://bazaardb.gg/card/179m1mtklsc05l2pc6tvbgjm3z5",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Bongos DRA BRONZE+ INSTRUMENT 1 tag INDUSTRY PLANT D10 3.0 SEC 2 items gain 5 » 10 » 15 » 20",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "mt9xv7xfnkd2hyl87jm3dby6qp",
+      "canonical_entity_id": "bazaar:item:boom-mic",
+      "name": "Boom Mic",
+      "source_page": "https://bazaardb.gg/card/mt9xv7xfnkd2hyl87jm3dby6qp",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Boom Mic DRA BRONZE+ TOOL WEAPON +2 SLUMCEE D5 5.0 SEC Deal 20 Damage When you use an Instrument or Tempo item, this gains 10 » 20 » 40 » 80 Damage",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "d11v7dgf7bfsckk3nttm662ktv",
+      "canonical_entity_id": "bazaar:item:boombox",
+      "name": "Boombox",
+      "source_page": "https://bazaardb.gg/card/d11v7dgf7bfsckk3nttm662ktv",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Boombox DRA SILVER+ TECH +3 Adjacent items have +10% » +20% » +30% Crit Chance When you Crit with an adjacent item, your items gain 10 » 20 » 30 and 10 » 20 » 30",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "jt2423mkc9491wqf2l9bsbn07l",
+      "canonical_entity_id": "bazaar:item:bubble-gum",
+      "name": "Bubble Gum",
+      "source_page": "https://bazaardb.gg/card/jt2423mkc9491wqf2l9bsbn07l",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Bubble Gum DRA BRONZE+ FOOD SODA SWILLER D2 3.0 SEC Heal 10 » 20 » 40 » 80 Every 3rd use, gain 5 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "14hx4291t1shsxqcvnvgkl20fnx",
+      "canonical_entity_id": "bazaar:item:c-note",
+      "name": "C Note",
+      "source_page": "https://bazaardb.gg/card/14hx4291t1shsxqcvnvgkl20fnx",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "C Note DRA SILVER+ 2 tags When you sell this, get a C Note if able Then get an Enchanted small Slow item from any Hero",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "1569blf06yzc84x8l625b6fv95y",
+      "canonical_entity_id": "bazaar:item:choker",
+      "name": "Choker",
+      "source_page": "https://bazaardb.gg/card/1569blf06yzc84x8l625b6fv95y",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Choker DRA SILVER+ APPAREL Your items have +3% » +4% » +5% Crit Chance for each Apparel, Dragon or enchanted item you have",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "1927jqth9w84sm1s6l6y8b6v7l7",
+      "canonical_entity_id": "bazaar:item:chronos-chibi",
+      "name": "Chronos Chibi",
+      "source_page": "https://bazaardb.gg/card/1927jqth9w84sm1s6l6y8b6v7l7",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Chronos Chibi DRA SILVER+ TOY FRIEND 4.0 SEC Haste 1 » 2 » 3 item(s) 1 second(s) When you use an adjacent Toy or Haste item, gain 1 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "gzjbwfynwvl7qgjfgvj1sp9nxg",
+      "canonical_entity_id": "bazaar:item:cobweb-chibi",
+      "name": "Cobweb Chibi",
+      "source_page": "https://bazaardb.gg/card/gzjbwfynwvl7qgjfgvj1sp9nxg",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Cobweb Chibi DRA SILVER+ TOY FRIEND 4.0 SEC Slow 1 » 2 » 3 item(s) 1 second(s) When you use an adjacent Toy or Slow item, gain 1 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "pypq1kphw9jpkft8mphfvsh56h",
+      "canonical_entity_id": "bazaar:item:concert-hall",
+      "name": "Concert Hall",
+      "source_page": "https://bazaardb.gg/card/pypq1kphw9jpkft8mphfvsh56h",
+      "source_tier_marker": "DIAMOND",
+      "listing_effects_preview": "Concert Hall DRA DIAMOND PROPERTY Your Instruments have +1 Multicast When you use an Instrument on a matching Note, gain 1 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "19sktzpyxj13xlwjlccyg85wgd0",
+      "canonical_entity_id": "bazaar:item:confetti-cannon",
+      "name": "Confetti Cannon",
+      "source_page": "https://bazaardb.gg/card/19sktzpyxj13xlwjlccyg85wgd0",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Confetti Cannon DRA BRONZE+ TOY +1 5.0 SEC Burn 5 » 10 » 15 » 20 Gain 1 Tempo for each Toy or Burn item you have Ammo: 1",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "ktnynqw4m1sn753714x5gq1njp",
+      "canonical_entity_id": "bazaar:item:cymbal",
+      "name": "Cymbal",
+      "source_page": "https://bazaardb.gg/card/ktnynqw4m1sn753714x5gq1njp",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Cymbal DRA BRONZE+ INSTRUMENT WEAPON +1 5.0 SEC Deal 20 » 40 » 80 » 160 Damage 1 : Deal 20 » 40 » 80 » 160 Damage 2 : Deal 20 » 40 » 80 » 160 Damage",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "zkztjd878ztkg2f5tzqzgtk2dt",
+      "canonical_entity_id": "bazaar:item:d-note",
+      "name": "D Note",
+      "source_page": "https://bazaardb.gg/card/zkztjd878ztkg2f5tzqzgtk2dt",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "D Note DRA SILVER+ 2 tags When you sell this, get a D Note if able Then get an Enchanted small Shield item from any Hero",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "81ms4cfvbnmz8m7l2g6wgvmlhd",
+      "canonical_entity_id": "bazaar:item:death-metal-drum-kit",
+      "name": "Death Metal Drum Kit",
+      "source_page": "https://bazaardb.gg/card/81ms4cfvbnmz8m7l2g6wgvmlhd",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Death Metal Drum Kit DRA GOLD+ WEAPON INSTRUMENT +2 6.0 SEC Deal 100 » 150 Damage Burn equal to 10% of this item's Damage When you use this, spend 4 to use it again",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "p8vmj201ztxm4lnf1m5fspbk41",
+      "canonical_entity_id": "bazaar:item:disco-drone",
+      "name": "Disco Drone",
+      "source_page": "https://bazaardb.gg/card/p8vmj201ztxm4lnf1m5fspbk41",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Disco Drone DRA BRONZE+ DRONE FRIEND TECH +1 THE BARON BOYS D2 5.0 SEC Shield 20 » 40 » 80 » 160 8 : Charge your other items 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "zglmtw0xz85cvg393qfxmjl4qq",
+      "canonical_entity_id": "bazaar:item:drag-racer",
+      "name": "Drag Racer",
+      "source_page": "https://bazaardb.gg/card/zglmtw0xz85cvg393qfxmjl4qq",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Drag Racer DRA SILVER+ TECH VEHICLE WEAPON +4 INDUSTRY PLANT D10 10.0 SEC 8 : Double this item's Damage Deal 40 » 80 » 120 Damage When you Haste or Slow, Charge this 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "mlyd02d6c710wz337wj1snfy1y",
+      "canonical_entity_id": "bazaar:item:dragon-harp",
+      "name": "Dragon Harp",
+      "source_page": "https://bazaardb.gg/card/mlyd02d6c710wz337wj1snfy1y",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Dragon Harp DRA SILVER+ WEAPON INSTRUMENT DRAGON +2 7.0 SEC Deal 50 » 100 » 200 Damage Haste an item 1 second(s) This has +1 Multicast for each item on a matching Note",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "11zvx751vtgpsp831bfm30bz7mn",
+      "canonical_entity_id": "bazaar:item:dragon-lighter",
+      "name": "Dragon Lighter",
+      "source_page": "https://bazaardb.gg/card/11zvx751vtgpsp831bfm30bz7mn",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Dragon Lighter DRA BRONZE+ TOOL DRAGON +1 GHOST PEPPER D7 6.0 SEC Burn 2 » 4 » 6 » 8 2 : This and adjacent items gain 1 » 2 » 3 » 4",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "66y559ffjy4wdssbm3g48n4zs",
+      "canonical_entity_id": "bazaar:item:dragon-statue",
+      "name": "Dragon Statue",
+      "source_page": "https://bazaardb.gg/card/66y559ffjy4wdssbm3g48n4zs",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Dragon Statue DRA BRONZE+ DRAGON PROPERTY +1 RETIREE D4 When you use an adjacent item, Heal 10 » 20 » 40 » 80 When an enemy would Destroy your items, this is Destroyed instead",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "1691wm13xglxnzt10xywfgv76x3",
+      "canonical_entity_id": "bazaar:item:dragon-s-breath-mints",
+      "name": "Dragon's Breath Mints",
+      "source_page": "https://bazaardb.gg/card/1691wm13xglxnzt10xywfgv76x3",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Dragon's Breath Mints DRA BRONZE+ FOOD DRAGON +1 STEW D8 3.0 SEC Burn 3 » 6 » 9 » 12 5 : Freeze 2 items 1 second(s) Ammo: 3",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "10htny624wqnvcwnbhg9td3bn95",
+      "canonical_entity_id": "bazaar:item:dragonheart-pendant",
+      "name": "Dragonheart Pendant",
+      "source_page": "https://bazaardb.gg/card/10htny624wqnvcwnbhg9td3bn95",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Dragonheart Pendant DRA BRONZE+ APPAREL DRAGON 7.0 SEC Shield 5 » 10 » 20 » 40 Burn 1 » 2 » 3 » 4 This has +1 Multicast for each adjacent Dragon item",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "150hc2ddg6vwt4nzm2pfg9v10m9",
+      "canonical_entity_id": "bazaar:item:e-note",
+      "name": "E Note",
+      "source_page": "https://bazaardb.gg/card/150hc2ddg6vwt4nzm2pfg9v10m9",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "E Note DRA SILVER+ 3 tags When you sell this, get an E Note if able Then get an Enchanted small Heal or Regen item from any Hero",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "mw7gfznh50zxz9pb7g7mkzb524",
+      "canonical_entity_id": "bazaar:item:energy-shot",
+      "name": "Energy Shot",
+      "source_page": "https://bazaardb.gg/card/mw7gfznh50zxz9pb7g7mkzb524",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Energy Shot DRA BRONZE+ FOOD SODA SWILLER D2 4.0 SEC Heal 10% of your Max Health Haste your slowest item 2 second(s) Ammo: 1 » 2 » 3 » 4",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "1572wttd0spx9j844vcbcc85fvq",
+      "canonical_entity_id": "bazaar:item:equipment-van",
+      "name": "Equipment Van",
+      "source_page": "https://bazaardb.gg/card/1572wttd0spx9j844vcbcc85fvq",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Equipment Van DRA GOLD+ VEHICLE 6.0 SEC Burn 5 » 10 and Shield 25 » 50 for each type this has This has the Types of items you have in your stash At the start of each day, get a random item from any Hero",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "c7q0yvk7cssmfp50z6235bnc3w",
+      "canonical_entity_id": "bazaar:item:event-poster",
+      "name": "Event Poster",
+      "source_page": "https://bazaardb.gg/card/c7q0yvk7cssmfp50z6235bnc3w",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Event Poster DRA GOLD+ DRAGON MOD SQUAD D5 3.0 SEC Charge 1 » 2 other Dragon(s) 1 second Adjacent items are Dragons",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "hnn0qp4zhj707p4blvntsyfl6h",
+      "canonical_entity_id": "bazaar:item:f-note",
+      "name": "F Note",
+      "source_page": "https://bazaardb.gg/card/hnn0qp4zhj707p4blvntsyfl6h",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "F Note DRA SILVER+ 2 tags When you sell this, get an F Note if able Then get an Enchanted small Haste item from any Hero",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "hydps64jn0dvsky2hvm2lv25jh",
+      "canonical_entity_id": "bazaar:item:fingerless-gloves",
+      "name": "Fingerless Gloves",
+      "source_page": "https://bazaardb.gg/card/hydps64jn0dvsky2hvm2lv25jh",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Fingerless Gloves DRA GOLD+ APPAREL +1 When you spend Tempo, reduce the Cooldowns of adjacent items by 2% » 4%",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "17qt6c0yknwzjn9f6cn8zqp38ym",
+      "canonical_entity_id": "bazaar:item:fireworks-drone",
+      "name": "Fireworks Drone",
+      "source_page": "https://bazaardb.gg/card/17qt6c0yknwzjn9f6cn8zqp38ym",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Fireworks Drone DRA BRONZE+ DRONE TECH +1 DRONE OPERATOR D5 5.0 SEC Burn 4 When you Slow, this gains 1 » 2 » 3 » 4 Burn",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "14zqmtjtt8dzfndq5wkmd9g57yd",
+      "canonical_entity_id": "bazaar:item:flame-skirt",
+      "name": "Flame Skirt",
+      "source_page": "https://bazaardb.gg/card/14zqmtjtt8dzfndq5wkmd9g57yd",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Flame Skirt DRA SILVER+ APPAREL +1 5.0 SEC Haste adjacent items 1 » 2 » 3 second(s) When an adjacent item Slows, Burn 5 » 10 » 15",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "tkz79pbyhg55pjtp76gk5lvkzj",
+      "canonical_entity_id": "bazaar:item:flute",
+      "name": "Flute",
+      "source_page": "https://bazaardb.gg/card/tkz79pbyhg55pjtp76gk5lvkzj",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Flute DRA BRONZE+ WEAPON INSTRUMENT +1 4.0 SEC Deal 10 » 20 » 40 » 80 Damage 2 : Deal 10 » 20 » 40 » 80 Damage",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "3k378fsqpz41f4nfg38b3c00x1",
+      "canonical_entity_id": "bazaar:item:g-note",
+      "name": "G Note",
+      "source_page": "https://bazaardb.gg/card/3k378fsqpz41f4nfg38b3c00x1",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "G Note DRA SILVER+ 2 tags When you sell this, get a G Note if able Then get an Enchanted small Tempo item from any Hero",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "hgs8lghdkc4t1473jhs15pvght",
+      "canonical_entity_id": "bazaar:item:green-screen",
+      "name": "Green Screen",
+      "source_page": "https://bazaardb.gg/card/hgs8lghdkc4t1473jhs15pvght",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Green Screen DRA GOLD+ TECH SLUMCEE D5 4.0 SEC Transform into an Enchanted copy of the item to the left if able",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "130tb9v7b3szjfflfjq0bwbfbf9",
+      "canonical_entity_id": "bazaar:item:guzheng",
+      "name": "Guzheng",
+      "source_page": "https://bazaardb.gg/card/130tb9v7b3szjfflfjq0bwbfbf9",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Guzheng DRA GOLD+ INSTRUMENT WEAPON +2 CORTEK MUSIC GENERATOR D7 5.0 SEC Deal 15 » 30 Damage and Shield 15 » 30 for each Tempo you have When your items Crit, gain 3 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "6h83tqtvpk35zqzxnl162pqwvc",
+      "canonical_entity_id": "bazaar:item:hairpins",
+      "name": "Hairpins",
+      "source_page": "https://bazaardb.gg/card/6h83tqtvpk35zqzxnl162pqwvc",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Hairpins DRA BRONZE+ WEAPON APPAREL TOOL DRAGON +1 4.0 SEC Shield 20 » 40 » 80 » 160 When you Crit with this, Deal Damage equal to triple its Shield",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "184p4v3jyns5sjw0lbkx6qt4kky",
+      "canonical_entity_id": "bazaar:item:harmonica",
+      "name": "Harmonica",
+      "source_page": "https://bazaardb.gg/card/184p4v3jyns5sjw0lbkx6qt4kky",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Harmonica DRA BRONZE+ WEAPON INSTRUMENT 3.0 SEC Deal 5 » 10 » 20 » 40 Damage Items on Monsters have their Cooldowns increased by 5% » 10% » 15% » 20%",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "k55zpbggk62gjbqhn6q99b7nng",
+      "canonical_entity_id": "bazaar:item:heels",
+      "name": "Heels",
+      "source_page": "https://bazaardb.gg/card/k55zpbggk62gjbqhn6q99b7nng",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Heels DRA GOLD+ APPAREL +4 Adjacent items have +20% » +40% Crit Chance Adjacent items have +Damage, Heal, and Shield equal to half their Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "15j68db3m4cbhk5359h0whdydg3",
+      "canonical_entity_id": "bazaar:item:hef-chibi",
+      "name": "Hef Chibi",
+      "source_page": "https://bazaardb.gg/card/15j68db3m4cbhk5359h0whdydg3",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Hef Chibi DRA BRONZE+ TOY FRIEND 6.0 SEC Burn 2 » 4 » 6 » 8 Adjacent items have +2 » +4 » +6 » +8",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "g3c89ng02q6clxl0zws8sxlg4z",
+      "canonical_entity_id": "bazaar:item:hoodie",
+      "name": "Hoodie",
+      "source_page": "https://bazaardb.gg/card/g3c89ng02q6clxl0zws8sxlg4z",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Hoodie DRA SILVER+ APPAREL DRAGON 3 tags When you use a Friend, your items gain 5 » 10 » 15 When you use a Dragon, your items gain 5 » 10 » 15 When you use an Instrument, your items gain 5 » 10 » 15",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "x2kvsv9zpdpb141gmt22xkf7nw",
+      "canonical_entity_id": "bazaar:item:hot-pants",
+      "name": "Hot Pants",
+      "source_page": "https://bazaardb.gg/card/x2kvsv9zpdpb141gmt22xkf7nw",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Hot Pants DRA SILVER+ APPAREL +2 THE BARON BOYS D2 5.0 SEC Shield 30 » 60 » 90 When you Crit, Burn equal to 25% of this item's Shield When you Haste this, your items gain 3 » 6 » 9",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "qtmyl2chppbptwzxqb86m9wgn0",
+      "canonical_entity_id": "bazaar:item:hover-pad",
+      "name": "Hover Pad",
+      "source_page": "https://bazaardb.gg/card/qtmyl2chppbptwzxqb86m9wgn0",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Hover Pad DRA GOLD+ VEHICLE TECH +2 4.0 SEC 2 » 3 item(s) start Flying 3 : Charge your other Flying items 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "80dcgs305f3styygp6s6kzlkt9",
+      "canonical_entity_id": "bazaar:item:ignitar",
+      "name": "Ignitar",
+      "source_page": "https://bazaardb.gg/card/80dcgs305f3styygp6s6kzlkt9",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Ignitar DRA BRONZE+ INSTRUMENT +1 5.0 SEC Burn 4 » 8 » 12 » 16 For each 10 Tempo you gain, this has +1 Multicast",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "8h0fskcmd3b9fv53fw220b4dv2",
+      "canonical_entity_id": "bazaar:item:iso-belle",
+      "name": "ISO-Belle",
+      "source_page": "https://bazaardb.gg/card/8h0fskcmd3b9fv53fw220b4dv2",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "ISO-Belle DRA SILVER+ TECH DRONE FRIEND INDUSTRY PLANT D10 4.0 SEC Slow 1 » 2 » 3 item(s) 2 second(s) At the start of each fight, this starts Flying",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "11lmf6s4f3f0d60mcx24m4tl6jh",
+      "canonical_entity_id": "bazaar:item:jammer",
+      "name": "Jammer",
+      "source_page": "https://bazaardb.gg/card/11lmf6s4f3f0d60mcx24m4tl6jh",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Jammer DRA GOLD+ TECH 4.0 SEC Slow the fastest enemy item 2 » 4 second(s) At the start of each fight, reduce an enemy item's Charge effects by 0.5 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "t68zy5phw3wcjyqtj4t9vwmndm",
+      "canonical_entity_id": "bazaar:item:jin-chibi",
+      "name": "Jin Chibi",
+      "source_page": "https://bazaardb.gg/card/t68zy5phw3wcjyqtj4t9vwmndm",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Jin Chibi DRA BRONZE+ TOY FRIEND DRAGON +1 CORTEK MUSIC GENERATOR D7 4.0 SEC Shield 10 » 20 » 40 » 80 Adjacent items have +10 » +20 » +30 » +40 and +10 » +20 » +30 » +40",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "15qv5ggfx7zchw09y816ftbwc88",
+      "canonical_entity_id": "bazaar:item:keytar",
+      "name": "Keytar",
+      "source_page": "https://bazaardb.gg/card/15qv5ggfx7zchw09y816ftbwc88",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Keytar DRA SILVER+ INSTRUMENT DRAGON +1 SLUMCEE D5 5.0 SEC 3 : Haste your Instruments 1 second(s) When you use an Instrument, Burn 4 » 8 » 12",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "19vm31v4xpp1vhdx251sydbqbz6",
+      "canonical_entity_id": "bazaar:item:kicks",
+      "name": "Kicks",
+      "source_page": "https://bazaardb.gg/card/19vm31v4xpp1vhdx251sydbqbz6",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Kicks DRA BRONZE+ APPAREL DRAGON 5.0 SEC Heal 10 Shield 10 When you use another Dragon or Apparel item, this gains 5 » 10 » 20 » 40 and 5 » 10 » 20 » 40",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "j5cfv3vqjgw7fd3g6xyzqp324x",
+      "canonical_entity_id": "bazaar:item:laser-bow",
+      "name": "Laser Bow",
+      "source_page": "https://bazaardb.gg/card/j5cfv3vqjgw7fd3g6xyzqp324x",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Laser Bow DRA SILVER+ TOOL TECH +2 5.0 SEC Your items gain 2 » 4 » 6 When you Haste, your items gain 1% » 2% » 3% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "jhcdvg7zk4vq9zkp9cnzgxb6d2",
+      "canonical_entity_id": "bazaar:item:light-drone",
+      "name": "Light Drone",
+      "source_page": "https://bazaardb.gg/card/jhcdvg7zk4vq9zkp9cnzgxb6d2",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Light Drone DRA BRONZE+ DRONE TECH CORTEK MUSIC GENERATOR D7 3.0 SEC This starts Flying Slow an item 1 » 2 » 3 » 4 second(s) Every 3rd use, Shield 40 » 80 » 160 » 320",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "9y87xdfy69s5dqhy15x3j0806n",
+      "canonical_entity_id": "bazaar:item:light-up-sneakers",
+      "name": "Light-Up Sneakers",
+      "source_page": "https://bazaardb.gg/card/9y87xdfy69s5dqhy15x3j0806n",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Light-Up Sneakers DRA BRONZE+ APPAREL 3.0 SEC Shield 5 » 10 » 20 » 40 When you use this, Enchant it",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "ggn96gd1sbz1wzg8snkpp5xh8v",
+      "canonical_entity_id": "bazaar:item:lightstick",
+      "name": "Lightstick",
+      "source_page": "https://bazaardb.gg/card/ggn96gd1sbz1wzg8snkpp5xh8v",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Lightstick DRA GOLD+ TOY +1 4.0 SEC Enchant a non-Enchanted item Gain 1 » 2 Tempo for each Enchanted item you have Ammo: 2",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "zp7vcyx3jbzf3pk1fsqx1qfw9b",
+      "canonical_entity_id": "bazaar:item:lumi",
+      "name": "Lumi",
+      "source_page": "https://bazaardb.gg/card/zp7vcyx3jbzf3pk1fsqx1qfw9b",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Lumi DRA SILVER+ FRIEND +2 5.0 » 4.0 » 3.0 SEC Charge adjacent Enchanted items 1 second When you buy or Upgrade this, get a random Note Enchant a non-Enchanted Tool item Quest: Buy 5 Tools OR Enchant a non-Enchanted Tech item Quest: Buy 5 Tech Items",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "y92yyc6dt8kbq6yxpxs18zs0l3",
+      "canonical_entity_id": "bazaar:item:maracas",
+      "name": "Maracas",
+      "source_page": "https://bazaardb.gg/card/y92yyc6dt8kbq6yxpxs18zs0l3",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Maracas DRA BRONZE+ WEAPON INSTRUMENT 4.0 SEC Charge the item to the left 1 second When you use the item to the left, deal 5 » 10 » 15 » 20 Damage",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "pj23pz55zzzyjt7tk15pbh2ztm",
+      "canonical_entity_id": "bazaar:item:mecha-dragon",
+      "name": "Mecha Dragon",
+      "source_page": "https://bazaardb.gg/card/pj23pz55zzzyjt7tk15pbh2ztm",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Mecha Dragon DRA SILVER+ DRAGON TECH VEHICLE 6.0 » 5.0 » 4.0 SEC Multicast: 2 When you use this, Enchant it At the start of each fight, this starts Flying",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "w3x9vjph43mz8b98553l2cd8w1",
+      "canonical_entity_id": "bazaar:item:megaphone",
+      "name": "Megaphone",
+      "source_page": "https://bazaardb.gg/card/w3x9vjph43mz8b98553l2cd8w1",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Megaphone DRA BRONZE+ TOOL 5.0 SEC Haste a Friend 1 » 2 » 3 » 4 second(s) Haste a non-Friend item 1 » 2 » 3 » 4 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "v9xh7pzvd8s6dggq5g1gwhjst2",
+      "canonical_entity_id": "bazaar:item:microphone",
+      "name": "Microphone",
+      "source_page": "https://bazaardb.gg/card/v9xh7pzvd8s6dggq5g1gwhjst2",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Microphone DRA BRONZE+ WEAPON TOOL +1 THE BARON BOYS D2 3.0 SEC Deal 8 » 16 » 32 » 64 Damage 1 : This gains +50% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "b2sx9xwm8jj2zf74y83d3yjs24",
+      "canonical_entity_id": "bazaar:item:mini-disc-launcher",
+      "name": "Mini Disc Launcher",
+      "source_page": "https://bazaardb.gg/card/b2sx9xwm8jj2zf74y83d3yjs24",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Mini Disc Launcher DRA BRONZE+ WEAPON TOY TECH +1 5.0 SEC Deal 5 » 10 » 20 » 40 Damage Ammo: 2 Multicast: 3 When you Crit, Reload this 1 Ammo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "gzwf4lbnb82mtxbclg47hm95tf",
+      "canonical_entity_id": "bazaar:item:mini-keyboard",
+      "name": "Mini Keyboard",
+      "source_page": "https://bazaardb.gg/card/gzwf4lbnb82mtxbclg47hm95tf",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Mini Keyboard DRA SILVER+ INSTRUMENT TECH 6.0 » 5.0 » 4.0 SEC Charge an adjacent Instrument 2 seconds Charge an adjacent Tech item 2 seconds",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "x9nnhwws6vfb5m76bxyl7kq892",
+      "canonical_entity_id": "bazaar:item:multimeter",
+      "name": "Multimeter",
+      "source_page": "https://bazaardb.gg/card/x9nnhwws6vfb5m76bxyl7kq892",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Multimeter DRA GOLD+ TOOL TECH Adjacent items have +15% Crit Chance When you Crit with an adjacent item, Charge 1 » 2 other Tech or Instrument 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "bbbtd67skh9158y6zfcyqgqn7f",
+      "canonical_entity_id": "bazaar:item:neon-sign",
+      "name": "Neon Sign",
+      "source_page": "https://bazaardb.gg/card/bbbtd67skh9158y6zfcyqgqn7f",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Neon Sign DRA BRONZE+ TECH BOUNCERTRON D8 6.0 SEC Shield 10 » 20 » 40 » 80 for each Enchanted item you have At the start of each fight, Enchant this and 1 » 2 » 3 » 4 non-enchanted item(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "107dbf1319g0m2bb7yy97g2kqt2",
+      "canonical_entity_id": "bazaar:item:panpipes",
+      "name": "Panpipes",
+      "source_page": "https://bazaardb.gg/card/107dbf1319g0m2bb7yy97g2kqt2",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Panpipes DRA BRONZE+ INSTRUMENT +2 6.0 SEC Heal 10 When you Haste or Slow, this gains 5 » 10 » 20 » 40",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "133wn7wj5jh8pvsd0w5kf72v74f",
+      "canonical_entity_id": "bazaar:item:patch",
+      "name": "Patch",
+      "source_page": "https://bazaardb.gg/card/133wn7wj5jh8pvsd0w5kf72v74f",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Patch DRA BRONZE+ FRIEND DRAGON +1 5.0 SEC Heal 30 » 60 » 120 » 240 When you Heal or Slow, an item gains 3% » 6% » 9% » 12% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "150l70vf87v24vy39nm30xxjd5c",
+      "canonical_entity_id": "bazaar:item:photo-booth",
+      "name": "Photo Booth",
+      "source_page": "https://bazaardb.gg/card/150l70vf87v24vy39nm30xxjd5c",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Photo Booth DRA SILVER+ PROPERTY 4.0 SEC Haste a Friend and items adjacent to it for 2 » 3 » 4 second(s) At the start of each day, permanently add a random Type to your Friends",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "b65216zxgh8zyj5csh3my5bwt8",
+      "canonical_entity_id": "bazaar:item:pipe-organ",
+      "name": "Pipe Organ",
+      "source_page": "https://bazaardb.gg/card/b65216zxgh8zyj5csh3my5bwt8",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Pipe Organ DRA SILVER+ INSTRUMENT +1 12.0 » 10.0 » 8.0 SEC Burn 10 » 20 » 30 Multicast: 3 When you use another Instrument or Tempo item, Charge this 2 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "xxwfgjzl5yf9wn93k13jf25bn3",
+      "canonical_entity_id": "bazaar:item:power-bank",
+      "name": "Power Bank",
+      "source_page": "https://bazaardb.gg/card/xxwfgjzl5yf9wn93k13jf25bn3",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Power Bank DRA SILVER+ TECH WEAPONS PLATFORM D9 5.0 » 4.0 » 3.0 SEC Charge adjacent items 1 second(s) Ammo: 4 When you use another Tech item, Reload this 1 Ammo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "3sz1t04w49kxgh5lqg9w6p9l67",
+      "canonical_entity_id": "bazaar:item:puffer-jacket",
+      "name": "Puffer Jacket",
+      "source_page": "https://bazaardb.gg/card/3sz1t04w49kxgh5lqg9w6p9l67",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Puffer Jacket DRA SILVER+ APPAREL +1 4.0 SEC Shield equal to 1 » 2 » 3 times this item's Crit Chance Crit Chance: 0 % This has Crit Chance equal to 5 times the Tempo you gained this fight",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "tvdl0xdm7y01nqkzlxync8n95z",
+      "canonical_entity_id": "bazaar:item:pyrotechnics",
+      "name": "Pyrotechnics",
+      "source_page": "https://bazaardb.gg/card/tvdl0xdm7y01nqkzlxync8n95z",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Pyrotechnics DRA BRONZE+ TECH SLUMCEE D5 6.0 SEC Burn 2 » 4 » 6 » 8 When you use a Tech or Instrument, Charge this 1 second",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "13gz4687j2k06qs7kj203908jc1",
+      "canonical_entity_id": "bazaar:item:quixel-chibi",
+      "name": "Quixel Chibi",
+      "source_page": "https://bazaardb.gg/card/13gz4687j2k06qs7kj203908jc1",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Quixel Chibi DRA SILVER+ TOY FRIEND 4.0 SEC Charge another Small item 1 » 2 » 3 second(s) When you use an adjacent Toy or Large item, gain 1 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "jfpt71p75vzvm016vxlgxxlfhp",
+      "canonical_entity_id": "bazaar:item:razor-bow",
+      "name": "Razor Bow",
+      "source_page": "https://bazaardb.gg/card/jfpt71p75vzvm016vxlgxxlfhp",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Razor Bow DRA GOLD+ TOOL WEAPON 4.0 SEC Your items gain +5% » +10% Crit Chance When you Crit, Deal 40 » 80 Damage",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "hg874nf7xvvp004w3bxn753fwn",
+      "canonical_entity_id": "bazaar:item:rhythm-sticks",
+      "name": "Rhythm Sticks",
+      "source_page": "https://bazaardb.gg/card/hg874nf7xvvp004w3bxn753fwn",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Rhythm Sticks DRA BRONZE+ WEAPON INSTRUMENT +1 6.0 SEC Deal 15 » 30 » 60 » 120 Damage When you use another Tempo item, Charge this 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "119y4xwppfb04dbhvpzjx0f59g",
+      "canonical_entity_id": "bazaar:item:rin-chibi",
+      "name": "Rin Chibi",
+      "source_page": "https://bazaardb.gg/card/119y4xwppfb04dbhvpzjx0f59g",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Rin Chibi DRA BRONZE+ TOY FRIEND DRAGON +1 STREET GAMER D3 CORTEK MUSIC GENERATOR D7 4.0 SEC Heal 10 » 20 » 40 » 80 Adjacent items have +10 » +20 » +30 » +40 and +10 » +20 » +30 » +40",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "n0pksvz1n15hqtlf1118xd6cxp",
+      "canonical_entity_id": "bazaar:item:rings",
+      "name": "Rings",
+      "source_page": "https://bazaardb.gg/card/n0pksvz1n15hqtlf1118xd6cxp",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Rings DRA GOLD+ APPAREL DRAGON +4 SLUMCEE D5 6.0 » 5.0 SEC Gain 1 Tempo If you have another item with Burn, Slow, Shield, or Haste, this has +1 Multicast for each",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "tmvljwd488yy7jwsyb2csmq95z",
+      "canonical_entity_id": "bazaar:item:saxophone",
+      "name": "Saxophone",
+      "source_page": "https://bazaardb.gg/card/tmvljwd488yy7jwsyb2csmq95z",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Saxophone DRA SILVER+ INSTRUMENT +1 4.0 SEC Your items gain 15 » 30 » 45 Slow an item 2 » 3 » 4 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "vv70gz9dgyxd7xyw9qh9bxx0vw",
+      "canonical_entity_id": "bazaar:item:scaled-jacket",
+      "name": "Scaled Jacket",
+      "source_page": "https://bazaardb.gg/card/vv70gz9dgyxd7xyw9qh9bxx0vw",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Scaled Jacket DRA GOLD+ APPAREL DRAGON 6.0 SEC Shield 100 » 200 When you use an adjacent item, Burn equal to 20% of this item's Shield",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "sv1c0p2jdh325w52tpjbbjlj96",
+      "canonical_entity_id": "bazaar:item:scorch",
+      "name": "Scorch",
+      "source_page": "https://bazaardb.gg/card/sv1c0p2jdh325w52tpjbbjlj96",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Scorch DRA SILVER+ FRIEND DRAGON 6.0 SEC Burn 4 » 8 » 12 When you use a Dragon or Burn item, this gains 4 » 8 » 12 Burn",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "fdxq7qmkwmhbfm87hmp3s7fh2b",
+      "canonical_entity_id": "bazaar:item:shelby-chibi",
+      "name": "Shelby Chibi",
+      "source_page": "https://bazaardb.gg/card/fdxq7qmkwmhbfm87hmp3s7fh2b",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Shelby Chibi DRA SILVER+ TOY FRIEND 4.0 SEC Charge another Friend 1 » 2 » 3 second(s) When you use an adjacent Toy or Friend, gain 1 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "13chv1g1tt51z6n0q47m5gwkdp6",
+      "canonical_entity_id": "bazaar:item:shredder",
+      "name": "Shredder",
+      "source_page": "https://bazaardb.gg/card/13chv1g1tt51z6n0q47m5gwkdp6",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Shredder DRA BRONZE+ WEAPON INSTRUMENT +1 4.0 SEC Deal 25 » 50 » 100 » 200 Damage 3 : Charge this 2 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "1sd26vvq6kfh8n61fs6x34092q",
+      "canonical_entity_id": "bazaar:item:signal-booster",
+      "name": "Signal Booster",
+      "source_page": "https://bazaardb.gg/card/1sd26vvq6kfh8n61fs6x34092q",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Signal Booster DRA BRONZE+ PROPERTY TECH 2 tags 3.0 SEC Adjacent items gain 1 » 2 » 3 » 4 and 5 » 10 » 15 » 20",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "g3d8wpzyvpxk7fd9ks277pv7pv",
+      "canonical_entity_id": "bazaar:item:smoke-machine",
+      "name": "Smoke Machine",
+      "source_page": "https://bazaardb.gg/card/g3d8wpzyvpxk7fd9ks277pv7pv",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Smoke Machine DRA SILVER+ TOOL DRAGON 4.0 SEC Burn 3 » 6 » 9 When you Burn, Shield 15 » 30 » 60",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "110g2sbhjghphqwt9b9nqnqd8m6",
+      "canonical_entity_id": "bazaar:item:smokey",
+      "name": "Smokey",
+      "source_page": "https://bazaardb.gg/card/110g2sbhjghphqwt9b9nqnqd8m6",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Smokey DRA SILVER+ DRAGON FRIEND +1 4.0 SEC Slow an item 1 » 2 » 3 second(s) 9 : Burn 33 » 66 » 99",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "9pj2p23ycd8fnmx2zvwwpcf9hs",
+      "canonical_entity_id": "bazaar:item:sound-engineer",
+      "name": "Sound Engineer",
+      "source_page": "https://bazaardb.gg/card/9pj2p23ycd8fnmx2zvwwpcf9hs",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Sound Engineer DRA SILVER+ FRIEND +2 2.0 SEC 1 : Adjacent items gain 5% » 10% » 15% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "19pnwyl8zp3mfflswf1x4s2q4pq",
+      "canonical_entity_id": "bazaar:item:sparkler",
+      "name": "Sparkler",
+      "source_page": "https://bazaardb.gg/card/19pnwyl8zp3mfflswf1x4s2q4pq",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Sparkler DRA BRONZE+ TOY HARKUVIAN ROCKET TROOPER D5 4.0 SEC Burn 1 » 2 » 3 » 4 Ammo: 2 Multicast: 3",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "10k3w9d75dg4sgtbtcmzhd2vp2x",
+      "canonical_entity_id": "bazaar:item:spiked-jacket",
+      "name": "Spiked Jacket",
+      "source_page": "https://bazaardb.gg/card/10k3w9d75dg4sgtbtcmzhd2vp2x",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Spiked Jacket DRA BRONZE+ WEAPON APPAREL +1 6.0 SEC Deal Damage equal to the Shield of your Apparel Shield 25 » 50 » 100 » 200",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "s2hjl1lsbyjzm9qgbvq6lybl9q",
+      "canonical_entity_id": "bazaar:item:spray-can",
+      "name": "Spray Can",
+      "source_page": "https://bazaardb.gg/card/s2hjl1lsbyjzm9qgbvq6lybl9q",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Spray Can DRA GOLD+ TOOL 4.0 » 3.0 SEC Enchant the item to the right When you buy this, Enchant it",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "17tl9pwmkt4t1fbnqsxjsmzjp2c",
+      "canonical_entity_id": "bazaar:item:star-projector",
+      "name": "Star Projector",
+      "source_page": "https://bazaardb.gg/card/17tl9pwmkt4t1fbnqsxjsmzjp2c",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Star Projector DRA BRONZE+ TECH TOY INDUSTRY PLANT D10 3.0 SEC Slow an item 2 second(s) Gain 1 » 2 » 3 » 4 Tempo Ammo: 3",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "wgzxfcm8gk091xct2hskdkznfq",
+      "canonical_entity_id": "bazaar:item:stompers",
+      "name": "Stompers",
+      "source_page": "https://bazaardb.gg/card/wgzxfcm8gk091xct2hskdkznfq",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Stompers DRA SILVER+ WEAPON APPAREL 5.0 SEC Deal 25 » 50 » 100 Damage Shield equal to this item's Damage This has +1 Multicast for each adjacent Apparel",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "bmsxp99fv99jld3q87bwkwwj3q",
+      "canonical_entity_id": "bazaar:item:straight-edge",
+      "name": "Straight Edge",
+      "source_page": "https://bazaardb.gg/card/bmsxp99fv99jld3q87bwkwwj3q",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Straight Edge DRA BRONZE+ WEAPON TOOL +2 6.0 SEC Deal 10 » 20 » 40 » 80 Damage When you spend Tempo, this and adjacent items gain 5% » 10% » 15% » 20% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "16ntlxsc1xb4ynxs0f7zdq73l1p",
+      "canonical_entity_id": "bazaar:item:strobe-grenade",
+      "name": "Strobe Grenade",
+      "source_page": "https://bazaardb.gg/card/16ntlxsc1xb4ynxs0f7zdq73l1p",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Strobe Grenade DRA GOLD+ INDUSTRY PLANT D10 6.0 SEC Haste ALL items 1 second(s) Ammo: 1 » 2 When you Haste an item with this, gain 1 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "2l4j4k0q9cvq5zhtx7yhnbvfbl",
+      "canonical_entity_id": "bazaar:item:superfan",
+      "name": "Superfan",
+      "source_page": "https://bazaardb.gg/card/2l4j4k0q9cvq5zhtx7yhnbvfbl",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Superfan DRA SILVER+ FRIEND WEAPON 6.0 SEC Deal 10 » 20 » 40 Damage Shield 10 » 20 » 40 This has +1 Multicast for each Dragon item you have",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "9bb52x683vy7ytd0hbwdzhms87",
+      "canonical_entity_id": "bazaar:item:synth",
+      "name": "Synth",
+      "source_page": "https://bazaardb.gg/card/9bb52x683vy7ytd0hbwdzhms87",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Synth DRA SILVER+ TECH +3 CORTEK MUSIC GENERATOR D7 Tech items to the left have their Cooldowns reduced by 10% » 15% » 20% Items to the right have +20 » +40 » +80 Damage and +20 » +40 » +80 Shield",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "j0p0019fdkcs3g4fx5p30g1p0f",
+      "canonical_entity_id": "bazaar:item:talon-earrings",
+      "name": "Talon Earrings",
+      "source_page": "https://bazaardb.gg/card/j0p0019fdkcs3g4fx5p30g1p0f",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Talon Earrings DRA SILVER+ DRAGON APPAREL 5.0 » 4.0 » 3.0 SEC Charge the item to the left 1 second(s) If the item to the left is a Dragon, this has double Charge",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "13nsz6bx7w4l9nb0glgx3yslcfk",
+      "canonical_entity_id": "bazaar:item:tambourine",
+      "name": "Tambourine",
+      "source_page": "https://bazaardb.gg/card/13nsz6bx7w4l9nb0glgx3yslcfk",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Tambourine DRA BRONZE+ WEAPON INSTRUMENT 4.0 SEC Deal 4 » 8 » 16 » 32 Damage Crit Chance: 15 » 30 » 45 » 60 % When you Crit with this, gain 4 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "fndmynkd08c90lv82bptsfs2fb",
+      "canonical_entity_id": "bazaar:item:ticket-terra",
+      "name": "Ticket Terra",
+      "source_page": "https://bazaardb.gg/card/fndmynkd08c90lv82bptsfs2fb",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Ticket Terra DRA BRONZE+ FRIEND TECH +2 CORTEK MUSIC GENERATOR D7 5.0 SEC Gain 2 » 4 » 6 » 8 Tempo Heal 3 » 6 » 9 » 12 for each Tempo you have At the start of each day, get a Raffle Ticket",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "12y08sk989k6bnpymywpfjdhh4z",
+      "canonical_entity_id": "bazaar:item:tour-bus",
+      "name": "Tour Bus",
+      "source_page": "https://bazaardb.gg/card/12y08sk989k6bnpymywpfjdhh4z",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Tour Bus DRA SILVER+ VEHICLE +1 4.0 SEC Shield 50 » 100 » 150 Haste 1 » 2 » 3 item(s) 2 seconds This gains the Core type. When you use a Friend or Tech item, Charge this 1 second Quest: Visit Dooley Your items start Flying Quest: Visit Stelle Deal Damage equal to this item's Shield Quest: Visit Vanessa This has +Shield",
+      "source_text_truncated_at_320_chars": true
+    },
+    {
+      "source_card_id": "ycf50xzs047vs1596mzv4k8w76",
+      "canonical_entity_id": "bazaar:item:tour-schedule",
+      "name": "Tour Schedule",
+      "source_page": "https://bazaardb.gg/card/ycf50xzs047vs1596mzv4k8w76",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Tour Schedule DRA SILVER+ 1 tag When you complete a quest on any item, gain a Skill from another Hero When you sell this, Upgrade your leftmost item of a lower tier Quest: Visit or Fight a Gold-tier Encounter When you sell this, get an Enchanted item from another Hero Quest: Visit or Fight a Diamond-tier Encounter When",
+      "source_text_truncated_at_320_chars": true
+    },
+    {
+      "source_card_id": "m0w80kzwhf3w91cxgc3k7m907n",
+      "canonical_entity_id": "bazaar:item:trumpet",
+      "name": "Trumpet",
+      "source_page": "https://bazaardb.gg/card/m0w80kzwhf3w91cxgc3k7m907n",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Trumpet DRA BRONZE+ INSTRUMENT +1 INDUSTRY PLANT D10 7.0 » 6.0 » 5.0 » 4.0 SEC Haste an item 2 second(s) 1 : Haste an item 2 second(s) 2 : Haste an item 2 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "s1v8mptt3p9hwzgtwwvmwj4kst",
+      "canonical_entity_id": "bazaar:item:tuba",
+      "name": "Tuba",
+      "source_page": "https://bazaardb.gg/card/s1v8mptt3p9hwzgtwwvmwj4kst",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Tuba DRA SILVER+ INSTRUMENT +1 6.0 » 5.0 » 4.0 SEC Slow 2 item(s) 2 second(s) 2 : Slow 2 items 2 second(s) 4 : Slow 2 items 2 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "gnk45w2djgx84fltv55scb33k2",
+      "canonical_entity_id": "bazaar:item:turner",
+      "name": "Turner",
+      "source_page": "https://bazaardb.gg/card/gnk45w2djgx84fltv55scb33k2",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Turner DRA SILVER+ FRIEND DRONE INSTRUMENT TECH 4.0 SEC Haste this 2 second(s) When you Haste this, gain 2 » 3 » 4 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "gxp338j4kk8b4727cwcy6k69kj",
+      "canonical_entity_id": "bazaar:item:violin-bow",
+      "name": "Violin Bow",
+      "source_page": "https://bazaardb.gg/card/gxp338j4kk8b4727cwcy6k69kj",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Violin Bow DRA SILVER+ WEAPON INSTRUMENT +1 5.0 SEC Deal 50 » 100 » 200 Damage for each of your Hasted items Your items Haste for 1 second longer",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "yx005jzl35l3pl46ydqs6v96l6",
+      "canonical_entity_id": "bazaar:item:visor",
+      "name": "Visor",
+      "source_page": "https://bazaardb.gg/card/yx005jzl35l3pl46ydqs6v96l6",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Visor DRA SILVER+ APPAREL TECH +2 4.0 SEC Gain 1 » 2 » 3 Tempo When you Shield or Heal, Charge this 1 second",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "syh342xmmw6vfx7blgm8vn46v5",
+      "canonical_entity_id": "bazaar:item:vocoder",
+      "name": "Vocoder",
+      "source_page": "https://bazaardb.gg/card/syh342xmmw6vfx7blgm8vn46v5",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Vocoder DRA BRONZE+ TOOL TECH +1 When you spend Tempo, Haste an item 1 » 2 » 3 » 4 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "by0t0m2h64wv7qnst05782xmq5",
+      "canonical_entity_id": "bazaar:item:whistling-glaive",
+      "name": "Whistling Glaive",
+      "source_page": "https://bazaardb.gg/card/by0t0m2h64wv7qnst05782xmq5",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Whistling Glaive DRA GOLD+ DRAGON WEAPON INSTRUMENT +1 10.0 SEC Spend All Tempo: Deal 100 » 150 Damage for each Tempo spent When this becomes Frozen or Slowed, spend 1 Tempo and remove it",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "b1bg7990c26lvcdbq8f7t9qkbn",
+      "canonical_entity_id": "bazaar:item:wig-closet",
+      "name": "Wig Closet",
+      "source_page": "https://bazaardb.gg/card/b1bg7990c26lvcdbq8f7t9qkbn",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Wig Closet DRA GOLD+ APPAREL 4.0 SEC Charge your other Enchanted items or items from other heroes 1 » 2 second(s) When you buy or Upgrade this, this gains 3 random Types",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "9k5wzvfqt6l4b1yt6mg1pw627s",
+      "canonical_entity_id": "bazaar:item:wings",
+      "name": "Wings",
+      "source_page": "https://bazaardb.gg/card/9k5wzvfqt6l4b1yt6mg1pw627s",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Wings DRA SILVER+ APPAREL DRAGON +1 INDUSTRY PLANT D10 4.0 SEC Haste your other Flying items 1 » 2 » 3 second(s) Adjacent items start Flying When you use a Flying item, Heal 20 » 40 » 80",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "16pc3y7d1hvb49c2f0bcg76q38n",
+      "canonical_entity_id": "bazaar:item:wireless-headset",
+      "name": "Wireless Headset",
+      "source_page": "https://bazaardb.gg/card/16pc3y7d1hvb49c2f0bcg76q38n",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Wireless Headset DRA BRONZE+ TECH APPAREL 4.0 SEC Haste an adjacent item 1 » 2 » 3 » 4 seconds",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "w3l38hs2syj5kjb09pjy47njgg",
+      "canonical_entity_id": "bazaar:item:aila-s-package",
+      "name": "Aila's Package",
+      "source_page": "https://bazaardb.gg/card/w3l38hs2syj5kjb09pjy47njgg",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Aila's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Aila, get an Enchanted medium Weapon and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "y5n0dntz6zy541l87bxgnty519",
+      "canonical_entity_id": "bazaar:item:aila-s-package",
+      "name": "Aila's Package",
+      "source_page": "https://bazaardb.gg/card/y5n0dntz6zy541l87bxgnty519",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Aila's Package PYG DOO JUL DRA GOLD+ 1 tag When you sell this to Aila, get an Enchanted large Weapon and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "17xx7t01vblxhp232x9sqhdt2m6",
+      "canonical_entity_id": "bazaar:item:aila-s-package",
+      "name": "Aila's Package",
+      "source_page": "https://bazaardb.gg/card/17xx7t01vblxhp232x9sqhdt2m6",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Aila's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Aila, get an Enchanted small Weapon and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "bqt30mk772f84f0zymwv1l940m",
+      "canonical_entity_id": "bazaar:item:aimbot-s-package",
+      "name": "Aimbot's Package",
+      "source_page": "https://bazaardb.gg/card/bqt30mk772f84f0zymwv1l940m",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Aimbot's Package VAN DOO MAK STE JUL KAR DRA SILVER+ 1 tag When you sell this to Aimbot, get an Enchanted medium Crit from any Hero item and 2 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "t6qqmk5w64m81c33l72ds7cvvx",
+      "canonical_entity_id": "bazaar:item:aimbot-s-package",
+      "name": "Aimbot's Package",
+      "source_page": "https://bazaardb.gg/card/t6qqmk5w64m81c33l72ds7cvvx",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Aimbot's Package VAN DOO MAK STE JUL KAR DRA SILVER+ 1 tag When you sell this to Aimbot, get an Enchanted small Crit from any Hero item and 2 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "dylnnqgn7f1nqzl8j6cd6lg1pd",
+      "canonical_entity_id": "bazaar:item:ande-s-package",
+      "name": "Ande's Package",
+      "source_page": "https://bazaardb.gg/card/dylnnqgn7f1nqzl8j6cd6lg1pd",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Ande's Package VAN PYG DOO MAK STE JUL KAR DRA SILVER 1 tag When you sell this to Ande, get an Enchanted Small item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "qd5w22vt5vwz5dffv220bkv62g",
+      "canonical_entity_id": "bazaar:item:ande-s-package",
+      "name": "Ande's Package",
+      "source_page": "https://bazaardb.gg/card/qd5w22vt5vwz5dffv220bkv62g",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Ande's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Ande, get an Enchanted Small item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "zdc19wy9j399gqbx2vglkqn3sm",
+      "canonical_entity_id": "bazaar:item:ande-s-package",
+      "name": "Ande's Package",
+      "source_page": "https://bazaardb.gg/card/zdc19wy9j399gqbx2vglkqn3sm",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Ande's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Ande, get an Enchanted Small item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "16v803v2vjvhpkstfglw1zw1qgf",
+      "canonical_entity_id": "bazaar:item:barkun-s-package",
+      "name": "Barkun's Package",
+      "source_page": "https://bazaardb.gg/card/16v803v2vjvhpkstfglw1zw1qgf",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Barkun's Package VAN PYG DOO MAK STE JUL KAR DRA SILVER+ 1 tag When you sell this to Barkun, get an Enchanted Large item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "19fmmbt6wqh948l74h96y3h07hb",
+      "canonical_entity_id": "bazaar:item:barkun-s-package",
+      "name": "Barkun's Package",
+      "source_page": "https://bazaardb.gg/card/19fmmbt6wqh948l74h96y3h07hb",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Barkun's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Barkun, get an Enchanted Small item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "19s391pk837stndc2l7f8p5406s",
+      "canonical_entity_id": "bazaar:item:barkun-s-package",
+      "name": "Barkun's Package",
+      "source_page": "https://bazaardb.gg/card/19s391pk837stndc2l7f8p5406s",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Barkun's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Barkun, get an Enchanted Medium item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "ncgf4n4q63560gx7hxcfn9c505",
+      "canonical_entity_id": "bazaar:item:chronos-package",
+      "name": "Chronos' Package",
+      "source_page": "https://bazaardb.gg/card/ncgf4n4q63560gx7hxcfn9c505",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Chronos' Package VAN PYG DOO MAK STE JUL KAR DRA GOLD+ 1 tag When you sell this to Chronos, get an Enchanted medium Haste item and 3 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "1830w2cgyw37txgy21hdzb83p8d",
+      "canonical_entity_id": "bazaar:item:chronos-package",
+      "name": "Chronos' Package",
+      "source_page": "https://bazaardb.gg/card/1830w2cgyw37txgy21hdzb83p8d",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Chronos' Package VAN PYG DOO MAK STE JUL KAR DRA GOLD+ 1 tag When you sell this to Chronos, get an Enchanted small Haste item and 3 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "wfcd4scmx9j3pkbmlz6pc03370",
+      "canonical_entity_id": "bazaar:item:cobweb-s-package",
+      "name": "Cobweb's Package",
+      "source_page": "https://bazaardb.gg/card/wfcd4scmx9j3pkbmlz6pc03370",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Cobweb's Package VAN PYG DOO MAK STE JUL KAR DRA GOLD+ 1 tag When you sell this to Cobweb, get an Enchanted small Slow item and 3 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "163g8y2315csbbykvsbtl7sf0nc",
+      "canonical_entity_id": "bazaar:item:cobweb-s-package",
+      "name": "Cobweb's Package",
+      "source_page": "https://bazaardb.gg/card/163g8y2315csbbykvsbtl7sf0nc",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Cobweb's Package VAN PYG DOO MAK STE JUL KAR DRA GOLD+ 1 tag When you sell this to Cobweb, get an Enchanted medium Slow item and 3 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "m0s99bw7l6kf4hyq0xmbgvxh25",
+      "canonical_entity_id": "bazaar:item:curio-s-package",
+      "name": "Curio's Package",
+      "source_page": "https://bazaardb.gg/card/m0s99bw7l6kf4hyq0xmbgvxh25",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Curio's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Curio, get an Enchanted medium Neutral item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "nmw0xq330ln798gkddym9hhk2b",
+      "canonical_entity_id": "bazaar:item:curio-s-package",
+      "name": "Curio's Package",
+      "source_page": "https://bazaardb.gg/card/nmw0xq330ln798gkddym9hhk2b",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Curio's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Curio, get an Enchanted small Neutral item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "18690zzzjb0wlm87ympm4c54pbt",
+      "canonical_entity_id": "bazaar:item:curio-s-package",
+      "name": "Curio's Package",
+      "source_page": "https://bazaardb.gg/card/18690zzzjb0wlm87ympm4c54pbt",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Curio's Package VAN PYG DOO MAK STE JUL KAR DRA SILVER+ 1 tag When you sell this to Curio, get an Enchanted large Neutral item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "7m1snlcjqqvcxj06vmy1f7l8s",
+      "canonical_entity_id": "bazaar:item:freiya-s-package",
+      "name": "Freiya's Package",
+      "source_page": "https://bazaardb.gg/card/7m1snlcjqqvcxj06vmy1f7l8s",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Freiya's Package VAN PYG DOO MAK STE JUL KAR DRA GOLD+ 1 tag When you sell this to Freiya, get an Enchanted small Freeze item and 3 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "173tq0djxk84lwtsnmhmgf5shv4",
+      "canonical_entity_id": "bazaar:item:freiya-s-package",
+      "name": "Freiya's Package",
+      "source_page": "https://bazaardb.gg/card/173tq0djxk84lwtsnmhmgf5shv4",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Freiya's Package VAN PYG DOO MAK STE JUL KAR DRA GOLD+ 1 tag When you sell this to Freiya, get an Enchanted medium Freeze item and 3 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "d0nwqszdh6pcpm8qgglzkdjd6t",
+      "canonical_entity_id": "bazaar:item:gaseo-s-package",
+      "name": "Gaseo's Package",
+      "source_page": "https://bazaardb.gg/card/d0nwqszdh6pcpm8qgglzkdjd6t",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Gaseo's Package VAN PYG DOO MAK STE JUL KAR DRA SILVER+ 1 tag When you sell this to Gaseo, get an Enchanted medium Apparel from any Hero item and 2 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "xlqj7p0yz2jqk3zmpzfcynlngv",
+      "canonical_entity_id": "bazaar:item:gaseo-s-package",
+      "name": "Gaseo's Package",
+      "source_page": "https://bazaardb.gg/card/xlqj7p0yz2jqk3zmpzfcynlngv",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Gaseo's Package VAN PYG DOO MAK STE JUL KAR DRA SILVER+ 1 tag When you sell this to Gaseo, get an Enchanted small Apparel from any Hero item and 2 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "2wc3wmj500bzmj5nz54308zmcw",
+      "canonical_entity_id": "bazaar:item:goldie-s-package",
+      "name": "Goldie's Package",
+      "source_page": "https://bazaardb.gg/card/2wc3wmj500bzmj5nz54308zmcw",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Goldie's Package VAN PYG DOO MAK STE JUL KAR DRA SILVER+ 1 tag When you sell this to Goldie, get an Enchanted small item and 2 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "j418542p7mncshc1j7bb3dmwcf",
+      "canonical_entity_id": "bazaar:item:goldie-s-package",
+      "name": "Goldie's Package",
+      "source_page": "https://bazaardb.gg/card/j418542p7mncshc1j7bb3dmwcf",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Goldie's Package VAN PYG DOO MAK STE JUL KAR DRA SILVER+ 1 tag When you sell this to Goldie, get an Enchanted medium item and 2 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "snm7048qfswm25nbwwffy7349f",
+      "canonical_entity_id": "bazaar:item:goldie-s-package",
+      "name": "Goldie's Package",
+      "source_page": "https://bazaardb.gg/card/snm7048qfswm25nbwwffy7349f",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Goldie's Package VAN PYG DOO MAK STE JUL KAR DRA SILVER+ 1 tag When you sell this to Goldie, get an Enchanted large item and 2 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "h712blm38cpyypfd2vz1h41033",
+      "canonical_entity_id": "bazaar:item:hef-s-package",
+      "name": "Hef's Package",
+      "source_page": "https://bazaardb.gg/card/h712blm38cpyypfd2vz1h41033",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Hef's Package VAN PYG DOO MAK STE JUL KAR DRA GOLD+ 1 tag When you sell this to Hef, get an Enchanted small Burn item and 3 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "sv9f3flz5w0n52y0vsc0wh9wng",
+      "canonical_entity_id": "bazaar:item:hef-s-package",
+      "name": "Hef's Package",
+      "source_page": "https://bazaardb.gg/card/sv9f3flz5w0n52y0vsc0wh9wng",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Hef's Package VAN PYG DOO MAK STE JUL KAR DRA GOLD+ 1 tag When you sell this to Hef, get an Enchanted medium Burn item and 3 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "1248d5kqswqgq2vl3508qtb008m",
+      "canonical_entity_id": "bazaar:item:hef-s-package",
+      "name": "Hef's Package",
+      "source_page": "https://bazaardb.gg/card/1248d5kqswqgq2vl3508qtb008m",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Hef's Package VAN PYG DOO MAK STE JUL KAR DRA SILVER 1 tag When you sell this to Hef, get an Enchanted large Burn item and 3 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "mc0xjbfm3syvtxhmt3m4gtv9zv",
+      "canonical_entity_id": "bazaar:item:jay-jay-s-package",
+      "name": "Jay Jay's Package",
+      "source_page": "https://bazaardb.gg/card/mc0xjbfm3syvtxhmt3m4gtv9zv",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Jay Jay's Package VAN PYG DOO MAK STE JUL KAR DRA SILVER+ 1 tag When you sell this to Jay Jay, get an Enchanted large item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "15nw844q3q0dvp7vydm2zkb2j4n",
+      "canonical_entity_id": "bazaar:item:jay-jay-s-package",
+      "name": "Jay Jay's Package",
+      "source_page": "https://bazaardb.gg/card/15nw844q3q0dvp7vydm2zkb2j4n",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Jay Jay's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Jay Jay, get an Enchanted medium item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "426bb3vg2yty1v7mymfp2ghb6m",
+      "canonical_entity_id": "bazaar:item:kev-s-armory-s-package",
+      "name": "Kev's Armory's Package",
+      "source_page": "https://bazaardb.gg/card/426bb3vg2yty1v7mymfp2ghb6m",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Kev's Armory's Package VAN PYG DOO STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Kev's Armory, get an Enchanted medium Health or Shield item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "w2ycn8hnjgst53zfv551lxg43c",
+      "canonical_entity_id": "bazaar:item:kev-s-armory-s-package",
+      "name": "Kev's Armory's Package",
+      "source_page": "https://bazaardb.gg/card/w2ycn8hnjgst53zfv551lxg43c",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Kev's Armory's Package VAN PYG DOO STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Kev's Armory, get an Enchanted small Health or Shield item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "33g6mpvd8hzb4q8v9pl2mykw5b",
+      "canonical_entity_id": "bazaar:item:kina-s-package",
+      "name": "Kina's Package",
+      "source_page": "https://bazaardb.gg/card/33g6mpvd8hzb4q8v9pl2mykw5b",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Kina's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Kina, get an Enchanted small non-Weapon item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "zkvfkgt2s0lm5lnyv374g6g2zf",
+      "canonical_entity_id": "bazaar:item:kina-s-package",
+      "name": "Kina's Package",
+      "source_page": "https://bazaardb.gg/card/zkvfkgt2s0lm5lnyv374g6g2zf",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Kina's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Kina, get an Enchanted medium non-Weapon item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "12nhmjmcp091f2ygsldzhmhz98s",
+      "canonical_entity_id": "bazaar:item:knightshade-s-package",
+      "name": "Knightshade's Package",
+      "source_page": "https://bazaardb.gg/card/12nhmjmcp091f2ygsldzhmhz98s",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Knightshade's Package VAN PYG DOO MAK STE JUL KAR DRA GOLD+ 1 tag When you sell this to Knightshade, get an Enchanted small Poison item and 3 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "16thw896fbtb1bbcgxdvdvyfjxj",
+      "canonical_entity_id": "bazaar:item:knightshade-s-package",
+      "name": "Knightshade's Package",
+      "source_page": "https://bazaardb.gg/card/16thw896fbtb1bbcgxdvdvyfjxj",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Knightshade's Package VAN PYG DOO MAK STE JUL KAR DRA GOLD+ 1 tag When you sell this to Knightshade, get an Enchanted medium Poison item and 3 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "62ch5g44mjw6c76ym1wjwphxz6",
+      "canonical_entity_id": "bazaar:item:luxe-s-package",
+      "name": "Luxe's Package",
+      "source_page": "https://bazaardb.gg/card/62ch5g44mjw6c76ym1wjwphxz6",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Luxe's Package VAN PYG DOO MAK STE JUL KAR DRA GOLD+ 1 tag When you sell this to Luxe, get an Enchanted small item and 3 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "d3l9q20wj4b443q8zwfcypj1dl",
+      "canonical_entity_id": "bazaar:item:luxe-s-package",
+      "name": "Luxe's Package",
+      "source_page": "https://bazaardb.gg/card/d3l9q20wj4b443q8zwfcypj1dl",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Luxe's Package VAN PYG DOO MAK STE JUL KAR DRA GOLD+ 1 tag When you sell this to Luxe, get an Enchanted medium item and 3 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "lsf7jdxfzd0w8y9h04hm62ktv1",
+      "canonical_entity_id": "bazaar:item:luxe-s-package",
+      "name": "Luxe's Package",
+      "source_page": "https://bazaardb.gg/card/lsf7jdxfzd0w8y9h04hm62ktv1",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Luxe's Package VAN PYG DOO MAK STE JUL KAR DRA GOLD+ 1 tag When you sell this to Luxe, get an Enchanted large item and 3 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "p0ykjyxwkhnh56gddmjnctg3k",
+      "canonical_entity_id": "bazaar:item:midsworth-s-package",
+      "name": "Midsworth's Package",
+      "source_page": "https://bazaardb.gg/card/p0ykjyxwkhnh56gddmjnctg3k",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Midsworth's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Midsworth, get an Enchanted Medium item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "114kqm8799gnsqw2c55z2cs5s7n",
+      "canonical_entity_id": "bazaar:item:midsworth-s-package",
+      "name": "Midsworth's Package",
+      "source_page": "https://bazaardb.gg/card/114kqm8799gnsqw2c55z2cs5s7n",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Midsworth's Package VAN PYG DOO MAK STE JUL KAR DRA SILVER+ 1 tag When you sell this to Midsworth, get an Enchanted Large item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "18ksh3y73l7qqvxqc9vgqghffwm",
+      "canonical_entity_id": "bazaar:item:midsworth-s-package",
+      "name": "Midsworth's Package",
+      "source_page": "https://bazaardb.gg/card/18ksh3y73l7qqvxqc9vgqghffwm",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Midsworth's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Midsworth, get an Enchanted Small item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "d9z8by7j2d6cl3d2g395zvpb7",
+      "canonical_entity_id": "bazaar:item:mittel-s-package",
+      "name": "Mittel's Package",
+      "source_page": "https://bazaardb.gg/card/d9z8by7j2d6cl3d2g395zvpb7",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Mittel's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Mittel, get an Enchanted Medium item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "qmhctzwqn6cn5q1wnqf1tcssnl",
+      "canonical_entity_id": "bazaar:item:mittel-s-package",
+      "name": "Mittel's Package",
+      "source_page": "https://bazaardb.gg/card/qmhctzwqn6cn5q1wnqf1tcssnl",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Mittel's Package VAN PYG DOO MAK STE JUL KAR DRA SILVER 1 tag When you sell this to Mittel, get an Enchanted Medium item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "17zzvtts157ggmxjpflhs2727qg",
+      "canonical_entity_id": "bazaar:item:mittel-s-package",
+      "name": "Mittel's Package",
+      "source_page": "https://bazaardb.gg/card/17zzvtts157ggmxjpflhs2727qg",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Mittel's Package VAN PYG DOO MAK STE JUL KAR DRA SILVER+ 1 tag When you sell this to Mittel, get an Enchanted Medium item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "dfkspdnf3pqwszc2b806tdc6nb",
+      "canonical_entity_id": "bazaar:item:orion-s-package",
+      "name": "Orion's Package",
+      "source_page": "https://bazaardb.gg/card/dfkspdnf3pqwszc2b806tdc6nb",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Orion's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Orion, get an Enchanted medium Tool item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "17h0z69n2mqbczxptgnw7tl7pkq",
+      "canonical_entity_id": "bazaar:item:orion-s-package",
+      "name": "Orion's Package",
+      "source_page": "https://bazaardb.gg/card/17h0z69n2mqbczxptgnw7tl7pkq",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Orion's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Orion, get an Enchanted small Tool item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "mcg4mld8fmdzg4nk615lh0295b",
+      "canonical_entity_id": "bazaar:item:quixel-s-package",
+      "name": "Quixel's Package",
+      "source_page": "https://bazaardb.gg/card/mcg4mld8fmdzg4nk615lh0295b",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Quixel's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Quixel, get an Enchanted Medium item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "nwq2d6z8cxhphs49380dgykgkw",
+      "canonical_entity_id": "bazaar:item:quixel-s-package",
+      "name": "Quixel's Package",
+      "source_page": "https://bazaardb.gg/card/nwq2d6z8cxhphs49380dgykgkw",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Quixel's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Quixel, get an Enchanted Small item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "14mn4w4hfn2yfs6hfh6j1bm0tt4",
+      "canonical_entity_id": "bazaar:item:quixel-s-package",
+      "name": "Quixel's Package",
+      "source_page": "https://bazaardb.gg/card/14mn4w4hfn2yfs6hfh6j1bm0tt4",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Quixel's Package VAN PYG DOO MAK STE JUL KAR DRA SILVER+ 1 tag When you sell this to Quixel, get an Enchanted Large item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "50gcjjwth8xgyj90vt55mkmgqd",
+      "canonical_entity_id": "bazaar:item:serafina-s-package",
+      "name": "Serafina's Package",
+      "source_page": "https://bazaardb.gg/card/50gcjjwth8xgyj90vt55mkmgqd",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Serafina's Package VAN PYG DOO MAK STE JUL KAR DRA GOLD+ 1 tag When you sell this to Serafina, get an Enchanted small Enchanted item and 3 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "cy4hpgy1y2xnym63yvwg071mzw",
+      "canonical_entity_id": "bazaar:item:serafina-s-package",
+      "name": "Serafina's Package",
+      "source_page": "https://bazaardb.gg/card/cy4hpgy1y2xnym63yvwg071mzw",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Serafina's Package VAN PYG DOO MAK STE JUL KAR DRA SILVER 1 tag When you sell this to Serafina, get an Enchanted large Enchanted item and 3 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "f6lwwcfwd4xqcvjv5px15lhq13",
+      "canonical_entity_id": "bazaar:item:serafina-s-package",
+      "name": "Serafina's Package",
+      "source_page": "https://bazaardb.gg/card/f6lwwcfwd4xqcvjv5px15lhq13",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Serafina's Package VAN PYG DOO MAK STE JUL KAR DRA GOLD+ 1 tag When you sell this to Serafina, get an Enchanted medium Enchanted item and 3 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "58mdc4pwn54x2tsg1xqxm4zh9t",
+      "canonical_entity_id": "bazaar:item:silvia-s-package",
+      "name": "Silvia's Package",
+      "source_page": "https://bazaardb.gg/card/58mdc4pwn54x2tsg1xqxm4zh9t",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Silvia's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Silvia, get an Enchanted small item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "6lskvf05w4w201n6gtfxk1bs53",
+      "canonical_entity_id": "bazaar:item:silvia-s-package",
+      "name": "Silvia's Package",
+      "source_page": "https://bazaardb.gg/card/6lskvf05w4w201n6gtfxk1bs53",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Silvia's Package VAN PYG DOO MAK STE JUL KAR DRA SILVER+ 1 tag When you sell this to Silvia, get an Enchanted large item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "bmcx6s5gf23hgb142n4gbhvg07",
+      "canonical_entity_id": "bazaar:item:silvia-s-package",
+      "name": "Silvia's Package",
+      "source_page": "https://bazaardb.gg/card/bmcx6s5gf23hgb142n4gbhvg07",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Silvia's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Silvia, get an Enchanted medium item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "dkw1847l39701nps9b3t1kygvj",
+      "canonical_entity_id": "bazaar:item:tatiana-s-package",
+      "name": "Tatiana's Package",
+      "source_page": "https://bazaardb.gg/card/dkw1847l39701nps9b3t1kygvj",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Tatiana's Package VAN PYG DOO MAK STE JUL KAR DRA SILVER+ 1 tag When you sell this to Tatiana, get an Enchanted medium Toy from any Hero item and 2 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "qkm34wg75xdg06cw6zy6bd0gxq",
+      "canonical_entity_id": "bazaar:item:tatiana-s-package",
+      "name": "Tatiana's Package",
+      "source_page": "https://bazaardb.gg/card/qkm34wg75xdg06cw6zy6bd0gxq",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Tatiana's Package VAN PYG DOO MAK STE JUL KAR DRA SILVER+ 1 tag When you sell this to Tatiana, get an Enchanted small Toy from any Hero item and 2 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "gnzhy2f01jb2k4wgzf3bzx89vt",
+      "canonical_entity_id": "bazaar:item:tok-s-clocks-package",
+      "name": "Tok's Clocks' Package",
+      "source_page": "https://bazaardb.gg/card/gnzhy2f01jb2k4wgzf3bzx89vt",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Tok's Clocks' Package VAN DOO MAK STE JUL KAR DRA SILVER+ 1 tag When you sell this to Tok's Clocks, get an Enchanted medium Haste, Slow and Cooldown item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "14j16462jssf1hl7pglgvnl71gb",
+      "canonical_entity_id": "bazaar:item:tok-s-clocks-package",
+      "name": "Tok's Clocks' Package",
+      "source_page": "https://bazaardb.gg/card/14j16462jssf1hl7pglgvnl71gb",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Tok's Clocks' Package VAN DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Tok's Clocks, get an Enchanted small Haste, Slow and Cooldown item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "f51kxgpgbyjq0zqtb2n43y2k3l",
+      "canonical_entity_id": "bazaar:item:valpak-s-package",
+      "name": "Valpak's Package",
+      "source_page": "https://bazaardb.gg/card/f51kxgpgbyjq0zqtb2n43y2k3l",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Valpak's Package VAN PYG DOO MAK STE JUL KAR DRA SILVER+ 1 tag When you sell this to Valpak, get an Enchanted large item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "jqhjqfsl1x5pcp9j567jwv3d4d",
+      "canonical_entity_id": "bazaar:item:valpak-s-package",
+      "name": "Valpak's Package",
+      "source_page": "https://bazaardb.gg/card/jqhjqfsl1x5pcp9j567jwv3d4d",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Valpak's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Valpak, get an Enchanted small item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "v27h9bgs4bvx6y5ycytl729cqc",
+      "canonical_entity_id": "bazaar:item:valpak-s-package",
+      "name": "Valpak's Package",
+      "source_page": "https://bazaardb.gg/card/v27h9bgs4bvx6y5ycytl729cqc",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Valpak's Package VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag When you sell this to Valpak, get an Enchanted medium item and 1 XP",
+      "source_text_truncated_at_320_chars": false
+    }
+  ],
+  "skills": [
+    {
+      "source_card_id": "ky1ffmdb9jgb35ycq5hkm9fzx9",
+      "canonical_entity_id": "bazaar:skill:a-major",
+      "name": "A Major",
+      "source_page": "https://bazaardb.gg/card/ky1ffmdb9jgb35ycq5hkm9fzx9",
+      "source_tier_marker": "DIAMOND",
+      "listing_effects_preview": "A Major DRA DIAMOND WEAPON 1 tag Weapons on A Notes have +1 Multicast",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "w4b6cfxn348vkyjk1mnwn6z8qk",
+      "canonical_entity_id": "bazaar:skill:a-minor",
+      "name": "A Minor",
+      "source_page": "https://bazaardb.gg/card/w4b6cfxn348vkyjk1mnwn6z8qk",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "A Minor DRA SILVER+ WEAPON +1 When you use a Weapon item on an A Note, gain 1 » 2 » 3 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "10dlwy2wvl6wlh6mmf5jbkpkd9x",
+      "canonical_entity_id": "bazaar:skill:adagio",
+      "name": "Adagio",
+      "source_page": "https://bazaardb.gg/card/10dlwy2wvl6wlh6mmf5jbkpkd9x",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Adagio DRA SILVER+ INSTRUMENT The first time you use an item, Slow 1 » 2 » 3 item(s) 2 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "wmkzwqxtshn85vsml7plj5tjbs",
+      "canonical_entity_id": "bazaar:skill:alacrity",
+      "name": "Alacrity",
+      "source_page": "https://bazaardb.gg/card/wmkzwqxtshn85vsml7plj5tjbs",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Alacrity VAN DOO MAK STE JUL KAR DRA GOLD+ +1 Every 4 » 3 times you Crit, Charge an item 1 second",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "8g9fwy5psbkk4qzkn8nzvv5cww",
+      "canonical_entity_id": "bazaar:skill:allegro",
+      "name": "Allegro",
+      "source_page": "https://bazaardb.gg/card/8g9fwy5psbkk4qzkn8nzvv5cww",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Allegro DRA SILVER+ INSTRUMENT The first time you use an item, Haste 1 » 2 » 3 Instruments 2 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "hmj02wl27nlsyjfjkqslp1mz0t",
+      "canonical_entity_id": "bazaar:skill:annexian-sabotage",
+      "name": "Annexian Sabotage",
+      "source_page": "https://bazaardb.gg/card/hmj02wl27nlsyjfjkqslp1mz0t",
+      "source_tier_marker": null,
+      "listing_effects_preview": "Annexian Sabotage LEGENDARY ANNEXED ARMY D10 Items and skills have their Charge, Freeze, Slow, and Haste durations reduced by half",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "2nx1lw663gw6y47yfhjk29zl2d",
+      "canonical_entity_id": "bazaar:skill:arbitrage",
+      "name": "Arbitrage",
+      "source_page": "https://bazaardb.gg/card/2nx1lw663gw6y47yfhjk29zl2d",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Arbitrage VAN PYG DOO MAK STE JUL KAR DRA SILVER+ 1 tag Your rerolls cost 1 » 2 » 3 less Gold",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "fgy6m6mgxtmjw0bzy9gz488dfm",
+      "canonical_entity_id": "bazaar:skill:arms-dealer",
+      "name": "Arms Dealer",
+      "source_page": "https://bazaardb.gg/card/fgy6m6mgxtmjw0bzy9gz488dfm",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Arms Dealer VAN PYG KAR DRA BRONZE+ WEAPON When you buy a Weapon, gain 10 » 20 » 30 » 40 Max Health",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "188zsy8xkbwhzjdf9cfcd6lcdsw",
+      "canonical_entity_id": "bazaar:skill:artillery-spotter",
+      "name": "Artillery Spotter",
+      "source_page": "https://bazaardb.gg/card/188zsy8xkbwhzjdf9cfcd6lcdsw",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Artillery Spotter VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ If you have 5 or fewer items, your items have +10% » +20% » +30% » +40% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "f2xb4fpwtvg21n58km854s0vn9",
+      "canonical_entity_id": "bazaar:skill:b-major",
+      "name": "B Major",
+      "source_page": "https://bazaardb.gg/card/f2xb4fpwtvg21n58km854s0vn9",
+      "source_tier_marker": "DIAMOND",
+      "listing_effects_preview": "B Major DRA DIAMOND 1 tag Burn items on B Notes have +1 Multicast",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "2bgsmj369vg6vzn0dgljnhdw0q",
+      "canonical_entity_id": "bazaar:skill:b-minor",
+      "name": "B Minor",
+      "source_page": "https://bazaardb.gg/card/2bgsmj369vg6vzn0dgljnhdw0q",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "B Minor DRA SILVER+ +1 When you use a Burn item on a B Note, gain 1 » 2 » 3 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "18h62wmd32qyvdqh2pgdhdt9l",
+      "canonical_entity_id": "bazaar:skill:backroom-dealings",
+      "name": "Backroom Dealings",
+      "source_page": "https://bazaardb.gg/card/18h62wmd32qyvdqh2pgdhdt9l",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Backroom Dealings PYG MAK KAR DRA BRONZE+ MERCHANT When you visit a Merchant, gain 10 » 20 » 30 » 40 Max Health",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "1884d0c1nqpmbpg27011k450dl1",
+      "canonical_entity_id": "bazaar:skill:balanced-friendship",
+      "name": "Balanced Friendship",
+      "source_page": "https://bazaardb.gg/card/1884d0c1nqpmbpg27011k450dl1",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Balanced Friendship VAN DOO KAR DRA SILVER+ FRIEND WEAPON 2 tags When you use a Friend, your items gain 2 » 4 » 6 and 2 » 4 » 6",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "p58vgwb7fjm9h1q6vxnp73bnpt",
+      "canonical_entity_id": "bazaar:skill:band-s-all-here",
+      "name": "Band's All Here",
+      "source_page": "https://bazaardb.gg/card/p58vgwb7fjm9h1q6vxnp73bnpt",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Band's All Here DRA BRONZE+ FRIEND INSTRUMENT At the start of each fight, gain 1 » 2 » 3 » 4 Tempo for each Instrument and Friend pair you have",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "295lkjmcwpdmcgjldglqmdwlj4",
+      "canonical_entity_id": "bazaar:skill:beautiful-friendship",
+      "name": "Beautiful Friendship",
+      "source_page": "https://bazaardb.gg/card/295lkjmcwpdmcgjldglqmdwlj4",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Beautiful Friendship VAN DOO KAR DRA SILVER+ FRIEND WEAPON 1 tag MOD SQUAD D5 Your items have +5 » +10 » +15 for each Friend item you have",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "1860tbfbwc65zngjht0yckdfhns",
+      "canonical_entity_id": "bazaar:skill:big-guns",
+      "name": "Big Guns",
+      "source_page": "https://bazaardb.gg/card/1860tbfbwc65zngjht0yckdfhns",
+      "source_tier_marker": "DIAMOND",
+      "listing_effects_preview": "Big Guns VAN PYG DOO MAK STE JUL KAR DRA DIAMOND WEAPON 1 tag Your Large items have double Damage",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "hclkkpvlm8n1knd1bcyznzkvbt",
+      "canonical_entity_id": "bazaar:skill:big-numbers",
+      "name": "Big Numbers",
+      "source_page": "https://bazaardb.gg/card/hclkkpvlm8n1knd1bcyznzkvbt",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Big Numbers VAN PYG DOO MAK STE JUL KAR DRA GOLD+ Your Large items have +25% » +50% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "14bb6hc9gpcb9l1n7kjfdqdl7dz",
+      "canonical_entity_id": "bazaar:skill:bold-under-pressure",
+      "name": "Bold Under Pressure",
+      "source_page": "https://bazaardb.gg/card/14bb6hc9gpcb9l1n7kjfdqdl7dz",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Bold Under Pressure VAN PYG MAK JUL KAR DRA SILVER+ The first time you fall below half Health, Haste 2 » 4 » 6 item(s) 2 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "4dyxnx2sptwdcdh5hkn60jj0d9",
+      "canonical_entity_id": "bazaar:skill:brawler",
+      "name": "Brawler",
+      "source_page": "https://bazaardb.gg/card/4dyxnx2sptwdcdh5hkn60jj0d9",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Brawler PYG KAR DRA SILVER+ WEAPON THUG D7 You have +50 » +100 » +150 Max Health for each Weapon you have",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "t4v3m0tvyzvj9x79l974h8nttv",
+      "canonical_entity_id": "bazaar:skill:breakdown-interlude",
+      "name": "Breakdown Interlude",
+      "source_page": "https://bazaardb.gg/card/t4v3m0tvyzvj9x79l974h8nttv",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Breakdown Interlude DRA GOLD+ INSTRUMENT The first time you fall below half Health, Charge your Instruments 1 » 2 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "20xl4pj5cdcjjlqy317xgbtqbv",
+      "canonical_entity_id": "bazaar:skill:bridge",
+      "name": "Bridge",
+      "source_page": "https://bazaardb.gg/card/20xl4pj5cdcjjlqy317xgbtqbv",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Bridge DRA BRONZE+ +1 The first time you use a Shield item, gain 2 » 4 » 6 » 8 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "8mtz8gcc62gq0sx1c00f90fd4h",
+      "canonical_entity_id": "bazaar:skill:building-crescendo",
+      "name": "Building Crescendo",
+      "source_page": "https://bazaardb.gg/card/8mtz8gcc62gq0sx1c00f90fd4h",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Building Crescendo VAN PYG DOO MAK STE JUL KAR DRA GOLD+ When you use an item, your items gain 1% » 2% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "13kvk61h41qkhxvk0bgq4v37m04",
+      "canonical_entity_id": "bazaar:skill:burn-containment",
+      "name": "Burn Containment",
+      "source_page": "https://bazaardb.gg/card/13kvk61h41qkhxvk0bgq4v37m04",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Burn Containment PYG DOO STE KAR DRA GOLD+ +2 Every 5 » 4 times you Burn, Charge a Shield item 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "jd0xp11kjply36cslx24pdz3yb",
+      "canonical_entity_id": "bazaar:skill:burning-blade",
+      "name": "Burning Blade",
+      "source_page": "https://bazaardb.gg/card/jd0xp11kjply36cslx24pdz3yb",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Burning Blade GOLD+ WEAPON +2 Every 4 » 3 times you use a Weapon, Charge a Burn item 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "ztxthjjy58k88049lgm4ph78cp",
+      "canonical_entity_id": "bazaar:skill:c-major",
+      "name": "C Major",
+      "source_page": "https://bazaardb.gg/card/ztxthjjy58k88049lgm4ph78cp",
+      "source_tier_marker": "DIAMOND",
+      "listing_effects_preview": "C Major DRA DIAMOND 1 tag Slow items on C Notes have +1 Multicast",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "32wb63g560k8jpsk12xgw28zqf",
+      "canonical_entity_id": "bazaar:skill:c-minor",
+      "name": "C Minor",
+      "source_page": "https://bazaardb.gg/card/32wb63g560k8jpsk12xgw28zqf",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "C Minor DRA SILVER+ +1 When you use a Slow item on a C Note, gain 1 » 2 » 3 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "fmypzy63gdhycq2l836mgdytww",
+      "canonical_entity_id": "bazaar:skill:calming-heals",
+      "name": "Calming Heals",
+      "source_page": "https://bazaardb.gg/card/fmypzy63gdhycq2l836mgdytww",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Calming Heals PYG MAK JUL KAR DRA GOLD+ +3 Every 5 » 4 times you Slow, Charge a Heal or Regen item 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "18n8d926sp320dqx8g642ns3sww",
+      "canonical_entity_id": "bazaar:skill:conflagration",
+      "name": "Conflagration",
+      "source_page": "https://bazaardb.gg/card/18n8d926sp320dqx8g642ns3sww",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Conflagration VAN PYG DOO MAK STE JUL KAR DRA SILVER+ 1 tag When you use an item with Burn, that item gains 1 » 2 » 3",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "4f2xjd23jm60s0fljllldczdw7",
+      "canonical_entity_id": "bazaar:skill:creeping-chill",
+      "name": "Creeping Chill",
+      "source_page": "https://bazaardb.gg/card/4f2xjd23jm60s0fljllldczdw7",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Creeping Chill VAN DOO MAK STE JUL KAR DRA SILVER+ +1 The first time you Slow each fight, Freeze an item 2 » 3 » 4 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "2vg3g3z0p7t8m1gq1lg3qvdw17",
+      "canonical_entity_id": "bazaar:skill:critical-aid",
+      "name": "Critical Aid",
+      "source_page": "https://bazaardb.gg/card/2vg3g3z0p7t8m1gq1lg3qvdw17",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Critical Aid PYG KAR DRA BRONZE+ +1 Your Heal items have +5% » +10% » +15% » +20% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "19519yhhv26gjj7qt6vdzvjv498",
+      "canonical_entity_id": "bazaar:skill:critical-fashion",
+      "name": "Critical Fashion",
+      "source_page": "https://bazaardb.gg/card/19519yhhv26gjj7qt6vdzvjv498",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Critical Fashion PYG DRA BRONZE+ APPAREL Your Apparel have +5% » +10% » +15% » +20% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "hcm6h3nfl7wtz443x46lcskd1x",
+      "canonical_entity_id": "bazaar:skill:critical-protector",
+      "name": "Critical Protector",
+      "source_page": "https://bazaardb.gg/card/hcm6h3nfl7wtz443x46lcskd1x",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Critical Protector PYG DOO STE JUL KAR DRA BRONZE+ +1 Your Shield items have +5% » +10% » +15% » +20% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "19ph6mp4q73cmzg7286nzn34g6q",
+      "canonical_entity_id": "bazaar:skill:critical-sound",
+      "name": "Critical Sound",
+      "source_page": "https://bazaardb.gg/card/19ph6mp4q73cmzg7286nzn34g6q",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Critical Sound DRA BRONZE+ INSTRUMENT Your Instruments have +5% » +10% » +15% » +20% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "qtk5j77dvk3636bwq9dpxz2w0k",
+      "canonical_entity_id": "bazaar:skill:d-major",
+      "name": "D Major",
+      "source_page": "https://bazaardb.gg/card/qtk5j77dvk3636bwq9dpxz2w0k",
+      "source_tier_marker": "DIAMOND",
+      "listing_effects_preview": "D Major DRA DIAMOND 1 tag Shield items on D Notes have +1 Multicast",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "12cmtz5sqskmxzkl1mg1dngjt6l",
+      "canonical_entity_id": "bazaar:skill:d-minor",
+      "name": "D Minor",
+      "source_page": "https://bazaardb.gg/card/12cmtz5sqskmxzkl1mg1dngjt6l",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "D Minor DRA SILVER+ +1 When you use a Shield item on a D Note, gain 1 » 2 » 3 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "87xgm2b03kdn2ngjj58l22v8c5",
+      "canonical_entity_id": "bazaar:skill:deadly-eye",
+      "name": "Deadly Eye",
+      "source_page": "https://bazaardb.gg/card/87xgm2b03kdn2ngjj58l22v8c5",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Deadly Eye VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ WEAPON FANGED INGLET D1 ANNEXED ARMY D10 Your Weapons have +5% » +10% » +15% » +20% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "m0cfz1fh79t36mjx5hqlhnzc9c",
+      "canonical_entity_id": "bazaar:skill:defender-s-flames",
+      "name": "Defender's Flames",
+      "source_page": "https://bazaardb.gg/card/m0cfz1fh79t36mjx5hqlhnzc9c",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Defender's Flames VAN PYG DOO STE JUL KAR DRA GOLD+ 2 tags When you Shield, your items gain +1 » +2 Burn",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "bc9j6nncy1bgt6bgc1z2ty8jpz",
+      "canonical_entity_id": "bazaar:skill:defensive-stance",
+      "name": "Defensive Stance",
+      "source_page": "https://bazaardb.gg/card/bc9j6nncy1bgt6bgc1z2ty8jpz",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Defensive Stance PYG DOO STE JUL KAR DRA SILVER+ WEAPON 2 tags When you use a Weapon, your items gain 3 » 6 » 9",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "jl9fcm8hqsjwphpvt7v4pwb4xm",
+      "canonical_entity_id": "bazaar:skill:desperate-cleanse",
+      "name": "Desperate Cleanse",
+      "source_page": "https://bazaardb.gg/card/jl9fcm8hqsjwphpvt7v4pwb4xm",
+      "source_tier_marker": "DIAMOND",
+      "listing_effects_preview": "Desperate Cleanse VAN PYG DOO MAK STE JUL KAR DRA DIAMOND 4 tags The first time you fall below half Health, remove Freeze and Slow from your items and Cleanse half your Burn and Poison",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "252wcwk7ckpkxp0ldyh8xyt62q",
+      "canonical_entity_id": "bazaar:skill:desperate-strike",
+      "name": "Desperate Strike",
+      "source_page": "https://bazaardb.gg/card/252wcwk7ckpkxp0ldyh8xyt62q",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Desperate Strike VAN MAK STE JUL DRA SILVER+ While you have less Health than an enemy, your items have +20% » +40% » +60% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "pm9d9nt1c4j0m4pgjsmth0506s",
+      "canonical_entity_id": "bazaar:skill:disco",
+      "name": "Disco",
+      "source_page": "https://bazaardb.gg/card/pm9d9nt1c4j0m4pgjsmth0506s",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Disco DRA BRONZE+ When you Enchant an item in combat, gain 2 » 3 » 4 » 5 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "7df21znqz5nt8wqkhnfq2fybkn",
+      "canonical_entity_id": "bazaar:skill:dooley-s-pal",
+      "name": "Dooley's Pal",
+      "source_page": "https://bazaardb.gg/card/7df21znqz5nt8wqkhnfq2fybkn",
+      "source_tier_marker": null,
+      "listing_effects_preview": "Dooley's Pal VAN PYG MAK STE JUL KAR DRA LEGENDARY Merchants now have a chance to offer items from Dooley Items from Dooley cost 25% less",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "k0tjgc4kzmc693hzj9mj4l2y1w",
+      "canonical_entity_id": "bazaar:skill:draconic-might",
+      "name": "Draconic Might",
+      "source_page": "https://bazaardb.gg/card/k0tjgc4kzmc693hzj9mj4l2y1w",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Draconic Might DRA SILVER+ DRAGON WEAPON 2 tags When you use a Flying or Dragon item, your items gain 3 » 6 » 9 Damage",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "159p9txj6f804zzsp0g49syn562",
+      "canonical_entity_id": "bazaar:skill:draconic-passion",
+      "name": "Draconic Passion",
+      "source_page": "https://bazaardb.gg/card/159p9txj6f804zzsp0g49syn562",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Draconic Passion DRA SILVER+ DRAGON 2 tags When you use a Flying or Dragon item, your items gain 1 » 2 » 3 Burn",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "qbmzgw9h4h6xq3x64qp1vdl578",
+      "canonical_entity_id": "bazaar:skill:draconic-resolve",
+      "name": "Draconic Resolve",
+      "source_page": "https://bazaardb.gg/card/qbmzgw9h4h6xq3x64qp1vdl578",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Draconic Resolve DRA SILVER+ DRAGON 2 tags When you use a Flying or Dragon item, your items gain 3 » 6 » 9 Shield",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "2v2k5h1pmzk9whhny3k5b6xtnb",
+      "canonical_entity_id": "bazaar:skill:e-major",
+      "name": "E Major",
+      "source_page": "https://bazaardb.gg/card/2v2k5h1pmzk9whhny3k5b6xtnb",
+      "source_tier_marker": "DIAMOND",
+      "listing_effects_preview": "E Major DRA DIAMOND 2 tags Heal or Regen items on E Notes have +1 Multicast",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "12pl7kgfxxlts5nl7yt7cwlwf14",
+      "canonical_entity_id": "bazaar:skill:e-minor",
+      "name": "E Minor",
+      "source_page": "https://bazaardb.gg/card/12pl7kgfxxlts5nl7yt7cwlwf14",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "E Minor DRA SILVER+ +2 When you use a Heal or Regen item on an E Note, gain 1 » 2 » 3 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "4p1tk4379t8d7z1hpvgc5szh1w",
+      "canonical_entity_id": "bazaar:skill:electrified-hull",
+      "name": "Electrified Hull",
+      "source_page": "https://bazaardb.gg/card/4p1tk4379t8d7z1hpvgc5szh1w",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Electrified Hull PYG DOO STE KAR DRA GOLD+ +1 DOOLTRON D10 Every 5 » 4 times you Shield, Charge an item 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "68ht4snlpthgmt3d1f3g27wz4j",
+      "canonical_entity_id": "bazaar:skill:emergency-burn",
+      "name": "Emergency Burn",
+      "source_page": "https://bazaardb.gg/card/68ht4snlpthgmt3d1f3g27wz4j",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Emergency Burn VAN PYG DOO MAK STE JUL KAR DRA SILVER+ The first time you fall below half Health, Burn 20 » 30 » 40",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "1178826zjz4fgzqq61pjj9q2hgy",
+      "canonical_entity_id": "bazaar:skill:endurance",
+      "name": "Endurance",
+      "source_page": "https://bazaardb.gg/card/1178826zjz4fgzqq61pjj9q2hgy",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Endurance PYG KAR DRA SILVER+ WEAPON 2 tags When you use a Weapon, your items gain 3 » 6 » 9",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "17j83mhm55yzhjp24tlxm1f39gn",
+      "canonical_entity_id": "bazaar:skill:everlasting-life",
+      "name": "Everlasting Life",
+      "source_page": "https://bazaardb.gg/card/17j83mhm55yzhjp24tlxm1f39gn",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Everlasting Life PYG MAK JUL KAR DRA SILVER+ +2 The first 4 » 8 » 12 times you use a Heal or Regen item each fight, gain 50 Max Health",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "4g8jl59wpjw8sm21whtppgqczj",
+      "canonical_entity_id": "bazaar:skill:f-major",
+      "name": "F Major",
+      "source_page": "https://bazaardb.gg/card/4g8jl59wpjw8sm21whtppgqczj",
+      "source_tier_marker": "DIAMOND",
+      "listing_effects_preview": "F Major DRA DIAMOND 1 tag Haste items on F Notes have +1 Multicast",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "8mj0nd1165hsc7cqd0cq77g4x6",
+      "canonical_entity_id": "bazaar:skill:f-minor",
+      "name": "F Minor",
+      "source_page": "https://bazaardb.gg/card/8mj0nd1165hsc7cqd0cq77g4x6",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "F Minor DRA SILVER+ +1 When you use a Haste item on an F Note, gain 1 » 2 » 3 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "yn7vwphhqy8k99dw77zsfznbf6",
+      "canonical_entity_id": "bazaar:skill:fiery",
+      "name": "Fiery",
+      "source_page": "https://bazaardb.gg/card/yn7vwphhqy8k99dw77zsfznbf6",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Fiery VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag PYRO D1 SCOVYLE D5 Your items have +1 » +2 » +3 » +4",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "1ztxb8t580xyg3n843nqc5qd6p",
+      "canonical_entity_id": "bazaar:skill:final-flame",
+      "name": "Final Flame",
+      "source_page": "https://bazaardb.gg/card/1ztxb8t580xyg3n843nqc5qd6p",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Final Flame VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag RADIANT CORSAIR D7 Your rightmost Burn item has +2 » +4 » +6 » +8",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "pz9j1jzmdcbb1wbtjk2zz7tgpj",
+      "canonical_entity_id": "bazaar:skill:finesse-shield",
+      "name": "Finesse Shield",
+      "source_page": "https://bazaardb.gg/card/pz9j1jzmdcbb1wbtjk2zz7tgpj",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Finesse Shield DOO STE JUL KAR DRA GOLD+ +2 Every 5 » 4 times you Haste, Charge a Shield item 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "18nt1w5cn2h7wj8h86mzqnk2t2v",
+      "canonical_entity_id": "bazaar:skill:first-flames",
+      "name": "First Flames",
+      "source_page": "https://bazaardb.gg/card/18nt1w5cn2h7wj8h86mzqnk2t2v",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "First Flames VAN PYG DOO MAK STE JUL KAR DRA SILVER+ The first time you use a large item, Burn 20 » 40 » 60",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "d7yf32xz6jzzkg3fkhhdtctv79",
+      "canonical_entity_id": "bazaar:skill:first-responder",
+      "name": "First Responder",
+      "source_page": "https://bazaardb.gg/card/d7yf32xz6jzzkg3fkhhdtctv79",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "First Responder PYG KAR DRA BRONZE+ 1 tag Your leftmost Heal item has +20 » +40 » +80 » +160",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "m51zc2wtnqwf79qy6d70qtmxjd",
+      "canonical_entity_id": "bazaar:skill:flanking-criticals",
+      "name": "Flanking Criticals",
+      "source_page": "https://bazaardb.gg/card/m51zc2wtnqwf79qy6d70qtmxjd",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Flanking Criticals VAN PYG DOO MAK STE JUL KAR DRA SILVER+ The first time you use a large item, adjacent items gain 20% » 40% » 60% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "b1hystdbv1qy5yhtzjkls06wtk",
+      "canonical_entity_id": "bazaar:skill:flashy-mechanic",
+      "name": "Flashy Mechanic",
+      "source_page": "https://bazaardb.gg/card/b1hystdbv1qy5yhtzjkls06wtk",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Flashy Mechanic VAN DOO STE JUL KAR DRA SILVER+ TOOL BOILERROOM BRAWLER D4 When you use a Tool, your items gain 3% » 6% » 9% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "1b14s6ddtd5jkh65w5tcsm2y23m",
+      "canonical_entity_id": "bazaar:skill:flashy-reload",
+      "name": "Flashy Reload",
+      "source_page": "https://bazaardb.gg/card/1b14s6ddtd5jkh65w5tcsm2y23m",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Flashy Reload VAN MAK KAR DRA GOLD+ +1 HARKUVIAN ROCKET TROOPER D5 NOT A SPY D6 TERRORFORM D9 The first 3 » 6 times you Crit each fight, Reload another item",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "110yh7fh6p3g56zkpm0q0kvdsqg",
+      "canonical_entity_id": "bazaar:skill:follow-up-care",
+      "name": "Follow-Up Care",
+      "source_page": "https://bazaardb.gg/card/110yh7fh6p3g56zkpm0q0kvdsqg",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Follow-Up Care PYG KAR DRA BRONZE+ 1 tag Your rightmost Heal item has +20 » +40 » +80 » +160",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "1285n10wt0fzc9vn8kcwf85s18j",
+      "canonical_entity_id": "bazaar:skill:fortissimo",
+      "name": "Fortissimo",
+      "source_page": "https://bazaardb.gg/card/1285n10wt0fzc9vn8kcwf85s18j",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Fortissimo DRA BRONZE+ +1 The first time an enemy falls below half Health each fight, gain 5 » 10 » 15 » 20 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "ytnq2l255kcw0sl7p1szt5dwvq",
+      "canonical_entity_id": "bazaar:skill:frontal-shielding",
+      "name": "Frontal Shielding",
+      "source_page": "https://bazaardb.gg/card/ytnq2l255kcw0sl7p1szt5dwvq",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Frontal Shielding VAN PYG DOO STE JUL KAR DRA BRONZE+ 1 tag BOARRIOR D2 CONSPIRACY THEORIST CRASH SITE Your leftmost Shield item has +10 » +20 » +40 » +80",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "16k68cwj50tzd6cd7shgc6ycsh5",
+      "canonical_entity_id": "bazaar:skill:frostfire",
+      "name": "Frostfire",
+      "source_page": "https://bazaardb.gg/card/16k68cwj50tzd6cd7shgc6ycsh5",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Frostfire VAN PYG DOO MAK STE JUL KAR DRA SILVER+ +1 The first time you Burn each fight, Freeze an item 2 » 3 » 4 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "18gcv79m9kmqswhnzy57s89pnbn",
+      "canonical_entity_id": "bazaar:skill:g-major",
+      "name": "G Major",
+      "source_page": "https://bazaardb.gg/card/18gcv79m9kmqswhnzy57s89pnbn",
+      "source_tier_marker": "DIAMOND",
+      "listing_effects_preview": "G Major DRA DIAMOND 1 tag Tempo items on G Notes have +1 Multicast",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "13b0zx879vp4kst17g49865ljlt",
+      "canonical_entity_id": "bazaar:skill:g-minor",
+      "name": "G Minor",
+      "source_page": "https://bazaardb.gg/card/13b0zx879vp4kst17g49865ljlt",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "G Minor DRA SILVER+ +1 When you use a Tempo item on a G Note, gain 1 » 2 » 3 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "11y0n3mzx68jg102hn1tfn6q87y",
+      "canonical_entity_id": "bazaar:skill:grease-fire",
+      "name": "Grease Fire",
+      "source_page": "https://bazaardb.gg/card/11y0n3mzx68jg102hn1tfn6q87y",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Grease Fire PYG DOO STE JUL KAR DRA SILVER+ TOOL The first 4 » 8 » 12 times you use a Tool each fight, Burn 5",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "6ntqlnwlwdqtfgy7pfht9kbxkl",
+      "canonical_entity_id": "bazaar:skill:hardened-shield",
+      "name": "Hardened Shield",
+      "source_page": "https://bazaardb.gg/card/6ntqlnwlwdqtfgy7pfht9kbxkl",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Hardened Shield VAN PYG DOO STE JUL KAR DRA SILVER+ 1 tag Your items have +10 » +20 » +30 for each Weapon an enemy has",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "992c5sy3f1c7sphgxcbb295p2l",
+      "canonical_entity_id": "bazaar:skill:hardly-workin",
+      "name": "Hardly Workin'",
+      "source_page": "https://bazaardb.gg/card/992c5sy3f1c7sphgxcbb295p2l",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Hardly Workin' VAN PYG DOO MAK STE JUL KAR DRA GOLD+ TOOL +1 CASTAWAY CORSAIR D3 Every 5 » 4 times you Slow, Charge a Tool 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "h7wpld6ggq3fds9nbl56919x9m",
+      "canonical_entity_id": "bazaar:skill:heal-power",
+      "name": "Heal Power",
+      "source_page": "https://bazaardb.gg/card/h7wpld6ggq3fds9nbl56919x9m",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Heal Power PYG KAR DRA BRONZE+ 1 tag Your items have +10 » +20 » +40 » +80",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "xwdbl3bltl5cmbg2239w1607l",
+      "canonical_entity_id": "bazaar:skill:healthy-heart",
+      "name": "Healthy Heart",
+      "source_page": "https://bazaardb.gg/card/xwdbl3bltl5cmbg2239w1607l",
+      "source_tier_marker": "DIAMOND",
+      "listing_effects_preview": "Healthy Heart VAN PYG DOO MAK STE JUL KAR DRA DIAMOND +2 The first time you fall below half Health, Heal equal to 30% of your Max Health and Cleanse half your Burn and Poison",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "kx3bzzv652bz61ygt9zkkyxp7t",
+      "canonical_entity_id": "bazaar:skill:healthy-jolt",
+      "name": "Healthy Jolt",
+      "source_page": "https://bazaardb.gg/card/kx3bzzv652bz61ygt9zkkyxp7t",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Healthy Jolt VAN PYG KAR DRA SILVER+ +1 BANANNIBAL D1 The first time you Over-Heal each fight, Haste your items 1 » 2 » 3 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "lzyj87j9q2xklwt9dxpcsyqw50",
+      "canonical_entity_id": "bazaar:skill:heat-shield",
+      "name": "Heat Shield",
+      "source_page": "https://bazaardb.gg/card/lzyj87j9q2xklwt9dxpcsyqw50",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Heat Shield DOO STE JUL KAR DRA SILVER+ 2 tags Your items have +2 » +3 » +4 for each Shield item you have",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "163f51bsvxbt7db1w7xk08tvqs6",
+      "canonical_entity_id": "bazaar:skill:heavy-firepower",
+      "name": "Heavy Firepower",
+      "source_page": "https://bazaardb.gg/card/163f51bsvxbt7db1w7xk08tvqs6",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Heavy Firepower VAN PYG DOO MAK STE JUL KAR DRA SILVER+ WEAPON 1 tag BLOODREEF CAPTAIN D9 If you have 5 or fewer items, your items have +25 » +50 » +75",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "nhtgbfjn3p7phcd8pw9k7m3jl0",
+      "canonical_entity_id": "bazaar:skill:heavy-mettle",
+      "name": "Heavy Mettle",
+      "source_page": "https://bazaardb.gg/card/nhtgbfjn3p7phcd8pw9k7m3jl0",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Heavy Mettle PYG DOO STE JUL KAR DRA SILVER+ 2 tags Your items have +Shield equal to 2 » 3 » 4 times your level",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "vf0spn2p5b8hnldwlv1q0gj3v4",
+      "canonical_entity_id": "bazaar:skill:honed-arsenal",
+      "name": "Honed Arsenal",
+      "source_page": "https://bazaardb.gg/card/vf0spn2p5b8hnldwlv1q0gj3v4",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Honed Arsenal VAN PYG DOO MAK STE JUL KAR DRA SILVER+ WEAPON Your items have +2% » +4% » +6% Crit Chance per Weapon you have",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "b99zwcdwz6lb82d6vm20s2psgs",
+      "canonical_entity_id": "bazaar:skill:honed-strike",
+      "name": "Honed Strike",
+      "source_page": "https://bazaardb.gg/card/b99zwcdwz6lb82d6vm20s2psgs",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Honed Strike VAN PYG DOO MAK STE JUL KAR DRA GOLD+ When you use an item, it gains 5% » 10% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "w9ltq0mnzzqbl3kfxxp7qd9b6m",
+      "canonical_entity_id": "bazaar:skill:honorary-dragons",
+      "name": "Honorary Dragons",
+      "source_page": "https://bazaardb.gg/card/w9ltq0mnzzqbl3kfxxp7qd9b6m",
+      "source_tier_marker": "DIAMOND",
+      "listing_effects_preview": "Honorary Dragons DRA DIAMOND DRAGON Your items are Dragons",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "108ntzch1c9xhyjg765n17knm3j",
+      "canonical_entity_id": "bazaar:skill:hook",
+      "name": "Hook",
+      "source_page": "https://bazaardb.gg/card/108ntzch1c9xhyjg765n17knm3j",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Hook DRA BRONZE+ WEAPON +1 The first time you use a Weapon, gain 2 » 4 » 6 » 8 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "tpk509kgfqs3kgfn8d6l63ttpx",
+      "canonical_entity_id": "bazaar:skill:hot-spot",
+      "name": "Hot Spot",
+      "source_page": "https://bazaardb.gg/card/tpk509kgfqs3kgfn8d6l63ttpx",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Hot Spot VAN PYG DOO MAK STE JUL KAR DRA SILVER+ The first 4 » 8 » 12 times you use your leftmost item each fight, Burn 5",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "6ct222vk17xv4kqskszy1tntb",
+      "canonical_entity_id": "bazaar:skill:ice-smasher",
+      "name": "Ice Smasher",
+      "source_page": "https://bazaardb.gg/card/6ct222vk17xv4kqskszy1tntb",
+      "source_tier_marker": "DIAMOND",
+      "listing_effects_preview": "Ice Smasher VAN PYG DOO MAK STE JUL KAR DRA DIAMOND WEAPON 1 tag Your leftmost item is affected by Freeze for half as long If you have exactly one Weapon, all your items are affected by Freeze for half as long instead",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "12ptly53pjskc4vf9dxggv9zbt1",
+      "canonical_entity_id": "bazaar:skill:immolating-spark",
+      "name": "Immolating Spark",
+      "source_page": "https://bazaardb.gg/card/12ptly53pjskc4vf9dxggv9zbt1",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Immolating Spark VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ 1 tag Your leftmost Burn item has +2 » +4 » +6 » +8",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "4sksgnxbb187wgswx79snq03x6",
+      "canonical_entity_id": "bazaar:skill:improvised-burn",
+      "name": "Improvised Burn",
+      "source_page": "https://bazaardb.gg/card/4sksgnxbb187wgswx79snq03x6",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Improvised Burn VAN DOO MAK STE JUL KAR DRA GOLD+ 2 tags When you Crit, your items gain 2 » 4",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "19sdd9dg5pypdhpkjg2x75hyly4",
+      "canonical_entity_id": "bazaar:skill:improvised-protection",
+      "name": "Improvised Protection",
+      "source_page": "https://bazaardb.gg/card/19sdd9dg5pypdhpkjg2x75hyly4",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Improvised Protection VAN PYG DOO STE JUL KAR DRA SILVER+ 2 tags When you Crit, your items gain 5 » 10 » 15",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "89q0jjv42c013k9wpyxpsd24q5",
+      "canonical_entity_id": "bazaar:skill:improvised-weaponry",
+      "name": "Improvised Weaponry",
+      "source_page": "https://bazaardb.gg/card/89q0jjv42c013k9wpyxpsd24q5",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Improvised Weaponry VAN DOO MAK STE JUL KAR DRA SILVER+ WEAPON 2 tags When you Crit, your items gain 5 » 10 » 15",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "xv4hgf14t2t5dm5sx80z53nh7",
+      "canonical_entity_id": "bazaar:skill:initial-chill",
+      "name": "Initial Chill",
+      "source_page": "https://bazaardb.gg/card/xv4hgf14t2t5dm5sx80z53nh7",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Initial Chill VAN PYG DOO MAK STE JUL KAR DRA SILVER+ The first time you use a large item, Freeze an item 2 » 3 » 4 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "f80wf6kfqtyddn402qmnx3yphp",
+      "canonical_entity_id": "bazaar:skill:invigorating-blade",
+      "name": "Invigorating Blade",
+      "source_page": "https://bazaardb.gg/card/f80wf6kfqtyddn402qmnx3yphp",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Invigorating Blade PYG MAK KAR DRA GOLD+ WEAPON +3 Every 4 » 3 times you use a Weapon, Charge a Heal or Regen item 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "78k4jn6txmg7gp34qyfs0wyw69",
+      "canonical_entity_id": "bazaar:skill:jules-sous-chef",
+      "name": "Jules' Sous Chef",
+      "source_page": "https://bazaardb.gg/card/78k4jn6txmg7gp34qyfs0wyw69",
+      "source_tier_marker": null,
+      "listing_effects_preview": "Jules' Sous Chef VAN PYG DOO MAK STE KAR DRA LEGENDARY Merchants now have a chance to offer items from Jules Items from Jules cost 25% less",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "npddqjgz8xk3csh950ljxdnqfc",
+      "canonical_entity_id": "bazaar:skill:karnok-s-crush",
+      "name": "Karnok's Crush",
+      "source_page": "https://bazaardb.gg/card/npddqjgz8xk3csh950ljxdnqfc",
+      "source_tier_marker": null,
+      "listing_effects_preview": "Karnok's Crush VAN PYG DOO MAK STE JUL DRA LEGENDARY Merchants now have a chance to offer items from Karnok Items from Karnok cost 25% less",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "y6209m15y3l111mvm25t1stbwj",
+      "canonical_entity_id": "bazaar:skill:knife-tricks",
+      "name": "Knife Tricks",
+      "source_page": "https://bazaardb.gg/card/y6209m15y3l111mvm25t1stbwj",
+      "source_tier_marker": "DIAMOND",
+      "listing_effects_preview": "Knife Tricks VAN PYG DOO MAK STE JUL KAR DRA DIAMOND WEAPON +1 When you use a Weapon, reduce its Cooldown by 4%",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "41bwkfzhd2929lsxjf6wss3hhn",
+      "canonical_entity_id": "bazaar:skill:large-appetites",
+      "name": "Large Appetites",
+      "source_page": "https://bazaardb.gg/card/41bwkfzhd2929lsxjf6wss3hhn",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Large Appetites VAN PYG DOO MAK STE JUL KAR DRA SILVER+ If you have 5 or fewer items, you have +500 » +1000 » +2000 Max Health",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "x57s1tmcbd4y49c0j920m914n3",
+      "canonical_entity_id": "bazaar:skill:leaping-tempo",
+      "name": "Leaping Tempo",
+      "source_page": "https://bazaardb.gg/card/x57s1tmcbd4y49c0j920m914n3",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Leaping Tempo DRA BRONZE+ +1 The first time you use a Tempo item each fight, 1 » 2 » 3 » 4 item(s) start Flying",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "4f8tv63bfgwzvsfm41svz8pb9",
+      "canonical_entity_id": "bazaar:skill:left-eye",
+      "name": "Left Eye",
+      "source_page": "https://bazaardb.gg/card/4f8tv63bfgwzvsfm41svz8pb9",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Left Eye VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ Your leftmost item has +8% » +16% » +24% » +32% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "5xsfbt7xl63xpqpm0ptd76j2kv",
+      "canonical_entity_id": "bazaar:skill:left-handed",
+      "name": "Left-Handed",
+      "source_page": "https://bazaardb.gg/card/5xsfbt7xl63xpqpm0ptd76j2kv",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Left-Handed VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ WEAPON 1 tag HELLBILLY D4 Your leftmost Weapon has +10 » +20 » +40 » +80",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "jh3hqkw70cktgbhs8ks792q5jy",
+      "canonical_entity_id": "bazaar:skill:lefty-loosey",
+      "name": "Lefty Loosey",
+      "source_page": "https://bazaardb.gg/card/jh3hqkw70cktgbhs8ks792q5jy",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Lefty Loosey VAN PYG DOO MAK STE JUL KAR DRA GOLD+ The first 5 » 10 times you use your leftmost item each fight, Haste an item 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "n9lv27j0ls1dfh8bxp1xq49pcy",
+      "canonical_entity_id": "bazaar:skill:lethargy",
+      "name": "Lethargy",
+      "source_page": "https://bazaardb.gg/card/n9lv27j0ls1dfh8bxp1xq49pcy",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Lethargy VAN PYG DOO MAK STE JUL KAR DRA GOLD+ LOST HERO D9 All item Cooldowns are increased by 1 » 2 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "2qztvjctmtjwtm5cmpsnwf31cd",
+      "canonical_entity_id": "bazaar:skill:library-arsonist",
+      "name": "Library Arsonist",
+      "source_page": "https://bazaardb.gg/card/2qztvjctmtjwtm5cmpsnwf31cd",
+      "source_tier_marker": null,
+      "listing_effects_preview": "Library Arsonist LEGENDARY 1 tag You started the fire",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "ww6kt2ws014xppmbcjwgzttt91",
+      "canonical_entity_id": "bazaar:skill:living-flame",
+      "name": "Living Flame",
+      "source_page": "https://bazaardb.gg/card/ww6kt2ws014xppmbcjwgzttt91",
+      "source_tier_marker": "DIAMOND",
+      "listing_effects_preview": "Living Flame VAN PYG DOO MAK STE JUL KAR DRA DIAMOND +1 The first time you fall below half Health, your Burn items' Cooldowns are halved",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "jtx5fqk3nn133bf6pnj2325v01",
+      "canonical_entity_id": "bazaar:skill:long-strides",
+      "name": "Long Strides",
+      "source_page": "https://bazaardb.gg/card/jtx5fqk3nn133bf6pnj2325v01",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Long Strides PYG MAK STE KAR DRA GOLD+ THUG D7 If you have 5 or fewer items, your items' Cooldowns are reduced by 5% » 10%",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "9c80bd6yh1c0mxfxb0gxbvwdsz",
+      "canonical_entity_id": "bazaar:skill:mak-s-confidant",
+      "name": "Mak's Confidant",
+      "source_page": "https://bazaardb.gg/card/9c80bd6yh1c0mxfxb0gxbvwdsz",
+      "source_tier_marker": null,
+      "listing_effects_preview": "Mak's Confidant VAN PYG DOO STE JUL KAR DRA LEGENDARY Merchants now have a chance to offer items from Mak Items from Mak cost 25% less",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "4jnq9xcs1yjtstytw4jdn6w6vj",
+      "canonical_entity_id": "bazaar:skill:makeshift-plate",
+      "name": "Makeshift Plate",
+      "source_page": "https://bazaardb.gg/card/4jnq9xcs1yjtstytw4jdn6w6vj",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Makeshift Plate DOO STE JUL KAR DRA SILVER+ TOOL 1 tag Your items have +10 » +20 » +30 Shield for each Tool item you have",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "g8n1l2bk4tqj7q01dk5btb3dqm",
+      "canonical_entity_id": "bazaar:skill:matching-tempo",
+      "name": "Matching Tempo",
+      "source_page": "https://bazaardb.gg/card/g8n1l2bk4tqj7q01dk5btb3dqm",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Matching Tempo DRA GOLD+ +3 The first 3 » 6 times an enemy Freezes, Hastes or Slows, gain 2 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "msy8tj2pnvspjv1kvc95fm736y",
+      "canonical_entity_id": "bazaar:skill:medic-s-flame",
+      "name": "Medic's Flame",
+      "source_page": "https://bazaardb.gg/card/msy8tj2pnvspjv1kvc95fm736y",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Medic's Flame PYG MAK JUL KAR DRA GOLD+ 3 tags When you Heal or Regen, your items gain +1 » +2 Burn",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "z0j9d8c472376879kn27z102b7",
+      "canonical_entity_id": "bazaar:skill:medic-s-precision",
+      "name": "Medic's Precision",
+      "source_page": "https://bazaardb.gg/card/z0j9d8c472376879kn27z102b7",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Medic's Precision PYG MAK JUL KAR DRA GOLD+ +2 When you Heal or Regen, your items gain +2% » +4% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "skx0c2np4gs5vzc4pdg9k29vfm",
+      "canonical_entity_id": "bazaar:skill:medic-s-shield",
+      "name": "Medic's Shield",
+      "source_page": "https://bazaardb.gg/card/skx0c2np4gs5vzc4pdg9k29vfm",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Medic's Shield PYG JUL KAR DRA GOLD+ 3 tags When you Heal or Regen, your items gain +5 » +10 Shield",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "3120p5t0cl48d9kkdlklvjsw26",
+      "canonical_entity_id": "bazaar:skill:medic-s-wrath",
+      "name": "Medic's Wrath",
+      "source_page": "https://bazaardb.gg/card/3120p5t0cl48d9kkdlklvjsw26",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Medic's Wrath PYG MAK JUL KAR DRA GOLD+ 3 tags When you Heal or Regen, your items gain +5 » +10 Damage",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "2hyz4zy3hxnbcychj368mbq3kb",
+      "canonical_entity_id": "bazaar:skill:melted-crayons",
+      "name": "Melted Crayons",
+      "source_page": "https://bazaardb.gg/card/2hyz4zy3hxnbcychj368mbq3kb",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Melted Crayons PYG DRA SILVER+ TOY 1 tag When you use a Toy, your items gain 1 » 2 » 3 Burn",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "dhtft36cd5zqtbqwhp4q7v0l82",
+      "canonical_entity_id": "bazaar:skill:mixed-message",
+      "name": "Mixed Message",
+      "source_page": "https://bazaardb.gg/card/dhtft36cd5zqtbqwhp4q7v0l82",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Mixed Message VAN PYG DOO MAK STE JUL KAR DRA GOLD+ WEAPON +1 Every 4 » 3 times you use a non-Weapon item, Charge a Weapon 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "dyvhnxz035x5fl1h3b7w77f5m8",
+      "canonical_entity_id": "bazaar:skill:moth-to-a-flame",
+      "name": "Moth to a Flame",
+      "source_page": "https://bazaardb.gg/card/dyvhnxz035x5fl1h3b7w77f5m8",
+      "source_tier_marker": "DIAMOND",
+      "listing_effects_preview": "Moth to a Flame VAN DOO MAK JUL KAR DRA DIAMOND +1 You have +Regen equal to half the Burn on an enemy",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "td0clmsb0t63ctmx1k9j2j202n",
+      "canonical_entity_id": "bazaar:skill:net-launcher",
+      "name": "Net Launcher",
+      "source_page": "https://bazaardb.gg/card/td0clmsb0t63ctmx1k9j2j202n",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Net Launcher VAN PYG DOO MAK STE JUL KAR DRA SILVER+ The first time you use a large item, Slow 2 » 3 » 4 item(s) 3 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "10n5h1bm8sqlbqtwnfcjq3lcssw",
+      "canonical_entity_id": "bazaar:skill:noisy-cricket",
+      "name": "Noisy Cricket",
+      "source_page": "https://bazaardb.gg/card/10n5h1bm8sqlbqtwnfcjq3lcssw",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Noisy Cricket VAN PYG DOO MAK STE JUL KAR DRA SILVER+ WEAPON 1 tag If you have at least 7 items, your items have +20 » +30 » +40",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "ys8vtzqht24tm10q8pfcqccdh5",
+      "canonical_entity_id": "bazaar:skill:peaceful-eye",
+      "name": "Peaceful Eye",
+      "source_page": "https://bazaardb.gg/card/ys8vtzqht24tm10q8pfcqccdh5",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Peaceful Eye VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ Your Non-Weapon items have +5% » +10% » +15% » +20% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "19nm6c8kj1cjt9cjn0zd82j5vxs",
+      "canonical_entity_id": "bazaar:skill:pianissimo",
+      "name": "Pianissimo",
+      "source_page": "https://bazaardb.gg/card/19nm6c8kj1cjt9cjn0zd82j5vxs",
+      "source_tier_marker": "DIAMOND",
+      "listing_effects_preview": "Pianissimo DRA DIAMOND +1 When an enemy uses an item, gain 1 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "28w14cvtsyh15t40f2lz7km1h2",
+      "canonical_entity_id": "bazaar:skill:pillow-fort",
+      "name": "Pillow Fort",
+      "source_page": "https://bazaardb.gg/card/28w14cvtsyh15t40f2lz7km1h2",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Pillow Fort PYG DRA SILVER+ TOY 1 tag When you use a Toy, your items gain 3 » 6 » 9",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "t4cc9yxxf3j80wlmt74b745t5h",
+      "canonical_entity_id": "bazaar:skill:plowshares-to-swords",
+      "name": "Plowshares to Swords",
+      "source_page": "https://bazaardb.gg/card/t4cc9yxxf3j80wlmt74b745t5h",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Plowshares to Swords STE JUL KAR DRA SILVER+ WEAPON TOOL When you use a Tool, your Weapons gain 3 » 6 » 9",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "hqcbz8jx8p2jn35g9h995y2wcm",
+      "canonical_entity_id": "bazaar:skill:pygmalien-s-client",
+      "name": "Pygmalien's Client",
+      "source_page": "https://bazaardb.gg/card/hqcbz8jx8p2jn35g9h995y2wcm",
+      "source_tier_marker": null,
+      "listing_effects_preview": "Pygmalien's Client VAN DOO MAK STE JUL KAR DRA LEGENDARY Merchants now have a chance to offer items from Pygmalien Items from Pygmalien cost 25% less",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "k9tml06fxqp95ky5g9f0f8vlzd",
+      "canonical_entity_id": "bazaar:skill:quick-defenses",
+      "name": "Quick Defenses",
+      "source_page": "https://bazaardb.gg/card/k9tml06fxqp95ky5g9f0f8vlzd",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Quick Defenses VAN PYG DOO STE JUL KAR DRA GOLD+ +1 Your Shield items' Cooldowns are reduced by 5% » 10%",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "jmn3ljlvjn47n87yxvd6yvhm5t",
+      "canonical_entity_id": "bazaar:skill:quick-ignition",
+      "name": "Quick Ignition",
+      "source_page": "https://bazaardb.gg/card/jmn3ljlvjn47n87yxvd6yvhm5t",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Quick Ignition VAN PYG DOO MAK STE JUL KAR DRA SILVER+ +1 The first time you use an item, Haste 1 » 2 » 3 Burn item(s) 2 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "12v3ghf9xgplnjb1wmq6f6nqzp1",
+      "canonical_entity_id": "bazaar:skill:re-tooled",
+      "name": "Re-Tooled",
+      "source_page": "https://bazaardb.gg/card/12v3ghf9xgplnjb1wmq6f6nqzp1",
+      "source_tier_marker": "DIAMOND",
+      "listing_effects_preview": "Re-Tooled VAN PYG DOO MAK STE JUL KAR DRA DIAMOND TOOL Your leftmost Tool has +1 Multicast",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "sqnd5mvpltd73h3fg2d60b0cwj",
+      "canonical_entity_id": "bazaar:skill:rear-shielding",
+      "name": "Rear Shielding",
+      "source_page": "https://bazaardb.gg/card/sqnd5mvpltd73h3fg2d60b0cwj",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Rear Shielding VAN PYG DOO STE JUL KAR DRA BRONZE+ 1 tag Your rightmost Shield item has +10 » +20 » +40 » +80",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "vbhd4bg4n4vk8d5g2vzy7ltskv",
+      "canonical_entity_id": "bazaar:skill:regenerative",
+      "name": "Regenerative",
+      "source_page": "https://bazaardb.gg/card/vbhd4bg4n4vk8d5g2vzy7ltskv",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Regenerative VAN MAK JUL DRA SILVER+ SANDWICH ARTIST D6 DRAGON D8 You have +20 » +40 » +60 Regen",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "13gnnl52sk1c35xxxl6t4k9djd9",
+      "canonical_entity_id": "bazaar:skill:reverb",
+      "name": "Reverb",
+      "source_page": "https://bazaardb.gg/card/13gnnl52sk1c35xxxl6t4k9djd9",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Reverb DRA GOLD+ INSTRUMENT Every 4 » 3 times you use an Instrument, Charge an item 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "1865v8vb5yb1dtwbs74phyd75d0",
+      "canonical_entity_id": "bazaar:skill:right-eye",
+      "name": "Right Eye",
+      "source_page": "https://bazaardb.gg/card/1865v8vb5yb1dtwbs74phyd75d0",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Right Eye VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ Your rightmost item has +8% » +16% » +24% » +32% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "3wl0wt8729h4cfsq1sj56ftlw7",
+      "canonical_entity_id": "bazaar:skill:right-handed",
+      "name": "Right-Handed",
+      "source_page": "https://bazaardb.gg/card/3wl0wt8729h4cfsq1sj56ftlw7",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Right-Handed VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ WEAPON 1 tag RADIANT CORSAIR D7 Your rightmost Weapon has +10 » +20 » +40 » +80",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "yd7y9wwzhz45lj6811fctl22vv",
+      "canonical_entity_id": "bazaar:skill:righty-tighty",
+      "name": "Righty Tighty",
+      "source_page": "https://bazaardb.gg/card/yd7y9wwzhz45lj6811fctl22vv",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Righty Tighty VAN PYG DOO MAK STE JUL KAR DRA GOLD+ Every 4 » 3 times you use your rightmost item, Slow an item 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "dlcnk8ddwnk0gjpfhmsh9mmtn",
+      "canonical_entity_id": "bazaar:skill:running-with-scissors",
+      "name": "Running with Scissors",
+      "source_page": "https://bazaardb.gg/card/dlcnk8ddwnk0gjpfhmsh9mmtn",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Running with Scissors PYG DRA SILVER+ TOY WEAPON 1 tag When you use a Toy, your items gain 3 » 6 » 9 Damage",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "19pwcxmfy02xyftpy0fsmlnkgf1",
+      "canonical_entity_id": "bazaar:skill:sabotage",
+      "name": "Sabotage",
+      "source_page": "https://bazaardb.gg/card/19pwcxmfy02xyftpy0fsmlnkgf1",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Sabotage VAN DOO STE JUL KAR DRA GOLD+ TOOL FOREMAN D6 The first 5 » 10 times you use a Tool, Slow an item 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "17cww9nsk6hzl13215ncs460647",
+      "canonical_entity_id": "bazaar:skill:scavenger",
+      "name": "Scavenger",
+      "source_page": "https://bazaardb.gg/card/17cww9nsk6hzl13215ncs460647",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Scavenger VAN PYG DOO MAK STE JUL KAR DRA SILVER+ When you Level Up, get a small item from another Hero",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "f1j5fj072ct1cvvhhcb0btkml1",
+      "canonical_entity_id": "bazaar:skill:searing-flames",
+      "name": "Searing Flames",
+      "source_page": "https://bazaardb.gg/card/f1j5fj072ct1cvvhhcb0btkml1",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Searing Flames VAN DOO STE JUL KAR DRA SILVER+ 2 tags When you Haste a Burn item, it gains 1 » 2 » 3",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "ct9pwwv420chs1jc902vgpv4fl",
+      "canonical_entity_id": "bazaar:skill:second-wind",
+      "name": "Second Wind",
+      "source_page": "https://bazaardb.gg/card/ct9pwwv420chs1jc902vgpv4fl",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Second Wind VAN PYG DOO MAK STE JUL KAR DRA SILVER+ +1 The first time you use a Large item, Heal equal to 20% » 40% » 60% of your Max Health",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "17q8gpbk0nkp48jkd4zgmtl91pw",
+      "canonical_entity_id": "bazaar:skill:sharp-corners",
+      "name": "Sharp Corners",
+      "source_page": "https://bazaardb.gg/card/17q8gpbk0nkp48jkd4zgmtl91pw",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Sharp Corners VAN PYG DOO STE JUL KAR DRA GOLD+ WEAPON 2 tags When you Shield, your items gain +5 » +10 Damage",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "8vdw7zcf0d2qfbsm39vdzldm21",
+      "canonical_entity_id": "bazaar:skill:sharpshooter",
+      "name": "Sharpshooter",
+      "source_page": "https://bazaardb.gg/card/8vdw7zcf0d2qfbsm39vdzldm21",
+      "source_tier_marker": "DIAMOND",
+      "listing_effects_preview": "Sharpshooter VAN PYG DOO MAK STE JUL KAR DRA DIAMOND WEAPON +1 Your leftmost and rightmost Weapons have +10% Crit Chance If you only have one Weapon, it has double Crit Damage",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "kbfqhbw8n55pty7fjckb4jj10g",
+      "canonical_entity_id": "bazaar:skill:shield-bash",
+      "name": "Shield Bash",
+      "source_page": "https://bazaardb.gg/card/kbfqhbw8n55pty7fjckb4jj10g",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Shield Bash VAN PYG DOO STE JUL DRA GOLD+ WEAPON +2 Every 5 » 4 times you Shield, Charge a Weapon 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "hb62593mxxnlmbs82ybl8v1hw1",
+      "canonical_entity_id": "bazaar:skill:slow-and-steady",
+      "name": "Slow and Steady",
+      "source_page": "https://bazaardb.gg/card/hb62593mxxnlmbs82ybl8v1hw1",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Slow and Steady VAN PYG DOO MAK STE JUL KAR DRA GOLD+ WEAPON 2 tags When you Slow, your items gain 5 » 10",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "126s8kpz3b17xvydwlk0gn6z7x5",
+      "canonical_entity_id": "bazaar:skill:slow-burn",
+      "name": "Slow Burn",
+      "source_page": "https://bazaardb.gg/card/126s8kpz3b17xvydwlk0gn6z7x5",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Slow Burn VAN PYG DOO MAK STE JUL KAR DRA GOLD+ +2 BURNINATOR BOT D8 Every 5 » 4 times you Slow, Charge a Burn item 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "35g2j4wdv4ctj6ys3pzc4vwz7f",
+      "canonical_entity_id": "bazaar:skill:slowed-targets",
+      "name": "Slowed Targets",
+      "source_page": "https://bazaardb.gg/card/35g2j4wdv4ctj6ys3pzc4vwz7f",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Slowed Targets VAN PYG MAK STE JUL KAR DRA GOLD+ +1 PRINCE MARIANAS D4 When you Slow, your items gain 2% » 4% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "7zhj95dq4lz9f570cx3tkyf8pg",
+      "canonical_entity_id": "bazaar:skill:static-acceleration",
+      "name": "Static Acceleration",
+      "source_page": "https://bazaardb.gg/card/7zhj95dq4lz9f570cx3tkyf8pg",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Static Acceleration VAN DOO MAK STE JUL KAR DRA GOLD+ +1 REX SPEX D10 When you Haste, your items gain 2% » 4% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "xl29k7cjnfs306211nn72z7897",
+      "canonical_entity_id": "bazaar:skill:stelle-s-supplier",
+      "name": "Stelle's Supplier",
+      "source_page": "https://bazaardb.gg/card/xl29k7cjnfs306211nn72z7897",
+      "source_tier_marker": null,
+      "listing_effects_preview": "Stelle's Supplier VAN PYG DOO MAK JUL KAR DRA LEGENDARY Merchants now have a chance to offer items from Stelle Items from Stelle cost 25% less",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "v2sfxmk7k82jb89bhb839nsjnq",
+      "canonical_entity_id": "bazaar:skill:stop-that",
+      "name": "Stop That!",
+      "source_page": "https://bazaardb.gg/card/v2sfxmk7k82jb89bhb839nsjnq",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Stop That! VAN DOO MAK STE JUL KAR DRA SILVER+ The first time you fall below half Health, Slow all enemy items 1 » 2 » 3 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "9msh7j2t9tpjs9lwcmy54g6p3k",
+      "canonical_entity_id": "bazaar:skill:streamline-weapon",
+      "name": "Streamline Weapon",
+      "source_page": "https://bazaardb.gg/card/9msh7j2t9tpjs9lwcmy54g6p3k",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Streamline Weapon VAN DOO STE JUL KAR DRA SILVER+ WEAPON 2 tags When you Haste a Weapon, it gains 5 » 10 » 15",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "19gtzndjjyb09p434w6vzwxvcbd",
+      "canonical_entity_id": "bazaar:skill:strength",
+      "name": "Strength",
+      "source_page": "https://bazaardb.gg/card/19gtzndjjyb09p434w6vzwxvcbd",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Strength VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ WEAPON 1 tag INFERNAL D6 THUG D7 ELITE DUELIST D9 CLOUDTOP ADMIRAL D9 BOSS HARROW D10+ LORD ARKEN D10+ EIGHT ARM DAVVY D10+ MORGULOTH D10 MIMIC E MIMIC E MIMIC E MIMIC E AUGMENTED HELLBILLY CRASH SITE Your items have +5 » +10 » +20 » +40",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "4sbtw1jj1g1kxbc54q9y94y726",
+      "canonical_entity_id": "bazaar:skill:stunning-strike",
+      "name": "Stunning Strike",
+      "source_page": "https://bazaardb.gg/card/4sbtw1jj1g1kxbc54q9y94y726",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Stunning Strike VAN PYG DOO MAK STE JUL KAR DRA SILVER+ +1 The first time you Crit, Freeze an item 2 » 3 » 4 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "f73vw2xwz2kzfk64zj0j49hym6",
+      "canonical_entity_id": "bazaar:skill:supply-cache",
+      "name": "Supply Cache",
+      "source_page": "https://bazaardb.gg/card/f73vw2xwz2kzfk64zj0j49hym6",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Supply Cache VAN PYG DOO MAK STE JUL KAR DRA BRONZE+ At the start of each day, get a Loot item",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "32ww56d7fyldfb1dhs9fm71fzj",
+      "canonical_entity_id": "bazaar:skill:tempering",
+      "name": "Tempering",
+      "source_page": "https://bazaardb.gg/card/32ww56d7fyldfb1dhs9fm71fzj",
+      "source_tier_marker": "SILVER",
+      "listing_effects_preview": "Tempering VAN PYG DOO MAK STE JUL KAR DRA SILVER+ WEAPON 1 tag When you use a Weapon, it gains 3 » 6 » 9",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "4s0w3c52gw8j9xjdxjs1kwxlhf",
+      "canonical_entity_id": "bazaar:skill:temporal-strike",
+      "name": "Temporal Strike",
+      "source_page": "https://bazaardb.gg/card/4s0w3c52gw8j9xjdxjs1kwxlhf",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Temporal Strike VAN DOO MAK STE JUL KAR DRA GOLD+ WEAPON +1 Every 5 » 4 times you Slow, Charge a Weapon 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "wzwm7bz5fj79w7p4snq1khgp1q",
+      "canonical_entity_id": "bazaar:skill:thrifted-threads",
+      "name": "Thrifted Threads",
+      "source_page": "https://bazaardb.gg/card/wzwm7bz5fj79w7p4snq1khgp1q",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Thrifted Threads DRA GOLD+ APPAREL Your leftmost item is an Apparel and has its Cooldown reduced by 3% » 6%",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "8hb7h89zb8l79tc46635qvpmyf",
+      "canonical_entity_id": "bazaar:skill:tiny-dancer",
+      "name": "Tiny Dancer",
+      "source_page": "https://bazaardb.gg/card/8hb7h89zb8l79tc46635qvpmyf",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Tiny Dancer VAN DOO JUL DRA GOLD+ If you have at least 7 items, your items' Cooldowns are reduced by 5% » 10%",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "jzdj61b6wx776st4v52n3pffnm",
+      "canonical_entity_id": "bazaar:skill:tools-of-the-trade",
+      "name": "Tools of the Trade",
+      "source_page": "https://bazaardb.gg/card/jzdj61b6wx776st4v52n3pffnm",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Tools of the Trade DOO STE JUL KAR DRA GOLD+ TOOL The first 5 » 10 times you use a Tool, Haste a Tool 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "6ftzs1pfdj3t4qgx9h53d6pwk0",
+      "canonical_entity_id": "bazaar:skill:toughness",
+      "name": "Toughness",
+      "source_page": "https://bazaardb.gg/card/6ftzs1pfdj3t4qgx9h53d6pwk0",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Toughness VAN PYG DOO STE JUL KAR DRA BRONZE+ 1 tag TREASURE TURTLE D7 AWAKENED DISTRICT D10+ Your items have +5 » +10 » +20 » +40",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "l6xgwy6ftvdf81y8t3jjm90w3c",
+      "canonical_entity_id": "bazaar:skill:tracer-fire",
+      "name": "Tracer Fire",
+      "source_page": "https://bazaardb.gg/card/l6xgwy6ftvdf81y8t3jjm90w3c",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Tracer Fire VAN PYG DOO MAK STE JUL KAR DRA GOLD+ +1 INFERNAL D6 ANNEX TROOPER D7 When you Burn, your items gain 2% » 4% Crit Chance",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "vwcy0dm4spkz1zyb1c5wj5tnzx",
+      "canonical_entity_id": "bazaar:skill:tremolo",
+      "name": "Tremolo",
+      "source_page": "https://bazaardb.gg/card/vwcy0dm4spkz1zyb1c5wj5tnzx",
+      "source_tier_marker": "BRONZE",
+      "listing_effects_preview": "Tremolo DRA BRONZE+ +1 The first time you use a Burn item, gain 2 » 4 » 6 » 8 Tempo",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "xktjnhjyv4d7kmvf7n8095kw4b",
+      "canonical_entity_id": "bazaar:skill:vanessa-s-fence",
+      "name": "Vanessa's Fence",
+      "source_page": "https://bazaardb.gg/card/xktjnhjyv4d7kmvf7n8095kw4b",
+      "source_tier_marker": null,
+      "listing_effects_preview": "Vanessa's Fence PYG DOO MAK STE JUL KAR DRA LEGENDARY Merchants now have a chance to offer items from Vanessa Items from Vanessa cost 25% less",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "jdfb31bv25w5z05qycx1326bcc",
+      "canonical_entity_id": "bazaar:skill:virtuoso",
+      "name": "Virtuoso",
+      "source_page": "https://bazaardb.gg/card/jdfb31bv25w5z05qycx1326bcc",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Virtuoso DRA GOLD+ INSTRUMENT SLUMCEE D5 Your leftmost item is an Instrument and has its Cooldown reduced by 3% » 6%",
+      "source_text_truncated_at_320_chars": false
+    },
+    {
+      "source_card_id": "lljnz0s32c9fct4cx1bjydf0v2",
+      "canonical_entity_id": "bazaar:skill:workin-hard",
+      "name": "Workin' Hard",
+      "source_page": "https://bazaardb.gg/card/lljnz0s32c9fct4cx1bjydf0v2",
+      "source_tier_marker": "GOLD",
+      "listing_effects_preview": "Workin' Hard DOO STE JUL KAR DRA GOLD+ TOOL +1 Every 5 » 4 times you Haste, Charge a Tool 1 second(s)",
+      "source_text_truncated_at_320_chars": false
+    }
+  ]
+}

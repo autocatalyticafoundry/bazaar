@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "kind": "the_dragons_patch203_corpus_ingestion_and_shadow_recognition_release",
+  "source_patch": "20.3 Hotfix Dec 1 2026",
+  "source_label": "BazaarDB third-party searchable card catalogue",
+  "source_key": "catalogue/the-dragons-patch203-source-v1.json",
+  "source_counts": {
+    "item_records": 180,
+    "unique_item_names": 142,
+    "skill_records": 155,
+    "unique_skill_names": 155
+  },
+  "correction_selector": {
+    "current_overlay_key": "catalogue/verified-item-id-overlay-v1.json",
+    "new_verified_dragons_items": 142,
+    "preexisting_verified_starfish": 1,
+    "legacy_typed_items": 1078,
+    "expected_total_distinct_selectable_item_ids": 1221,
+    "all_142_source_ids_in_overlay": true,
+    "published_to_production_r2": true,
+    "lab_source_redeployed_for_cache_invalidation": true,
+    "live_private_api_requires_user_authentication": true,
+    "authentication_not_bypassed": true
+  },
+  "new_art": {
+    "method": "Cloudflare Worker fetch and Cloudflare Images transform to native 32x32 RGB/RGBA descriptors; original WebP retained privately in R2",
+    "item_descriptors_imported": 180,
+    "skill_descriptors_imported": 155,
+    "missing_item_descriptors": 0,
+    "missing_skill_descriptors": 0,
+    "invalid_item_descriptors": 0,
+    "invalid_skill_descriptors": 0,
+    "independently_identifiable_item_art": 117,
+    "shared_or_duplicate_package_item_records_quarantined": 63,
+    "distinct_quarantined_package_names": 25,
+    "independently_identifiable_skills": 155,
+    "raw_art_prefix": "corpus/images/providers/bazaardb/items/",
+    "descriptor_prefix": "catalogue/the-dragons-patch203-descriptors-v1/",
+    "item_bank_key": "catalogue/the-dragons-patch203-art-bank-v1-item.json",
+    "skill_bank_key": "catalogue/the-dragons-patch203-art-bank-v1-skill.json",
+    "complete": true
+  },
+  "staged_item_recognition": {
+    "reference_bank_key": "catalogue/item-native-rgba32-dragons-shadow-v1.json",
+    "typed_map_key": "catalogue/canonical-entity-types-dragons-shadow-v1.json",
+    "legacy_item_reference_count": 1078,
+    "augmented_item_reference_count": 1195,
+    "legacy_entity_type_record_count": 1533,
+    "augmented_entity_type_record_count": 1650,
+    "matcher_status": "shadow_only_not_production",
+    "same_name_package_art_quarantined": true,
+    "zero_canonical_ID_collisions_with_legacy": true,
+    "validation": "Source counts, 32x32 RGB/RGBA lengths and quality verified on real R2 descriptors; no held-out Dragons screenshot identity benchmark yet"
+  },
+  "node_event_coverage": {
+    "from_previous_r2_audit": {
+      "checked_related_events": 14,
+      "selectable_event_names": 14,
+      "independent_art_supported_events": 9,
+      "shared_art_ambiguous_events": 5
+    },
+    "unchanged": true,
+    "notes": "The hero-tagged public event filter returns zero; cannot claim complete hero-event relationship data; do not promote shared artwork."
+  },
+  "risk_constraints": [
+    "Never label new source artwork as proven screenshot recognition accuracy without independent held-out tests.",
+    "Do not overwrite 1078-reference production bank or production type map without stage-by-stage regression against verified screenshots.",
+    "Only typed canonical item names are added to the card-correction selector, not the merchant/encounter selector.",
+    "Third-party source patch 20.3, not a live publisher API; compare future patch changes."
+  ],
+  "uncompleted": [
+    "Promotion of the 117 new descriptors into the automatic production matcher after held-out evaluation.",
+    "Complete canonical structured gameplay effects and tier statistics for all 335 sources.",
+    "Independent live screenshot evidence for unseen Dragons boards.",
+    "Complete hero-specific event-to-item relationship mapping."
+  ],
+  "public_gameplay_metadata": {
+    "source_key": "catalogue/the-dragons-patch203-gameplay-previews-v1.json",
+    "item_source_records": 180,
+    "skill_source_records": 155,
+    "records_with_320_character_truncation": 2,
+    "status": "source-visible gameplay and tier snippets available in R2, not yet fully parsed into independent field/value rules",
+    "production_r2_uploaded": true
+  },
+  "validation": {
+    "github_pr_13": "https://github.com/autocatalyticafoundry/bazaar/pull/13",
+    "github_pr_14": "https://github.com/autocatalyticafoundry/bazaar/pull/14",
+    "ci_item_catalogue": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48451643381",
+    "ci_node_pipeline": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48451643396",
+    "both_passed": true,
+    "live_r2_readback": {
+      "eligible_items": 117,
+      "skill_references": 155,
+      "source_item_count": 180,
+      "source_skill_count": 155,
+      "legacy_canonical_item_id_collisions": 0
+    },
+    "production_current_recognizer_unchanged": true
+  }
+}
