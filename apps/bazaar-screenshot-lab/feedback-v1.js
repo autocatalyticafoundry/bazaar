@@ -11,6 +11,9 @@ const FEEDBACK_RUN_CACHE=new Map();
 let FEEDBACK_CATALOG_CACHE=null;
 
 const FEEDBACK_ID=/^bazaar:item:[a-z0-9][a-z0-9-]*$/;
+function feedbackRunCatalogue(run){
+ return run?.result?.type_manifest_key==="catalogue/canonical-entity-types-dragons-active-v1.json"?"dragons-active-v1":"repaired-v3";
+}
 function feedbackPretty(id){return String(id||"").replace(/^bazaar:item:/,"").split("-").map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(" ")}
 function feedbackBox(x,width,height){
  if(!x||!Number.isFinite(width)||!Number.isFinite(height))return null;
@@ -177,7 +180,7 @@ async function feedbackEvaluate(env,sha,run,events){
  };
  return {
   schema_version:1,kind:"bazaar_human_feedback_evaluation_v1",screenshot_sha256:sha,
-  matcher_version:run.mode==="singlecrop-v61"?"bazaar-recognition-singlecrop-v61-20261204":FEEDBACK_ENGINE,reference_catalogue:"repaired-v3",generated_at:new Date().toISOString(),
+  matcher_version:run.mode==="singlecrop-v61"?"bazaar-recognition-singlecrop-v61-20261204":FEEDBACK_ENGINE,reference_catalogue:feedbackRunCatalogue(run),generated_at:new Date().toISOString(),
   run_source:{first_stage:run.base+"result.json",localized:run.location_base+"regions.json",refined_prefix:run.multiscale_base},
   total_immutable_feedback_events:latest.event_count,
   counts,metrics,stage_failures:stageCounts,region_diagnostics:userEntries,manual_missing:manual,
@@ -255,7 +258,7 @@ async function feedbackPost(req,env,ctx){
  const image=await env.BENCHMARK_R2.head("perception/inputs/"+sha+".png");
  if(!image)return err("Original screenshot evidence is missing.",409);
  const meta={schema_version:1,screenshot_sha256:sha,image_dimensions:{width,height},
-  recognition_worker:run.mode==="singlecrop-v61"?"bazaar-recognition-singlecrop-v61-20261204":FEEDBACK_ENGINE,reference_catalogue:"repaired-v3",coarse_retrieval:"crop-aware-cover-v6",
+  recognition_worker:run.mode==="singlecrop-v61"?"bazaar-recognition-singlecrop-v61-20261204":FEEDBACK_ENGINE,reference_catalogue:feedbackRunCatalogue(run),coarse_retrieval:"crop-aware-cover-v6",
   recorded_via:"authenticated_screenshot_lab_ui",evidence_source:"human_annotation",inference_label_leakage:false};
  const keys=[];
  const indexKey=FEEDBACK_ROOT+"indexes/"+sha+".json";
