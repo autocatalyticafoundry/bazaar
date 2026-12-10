@@ -95,6 +95,41 @@
       "source_skill_count": 155,
       "legacy_canonical_item_id_collisions": 0
     },
-    "production_current_recognizer_unchanged": true
+    "production_current_recognizer_unchanged": true,
+    "github_main_overlay_ci": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48451752339",
+    "github_main_node_ci": "https://github.com/autocatalyticafoundry/bazaar/actions/runs/48451752414",
+    "github_main_both_passed": true,
+    "main_art_merge_commit": "c002f246a0a8e99769a53518f8bf877c89b2eed6"
+  },
+  "production_postdeploy_verification": {
+    "as_of": "2026-12-10T01:51:30Z",
+    "lab_worker": "bazaar-screenshot-lab-20261203",
+    "lab_version": "d8a8641a-bf6a-4a60-8eb5-765902ff97cc",
+    "lab_healthy": true,
+    "image_streams_ready": true,
+    "bindings_preserved": [
+      "ACCESS_HASH",
+      "BENCHMARK_R2",
+      "IMAGES",
+      "LEARNING_QUEUE",
+      "NODE_QUEUE",
+      "REGION_QUEUE",
+      "SINGLE_CROP_QUEUE"
+    ],
+    "active_production_item_reference_count": 1078,
+    "verified_selectable_item_count": 1221,
+    "verified_new_dragons_selector_items": 142,
+    "previously_missing_13_items_all_present": true,
+    "independent_dragons_item_art_ref_count": 117,
+    "dragons_shared_art_quarantined_unique_identities": 25,
+    "all_imported_item_descriptor_files": 180,
+    "all_imported_skill_descriptor_files": 155,
+    "all_raw_images_retained": 335,
+    "source_gameplay_preview_entries": 335,
+    "staged_augmented_item_reference_count": 1195,
+    "staged_augmented_typed_map_count": 1650,
+    "production_matcher_unchanged": true,
+    "selector_validation": "Cloudflare R2 readback + identical canonical-set union used by Lab; authenticated private browser user session not available for direct test",
+    "temporary_workers_removed": true
   }
 }
