@@ -30,6 +30,8 @@ async function listAll(env,prefix,limitPages=12){
 }
 function stableSortEvents(events){
   return events.sort((a,b)=>
+    (Number(a.feedback_revision)||0)-(Number(b.feedback_revision)||0)||
+    (Number(a.feedback_order)||0)-(Number(b.feedback_order)||0)||
     String(a.recorded_at||"").localeCompare(String(b.recorded_at||""))||
     String(a.event_id||"").localeCompare(String(b.event_id||"")));
 }
