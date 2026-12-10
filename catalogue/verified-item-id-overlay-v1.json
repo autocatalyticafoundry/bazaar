@@ -15,6 +15,3244 @@
         "https://bazaardb.gg/card/f0c1phydy5dfzg9xc3fczklspz/Starfish",
         "https://bazaarhub.gg/items/starfish"
       ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:a-note",
+      "entity_type": "item",
+      "label": "A Note",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "v0q2gh3myxcywz2cvpqkctvpjq"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/v0q2gh3myxcywz2cvpqkctvpjq"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/v0q2gh3myxcywz2cvpqkctvpjq"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:aila-chibi",
+      "entity_type": "item",
+      "label": "Aila Chibi",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "34czy0fxzf6pw5zc241vm6bjd"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/34czy0fxzf6pw5zc241vm6bjd"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/34czy0fxzf6pw5zc241vm6bjd"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:amp",
+      "entity_type": "item",
+      "label": "Amp",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "17j96hwcmgd4jt6c06s49t0cp5h"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/17j96hwcmgd4jt6c06s49t0cp5h"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/17j96hwcmgd4jt6c06s49t0cp5h"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:arcade-machine",
+      "entity_type": "item",
+      "label": "Arcade Machine",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "83jy4j0gy4d7n7b2n97v5q352c"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/83jy4j0gy4d7n7b2n97v5q352c"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/83jy4j0gy4d7n7b2n97v5q352c"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:b-note",
+      "entity_type": "item",
+      "label": "B Note",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "nvy59l43bzztfyd89v8h88qng6"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/nvy59l43bzztfyd89v8h88qng6"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/nvy59l43bzztfyd89v8h88qng6"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:backstage-pass",
+      "entity_type": "item",
+      "label": "Backstage Pass",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "fpy4fd69s8fbtkvp2gw0dxhsfn"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/fpy4fd69s8fbtkvp2gw0dxhsfn"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/fpy4fd69s8fbtkvp2gw0dxhsfn"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:backup-dancer",
+      "entity_type": "item",
+      "label": "Backup Dancer",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "w5sw5vccszvppzxxyc7qv0ffgz"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/w5sw5vccszvppzxxyc7qv0ffgz"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/w5sw5vccszvppzxxyc7qv0ffgz"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:bandana",
+      "entity_type": "item",
+      "label": "Bandana",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "1b2p055f8y3w25333gz2z4mcx0w"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/1b2p055f8y3w25333gz2z4mcx0w"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/1b2p055f8y3w25333gz2z4mcx0w"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:bangles",
+      "entity_type": "item",
+      "label": "Bangles",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "19yf9v7n82cyv8755j6gbkzlmlh"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/19yf9v7n82cyv8755j6gbkzlmlh"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/19yf9v7n82cyv8755j6gbkzlmlh"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:bass",
+      "entity_type": "item",
+      "label": "Bass",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "mpwvxcv2lhx970gq73kc8l75g"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/mpwvxcv2lhx970gq73kc8l75g"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/mpwvxcv2lhx970gq73kc8l75g"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:bedazzler",
+      "entity_type": "item",
+      "label": "Bedazzler",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "kdsk4x0t719413plcm0l03z1zy"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/kdsk4x0t719413plcm0l03z1zy"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/kdsk4x0t719413plcm0l03z1zy"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:black-lipstick",
+      "entity_type": "item",
+      "label": "Black Lipstick",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "mnw3z25kvk4dhjh24md1qwf84s"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/mnw3z25kvk4dhjh24md1qwf84s"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/mnw3z25kvk4dhjh24md1qwf84s"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:blades",
+      "entity_type": "item",
+      "label": "Blades",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "gnz5nksxych97x2bq7s2z42t62"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/gnz5nksxych97x2bq7s2z42t62"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/gnz5nksxych97x2bq7s2z42t62"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:bomber-jacket",
+      "entity_type": "item",
+      "label": "Bomber Jacket",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "10bhbvfsb2z210lmctd1y9276lx"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/10bhbvfsb2z210lmctd1y9276lx"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/10bhbvfsb2z210lmctd1y9276lx"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:bongos",
+      "entity_type": "item",
+      "label": "Bongos",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "179m1mtklsc05l2pc6tvbgjm3z5"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/179m1mtklsc05l2pc6tvbgjm3z5"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/179m1mtklsc05l2pc6tvbgjm3z5"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:boom-mic",
+      "entity_type": "item",
+      "label": "Boom Mic",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "mt9xv7xfnkd2hyl87jm3dby6qp"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/mt9xv7xfnkd2hyl87jm3dby6qp"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/mt9xv7xfnkd2hyl87jm3dby6qp"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:boombox",
+      "entity_type": "item",
+      "label": "Boombox",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "d11v7dgf7bfsckk3nttm662ktv"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/d11v7dgf7bfsckk3nttm662ktv"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/d11v7dgf7bfsckk3nttm662ktv"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:bubble-gum",
+      "entity_type": "item",
+      "label": "Bubble Gum",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "jt2423mkc9491wqf2l9bsbn07l"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/jt2423mkc9491wqf2l9bsbn07l"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/jt2423mkc9491wqf2l9bsbn07l"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:c-note",
+      "entity_type": "item",
+      "label": "C Note",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "14hx4291t1shsxqcvnvgkl20fnx"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/14hx4291t1shsxqcvnvgkl20fnx"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/14hx4291t1shsxqcvnvgkl20fnx"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:choker",
+      "entity_type": "item",
+      "label": "Choker",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "1569blf06yzc84x8l625b6fv95y"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/1569blf06yzc84x8l625b6fv95y"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/1569blf06yzc84x8l625b6fv95y"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:chronos-chibi",
+      "entity_type": "item",
+      "label": "Chronos Chibi",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "1927jqth9w84sm1s6l6y8b6v7l7"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/1927jqth9w84sm1s6l6y8b6v7l7"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/1927jqth9w84sm1s6l6y8b6v7l7"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:cobweb-chibi",
+      "entity_type": "item",
+      "label": "Cobweb Chibi",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "gzjbwfynwvl7qgjfgvj1sp9nxg"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/gzjbwfynwvl7qgjfgvj1sp9nxg"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/gzjbwfynwvl7qgjfgvj1sp9nxg"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:concert-hall",
+      "entity_type": "item",
+      "label": "Concert Hall",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "pypq1kphw9jpkft8mphfvsh56h"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/pypq1kphw9jpkft8mphfvsh56h"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/pypq1kphw9jpkft8mphfvsh56h"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:confetti-cannon",
+      "entity_type": "item",
+      "label": "Confetti Cannon",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "19sktzpyxj13xlwjlccyg85wgd0"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/19sktzpyxj13xlwjlccyg85wgd0"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/19sktzpyxj13xlwjlccyg85wgd0"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:cymbal",
+      "entity_type": "item",
+      "label": "Cymbal",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "ktnynqw4m1sn753714x5gq1njp"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/ktnynqw4m1sn753714x5gq1njp"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/ktnynqw4m1sn753714x5gq1njp"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:d-note",
+      "entity_type": "item",
+      "label": "D Note",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "zkztjd878ztkg2f5tzqzgtk2dt"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/zkztjd878ztkg2f5tzqzgtk2dt"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/zkztjd878ztkg2f5tzqzgtk2dt"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:death-metal-drum-kit",
+      "entity_type": "item",
+      "label": "Death Metal Drum Kit",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "81ms4cfvbnmz8m7l2g6wgvmlhd"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/81ms4cfvbnmz8m7l2g6wgvmlhd"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/81ms4cfvbnmz8m7l2g6wgvmlhd"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:disco-drone",
+      "entity_type": "item",
+      "label": "Disco Drone",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "p8vmj201ztxm4lnf1m5fspbk41"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/p8vmj201ztxm4lnf1m5fspbk41"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/p8vmj201ztxm4lnf1m5fspbk41"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:drag-racer",
+      "entity_type": "item",
+      "label": "Drag Racer",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "zglmtw0xz85cvg393qfxmjl4qq"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/zglmtw0xz85cvg393qfxmjl4qq"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/zglmtw0xz85cvg393qfxmjl4qq"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:dragon-harp",
+      "entity_type": "item",
+      "label": "Dragon Harp",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "mlyd02d6c710wz337wj1snfy1y"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/mlyd02d6c710wz337wj1snfy1y"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/mlyd02d6c710wz337wj1snfy1y"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:dragon-lighter",
+      "entity_type": "item",
+      "label": "Dragon Lighter",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "11zvx751vtgpsp831bfm30bz7mn"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/11zvx751vtgpsp831bfm30bz7mn"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/11zvx751vtgpsp831bfm30bz7mn"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:dragon-statue",
+      "entity_type": "item",
+      "label": "Dragon Statue",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "66y559ffjy4wdssbm3g48n4zs"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/66y559ffjy4wdssbm3g48n4zs"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/66y559ffjy4wdssbm3g48n4zs"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:dragon-s-breath-mints",
+      "entity_type": "item",
+      "label": "Dragon's Breath Mints",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "1691wm13xglxnzt10xywfgv76x3"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/1691wm13xglxnzt10xywfgv76x3"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/1691wm13xglxnzt10xywfgv76x3"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:dragonheart-pendant",
+      "entity_type": "item",
+      "label": "Dragonheart Pendant",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "10htny624wqnvcwnbhg9td3bn95"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/10htny624wqnvcwnbhg9td3bn95"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/10htny624wqnvcwnbhg9td3bn95"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:e-note",
+      "entity_type": "item",
+      "label": "E Note",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "150hc2ddg6vwt4nzm2pfg9v10m9"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/150hc2ddg6vwt4nzm2pfg9v10m9"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/150hc2ddg6vwt4nzm2pfg9v10m9"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:energy-shot",
+      "entity_type": "item",
+      "label": "Energy Shot",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "mw7gfznh50zxz9pb7g7mkzb524"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/mw7gfznh50zxz9pb7g7mkzb524"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/mw7gfznh50zxz9pb7g7mkzb524"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:equipment-van",
+      "entity_type": "item",
+      "label": "Equipment Van",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "1572wttd0spx9j844vcbcc85fvq"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/1572wttd0spx9j844vcbcc85fvq"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/1572wttd0spx9j844vcbcc85fvq"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:event-poster",
+      "entity_type": "item",
+      "label": "Event Poster",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "c7q0yvk7cssmfp50z6235bnc3w"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/c7q0yvk7cssmfp50z6235bnc3w"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/c7q0yvk7cssmfp50z6235bnc3w"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:f-note",
+      "entity_type": "item",
+      "label": "F Note",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "hnn0qp4zhj707p4blvntsyfl6h"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/hnn0qp4zhj707p4blvntsyfl6h"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/hnn0qp4zhj707p4blvntsyfl6h"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:fingerless-gloves",
+      "entity_type": "item",
+      "label": "Fingerless Gloves",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "hydps64jn0dvsky2hvm2lv25jh"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/hydps64jn0dvsky2hvm2lv25jh"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/hydps64jn0dvsky2hvm2lv25jh"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:fireworks-drone",
+      "entity_type": "item",
+      "label": "Fireworks Drone",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "17qt6c0yknwzjn9f6cn8zqp38ym"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/17qt6c0yknwzjn9f6cn8zqp38ym"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/17qt6c0yknwzjn9f6cn8zqp38ym"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:flame-skirt",
+      "entity_type": "item",
+      "label": "Flame Skirt",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "14zqmtjtt8dzfndq5wkmd9g57yd"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/14zqmtjtt8dzfndq5wkmd9g57yd"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/14zqmtjtt8dzfndq5wkmd9g57yd"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:flute",
+      "entity_type": "item",
+      "label": "Flute",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "tkz79pbyhg55pjtp76gk5lvkzj"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/tkz79pbyhg55pjtp76gk5lvkzj"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/tkz79pbyhg55pjtp76gk5lvkzj"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:g-note",
+      "entity_type": "item",
+      "label": "G Note",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "3k378fsqpz41f4nfg38b3c00x1"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/3k378fsqpz41f4nfg38b3c00x1"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/3k378fsqpz41f4nfg38b3c00x1"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:green-screen",
+      "entity_type": "item",
+      "label": "Green Screen",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "hgs8lghdkc4t1473jhs15pvght"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/hgs8lghdkc4t1473jhs15pvght"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/hgs8lghdkc4t1473jhs15pvght"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:guzheng",
+      "entity_type": "item",
+      "label": "Guzheng",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "130tb9v7b3szjfflfjq0bwbfbf9"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/130tb9v7b3szjfflfjq0bwbfbf9"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/130tb9v7b3szjfflfjq0bwbfbf9"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:hairpins",
+      "entity_type": "item",
+      "label": "Hairpins",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "6h83tqtvpk35zqzxnl162pqwvc"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/6h83tqtvpk35zqzxnl162pqwvc"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/6h83tqtvpk35zqzxnl162pqwvc"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:harmonica",
+      "entity_type": "item",
+      "label": "Harmonica",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "184p4v3jyns5sjw0lbkx6qt4kky"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/184p4v3jyns5sjw0lbkx6qt4kky"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/184p4v3jyns5sjw0lbkx6qt4kky"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:heels",
+      "entity_type": "item",
+      "label": "Heels",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "k55zpbggk62gjbqhn6q99b7nng"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/k55zpbggk62gjbqhn6q99b7nng"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/k55zpbggk62gjbqhn6q99b7nng"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:hef-chibi",
+      "entity_type": "item",
+      "label": "Hef Chibi",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "15j68db3m4cbhk5359h0whdydg3"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/15j68db3m4cbhk5359h0whdydg3"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/15j68db3m4cbhk5359h0whdydg3"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:hoodie",
+      "entity_type": "item",
+      "label": "Hoodie",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "g3c89ng02q6clxl0zws8sxlg4z"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/g3c89ng02q6clxl0zws8sxlg4z"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/g3c89ng02q6clxl0zws8sxlg4z"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:hot-pants",
+      "entity_type": "item",
+      "label": "Hot Pants",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "x2kvsv9zpdpb141gmt22xkf7nw"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/x2kvsv9zpdpb141gmt22xkf7nw"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/x2kvsv9zpdpb141gmt22xkf7nw"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:hover-pad",
+      "entity_type": "item",
+      "label": "Hover Pad",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "qtmyl2chppbptwzxqb86m9wgn0"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/qtmyl2chppbptwzxqb86m9wgn0"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/qtmyl2chppbptwzxqb86m9wgn0"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:ignitar",
+      "entity_type": "item",
+      "label": "Ignitar",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "80dcgs305f3styygp6s6kzlkt9"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/80dcgs305f3styygp6s6kzlkt9"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/80dcgs305f3styygp6s6kzlkt9"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:iso-belle",
+      "entity_type": "item",
+      "label": "ISO-Belle",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "8h0fskcmd3b9fv53fw220b4dv2"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/8h0fskcmd3b9fv53fw220b4dv2"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/8h0fskcmd3b9fv53fw220b4dv2"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:jammer",
+      "entity_type": "item",
+      "label": "Jammer",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "11lmf6s4f3f0d60mcx24m4tl6jh"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/11lmf6s4f3f0d60mcx24m4tl6jh"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/11lmf6s4f3f0d60mcx24m4tl6jh"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:jin-chibi",
+      "entity_type": "item",
+      "label": "Jin Chibi",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "t68zy5phw3wcjyqtj4t9vwmndm"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/t68zy5phw3wcjyqtj4t9vwmndm"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/t68zy5phw3wcjyqtj4t9vwmndm"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:keytar",
+      "entity_type": "item",
+      "label": "Keytar",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "15qv5ggfx7zchw09y816ftbwc88"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/15qv5ggfx7zchw09y816ftbwc88"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/15qv5ggfx7zchw09y816ftbwc88"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:kicks",
+      "entity_type": "item",
+      "label": "Kicks",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "19vm31v4xpp1vhdx251sydbqbz6"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/19vm31v4xpp1vhdx251sydbqbz6"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/19vm31v4xpp1vhdx251sydbqbz6"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:laser-bow",
+      "entity_type": "item",
+      "label": "Laser Bow",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "j5cfv3vqjgw7fd3g6xyzqp324x"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/j5cfv3vqjgw7fd3g6xyzqp324x"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/j5cfv3vqjgw7fd3g6xyzqp324x"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:light-drone",
+      "entity_type": "item",
+      "label": "Light Drone",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "jhcdvg7zk4vq9zkp9cnzgxb6d2"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/jhcdvg7zk4vq9zkp9cnzgxb6d2"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/jhcdvg7zk4vq9zkp9cnzgxb6d2"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:light-up-sneakers",
+      "entity_type": "item",
+      "label": "Light-Up Sneakers",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "9y87xdfy69s5dqhy15x3j0806n"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/9y87xdfy69s5dqhy15x3j0806n"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/9y87xdfy69s5dqhy15x3j0806n"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:lightstick",
+      "entity_type": "item",
+      "label": "Lightstick",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "ggn96gd1sbz1wzg8snkpp5xh8v"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/ggn96gd1sbz1wzg8snkpp5xh8v"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/ggn96gd1sbz1wzg8snkpp5xh8v"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:lumi",
+      "entity_type": "item",
+      "label": "Lumi",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "zp7vcyx3jbzf3pk1fsqx1qfw9b"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/zp7vcyx3jbzf3pk1fsqx1qfw9b"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/zp7vcyx3jbzf3pk1fsqx1qfw9b"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:maracas",
+      "entity_type": "item",
+      "label": "Maracas",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "y92yyc6dt8kbq6yxpxs18zs0l3"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/y92yyc6dt8kbq6yxpxs18zs0l3"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/y92yyc6dt8kbq6yxpxs18zs0l3"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:mecha-dragon",
+      "entity_type": "item",
+      "label": "Mecha Dragon",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "pj23pz55zzzyjt7tk15pbh2ztm"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/pj23pz55zzzyjt7tk15pbh2ztm"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/pj23pz55zzzyjt7tk15pbh2ztm"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:megaphone",
+      "entity_type": "item",
+      "label": "Megaphone",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "w3x9vjph43mz8b98553l2cd8w1"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/w3x9vjph43mz8b98553l2cd8w1"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/w3x9vjph43mz8b98553l2cd8w1"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:microphone",
+      "entity_type": "item",
+      "label": "Microphone",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "v9xh7pzvd8s6dggq5g1gwhjst2"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/v9xh7pzvd8s6dggq5g1gwhjst2"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/v9xh7pzvd8s6dggq5g1gwhjst2"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:mini-disc-launcher",
+      "entity_type": "item",
+      "label": "Mini Disc Launcher",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "b2sx9xwm8jj2zf74y83d3yjs24"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/b2sx9xwm8jj2zf74y83d3yjs24"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/b2sx9xwm8jj2zf74y83d3yjs24"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:mini-keyboard",
+      "entity_type": "item",
+      "label": "Mini Keyboard",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "gzwf4lbnb82mtxbclg47hm95tf"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/gzwf4lbnb82mtxbclg47hm95tf"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/gzwf4lbnb82mtxbclg47hm95tf"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:multimeter",
+      "entity_type": "item",
+      "label": "Multimeter",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "x9nnhwws6vfb5m76bxyl7kq892"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/x9nnhwws6vfb5m76bxyl7kq892"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/x9nnhwws6vfb5m76bxyl7kq892"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:neon-sign",
+      "entity_type": "item",
+      "label": "Neon Sign",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "bbbtd67skh9158y6zfcyqgqn7f"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/bbbtd67skh9158y6zfcyqgqn7f"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/bbbtd67skh9158y6zfcyqgqn7f"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:panpipes",
+      "entity_type": "item",
+      "label": "Panpipes",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "107dbf1319g0m2bb7yy97g2kqt2"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/107dbf1319g0m2bb7yy97g2kqt2"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/107dbf1319g0m2bb7yy97g2kqt2"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:patch",
+      "entity_type": "item",
+      "label": "Patch",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "133wn7wj5jh8pvsd0w5kf72v74f"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/133wn7wj5jh8pvsd0w5kf72v74f"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/133wn7wj5jh8pvsd0w5kf72v74f"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:photo-booth",
+      "entity_type": "item",
+      "label": "Photo Booth",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "150l70vf87v24vy39nm30xxjd5c"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/150l70vf87v24vy39nm30xxjd5c"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/150l70vf87v24vy39nm30xxjd5c"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:pipe-organ",
+      "entity_type": "item",
+      "label": "Pipe Organ",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "b65216zxgh8zyj5csh3my5bwt8"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/b65216zxgh8zyj5csh3my5bwt8"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/b65216zxgh8zyj5csh3my5bwt8"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:power-bank",
+      "entity_type": "item",
+      "label": "Power Bank",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "xxwfgjzl5yf9wn93k13jf25bn3"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/xxwfgjzl5yf9wn93k13jf25bn3"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/xxwfgjzl5yf9wn93k13jf25bn3"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:puffer-jacket",
+      "entity_type": "item",
+      "label": "Puffer Jacket",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "3sz1t04w49kxgh5lqg9w6p9l67"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/3sz1t04w49kxgh5lqg9w6p9l67"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/3sz1t04w49kxgh5lqg9w6p9l67"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:pyrotechnics",
+      "entity_type": "item",
+      "label": "Pyrotechnics",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "tvdl0xdm7y01nqkzlxync8n95z"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/tvdl0xdm7y01nqkzlxync8n95z"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/tvdl0xdm7y01nqkzlxync8n95z"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:quixel-chibi",
+      "entity_type": "item",
+      "label": "Quixel Chibi",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "13gz4687j2k06qs7kj203908jc1"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/13gz4687j2k06qs7kj203908jc1"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/13gz4687j2k06qs7kj203908jc1"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:razor-bow",
+      "entity_type": "item",
+      "label": "Razor Bow",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "jfpt71p75vzvm016vxlgxxlfhp"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/jfpt71p75vzvm016vxlgxxlfhp"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/jfpt71p75vzvm016vxlgxxlfhp"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:rhythm-sticks",
+      "entity_type": "item",
+      "label": "Rhythm Sticks",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "hg874nf7xvvp004w3bxn753fwn"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/hg874nf7xvvp004w3bxn753fwn"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/hg874nf7xvvp004w3bxn753fwn"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:rin-chibi",
+      "entity_type": "item",
+      "label": "Rin Chibi",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "119y4xwppfb04dbhvpzjx0f59g"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/119y4xwppfb04dbhvpzjx0f59g"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/119y4xwppfb04dbhvpzjx0f59g"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:rings",
+      "entity_type": "item",
+      "label": "Rings",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "n0pksvz1n15hqtlf1118xd6cxp"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/n0pksvz1n15hqtlf1118xd6cxp"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/n0pksvz1n15hqtlf1118xd6cxp"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:saxophone",
+      "entity_type": "item",
+      "label": "Saxophone",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "tmvljwd488yy7jwsyb2csmq95z"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/tmvljwd488yy7jwsyb2csmq95z"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/tmvljwd488yy7jwsyb2csmq95z"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:scaled-jacket",
+      "entity_type": "item",
+      "label": "Scaled Jacket",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "vv70gz9dgyxd7xyw9qh9bxx0vw"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/vv70gz9dgyxd7xyw9qh9bxx0vw"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/vv70gz9dgyxd7xyw9qh9bxx0vw"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:scorch",
+      "entity_type": "item",
+      "label": "Scorch",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "sv1c0p2jdh325w52tpjbbjlj96"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/sv1c0p2jdh325w52tpjbbjlj96"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/sv1c0p2jdh325w52tpjbbjlj96"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:shelby-chibi",
+      "entity_type": "item",
+      "label": "Shelby Chibi",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "fdxq7qmkwmhbfm87hmp3s7fh2b"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/fdxq7qmkwmhbfm87hmp3s7fh2b"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/fdxq7qmkwmhbfm87hmp3s7fh2b"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:shredder",
+      "entity_type": "item",
+      "label": "Shredder",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "13chv1g1tt51z6n0q47m5gwkdp6"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/13chv1g1tt51z6n0q47m5gwkdp6"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/13chv1g1tt51z6n0q47m5gwkdp6"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:signal-booster",
+      "entity_type": "item",
+      "label": "Signal Booster",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "1sd26vvq6kfh8n61fs6x34092q"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/1sd26vvq6kfh8n61fs6x34092q"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/1sd26vvq6kfh8n61fs6x34092q"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:smoke-machine",
+      "entity_type": "item",
+      "label": "Smoke Machine",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "g3d8wpzyvpxk7fd9ks277pv7pv"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/g3d8wpzyvpxk7fd9ks277pv7pv"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/g3d8wpzyvpxk7fd9ks277pv7pv"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:smokey",
+      "entity_type": "item",
+      "label": "Smokey",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "110g2sbhjghphqwt9b9nqnqd8m6"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/110g2sbhjghphqwt9b9nqnqd8m6"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/110g2sbhjghphqwt9b9nqnqd8m6"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:sound-engineer",
+      "entity_type": "item",
+      "label": "Sound Engineer",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "9pj2p23ycd8fnmx2zvwwpcf9hs"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/9pj2p23ycd8fnmx2zvwwpcf9hs"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/9pj2p23ycd8fnmx2zvwwpcf9hs"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:sparkler",
+      "entity_type": "item",
+      "label": "Sparkler",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "19pnwyl8zp3mfflswf1x4s2q4pq"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/19pnwyl8zp3mfflswf1x4s2q4pq"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/19pnwyl8zp3mfflswf1x4s2q4pq"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:spiked-jacket",
+      "entity_type": "item",
+      "label": "Spiked Jacket",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "10k3w9d75dg4sgtbtcmzhd2vp2x"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/10k3w9d75dg4sgtbtcmzhd2vp2x"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/10k3w9d75dg4sgtbtcmzhd2vp2x"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:spray-can",
+      "entity_type": "item",
+      "label": "Spray Can",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "s2hjl1lsbyjzm9qgbvq6lybl9q"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/s2hjl1lsbyjzm9qgbvq6lybl9q"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/s2hjl1lsbyjzm9qgbvq6lybl9q"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:star-projector",
+      "entity_type": "item",
+      "label": "Star Projector",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "17tl9pwmkt4t1fbnqsxjsmzjp2c"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/17tl9pwmkt4t1fbnqsxjsmzjp2c"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/17tl9pwmkt4t1fbnqsxjsmzjp2c"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:stompers",
+      "entity_type": "item",
+      "label": "Stompers",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "wgzxfcm8gk091xct2hskdkznfq"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/wgzxfcm8gk091xct2hskdkznfq"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/wgzxfcm8gk091xct2hskdkznfq"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:straight-edge",
+      "entity_type": "item",
+      "label": "Straight Edge",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "bmsxp99fv99jld3q87bwkwwj3q"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/bmsxp99fv99jld3q87bwkwwj3q"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/bmsxp99fv99jld3q87bwkwwj3q"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:strobe-grenade",
+      "entity_type": "item",
+      "label": "Strobe Grenade",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "16ntlxsc1xb4ynxs0f7zdq73l1p"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/16ntlxsc1xb4ynxs0f7zdq73l1p"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/16ntlxsc1xb4ynxs0f7zdq73l1p"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:superfan",
+      "entity_type": "item",
+      "label": "Superfan",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "2l4j4k0q9cvq5zhtx7yhnbvfbl"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/2l4j4k0q9cvq5zhtx7yhnbvfbl"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/2l4j4k0q9cvq5zhtx7yhnbvfbl"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:synth",
+      "entity_type": "item",
+      "label": "Synth",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "9bb52x683vy7ytd0hbwdzhms87"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/9bb52x683vy7ytd0hbwdzhms87"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/9bb52x683vy7ytd0hbwdzhms87"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:talon-earrings",
+      "entity_type": "item",
+      "label": "Talon Earrings",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "j0p0019fdkcs3g4fx5p30g1p0f"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/j0p0019fdkcs3g4fx5p30g1p0f"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/j0p0019fdkcs3g4fx5p30g1p0f"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:tambourine",
+      "entity_type": "item",
+      "label": "Tambourine",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "13nsz6bx7w4l9nb0glgx3yslcfk"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/13nsz6bx7w4l9nb0glgx3yslcfk"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/13nsz6bx7w4l9nb0glgx3yslcfk"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:ticket-terra",
+      "entity_type": "item",
+      "label": "Ticket Terra",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "fndmynkd08c90lv82bptsfs2fb"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/fndmynkd08c90lv82bptsfs2fb"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/fndmynkd08c90lv82bptsfs2fb"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:tour-bus",
+      "entity_type": "item",
+      "label": "Tour Bus",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "12y08sk989k6bnpymywpfjdhh4z"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/12y08sk989k6bnpymywpfjdhh4z"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/12y08sk989k6bnpymywpfjdhh4z"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:tour-schedule",
+      "entity_type": "item",
+      "label": "Tour Schedule",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "ycf50xzs047vs1596mzv4k8w76"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/ycf50xzs047vs1596mzv4k8w76"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/ycf50xzs047vs1596mzv4k8w76"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:trumpet",
+      "entity_type": "item",
+      "label": "Trumpet",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "m0w80kzwhf3w91cxgc3k7m907n"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/m0w80kzwhf3w91cxgc3k7m907n"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/m0w80kzwhf3w91cxgc3k7m907n"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:tuba",
+      "entity_type": "item",
+      "label": "Tuba",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "s1v8mptt3p9hwzgtwwvmwj4kst"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/s1v8mptt3p9hwzgtwwvmwj4kst"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/s1v8mptt3p9hwzgtwwvmwj4kst"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:turner",
+      "entity_type": "item",
+      "label": "Turner",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "gnk45w2djgx84fltv55scb33k2"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/gnk45w2djgx84fltv55scb33k2"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/gnk45w2djgx84fltv55scb33k2"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:violin-bow",
+      "entity_type": "item",
+      "label": "Violin Bow",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "gxp338j4kk8b4727cwcy6k69kj"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/gxp338j4kk8b4727cwcy6k69kj"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/gxp338j4kk8b4727cwcy6k69kj"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:visor",
+      "entity_type": "item",
+      "label": "Visor",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "yx005jzl35l3pl46ydqs6v96l6"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/yx005jzl35l3pl46ydqs6v96l6"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/yx005jzl35l3pl46ydqs6v96l6"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:vocoder",
+      "entity_type": "item",
+      "label": "Vocoder",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "syh342xmmw6vfx7blgm8vn46v5"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/syh342xmmw6vfx7blgm8vn46v5"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/syh342xmmw6vfx7blgm8vn46v5"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:whistling-glaive",
+      "entity_type": "item",
+      "label": "Whistling Glaive",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "by0t0m2h64wv7qnst05782xmq5"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/by0t0m2h64wv7qnst05782xmq5"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/by0t0m2h64wv7qnst05782xmq5"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:wig-closet",
+      "entity_type": "item",
+      "label": "Wig Closet",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "b1bg7990c26lvcdbq8f7t9qkbn"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/b1bg7990c26lvcdbq8f7t9qkbn"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/b1bg7990c26lvcdbq8f7t9qkbn"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:wings",
+      "entity_type": "item",
+      "label": "Wings",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "9k5wzvfqt6l4b1yt6mg1pw627s"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/9k5wzvfqt6l4b1yt6mg1pw627s"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/9k5wzvfqt6l4b1yt6mg1pw627s"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:wireless-headset",
+      "entity_type": "item",
+      "label": "Wireless Headset",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 1,
+      "source_record_ids": [
+        "16pc3y7d1hvb49c2f0bcg76q38n"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/16pc3y7d1hvb49c2f0bcg76q38n"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": false,
+      "sources": [
+        "https://bazaardb.gg/card/16pc3y7d1hvb49c2f0bcg76q38n"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:aila-s-package",
+      "entity_type": "item",
+      "label": "Aila's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 3,
+      "source_record_ids": [
+        "w3l38hs2syj5kjb09pjy47njgg",
+        "y5n0dntz6zy541l87bxgnty519",
+        "17xx7t01vblxhp232x9sqhdt2m6"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/w3l38hs2syj5kjb09pjy47njgg",
+        "https://bazaardb.gg/card/y5n0dntz6zy541l87bxgnty519",
+        "https://bazaardb.gg/card/17xx7t01vblxhp232x9sqhdt2m6"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/w3l38hs2syj5kjb09pjy47njgg",
+        "https://bazaardb.gg/card/y5n0dntz6zy541l87bxgnty519",
+        "https://bazaardb.gg/card/17xx7t01vblxhp232x9sqhdt2m6"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:aimbot-s-package",
+      "entity_type": "item",
+      "label": "Aimbot's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 2,
+      "source_record_ids": [
+        "bqt30mk772f84f0zymwv1l940m",
+        "t6qqmk5w64m81c33l72ds7cvvx"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/bqt30mk772f84f0zymwv1l940m",
+        "https://bazaardb.gg/card/t6qqmk5w64m81c33l72ds7cvvx"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/bqt30mk772f84f0zymwv1l940m",
+        "https://bazaardb.gg/card/t6qqmk5w64m81c33l72ds7cvvx"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:ande-s-package",
+      "entity_type": "item",
+      "label": "Ande's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 3,
+      "source_record_ids": [
+        "dylnnqgn7f1nqzl8j6cd6lg1pd",
+        "qd5w22vt5vwz5dffv220bkv62g",
+        "zdc19wy9j399gqbx2vglkqn3sm"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/dylnnqgn7f1nqzl8j6cd6lg1pd",
+        "https://bazaardb.gg/card/qd5w22vt5vwz5dffv220bkv62g",
+        "https://bazaardb.gg/card/zdc19wy9j399gqbx2vglkqn3sm"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/dylnnqgn7f1nqzl8j6cd6lg1pd",
+        "https://bazaardb.gg/card/qd5w22vt5vwz5dffv220bkv62g",
+        "https://bazaardb.gg/card/zdc19wy9j399gqbx2vglkqn3sm"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:barkun-s-package",
+      "entity_type": "item",
+      "label": "Barkun's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 3,
+      "source_record_ids": [
+        "16v803v2vjvhpkstfglw1zw1qgf",
+        "19fmmbt6wqh948l74h96y3h07hb",
+        "19s391pk837stndc2l7f8p5406s"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/16v803v2vjvhpkstfglw1zw1qgf",
+        "https://bazaardb.gg/card/19fmmbt6wqh948l74h96y3h07hb",
+        "https://bazaardb.gg/card/19s391pk837stndc2l7f8p5406s"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/16v803v2vjvhpkstfglw1zw1qgf",
+        "https://bazaardb.gg/card/19fmmbt6wqh948l74h96y3h07hb",
+        "https://bazaardb.gg/card/19s391pk837stndc2l7f8p5406s"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:chronos-package",
+      "entity_type": "item",
+      "label": "Chronos' Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 2,
+      "source_record_ids": [
+        "ncgf4n4q63560gx7hxcfn9c505",
+        "1830w2cgyw37txgy21hdzb83p8d"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/ncgf4n4q63560gx7hxcfn9c505",
+        "https://bazaardb.gg/card/1830w2cgyw37txgy21hdzb83p8d"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/ncgf4n4q63560gx7hxcfn9c505",
+        "https://bazaardb.gg/card/1830w2cgyw37txgy21hdzb83p8d"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:cobweb-s-package",
+      "entity_type": "item",
+      "label": "Cobweb's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 2,
+      "source_record_ids": [
+        "wfcd4scmx9j3pkbmlz6pc03370",
+        "163g8y2315csbbykvsbtl7sf0nc"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/wfcd4scmx9j3pkbmlz6pc03370",
+        "https://bazaardb.gg/card/163g8y2315csbbykvsbtl7sf0nc"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/wfcd4scmx9j3pkbmlz6pc03370",
+        "https://bazaardb.gg/card/163g8y2315csbbykvsbtl7sf0nc"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:curio-s-package",
+      "entity_type": "item",
+      "label": "Curio's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 3,
+      "source_record_ids": [
+        "m0s99bw7l6kf4hyq0xmbgvxh25",
+        "nmw0xq330ln798gkddym9hhk2b",
+        "18690zzzjb0wlm87ympm4c54pbt"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/m0s99bw7l6kf4hyq0xmbgvxh25",
+        "https://bazaardb.gg/card/nmw0xq330ln798gkddym9hhk2b",
+        "https://bazaardb.gg/card/18690zzzjb0wlm87ympm4c54pbt"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/m0s99bw7l6kf4hyq0xmbgvxh25",
+        "https://bazaardb.gg/card/nmw0xq330ln798gkddym9hhk2b",
+        "https://bazaardb.gg/card/18690zzzjb0wlm87ympm4c54pbt"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:freiya-s-package",
+      "entity_type": "item",
+      "label": "Freiya's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 2,
+      "source_record_ids": [
+        "7m1snlcjqqvcxj06vmy1f7l8s",
+        "173tq0djxk84lwtsnmhmgf5shv4"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/7m1snlcjqqvcxj06vmy1f7l8s",
+        "https://bazaardb.gg/card/173tq0djxk84lwtsnmhmgf5shv4"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/7m1snlcjqqvcxj06vmy1f7l8s",
+        "https://bazaardb.gg/card/173tq0djxk84lwtsnmhmgf5shv4"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:gaseo-s-package",
+      "entity_type": "item",
+      "label": "Gaseo's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 2,
+      "source_record_ids": [
+        "d0nwqszdh6pcpm8qgglzkdjd6t",
+        "xlqj7p0yz2jqk3zmpzfcynlngv"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/d0nwqszdh6pcpm8qgglzkdjd6t",
+        "https://bazaardb.gg/card/xlqj7p0yz2jqk3zmpzfcynlngv"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/d0nwqszdh6pcpm8qgglzkdjd6t",
+        "https://bazaardb.gg/card/xlqj7p0yz2jqk3zmpzfcynlngv"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:goldie-s-package",
+      "entity_type": "item",
+      "label": "Goldie's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 3,
+      "source_record_ids": [
+        "2wc3wmj500bzmj5nz54308zmcw",
+        "j418542p7mncshc1j7bb3dmwcf",
+        "snm7048qfswm25nbwwffy7349f"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/2wc3wmj500bzmj5nz54308zmcw",
+        "https://bazaardb.gg/card/j418542p7mncshc1j7bb3dmwcf",
+        "https://bazaardb.gg/card/snm7048qfswm25nbwwffy7349f"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/2wc3wmj500bzmj5nz54308zmcw",
+        "https://bazaardb.gg/card/j418542p7mncshc1j7bb3dmwcf",
+        "https://bazaardb.gg/card/snm7048qfswm25nbwwffy7349f"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:hef-s-package",
+      "entity_type": "item",
+      "label": "Hef's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 3,
+      "source_record_ids": [
+        "h712blm38cpyypfd2vz1h41033",
+        "sv9f3flz5w0n52y0vsc0wh9wng",
+        "1248d5kqswqgq2vl3508qtb008m"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/h712blm38cpyypfd2vz1h41033",
+        "https://bazaardb.gg/card/sv9f3flz5w0n52y0vsc0wh9wng",
+        "https://bazaardb.gg/card/1248d5kqswqgq2vl3508qtb008m"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/h712blm38cpyypfd2vz1h41033",
+        "https://bazaardb.gg/card/sv9f3flz5w0n52y0vsc0wh9wng",
+        "https://bazaardb.gg/card/1248d5kqswqgq2vl3508qtb008m"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:jay-jay-s-package",
+      "entity_type": "item",
+      "label": "Jay Jay's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 2,
+      "source_record_ids": [
+        "mc0xjbfm3syvtxhmt3m4gtv9zv",
+        "15nw844q3q0dvp7vydm2zkb2j4n"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/mc0xjbfm3syvtxhmt3m4gtv9zv",
+        "https://bazaardb.gg/card/15nw844q3q0dvp7vydm2zkb2j4n"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/mc0xjbfm3syvtxhmt3m4gtv9zv",
+        "https://bazaardb.gg/card/15nw844q3q0dvp7vydm2zkb2j4n"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:kev-s-armory-s-package",
+      "entity_type": "item",
+      "label": "Kev's Armory's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 2,
+      "source_record_ids": [
+        "426bb3vg2yty1v7mymfp2ghb6m",
+        "w2ycn8hnjgst53zfv551lxg43c"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/426bb3vg2yty1v7mymfp2ghb6m",
+        "https://bazaardb.gg/card/w2ycn8hnjgst53zfv551lxg43c"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/426bb3vg2yty1v7mymfp2ghb6m",
+        "https://bazaardb.gg/card/w2ycn8hnjgst53zfv551lxg43c"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:kina-s-package",
+      "entity_type": "item",
+      "label": "Kina's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 2,
+      "source_record_ids": [
+        "33g6mpvd8hzb4q8v9pl2mykw5b",
+        "zkvfkgt2s0lm5lnyv374g6g2zf"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/33g6mpvd8hzb4q8v9pl2mykw5b",
+        "https://bazaardb.gg/card/zkvfkgt2s0lm5lnyv374g6g2zf"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/33g6mpvd8hzb4q8v9pl2mykw5b",
+        "https://bazaardb.gg/card/zkvfkgt2s0lm5lnyv374g6g2zf"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:knightshade-s-package",
+      "entity_type": "item",
+      "label": "Knightshade's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 2,
+      "source_record_ids": [
+        "12nhmjmcp091f2ygsldzhmhz98s",
+        "16thw896fbtb1bbcgxdvdvyfjxj"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/12nhmjmcp091f2ygsldzhmhz98s",
+        "https://bazaardb.gg/card/16thw896fbtb1bbcgxdvdvyfjxj"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/12nhmjmcp091f2ygsldzhmhz98s",
+        "https://bazaardb.gg/card/16thw896fbtb1bbcgxdvdvyfjxj"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:luxe-s-package",
+      "entity_type": "item",
+      "label": "Luxe's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 3,
+      "source_record_ids": [
+        "62ch5g44mjw6c76ym1wjwphxz6",
+        "d3l9q20wj4b443q8zwfcypj1dl",
+        "lsf7jdxfzd0w8y9h04hm62ktv1"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/62ch5g44mjw6c76ym1wjwphxz6",
+        "https://bazaardb.gg/card/d3l9q20wj4b443q8zwfcypj1dl",
+        "https://bazaardb.gg/card/lsf7jdxfzd0w8y9h04hm62ktv1"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/62ch5g44mjw6c76ym1wjwphxz6",
+        "https://bazaardb.gg/card/d3l9q20wj4b443q8zwfcypj1dl",
+        "https://bazaardb.gg/card/lsf7jdxfzd0w8y9h04hm62ktv1"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:midsworth-s-package",
+      "entity_type": "item",
+      "label": "Midsworth's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 3,
+      "source_record_ids": [
+        "p0ykjyxwkhnh56gddmjnctg3k",
+        "114kqm8799gnsqw2c55z2cs5s7n",
+        "18ksh3y73l7qqvxqc9vgqghffwm"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/p0ykjyxwkhnh56gddmjnctg3k",
+        "https://bazaardb.gg/card/114kqm8799gnsqw2c55z2cs5s7n",
+        "https://bazaardb.gg/card/18ksh3y73l7qqvxqc9vgqghffwm"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/p0ykjyxwkhnh56gddmjnctg3k",
+        "https://bazaardb.gg/card/114kqm8799gnsqw2c55z2cs5s7n",
+        "https://bazaardb.gg/card/18ksh3y73l7qqvxqc9vgqghffwm"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:mittel-s-package",
+      "entity_type": "item",
+      "label": "Mittel's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 3,
+      "source_record_ids": [
+        "d9z8by7j2d6cl3d2g395zvpb7",
+        "qmhctzwqn6cn5q1wnqf1tcssnl",
+        "17zzvtts157ggmxjpflhs2727qg"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/d9z8by7j2d6cl3d2g395zvpb7",
+        "https://bazaardb.gg/card/qmhctzwqn6cn5q1wnqf1tcssnl",
+        "https://bazaardb.gg/card/17zzvtts157ggmxjpflhs2727qg"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/d9z8by7j2d6cl3d2g395zvpb7",
+        "https://bazaardb.gg/card/qmhctzwqn6cn5q1wnqf1tcssnl",
+        "https://bazaardb.gg/card/17zzvtts157ggmxjpflhs2727qg"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:orion-s-package",
+      "entity_type": "item",
+      "label": "Orion's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 2,
+      "source_record_ids": [
+        "dfkspdnf3pqwszc2b806tdc6nb",
+        "17h0z69n2mqbczxptgnw7tl7pkq"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/dfkspdnf3pqwszc2b806tdc6nb",
+        "https://bazaardb.gg/card/17h0z69n2mqbczxptgnw7tl7pkq"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/dfkspdnf3pqwszc2b806tdc6nb",
+        "https://bazaardb.gg/card/17h0z69n2mqbczxptgnw7tl7pkq"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:quixel-s-package",
+      "entity_type": "item",
+      "label": "Quixel's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 3,
+      "source_record_ids": [
+        "mcg4mld8fmdzg4nk615lh0295b",
+        "nwq2d6z8cxhphs49380dgykgkw",
+        "14mn4w4hfn2yfs6hfh6j1bm0tt4"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/mcg4mld8fmdzg4nk615lh0295b",
+        "https://bazaardb.gg/card/nwq2d6z8cxhphs49380dgykgkw",
+        "https://bazaardb.gg/card/14mn4w4hfn2yfs6hfh6j1bm0tt4"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/mcg4mld8fmdzg4nk615lh0295b",
+        "https://bazaardb.gg/card/nwq2d6z8cxhphs49380dgykgkw",
+        "https://bazaardb.gg/card/14mn4w4hfn2yfs6hfh6j1bm0tt4"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:serafina-s-package",
+      "entity_type": "item",
+      "label": "Serafina's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 3,
+      "source_record_ids": [
+        "50gcjjwth8xgyj90vt55mkmgqd",
+        "cy4hpgy1y2xnym63yvwg071mzw",
+        "f6lwwcfwd4xqcvjv5px15lhq13"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/50gcjjwth8xgyj90vt55mkmgqd",
+        "https://bazaardb.gg/card/cy4hpgy1y2xnym63yvwg071mzw",
+        "https://bazaardb.gg/card/f6lwwcfwd4xqcvjv5px15lhq13"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/50gcjjwth8xgyj90vt55mkmgqd",
+        "https://bazaardb.gg/card/cy4hpgy1y2xnym63yvwg071mzw",
+        "https://bazaardb.gg/card/f6lwwcfwd4xqcvjv5px15lhq13"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:silvia-s-package",
+      "entity_type": "item",
+      "label": "Silvia's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 3,
+      "source_record_ids": [
+        "58mdc4pwn54x2tsg1xqxm4zh9t",
+        "6lskvf05w4w201n6gtfxk1bs53",
+        "bmcx6s5gf23hgb142n4gbhvg07"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/58mdc4pwn54x2tsg1xqxm4zh9t",
+        "https://bazaardb.gg/card/6lskvf05w4w201n6gtfxk1bs53",
+        "https://bazaardb.gg/card/bmcx6s5gf23hgb142n4gbhvg07"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/58mdc4pwn54x2tsg1xqxm4zh9t",
+        "https://bazaardb.gg/card/6lskvf05w4w201n6gtfxk1bs53",
+        "https://bazaardb.gg/card/bmcx6s5gf23hgb142n4gbhvg07"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:tatiana-s-package",
+      "entity_type": "item",
+      "label": "Tatiana's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 2,
+      "source_record_ids": [
+        "dkw1847l39701nps9b3t1kygvj",
+        "qkm34wg75xdg06cw6zy6bd0gxq"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/dkw1847l39701nps9b3t1kygvj",
+        "https://bazaardb.gg/card/qkm34wg75xdg06cw6zy6bd0gxq"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/dkw1847l39701nps9b3t1kygvj",
+        "https://bazaardb.gg/card/qkm34wg75xdg06cw6zy6bd0gxq"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:tok-s-clocks-package",
+      "entity_type": "item",
+      "label": "Tok's Clocks' Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 2,
+      "source_record_ids": [
+        "gnzhy2f01jb2k4wgzf3bzx89vt",
+        "14j16462jssf1hl7pglgvnl71gb"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/gnzhy2f01jb2k4wgzf3bzx89vt",
+        "https://bazaardb.gg/card/14j16462jssf1hl7pglgvnl71gb"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/gnzhy2f01jb2k4wgzf3bzx89vt",
+        "https://bazaardb.gg/card/14j16462jssf1hl7pglgvnl71gb"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:valpak-s-package",
+      "entity_type": "item",
+      "label": "Valpak's Package",
+      "verified": true,
+      "hero": "The Dragons",
+      "game_added_patch": "17.0 or later",
+      "source_game_patch": "20.3",
+      "source_game_patch_date": "2026-12-01",
+      "source_record_count": 3,
+      "source_record_ids": [
+        "f51kxgpgbyjq0zqtb2n43y2k3l",
+        "jqhjqfsl1x5pcp9j567jwv3d4d",
+        "v27h9bgs4bvx6y5ycytl729cqc"
+      ],
+      "source_pages": [
+        "https://bazaardb.gg/card/f51kxgpgbyjq0zqtb2n43y2k3l",
+        "https://bazaardb.gg/card/jqhjqfsl1x5pcp9j567jwv3d4d",
+        "https://bazaardb.gg/card/v27h9bgs4bvx6y5ycytl729cqc"
+      ],
+      "reference_art_status": "source_candidate_not_ingested",
+      "visual_variant_ambiguous": true,
+      "sources": [
+        "https://bazaardb.gg/card/f51kxgpgbyjq0zqtb2n43y2k3l",
+        "https://bazaardb.gg/card/jqhjqfsl1x5pcp9j567jwv3d4d",
+        "https://bazaardb.gg/card/v27h9bgs4bvx6y5ycytl729cqc"
+      ]
     }
   ]
 }
