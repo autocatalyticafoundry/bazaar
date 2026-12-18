@@ -326,3 +326,43 @@ Unknown layouts are explicitly tagged
 human-truth capture without poisoning the visual corpus.
 Access-key requirements, SHA validation, card/node pipelines and existing
 diagnostic exports remain unchanged.
+
+
+## HUD draw-on-screenshot regions (v3)
+
+The visible **Game-state HUD** section now has a **Draw HUD region** button
+beside `Review / correct HUD`. After opening or processing an image,
+Screenshot Lab displays that full screenshot with an interactive pointer
+overlay. The reviewer chooses the HUD field (Day, Hour, wins, losses,
+Prestige, Bank Gold/income, health, hero level/name, or Skill 1),
+clicks **Draw HUD region**, and drags around exactly its visual element.
+A dashed rectangle previews the selection and saved boxes remain outlined
+after page reload. The image uses the same screenshot SHA as the result.
+
+The user may **Save correction + location**, **Confirm** an existing
+prediction along with the region, **Save location only** for a not-yet-
+identified element, **Not readable**, or **Undo review**.
+`Save location only` stores an immutable event with verdict `located`
+and no invented numeric/name label; the compact TXT continues to omit
+unknown identities. Other actions retain the authenticated review
+semantics. Redrawing and resaving a field replaces its active rectangle
+without destroying the historical events.
+
+The browser sends only the field, human-entered value/verdict and box
+coordinates in the *original PNG image space*; it does **not** extract
+image descriptors. The Cloudflare Worker validates each region against
+the PNG dimensions and refuses offscreen, tiny, invalid or screen-sized
+boxes. The authoritative training crop is taken server-side from
+`perception/inputs/<sha>.png`; the visual example records
+`bbox`, `region_source: "human_drawn"` and `image_size`.
+Digit examples are created only when segmentation and corrected digit
+count agree; hero/skill and other non-OCR fields produce provisional
+visual descriptors. Unlike the previous fixed-region-only approach,
+explicit human-drawn crops can be quarantined as training examples even
+when the *board layout classifier* fails. **They remain shadow
+references**, subject to same/near-scene exclusion and independent
+validation; no new identity is promoted automatically.
+
+This is the same kind of manual localization already provided for
+selectable nodes, adapted to individual HUD elements. The existing
+item/node matchers and corrections are untouched.
