@@ -288,7 +288,7 @@ function hudNumericShadowV2(img,examples,sha){
   return results;
 }
 function hudIconScoreV2(a,b){
-  if(typeof a!=="string"||typeof b!=="string"||a.length!==768||b.length!==768||!/^[0-9a-f]{768}$/.test(a+b))return -1;
+  if(typeof a!=="string"||typeof b!=="string"||a.length!==768||b.length!==768||!/^[0-9a-f]{1536}$/.test(a+b))return -1;
   let diff=0;
   for(let i=0;i<768;i++){
     const av=parseInt(a[i],16),bv=parseInt(b[i],16),d=av-bv;
