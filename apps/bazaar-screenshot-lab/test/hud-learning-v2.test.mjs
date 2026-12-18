@@ -90,7 +90,7 @@ test("unknown/new screenshot spoof, malformed numbers and confirmation of null a
  assert.equal(guess.status,400);
  const spoof=await api.hudFeedbackPostV2(new Request("https://lab.test/api/hud-feedback",{
   method:"POST",body:JSON.stringify({sha256:other,field:"day",verdict:"corrected",value:5})}),env);
- assert.equal(spoof.status,409);
+ assert.equal(spoof.status,404);
  assert.equal(memory.size,0);
 });
 
@@ -180,4 +180,35 @@ test("compiled Worker includes exact v2 module, routes are authenticated, and na
  assert.ok(html.includes('async function hudSubmitReview(verdict)'));
  assert.ok(html.includes('hudSubmitReview("corrected")'));
  assert.ok(html.includes('type="text"'));
+});
+
+test("an unrecognized but real uploaded screenshot accepts correction without creating unsafe training samples",async()=>{
+ const baseline={screen_layout:"unsupported_or_unlocalized",day:null,hour:null,
+  victories:null,bank:null,health:null,prestige:null,hero:null,skills:[]};
+ const {api,env,memory}=testingEnvironment({baseline});
+ const r=await api.hudFeedbackPostV2(post(env,{field:"day",verdict:"corrected",value:8}),env);
+ assert.equal(r.status,200);
+ const reply=await r.json();
+ assert.equal(reply.annotations.day.value,8);
+ assert.equal(reply.training_status,"quarantined_unrecognized_layout_no_visual_training");
+ assert.equal([...memory.keys()].filter(x=>x.includes("/events/")).length,1);
+ assert.equal([...memory.keys()].filter(x=>x.includes("/examples/")).length,0);
+ const state=await api.hudStateV2(env,sha);
+ assert.equal(state.day,8);
+ assert.equal(state.screen_layout,"unsupported_or_unlocalized");
+ assert.equal(state.shadow_hypotheses_not_trusted,true);
+});
+test("the Lab displays Game-state HUD before upload and allows corrections even on unrecognized HUD scenes",()=>{
+ const html=JSON.parse(worker.match(/^const PAGE_HTML = ("(?:\\.|[^"\\])*");/s)[1]);
+ assert.ok(html.includes('<section class="panel" id="hudpanel"'),"HUD must not begin hidden");
+ assert.ok(!html.includes('<section class="panel hidden" id="hudpanel"'));
+ assert.ok(html.includes('href="#hudpanel" class="hud-jump"'),"Discoverable jump link");
+ assert.ok(html.includes('id="hudstatus"'),"Visible feedback on empty or unsupported screenshots");
+ assert.ok(html.includes('id="hudlast"'),"Direct last-screenshot action");
+ assert.ok(html.includes('hudData=report;'));
+ assert.ok(!html.includes('if(report.screen_layout!=="board_hud_detected")return;'));
+ assert.ok(html.includes('HUD layout not recognized. You can still correct visible values'));
+ assert.ok(html.includes('hudData={screen_layout:"unavailable"}'));
+ assert.ok(html.includes('hudreview").disabled=false'));
+ assert.ok(worker.includes('hud_interface:"always-visible-review-v3"'));
 });

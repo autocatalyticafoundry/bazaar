@@ -297,3 +297,32 @@ R2/Workers routing are preserved. Next promotion gate: evaluate learned
 references on further independently labeled, unseen screenshots; promote
 only with held-out gains and zero known regressions. Do not claim new
 generic accuracy based solely on this same-screen training fixture.
+
+
+## Visible HUD interface and novel-screen review (2026-12-18)
+
+The Game-state HUD panel and a near-top jump link are **always rendered**.
+Before opening a screenshot, the panel says what to do and provides a
+**Load last screenshot** action. The correction button is only disabled until
+a screenshot SHA is selected, rather than until the pipeline successfully
+recognizes the HUD. On recognized boards it displays all available numeric
+fields; on an unrecognized layout it explicitly reports the limitation and
+still permits the user to enter visually confirmed HUD values. Errors are
+shown inside the visible panel instead of silently hiding it.
+
+This addresses a production-release mistake: the first HUD version used
+`class="panel hidden"`, and `loadHud()` returned without revealing the
+panel when the layout recognizer returned
+`unsupported_or_unlocalized`. Therefore a real user saw no HUD feature
+on the default page, despite all components existing in the Worker source.
+The fix is tested against the actual Browser Rendering DOM and new CI checks.
+
+Human HUD reviews for an *existing* uploaded R2 PNG are now accepted even
+if the experimental HUD layout gate fails. Such verified manual values appear
+in the HUD panel and the concise TXT, but their image crops are **not**
+automatically promoted as learning examples until localization is supported.
+Unknown layouts are explicitly tagged
+`quarantined_unrecognized_layout_no_visual_training`; this preserves
+human-truth capture without poisoning the visual corpus.
+Access-key requirements, SHA validation, card/node pipelines and existing
+diagnostic exports remain unchanged.
