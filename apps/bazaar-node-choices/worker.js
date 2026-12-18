@@ -1025,6 +1025,7 @@ function nodeHumanRankedOverride(scores,aligned){
  if(!aligned||scores[0]?.canonical_id===aligned.canonical_id)return scores.slice(0,8);
  const same=scores.find(x=>x.canonical_id===aligned.canonical_id);
  const override=same?{...same,source:"authenticated_human_cross_scene_shift_alignment",
+    raw_convolution_similarity:same.similarity,similarity:Number(aligned.score.toFixed(6)),
     human_alignment_score:Number(aligned.score.toFixed(6)),
     human_alignment_margin:Number(aligned.margin.toFixed(6)),
     human_source_sha256:aligned.source_sha256}:
