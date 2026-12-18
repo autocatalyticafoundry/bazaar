@@ -70,7 +70,7 @@ function harness(config={}){
   nodeMissingState:async()=>config.missing===undefined?({annotations:[{slot:"middle",bbox:{x:20,y:30,width:100,height:120},actual_canonical_id:"bazaar:location:mossy-ridge",name:"Mossy Ridge"}]}):config.missing,
   nodeRecognizedScreen:kind=>kind==="hour_choice"||kind==="level_up_choices",
   nodeFeedbackState:async()=>nodeFeedback,
-  hudReadOrAnalyzeV1:async()=>config.hud||null,
+  hudReadOrAnalyzeV1:async()=>{if(config.hudError)throw Error("simulated PNG decoding failure");return config.hud||null},
   readJSON:async(bucket,key)=>key==="node/results/"+sha+".json"?(config.node===undefined?node:config.node):(R2[key]??null)
  };
  const source=moduleSource.replace(/^export /gm,"");
@@ -222,4 +222,14 @@ test("TXT uses recognized HUD facts without diagnostics or invented unknown valu
  assert.match(txt,/GOLD\nBank Gold: 2\nIncome: 6/);
  assert.match(txt,/CURRENT HEALTH\nCurrent: 750/);
  assert.doesNotMatch(txt,/SKILLS\n|HERO\n|Hour:|Losses:|Max:|bounding box|diagnostics/);
+});
+
+test("optional HUD decoding failures never block the existing card and node TXT",async()=>{
+ const r=await harness({hudError:true}).bazaarSelectorTextExportV1(new Request("https://bazaar.test/api/export.txt?sha="+sha),{BENCHMARK_R2:{}});
+ assert.equal(r.status,200);
+ const txt=await r.text();
+ assert.match(txt,/ITEMS/);
+ assert.match(txt,/Dragon Statue/);
+ assert.match(txt,/NODES/);
+ assert.doesNotMatch(txt,/DAY & HOUR|CURRENT HEALTH|GOLD\n/);
 });
