@@ -24,7 +24,7 @@ function testingEnvironment(overrides={}){
   get:async key=>memory.has(key)?{
     json:async()=>JSON.parse(memory.get(key)),
     arrayBuffer:async()=>new ArrayBuffer(0)
-  }:key==="perception/inputs/"+sha?{arrayBuffer:async()=>new ArrayBuffer(0)}:null,
+  }:key==="perception/inputs/"+sha+".png"?{arrayBuffer:async()=>new ArrayBuffer(0)}:null,
   put:async(key,value)=>memory.set(key,typeof value==="string"?value:JSON.stringify(value)),
   delete:async key=>{memory.delete(key)},
   list:async ({prefix})=>({objects:[...memory.keys()].filter(key=>key.startsWith(prefix))
