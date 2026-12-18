@@ -67,7 +67,7 @@ function harness(config={}){
   feedbackRun:async()=>config.run===undefined?fixtureRun:config.run,
   feedbackPublicState:async()=>feedback,
   nodeResultKey:id=>"node/results/"+id+".json",
-  nodeMissingState:async()=>({annotations:[{slot:"middle",bbox:{x:20,y:30,width:100,height:120},actual_canonical_id:"bazaar:location:mossy-ridge",name:"Mossy Ridge"}]}),
+  nodeMissingState:async()=>config.missing===undefined?({annotations:[{slot:"middle",bbox:{x:20,y:30,width:100,height:120},actual_canonical_id:"bazaar:location:mossy-ridge",name:"Mossy Ridge"}]}):config.missing,
   nodeRecognizedScreen:kind=>kind==="hour_choice"||kind==="level_up_choices",
   nodeFeedbackState:async()=>nodeFeedback,
   readJSON:async(bucket,key)=>key==="node/results/"+sha+".json"?(config.node===undefined?node:config.node):(R2[key]??null)
@@ -142,9 +142,11 @@ test("rejects invalid SHA, incomplete item job, absent screenshot",async()=>{
  assert.equal(invalid.status,400);
  const pending=await harness({run:{...fixtureRun,complete:false}}).bazaarSelectorTextExportV1(new Request("https://bazaar.test/api/export.txt?sha="+sha),{BENCHMARK_R2:{}});
  assert.equal(pending.status,409);
- const absent=await harness({run:null,node:null}).bazaarSelectorTextExportV1(new Request("https://bazaar.test/api/export.txt?sha="+sha),{BENCHMARK_R2:{}});
- // In this fixture there is a human-drawn node for the screenshot.
- assert.equal(absent.status,200);
+ const absent=await harness({run:null,node:null,missing:{annotations:[]}}).bazaarSelectorTextExportV1(new Request("https://bazaar.test/api/export.txt?sha="+sha),{BENCHMARK_R2:{}});
+ assert.equal(absent.status,404);
+ const drawnNodeOnly=await harness({run:null,node:null}).bazaarSelectorTextExportV1(new Request("https://bazaar.test/api/export.txt?sha="+sha),{BENCHMARK_R2:{}});
+ assert.equal(drawnNodeOnly.status,200);
+ assert.match(await drawnNodeOnly.text(),/Manually drawn node regions: 1/);
 });
 
 test("compiled Worker keeps server module intact and export behind private authorization",()=>{
