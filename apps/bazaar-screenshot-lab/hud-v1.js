@@ -169,7 +169,7 @@ export function hudRecognizePixelsV1(img){
       "Values have not been validated on independent screenshots."]};
   if(!guard.passed)return {...base,day:null,hour:null,victories:null,bank:null,health:null,prestige:null,hero:null,skills:[]};
   const day=hudReadDigits(img,[158,650,193,701],"dark",1,2);
-  const health=hudReadDigits(img,[1140,1127,1216,1174],"white",1,5);
+  const health=hudReadDigits(img,[1140,1127,1210,1174],"white",1,5);
   const gold=hudReadDigits(img,[1954,1129,1995,1179],"yellow",1,3);
   const income=hudReadDigits(img,[1787,1130,1824,1177],"yellow",1,3);
   const victories=hudCountVictories(img);
