@@ -20,7 +20,20 @@ const HUD_NUMERIC_FIELDS={
 const HUD_NAME_FIELDS=new Set(["hero","skill_1"]);
 const HUD_VISUAL_NUMERIC_FIELDS={hour:[60,700,300,902],wins:[85,565,290,663],prestige_current:[110,865,322,935],prestige_max:[110,865,322,935],hero_level:[1050,1350,1150,1440]};
 const HUD_FIELDS=[...Object.keys(HUD_NUMERIC_FIELDS),...HUD_NAME_FIELDS];
-const HUD_REVIEW_VERDICTS=new Set(["confirmed","corrected","not_readable","clear"]);
+const HUD_REVIEW_VERDICTS=new Set(["confirmed","corrected","not_readable","located","clear"]);
+// User-drawn coordinates refer to the *original normalized screenshot PNG*,
+// never a CSS-scaled preview or a different screenshot. Bound both geometry and
+// area so a malicious client cannot train on whole images or off-image pixels.
+function hudValidBoxV3(box,size){
+  if(!box||typeof box!=="object"||Array.isArray(box)||!size)return false;
+  const {width:W,height:H}=size,{x,y,width,height}=box;
+  return [W,H,x,y,width,height].every(Number.isSafeInteger)&&W>=64&&H>=64&&
+    x>=0&&y>=0&&width>=10&&height>=10&&x+width<=W&&y+height<=H&&
+    width<=W*.8&&height<=H*.8&&width*height<=W*H*.45;
+}
+function hudSourceBoxV3(box){
+  return box?{x:box.x,y:box.y,width:box.width,height:box.height}:null;
+}
 const HUD_TEXT_NAME=/^[\p{L}\p{N}][\p{L}\p{N} .'’()/-]{1,79}$/u;
 function hudFieldPrediction(raw,field){
   if(!raw)return null;
@@ -36,7 +49,7 @@ function hudFieldPrediction(raw,field){
   return value===undefined?null:value;
 }
 function hudReviewValue(field,verdict,provided,prediction){
-  if(verdict==="clear"||verdict==="not_readable")return null;
+  if(verdict==="clear"||verdict==="not_readable"||verdict==="located")return null;
   const source=verdict==="confirmed"?prediction:provided;
   if(field in HUD_NUMERIC_FIELDS){
     const {min,max}=HUD_NUMERIC_FIELDS[field];
@@ -67,7 +80,8 @@ function hudFeedbackLatestV2(events){
   for(const e of events){
     if(e.verdict==="clear")delete latest[e.field];
     else latest[e.field]={field:e.field,verdict:e.verdict,value:e.value??null,
-      recorded_at:e.recorded_at,event_id:e.event_id,training_status:e.training_status||"not_applicable"};
+      recorded_at:e.recorded_at,event_id:e.event_id,training_status:e.training_status||"not_applicable",
+      bbox:hudSourceBoxV3(e.bbox)};
   }
   return latest;
 }
@@ -104,38 +118,47 @@ function hudSceneDistanceV2(a,b){
   let x=BigInt("0x"+a)^BigInt("0x"+b),n=0;
   while(x){n+=Number(x&1n);x>>=1n;}return n;
 }
-function hudNumericComponentsV2(img,field){
+function hudNumericComponentsV2(img,field,selectedBox=null){
   const cfg=HUD_NUMERIC_FIELDS[field];
-  if(!cfg?.box)return null;
-  const [x0,y0,x1,y1]=hudRect(img,cfg.box),sx=img.width/2048,sy=img.height/1472;
+  if(!cfg?.color||(!cfg.box&&!selectedBox))return null;
+  const [x0,y0,x1,y1]=selectedBox?
+    [selectedBox.x,selectedBox.y,selectedBox.x+selectedBox.width,selectedBox.y+selectedBox.height]:
+    hudRect(img,cfg.box);
+  const sx=img.width/2048,sy=img.height/1472;
   return hudComponents(img,[x0,y0,x1,y1],cfg.color).filter(c=>
     c.width>=Math.max(6,Math.round(8*sx))&&c.height>=Math.max(13,Math.round(16*sy))&&
     c.width<=Math.round(37*sx)&&c.height<=Math.round(40*sy)&&
     c.area>=Math.round(75*sx*sy));
 }
-function hudNameSignatureV2(img,field){
+function hudNameSignatureV2(img,field,selectedBox=null){
   const boxes={hero:[1050,1178,1340,1437],skill_1:[665,1200,807,1340],...HUD_VISUAL_NUMERIC_FIELDS},box=boxes[field];
-  if(!box)return null;
-  const [x0,y0,x1,y1]=hudRect(img,box),cells=[];
+  if(!box&&!selectedBox)return null;
+  const [x0,y0,x1,y1]=selectedBox?
+    [selectedBox.x,selectedBox.y,selectedBox.x+selectedBox.width,selectedBox.y+selectedBox.height]:
+    hudRect(img,box);
+  const cells=[];
   for(let y=0;y<16;y++)for(let x=0;x<16;x++){
     const [r,g,b]=hudRGB(img,x0+(x+.5)*(x1-x0)/16,y0+(y+.5)*(y1-y0)/16);
     cells.push((Math.min(15,Math.floor(r/16))).toString(16),(Math.min(15,Math.floor(g/16))).toString(16),(Math.min(15,Math.floor(b/16))).toString(16));
   }
   return cells.join("");
 }
-function hudLearnSampleV2(img,sha,field,value,event){
+function hudLearnSampleV2(img,sha,field,value,event,selectedBox=null){
   const scene_signature=hudHashSceneV2(img);
+  const region_metadata={bbox:hudSourceBoxV3(selectedBox),
+    region_source:selectedBox?"human_drawn":"static_hud_layout_v1",
+    image_size:{width:img.width,height:img.height}};
   if(field in HUD_NUMERIC_FIELDS){
-    const components=hudNumericComponentsV2(img,field);
+    const components=hudNumericComponentsV2(img,field,selectedBox);
     const str=String(value);
     if(!components){
-      const icon=hudNameSignatureV2(img,field);
+      const icon=hudNameSignatureV2(img,field,selectedBox);
       if(!icon)return {training_status:"no_validated_visual_region",sample:null};
       return {training_status:"quarantined_non_ocr_visual_example",sample:{
         schema_version:2,kind:"authenticated_hud_visual_example_v2",field,source_sha256:sha,
         scene_signature,truth:value,truth_source_event_id:event.event_id,
         recorded_at:event.recorded_at,source:"human_reviewed_numeric_visual_state",
-        icon_16_rgb4:icon
+        ...region_metadata,icon_16_rgb4:icon
       }};
     }
     if(components.length!==str.length)
@@ -144,17 +167,17 @@ function hudLearnSampleV2(img,sha,field,value,event){
       schema_version:2,kind:"authenticated_hud_visual_example_v2",field,source_sha256:sha,
       scene_signature,truth:value,truth_source_event_id:event.event_id,
       recorded_at:event.recorded_at,source:"human_review_with_verified_segmentation",
-      glyphs:components.map((c,i)=>({digit:str[i],bits:hudHexFromBits(hudGlyphBits(c)),
+      ...region_metadata,glyphs:components.map((c,i)=>({digit:str[i],bits:hudHexFromBits(hudGlyphBits(c)),
         width:c.width,height:c.height,area:c.area}))}};
   }
   if(HUD_NAME_FIELDS.has(field)){
-    const pixels=hudNameSignatureV2(img,field);
+    const pixels=hudNameSignatureV2(img,field,selectedBox);
     if(!pixels)return {training_status:"no_icon_region",sample:null};
     return {training_status:"quarantined_icon_example",sample:{
       schema_version:2,kind:"authenticated_hud_visual_example_v2",field,source_sha256:sha,
       scene_signature,truth:value,truth_source_event_id:event.event_id,
       recorded_at:event.recorded_at,source:"human_named_icon_provisional",
-      icon_16_rgb4:pixels}};
+      ...region_metadata,icon_16_rgb4:pixels}};
   }
   return {training_status:"not_visual_trainable_yet",sample:null};
 }
@@ -171,23 +194,29 @@ async function hudFeedbackPostV2(req,env){
   const baseline=await hudReadOrAnalyzeV1(env,sha);
   if(!baseline)return err("Uploaded screenshot pixels were not found",404);
   const layoutVerified=baseline.screen_layout==="board_hud_detected";
+  const hasBox=Object.prototype.hasOwnProperty.call(payload,"bbox");
+  if(hasBox&&payload.bbox!==null&&!hudValidBoxV3(payload.bbox,baseline.pixel_size))
+    return err("Invalid drawn HUD region. Draw inside this screenshot, at least 10 × 10 pixels.",400);
+  const bbox=hasBox?hudSourceBoxV3(payload.bbox):null;
+  if(verdict==="located"&&!bbox)
+    return err("Draw a HUD rectangle before saving its location.",400);
   const validated=hudReviewValue(field,verdict,payload?.value,hudFieldPrediction(baseline,field));
   if(validated?.error)return err(validated.error,400);
   const now=new Date().toISOString(),uuid=crypto.randomUUID();
   const event={schema_version:2,kind:"bazaar_hud_human_review_v2",screenshot_sha256:sha,
     field,verdict,value:validated?.value??null,recorded_at:now,event_id:uuid,
     predicted_before_review:hudFieldPrediction(baseline,field),
-    layout_status_at_review:baseline.screen_layout,
+    layout_status_at_review:baseline.screen_layout,bbox,
     source:"authenticated_screenshot_lab",training_status:"not_applicable"};
   let sample=null;
-  if((verdict==="corrected"||verdict==="confirmed")&&validated?.value!==undefined&&!layoutVerified)
+  if((verdict==="corrected"||verdict==="confirmed")&&validated?.value!==undefined&&!layoutVerified&&!bbox)
     event.training_status="quarantined_unrecognized_layout_no_visual_training";
-  if((verdict==="corrected"||verdict==="confirmed")&&validated?.value!==undefined&&layoutVerified){
+  if((verdict==="corrected"||verdict==="confirmed")&&validated?.value!==undefined&&(layoutVerified||bbox)){
     // Image processing and learned examples remain on the Worker, not the browser.
     const object=await env.BENCHMARK_R2.get("perception/inputs/"+sha+".png");
     if(!object)return err("Original screenshot PNG unavailable for review",404);
     const img=await parsePNG(await object.arrayBuffer());
-    const learned=hudLearnSampleV2(img,sha,field,validated.value,event);
+    const learned=hudLearnSampleV2(img,sha,field,validated.value,event,bbox);
     sample=learned.sample;event.training_status=learned.training_status;
   }
   const key=HUD_REVIEW_PREFIX+sha+"/events/"+now.replace(/[:.]/g,"-")+"-"+uuid+".json";
@@ -216,7 +245,7 @@ function hudApplyFeedbackV2(base,annotations){
   const status={};
   for(const [field,record] of Object.entries(annotations||{})){
     const value=record.verdict==="not_readable"?null:record.value;
-    if(record.verdict==="clear")continue;
+    if(record.verdict==="clear"||record.verdict==="located")continue;
     const key={
       day:["day"],hour:["hour"],wins:["victories","wins"],losses:["victories","losses"],
       prestige_current:["prestige","current"],prestige_max:["prestige","max"],
