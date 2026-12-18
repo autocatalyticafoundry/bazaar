@@ -165,20 +165,24 @@ async function hudFeedbackPostV2(req,env){
   const sha=String(payload?.sha256||""),field=String(payload?.field||""),verdict=payload?.verdict;
   if(!idok(sha)||!HUD_FIELDS.includes(field)||!HUD_REVIEW_VERDICTS.has(verdict))
     return err("Invalid screenshot, HUD field or review verdict",400);
-  // Validates original persisted screenshot and its actual HUD layout BEFORE
-  // accepting any human labels; never trust a spoofed target SHA.
+  // The screenshot must exist in the private R2 input corpus. Do not require
+  // the experimental HUD layout classifier to succeed before accepting a human
+  // correction: unknown layouts are precisely what corrections should cover.
   const baseline=await hudReadOrAnalyzeV1(env,sha);
-  if(!baseline||baseline.screen_layout!=="board_hud_detected")
-    return err("The screenshot must contain a recognized game board HUD",409);
+  if(!baseline)return err("Uploaded screenshot pixels were not found",404);
+  const layoutVerified=baseline.screen_layout==="board_hud_detected";
   const validated=hudReviewValue(field,verdict,payload?.value,hudFieldPrediction(baseline,field));
   if(validated?.error)return err(validated.error,400);
   const now=new Date().toISOString(),uuid=crypto.randomUUID();
   const event={schema_version:2,kind:"bazaar_hud_human_review_v2",screenshot_sha256:sha,
     field,verdict,value:validated?.value??null,recorded_at:now,event_id:uuid,
     predicted_before_review:hudFieldPrediction(baseline,field),
+    layout_status_at_review:baseline.screen_layout,
     source:"authenticated_screenshot_lab",training_status:"not_applicable"};
   let sample=null;
-  if((verdict==="corrected"||verdict==="confirmed")&&validated?.value!==undefined){
+  if((verdict==="corrected"||verdict==="confirmed")&&validated?.value!==undefined&&!layoutVerified)
+    event.training_status="quarantined_unrecognized_layout_no_visual_training";
+  if((verdict==="corrected"||verdict==="confirmed")&&validated?.value!==undefined&&layoutVerified){
     // Image processing and learned examples remain on the Worker, not the browser.
     const object=await env.BENCHMARK_R2.get("perception/inputs/"+sha+".png");
     if(!object)return err("Original screenshot PNG unavailable for review",404);
