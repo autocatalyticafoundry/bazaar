@@ -190,7 +190,7 @@ test("rejects invalid SHA, incomplete item job, absent screenshot",async()=>{
  assert.equal(absent.status,404);
  const drawnNodeOnly=await harness({run:null,node:null}).bazaarSelectorTextExportV1(new Request("https://bazaar.test/api/export.txt?sha="+sha),{BENCHMARK_R2:{}});
  assert.equal(drawnNodeOnly.status,200);
- assert.match(await drawnNodeOnly.text(),/Manually drawn node regions: 1/);
+ assert.match(await drawnNodeOnly.text(),/MIDDLE: Mossy Ridge \(manually identified\)/);
 });
 
 test("compiled Worker keeps server module intact and export behind private authorization",()=>{
