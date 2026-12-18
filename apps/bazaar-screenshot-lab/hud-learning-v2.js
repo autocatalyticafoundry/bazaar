@@ -18,6 +18,7 @@ const HUD_NUMERIC_FIELDS={
  hero_level:{min:1,max:50}
 };
 const HUD_NAME_FIELDS=new Set(["hero","skill_1"]);
+const HUD_VISUAL_NUMERIC_FIELDS={hour:[60,700,300,902],wins:[85,565,290,663],prestige_current:[110,865,322,935],prestige_max:[110,865,322,935],hero_level:[1050,1350,1150,1440]};
 const HUD_FIELDS=[...Object.keys(HUD_NUMERIC_FIELDS),...HUD_NAME_FIELDS];
 const HUD_REVIEW_VERDICTS=new Set(["confirmed","corrected","not_readable","clear"]);
 const HUD_TEXT_NAME=/^[\p{L}\p{N}][\p{L}\p{N} .'’()/-]{1,79}$/u;
@@ -113,12 +114,12 @@ function hudNumericComponentsV2(img,field){
     c.area>=Math.round(75*sx*sy));
 }
 function hudNameSignatureV2(img,field){
-  const boxes={hero:[1050,1178,1340,1437],skill_1:[665,1200,807,1340]},box=boxes[field];
+  const boxes={hero:[1050,1178,1340,1437],skill_1:[665,1200,807,1340],...HUD_VISUAL_NUMERIC_FIELDS},box=boxes[field];
   if(!box)return null;
   const [x0,y0,x1,y1]=hudRect(img,box),cells=[];
   for(let y=0;y<16;y++)for(let x=0;x<16;x++){
     const [r,g,b]=hudRGB(img,x0+(x+.5)*(x1-x0)/16,y0+(y+.5)*(y1-y0)/16);
-    cells.push((Math.round(r/16)).toString(16),(Math.round(g/16)).toString(16),(Math.round(b/16)).toString(16));
+    cells.push((Math.min(15,Math.floor(r/16))).toString(16),(Math.min(15,Math.floor(g/16))).toString(16),(Math.min(15,Math.floor(b/16))).toString(16));
   }
   return cells.join("");
 }
@@ -127,7 +128,16 @@ function hudLearnSampleV2(img,sha,field,value,event){
   if(field in HUD_NUMERIC_FIELDS){
     const components=hudNumericComponentsV2(img,field);
     const str=String(value);
-    if(!components)return {training_status:"no_validated_digit_localization",sample:null};
+    if(!components){
+      const icon=hudNameSignatureV2(img,field);
+      if(!icon)return {training_status:"no_validated_visual_region",sample:null};
+      return {training_status:"quarantined_non_ocr_visual_example",sample:{
+        schema_version:2,kind:"authenticated_hud_visual_example_v2",field,source_sha256:sha,
+        scene_signature,truth:value,truth_source_event_id:event.event_id,
+        recorded_at:event.recorded_at,source:"human_reviewed_numeric_visual_state",
+        icon_16_rgb4:icon
+      }};
+    }
     if(components.length!==str.length)
       return {training_status:"glyph_count_mismatch_not_trained",sample:null};
     return {training_status:"quarantined_glyph_examples",sample:{
@@ -228,9 +238,11 @@ async function hudLearningExamplesV2(env){
   const page=await env.BENCHMARK_R2.list({prefix:HUD_EXAMPLE_PREFIX,limit:1000});
   if(page.truncated)throw Error("HUD example bank exceeded bounded read");
   const samples=await Promise.all((page.objects||[]).map(x=>readJSON(env.BENCHMARK_R2,x.key)));
-  return samples.filter(x=>x?.kind==="authenticated_hud_visual_example_v2"&&
-    x.source==="human_review_with_verified_segmentation"||
-    x?.kind==="authenticated_hud_visual_example_v2"&&x.source==="human_named_icon_provisional");
+  return samples.filter(x=>x?.kind==="authenticated_hud_visual_example_v2"&&[
+    "human_review_with_verified_segmentation",
+    "human_named_icon_provisional",
+    "human_reviewed_numeric_visual_state"
+  ].includes(x.source));
 }
 function hudScoreBitsV2(a,b){
   const aa=hudTemplateBits(a),bb=hudTemplateBits(b);let same=0,inter=0,union=0;
@@ -275,6 +287,42 @@ function hudNumericShadowV2(img,examples,sha){
   }
   return results;
 }
+function hudIconScoreV2(a,b){
+  if(typeof a!=="string"||typeof b!=="string"||a.length!==768||b.length!==768||!/^[0-9a-f]{768}$/.test(a+b))return -1;
+  let diff=0;
+  for(let i=0;i<768;i++){
+    const av=parseInt(a[i],16),bv=parseInt(b[i],16),d=av-bv;
+    diff+=d*d;
+  }
+  return 1-Math.sqrt(diff/(768*225));
+}
+function hudVisualShadowV2(img,examples,sha){
+  const scene=hudHashSceneV2(img),results={};
+  for(const field of [...HUD_NAME_FIELDS,...Object.keys(HUD_VISUAL_NUMERIC_FIELDS)]){
+    const signature=hudNameSignatureV2(img,field);
+    if(!signature)continue;
+    const group={};
+    for(const ref of examples){
+      if(ref.field!==field||!ref.icon_16_rgb4||ref.source_sha256===sha||
+        hudSceneDistanceV2(ref.scene_signature,scene)<=10)continue;
+      const key=String(ref.truth),score=hudIconScoreV2(signature,ref.icon_16_rgb4);
+      if(score<.93)continue;
+      const list=group[key]||(group[key]=[]);
+      if(!list.some(x=>hudSceneDistanceV2(x.scene,ref.scene_signature)<=10))
+        list.push({scene:ref.scene_signature,score});
+    }
+    const ranked=Object.entries(group).filter(([_,list])=>list.length>=2)
+      .map(([name,list])=>({name,score:Math.min(...list.map(x=>x.score)),support:list.length}))
+      .sort((a,b)=>b.score-a.score);
+    if(ranked.length&&ranked[0].score>=.945&&(!ranked[1]||ranked[0].score-ranked[1].score>=.07)){
+      const value=field in HUD_NUMERIC_FIELDS?Number(ranked[0].name):ranked[0].name;
+      if(typeof value==="string"||Number.isSafeInteger(value))
+        results[field]={value,source:"other_scene_visual_shadow_not_trusted",
+          independently_different_scenes:ranked[0].support};
+    }
+  }
+  return results;
+}
 async function hudStateV2(env,sha){
   if(!idok(sha))return null;
   const baseline=await hudReadOrAnalyzeV1(env,sha);
@@ -290,7 +338,7 @@ async function hudStateV2(env,sha){
       const examples=await hudLearningExamplesV2(env);
       if(examples.length){
         const object=await env.BENCHMARK_R2.get("perception/inputs/"+sha+".png");
-        if(object)shadow=hudNumericShadowV2(await parsePNG(await object.arrayBuffer()),examples,sha);
+        if(object){const img=await parsePNG(await object.arrayBuffer());shadow={...hudNumericShadowV2(img,examples,sha),...hudVisualShadowV2(img,examples,sha)};}
       }
     }catch(e){console.error("HUD shadow learning unavailable",String(e));}
   }
