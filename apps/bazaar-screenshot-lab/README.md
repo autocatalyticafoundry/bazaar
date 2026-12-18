@@ -244,3 +244,56 @@ resolutions, UI scales, styles and digits need further supervised screenshots
 before automatic identities should be trusted outside the fixture. The route
 is authenticated and cached in R2; old lab endpoints/JSON diagnostics stay
 unchanged.
+
+
+## HUD review and learn-from-new-screenshots (v2 · 2026-12-18)
+
+The Game-state HUD panel now includes **Review / correct HUD** and
+**HUD learning corpus**. A user can select Day, Hour, Wins, Losses, Prestige
+(current/max), Bank Gold, Bank income, current/max health, hero level, hero
+name or first skill name. Four actions: Confirm displayed value; Save correction;
+Not readable; Undo review. A save gives immediate browser feedback and the
+Worker persists the event before showing success.
+
+New endpoints (all require the existing authenticated private site key):
+
+- `GET /api/hud?sha=<sha>`: original screenshot-pixel recognition,
+  overlaid with latest authenticated human fields, plus explicitly **untrusted**
+  `shadow_hypotheses` from visually different previously reviewed screenshots.
+- `GET /api/hud-feedback?sha=<sha>`: latest field-wise human review,
+  with immutable-event count.
+- `POST /api/hud-feedback`: body
+  `{"sha256":"<sha>","field":"health_current","verdict":"corrected","value":750}`.
+  Verdicts `confirmed`, `corrected`, `not_readable`, `clear`.
+- `GET /api/hud-learning`: counts of reviewed source images and
+  quarantined numeric/icon examples by field, **not** accuracy estimates.
+
+**Training and leakage:** Human corrections are stored as immutable
+`annotations/hud-v2/<sha>/events/<timestamp>-<uuid>.json`. Only actual
+verified screenshot values create training examples; if the number of
+segmented digit glyphs does not agree with the corrected number of digits,
+the label remains saved but **no positive visual example is trained**.
+Number glyphs are serialized from the server-side source PNG as 12×20 binary
+shapes. The reviewer can teach formerly unseen digit shapes; corrected hero,
+first skill, hour-hand, victory marker and Prestige-region appearances
+produce distinct compact visual reference signatures. The latest source
+example per field/screenshots lives at
+`annotations/hud-v2/examples/<field>/<sha>.json`; clearing or marking
+unreadable deletes its previous positive reference, leaving immutable
+review history intact.
+
+A reference is *not* applied to the screenshot it came from or to a near
+duplicate of its scene (64-bit 8×8 perceptual signature, Hamming <=10).
+Learned digit/icon retrieval additionally requires examples from at least
+**two different other scenes**, a high visual similarity and an identity margin.
+Those outputs are returned solely as `shadow_hypotheses` and are **not**
+silently promoted to game-state output or to the concise TXT. Manual verified
+corrections ARE reflected in the HUD panel and the TXT as the user's actual
+ground truth, while rejected unreadable values are excluded.
+
+The recognition baseline remains unchanged and the existing card/node
+inference, feedback, PNG uploads, JSON diagnostics and free-tier Cloudflare
+R2/Workers routing are preserved. Next promotion gate: evaluate learned
+references on further independently labeled, unseen screenshots; promote
+only with held-out gains and zero known regressions. Do not claim new
+generic accuracy based solely on this same-screen training fixture.
