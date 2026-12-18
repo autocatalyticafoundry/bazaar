@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_screenshot_selector_text_export_release_v1",
+  "feature": "server-rendered authenticated full selector TXT",
+  "local_date": "2026-12-17",
+  "repository": "autocatalyticafoundry/bazaar",
+  "pull_request": "https://github.com/autocatalyticafoundry/bazaar/pull/17",
+  "merge_commit": "a011006b9920133f0e0abdc001f5113785364217",
+  "worker": "bazaar-screenshot-lab-20261203",
+  "deployed_version": "92fc0080-56c3-41db-a6a6-74c42d96e867",
+  "observed_deployed_on_utc": "2026-12-18T03:21:38.339804Z",
+  "deployed_traffic_percent": 100,
+  "site": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
+  "download_api": "GET /api/export.txt?sha=<screenshot_sha256>",
+  "format": "bazaar-selector-text/v1",
+  "content_type": "text/plain; charset=utf-8",
+  "sections": [
+    "items",
+    "all_ranked_candidates",
+    "feedback_and_negative_only",
+    "manually_missed_cards",
+    "sourced_gameplay_previews",
+    "selectable_nodes",
+    "node_reviews_and_manual_regions",
+    "skills_reserved",
+    "day_hour_reserved",
+    "win_loss_reserved",
+    "gold_reserved"
+  ],
+  "security": [
+    "Existing Bearer site key required",
+    "No key in URL",
+    "private no-store",
+    "Filename constructed solely from hex screenshot SHA",
+    "No client-side recognition or game-state synthesis"
+  ],
+  "verification": {
+    "node_regression_ci": "passed",
+    "item_and_export_ci": "passed",
+    "live_ui_http": 200,
+    "download_button_visible": true,
+    "button_disabled_without_screenshot": true,
+    "live_health_http": 200,
+    "server_report_feature_healthy": true,
+    "unauthorized_download_http": 401,
+    "established_bindings_preserved": true
+  },
+  "limitation": "Authenticated production-download interaction was not exercised without a private access key. Format output, server-side response headers, and error paths were exercised by automated isolated tests. Skills/Day+Hour/Win+Loss/Gold extraction not yet wired."
+}
