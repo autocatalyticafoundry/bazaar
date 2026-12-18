@@ -201,3 +201,46 @@ for incomplete card rankings, and 404 for absent runs. Regression tests cover
 correction precedence, false-positive suppression, preserved duplicates,
 manual-node slot overrides, future fields, compact output, and auth/compiled
 Worker integrity.
+
+
+## HUD recognition pilot — numeric layout and new regions (2026-12-18)
+
+The current Screenshot Lab now contains a **Game-state HUD** panel and an authenticated
+`GET /api/hud?sha=<screenshot_png_sha>` route. It reads server-side R2 PNGs with
+an isolated streaming PNG decoder, samples narrowly constrained HUD regions,
+requires a green health-bar layout guard, performs foreground segmentation and
+reference-glyph similarity, and saves its versioned output to
+`perception/hud-v1/results/<sha>/result.json`. This does not alter card or
+node inference and does not send human labels into recognition.
+
+The initial source fixture was the user's 2048×1472 screenshot and five
+close-ups (day clock, Bank, hero portrait, skill circle and health bar),
+received on December 18. We separately validated the clock's `20/20` as
+**Prestige**, not victories. Victory markers are the BLUE ticks above the clock.
+The Bank header has separate values for its `+income` figure and bank Gold.
+The initial ground-truth-oriented fixture readings are Day 3, 2 blue
+victory markers, +6 income, 2 bank Gold and 750 current health.
+This is **not** an independent multi-screen accuracy benchmark.
+
+This first recognizer knows only the observed digit glyphs
+`0, 2, 3, 5, 6, 7`. Missing/ambiguous digits produce null values,
+not invented numerical guesses; hour-hand mapping, Prestige OCR, loss count,
+character artwork matching, and skill-art identity matching remain
+**unsupported** even though their *regions* may be visibly present.
+The hero portrait and skill icon are explicitly reported as
+`identity_unverified`, and their unverified names are never inserted into
+the concise game-state TXT.
+
+The concise TXT export consumes the server-side HUD result. It conditionally
+adds **Day & Hour** (only captured numbers), **Win & Loss** (only captured wins),
+**Gold** (bank balance and income independently), and **Current Health**
+(current value). **Skills** and **Hero** remain omitted until independently
+identified. It never adds diagnostics, similarity scores or arbitrary placeholders.
+Use the JSON HUD route for machine-readable facts with detection reasons.
+
+**Scope/safety:** This is a bounded layout-aware reference matcher built from
+one source board, not a validated universal HUD OCR model. Other screen
+resolutions, UI scales, styles and digits need further supervised screenshots
+before automatic identities should be trusted outside the fixture. The route
+is authenticated and cached in R2; old lab endpoints/JSON diagnostics stay
+unchanged.
