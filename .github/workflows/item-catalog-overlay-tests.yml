@@ -30,6 +30,7 @@ jobs:
         run: |
           node --check apps/bazaar-screenshot-lab/worker.js
           node --check apps/bazaar-screenshot-lab/feedback-v1.js
+          node --check apps/bazaar-screenshot-lab/export-text-v1.js
           node --check apps/bazaar-learning-shadow/worker.js
       - name: Verify Cloudflare stream runtime and deployment metadata
         run: node apps/bazaar-screenshot-lab/test-cloudflare-stream-runtime.cjs
@@ -47,3 +48,5 @@ jobs:
         run: node --test apps/bazaar-screenshot-lab/test/unknown-identity-negative-feedback.test.mjs
       - name: Test guarded Dragons matcher promotion and rollback-safe catalogue paths
         run: node --test apps/bazaar-screenshot-lab/test/dragons-reference-promotion.test.mjs
+      - name: Verify complete authenticated TXT export and extensible game-state sections
+        run: node --test apps/bazaar-screenshot-lab/test/selector-text-export.test.mjs
