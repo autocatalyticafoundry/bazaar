@@ -159,3 +159,37 @@ The [first regression](../../eval/runs/2026-12-08-hour-choice-nodes-v1-regressio
 ## Node-choice correction and feedback learning (v2.1)
 
 Hour-choice choices can be marked correct, incorrect, or not a node. For incorrect choices, a user can select an existing canonical merchant/event or type a new human-named entity (event/merchant/location/trainer) to add a canonical discovery. Authenticated feedback is saved as immutable R2 events, with an isolated queue job that builds a visual reference for future **different** screenshots. An example from the same scene or a perceptually near-identical re-encoding is excluded from the human-reference matching bank; this is reference augmentation, not reliable out-of-sample accuracy until separately labeled scenes are tested. See [the node-learning operational guide](../bazaar-node-choices/LEARNING.md).
+
+
+## Screenshot selector TXT export (v1 · 2026-12-17)
+
+The **Download .txt** button next to the screenshot upload/Last run controls requests
+`GET /api/export.txt?sha=<64-character screenshot PNG SHA>` after screenshot
+recognition is available. The request uses the same private bearer authorization
+as existing Screenshot Lab APIs; it never includes the key in the URL.
+The server constructs the entire UTF-8 report from immutable R2 recognition
+artifacts and the latest authenticated human review events.
+The browser simply saves the returned `text/plain` attachment named
+`bazaar-selector-<first-12-SHA-characters>.txt`, with `private, no-store` headers.
+If item 32px recognition is unfinished, the endpoint returns a 409 instead of
+presenting a partial region list as complete. Screens with node results and no card
+run are also exportable.
+
+**Export format:** `bazaar-selector-text/v1`, a human-readable, line-based format
+with an identity/provenance header, items, *all* stored ranked candidates
+(16px, 32px, fusion, Gaussian/PDE ablations, and coarse shortlist),
+bounding boxes, selector review status, source gameplay previews (when actually
+available), manually drawn missing cards, selectable node predictions, node
+corrections, and drawn missing-node regions.
+The existing label/UI never silently turns an unverified prediction into ground truth.
+A wrong prediction with no known identity exports as explicitly rejected but unknown.
+The export only includes available public-source gameplay previews, not invented card
+mechanics or current in-game stat values.
+
+Sections named **Skills**, **Day & Hour**, **Win & Loss**, and **Gold** are reserved,
+with literal `Not captured` / `Not available` values. They already accept
+structured data through the export formatter when future server-side extraction
+exists; neither browser-side image recognition nor simulated metadata is introduced.
+The original JSON exports remain available unchanged. Integration tests cover
+content fidelity, future extensions, authentication gating, pending/invalid results,
+and the compiled Worker/standalone-module parity.
