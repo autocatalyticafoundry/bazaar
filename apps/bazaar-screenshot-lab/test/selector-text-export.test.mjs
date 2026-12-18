@@ -77,53 +77,95 @@ function harness(config={}){
  return sandbox.api;
 }
 
-test("complete .txt contains all card decisions and source gameplay preview",()=>{
- const report=harness().formatBazaarSelectorTextV1({
- sha256:sha,generated_at:"2026-12-17T22:00:00Z",
- names:{[ITEM_ID]:"Dragon Statue"},previews:{[ITEM_ID]:R2[PREVIEW_KEY].items[0]},
- items:{present:true,mode:"v6",result:fixtureRun.result,width:2862,height:1930,
- complete:true,feedback,regions:fixtureRun.runs.map((r,i)=>({
- ...r,detail:R2["debug/screen/"+sha+"/region-0"+(i+1)+".json"],localization_source:"ordinary"}))},
- nodes:{present:true,screen_type:"hour_choice",raw:node,choices:node.choices,feedback:nodeFeedback,
- manual_missing:{annotations:[{slot:"middle",name:"Mossy Ridge",actual_canonical_id:"bazaar:location:mossy-ridge",bbox:{x:1,y:2,width:3,height:4}}]}},
- future:{skills:{status:"not_captured"},day_hour:{status:"not_captured"},win_loss:{status:"not_captured"},gold:{status:"not_captured"}}
- });
- assert.match(report,/BAZAAR \| SCREENSHOT SELECTOR EXPORT/);
- assert.match(report,/Human confirmed prediction/);
- assert.match(report,/Human rejected prediction; true identity unknown/);
- assert.match(report,/Dragon Statue \[bazaar:item:dragon-statue\]/);
- assert.match(report,/Panpipes \[bazaar:item:panpipes\]/);
- assert.match(report,/A source gameplay preview/);
- assert.match(report,/full stored list/);
- assert.match(report,/Fused final ranked candidates/);
- assert.match(report,/Coarse 4px prefilter shortlist/);
- assert.match(report,/=== SELECTABLE NODES \/ EVENTS ===/);
- assert.match(report,/Mossy Ridge/);
- for(const title of ["SKILLS","DAY & HOUR","WIN & LOSS","GOLD"]){
-  assert.ok(report.includes("["+title+"]"));
- }
- assert.match(report,/Not captured by the current screenshot pipeline/);
- assert.doesNotMatch(report,/Bearer /);
+function exampleSnapshot(options={}){
+ const selectedFeedback=options.feedback===undefined?feedback:options.feedback;
+ const selectedNode=options.node===undefined?node:options.node;
+ const selectedNodeFeedback=options.nodeFeedback===undefined?nodeFeedback:options.nodeFeedback;
+ const selectedDrawn=options.drawn===undefined?{
+  annotations:[{slot:"middle",name:"Mossy Ridge",actual_canonical_id:"bazaar:location:mossy-ridge",
+   bbox:{x:1,y:2,width:3,height:4}}]}:options.drawn;
+ return {
+  sha256:sha,generated_at:"2026-12-17T22:00:00Z",
+  names:{[ITEM_ID]:"Dragon Statue"},
+  previews:{[ITEM_ID]:R2[PREVIEW_KEY].items[0]},
+  items:{present:true,mode:"v6",result:fixtureRun.result,width:2862,height:1930,
+   complete:true,feedback:selectedFeedback,regions:fixtureRun.runs.map((r,i)=>({
+    ...r,detail:R2["debug/screen/"+sha+"/region-0"+(i+1)+".json"],localization_source:"ordinary"}))},
+  nodes:{present:true,screen_type:"hour_choice",raw:selectedNode,choices:selectedNode?.choices||[],
+   feedback:selectedNodeFeedback,manual_missing:selectedDrawn},
+  future:options.future||{skills:{status:"not_captured"},day_hour:{status:"not_captured"},
+   win_loss:{status:"not_captured"},gold:{status:"not_captured"}}
+ };
+}
+
+test("TXT contains only top identified objects, human corrections, and named misses",()=>{
+ const report=harness().formatBazaarSelectorTextV1(exampleSnapshot());
+ assert.match(report,/BAZAAR — IDENTIFIED OBJECTS/);
+ assert.match(report,/ITEMS\n1\. Dragon Statue \(confirmed\)\n2\. Panpipes \(manually identified\)/);
+ assert.match(report,/NODES\nLEFT: Mossy Ridge \(corrected\)\nMIDDLE: Mossy Ridge \(manually identified\)/);
+ assert.doesNotMatch(report,/Wolf/); // incorrect without a true identity MUST NOT be returned
+ for(const needle of [
+  "bazaar:item:","ranked candidates","shortlist","similarity","score","Bounding box",
+  "coarse","Preview","art/dragon","recognizer_version","Generated","SHA-256",
+  "manually drawn","Status: Not captured","32px","END OF BAZAAR"])assert.ok(
+   !report.includes(needle),"Unexpected diagnostic data: "+needle);
+ for(const future of ["SKILLS","DAY & HOUR","WIN & LOSS","GOLD"])assert.ok(
+   !report.includes(future),"Empty future category must be omitted: "+future);
+ assert.ok(report.length<400,"Object list must be concise, not a diagnostic dump");
 });
 
-test("future sections accept actual captured structured data without format migration",()=>{
+test("human corrections outrank automatic top-1; false positives excluded; duplicates preserved",()=>{
+ const base=exampleSnapshot({feedback:{
+  annotations:{"region-01":{verdict:"incorrect",actual_canonical_id:OTHER_ID}},
+  missing:[],coverage_confirmed:false}});
+ const corrected=harness().formatBazaarSelectorTextV1(base);
+ assert.match(corrected,/1\. Panpipes \(corrected\)/);
+ assert.match(corrected,/2\. Wolf \(predicted\)/);
+ assert.doesNotMatch(corrected,/Dragon Statue/);
+ const noCard=harness().formatBazaarSelectorTextV1(exampleSnapshot({feedback:{
+  annotations:{"region-01":{verdict:"not_card"},"region-02":{verdict:"not_card"}},
+  missing:[]}}));
+ assert.doesNotMatch(noCard,/ITEMS/);
+ assert.doesNotMatch(noCard,/Dragon Statue|Wolf/);
+ const duplicate=exampleSnapshot({feedback:{annotations:{},missing:[]}});
+ duplicate.items.regions.push(duplicate.items.regions[0]);
+ const names=harness().formatBazaarSelectorTextV1(duplicate);
+ assert.match(names,/1\. Dragon Statue \(predicted\)/);
+ assert.match(names,/3\. Dragon Statue \(predicted\)/);
+});
+
+test("node manual selection overrides matching slot; unknown rejected nodes are omitted",()=>{
+ const leftManuallyDrawn=exampleSnapshot({drawn:{annotations:[
+  {slot:"left",name:"Kina",actual_canonical_id:"bazaar:merchant:kina"},
+  {slot:"right",name:"Celestial Conduit",actual_canonical_id:"bazaar:event:celestial-conduit"}
+ ]}});
+ const report=harness().formatBazaarSelectorTextV1(leftManuallyDrawn);
+ assert.match(report,/LEFT: Kina \(manually identified\)/);
+ assert.match(report,/RIGHT: Celestial Conduit \(manually identified\)/);
+ assert.doesNotMatch(report,/LEFT: Mossy Ridge/);
+ const rejected=exampleSnapshot({nodeFeedback:{annotations:{left:{verdict:"incorrect",actual_canonical_id:null}}},
+ drawn:{annotations:[]}});
+ const txt=harness().formatBazaarSelectorTextV1(rejected);
+ assert.doesNotMatch(txt,/NODES/);
+ assert.doesNotMatch(txt,/Celestial Conduit/);
+});
+
+test("only actually captured future game-state values appear",()=>{
  const result=harness().formatBazaarSelectorTextV1({
  sha256:sha,future:{
- skills:{status:"captured",data:{names:["A Major","B Major"]}},
+ skills:{status:"captured",data:["A Major","B Major"]},
  day_hour:{status:"captured",data:{day:6,hour:11}},
  win_loss:{status:"captured",data:{wins:3,losses:2}},
  gold:{status:"captured",data:{amount:24}}
  }});
- assert.match(result,/names: \["A Major","B Major"\]/);
- assert.match(result,/day: 6/);
- assert.match(result,/hour: 11/);
- assert.match(result,/wins: 3/);
- assert.match(result,/losses: 2/);
- assert.match(result,/amount: 24/);
- assert.equal((result.match(/Status: Captured/g)||[]).length,4);
+ assert.match(result,/SKILLS\n- A Major\n- B Major/);
+ assert.match(result,/DAY & HOUR\nDay: 6\nHour: 11/);
+ assert.match(result,/WIN & LOSS\nWins: 3\nLosses: 2/);
+ assert.match(result,/GOLD\nAmount: 24/);
+ assert.doesNotMatch(result,/Status: Captured|Not captured|Not available/);
 });
 
-test("authenticated handler creates downloadable text server-side with no-store headers",async()=>{
+test("authenticated handler downloads a short recognized-object list, not candidate diagnostics",async()=>{
  const handler=harness().bazaarSelectorTextExportV1;
  const res=await handler(new Request("https://bazaar.test/api/export.txt?sha="+sha),{BENCHMARK_R2:{}});
  assert.equal(res.status,200);
@@ -131,10 +173,12 @@ test("authenticated handler creates downloadable text server-side with no-store 
  assert.match(res.headers.get("content-disposition"),/attachment; filename="bazaar-selector-aaaaaaaaaaaa\.txt"/);
  assert.equal(res.headers.get("cache-control"),"private, no-store");
  const txt=await res.text();
- assert.match(txt,/Dragon Statue/);
- assert.match(txt,/Node choices detected: 1/);
- assert.match(txt,/Human feedback events: 4/);
- assert.match(txt,/END OF BAZAAR SELECTOR EXPORT/);
+ assert.match(txt,/BAZAAR — IDENTIFIED OBJECTS/);
+ assert.match(txt,/Dragon Statue \(confirmed\)/);
+ assert.match(txt,/Panpipes \(manually identified\)/);
+ assert.match(txt,/LEFT: Mossy Ridge \(corrected\)/);
+ assert.doesNotMatch(txt,/top16|coarse|score|rank|SHA-256|source_art_url/);
+ assert.ok(txt.length<500);
 });
 
 test("rejects invalid SHA, incomplete item job, absent screenshot",async()=>{
@@ -161,4 +205,6 @@ test("compiled Worker keeps server module intact and export behind private autho
  assert.ok(html.includes('headers:auth()'));
  assert.ok(html.includes('await response.blob()'));
  assert.ok(html.includes('await feedbackQueued.catch(()=>{})'));
+ assert.ok(html.includes("The .txt lists only identified items and nodes"));
+ assert.ok(workerSource.includes('selector_text_export:"identified-objects-v2"'));
 });
