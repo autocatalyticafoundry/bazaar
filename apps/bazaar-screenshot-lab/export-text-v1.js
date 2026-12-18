@@ -126,7 +126,7 @@ export async function buildBazaarSelectorExportV1(env,sha){
   const [rawNode,drawn,hud]=await Promise.all([
     readJSON(env.BENCHMARK_R2,nodeResultKey(sha)),
     nodeMissingState(env,sha),
-    hudReadOrAnalyzeV1(env,sha).catch(error=>{
+    hudStateV2(env,sha).catch(error=>{
       console.error("Optional HUD parsing failed; preserving card and node export",String(error));
       return null;
     })
@@ -157,8 +157,10 @@ export async function buildBazaarSelectorExportV1(env,sha){
           ...(Number.isInteger(hud?.bank?.income)?{income:hud.bank.income}:{})}},
       current_health:{status:Number.isInteger(hud?.health?.current)?"captured":"not_captured",
         data:Number.isInteger(hud?.health?.current)?{current:hud.health.current}:null},
-      hero:{status:typeof hud?.hero?.identity==="string"&&hud.hero.identity?"captured":"not_captured",
-        data:hud?.hero?.identity||null}
+      hero:{status:(typeof hud?.hero?.identity==="string"&&!!hud.hero.identity)||
+          Number.isInteger(hud?.hero?.level)?"captured":"not_captured",
+        data:{...(typeof hud?.hero?.identity==="string"&&hud.hero.identity?{name:hud.hero.identity}:{}),
+          ...(Number.isInteger(hud?.hero?.level)?{level:hud.hero.level}:{})}}
     }
   };
   return {status:200,body:formatBazaarSelectorTextV1(state)};

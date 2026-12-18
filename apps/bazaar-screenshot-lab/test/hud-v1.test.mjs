@@ -79,7 +79,7 @@ test("negative layout suppresses numeric guesses on unsupported screens",()=>{
 test("module remains fully server-side; compiled route follows authentication",()=>{
  assert.ok(worker.includes(source.replace(/^export /gm,"")),
   "Production Worker must contain exact reviewed HUD implementation");
- assert.match(worker,/if\(path==="\/api\/hud"&&req\.method==="GET"\)return await hudApiV1\(req,env\)/);
+ assert.match(worker,/if\(path==="\/api\/hud"&&req\.method==="GET"\)return await hudStateApiV2\(req,env\)/);
  assert.ok(worker.indexOf("if(!await authorized(req,env))")<
   worker.indexOf('if(path==="/api/hud"'));
  assert.match(worker,/hud_recognition:"reference-glyph-layout-v1"/);

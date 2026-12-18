@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_hud_human_annotated_fixture_v1",
+  "recorded_on": "2026-12-18",
+  "purpose": "Preserved external reference for evaluating HUD parsing and avoiding invented game-state values; not used as inference training automatically.",
+  "source": "authenticated user chat screenshot and ordered detail crops; source files mounted in originating conversation, not in GitHub",
+  "full_screenshot": {
+    "filename": "Screenshot 2026-12-18 at 12.35.10 PM.webp",
+    "source_webp_sha256": "12b5286753d5ec799d352438196fa6b3061358a04681977babc2b645d8e885b3",
+    "width": 2048,
+    "height": 1472,
+    "source_bytes": 216038
+  },
+  "detail_crops": [
+    {
+      "component": "clock_and_victory_markers",
+      "source_webp_sha256": "7a3703aa5b1eb50fa332bae7ef1a2dbda417d586d896cfba2b3c8c0178c84cd0",
+      "width": 400,
+      "height": 590
+    },
+    {
+      "component": "bank_gold_and_income",
+      "source_webp_sha256": "3140e751c29f4fb95459a06f35f0dd578b7005586aaeed2f0a5834dab3e1a4f7",
+      "width": 436,
+      "height": 452
+    },
+    {
+      "component": "hero_and_level",
+      "source_webp_sha256": "d13d9c9e0fd6e24bc29829daa2ff47f25e12436fe219aacec9815297d7b12ce9",
+      "width": 462,
+      "height": 362
+    },
+    {
+      "component": "hero_board_and_skill_icon",
+      "source_webp_sha256": "412a66f12a7ed2fb7c95d83a66879c929eb3c89ed4d01e54cb783e9e9f7d903e",
+      "width": 1432,
+      "height": 376
+    },
+    {
+      "component": "current_health",
+      "source_webp_sha256": "00a0a5aab6395798c76643c346a4c903f593333a273f41d74c9ef45709c9cf59",
+      "width": 1480,
+      "height": 124
+    }
+  ],
+  "annotations": {
+    "day": 3,
+    "hour": null,
+    "wins": 2,
+    "losses": null,
+    "prestige_current": 20,
+    "prestige_max": 20,
+    "bank_gold": 2,
+    "bank_income": 6,
+    "health_current": 750,
+    "health_max": null,
+    "hero_level": 4,
+    "hero": null,
+    "skills": [
+      {
+        "slot": 1,
+        "identity": null
+      }
+    ]
+  },
+  "interpretations": [
+    "The clock numeral 3 is Day, not Hour",
+    "Victory ticks are above clock",
+    "Prestige 20/20 is distinct from victories",
+    "Bank income +6 is distinct from Bank Gold 2",
+    "Hero and skill visual appearances are unlabeled and must not be assigned canonical identities"
+  ],
+  "status": {
+    "human_labels_and_visual_readings": "from user-provided screenshot; annotations not an independent output of production matcher",
+    "pixel_probe": "local Python color-mask reference test succeeded for Day 3, 2 victory ticks, bank Gold 2, income 6 and health 750",
+    "cloudflare_end_to_end_authenticated_replay": "not_run",
+    "independent_unseen_screenshots": 0
+  },
+  "warning": "Do not use this source screenshot as both training source and held-out test. Full screenshot media has not been committed here; its WebP hash is not the Lab PNG SHA."
+}
