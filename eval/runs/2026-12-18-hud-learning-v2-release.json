@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_hud_human_learning_v2_release",
+  "release_date_utc": "2026-12-18",
+  "repo": "autocatalyticafoundry/bazaar",
+  "pull_request": "https://github.com/autocatalyticafoundry/bazaar/pull/21",
+  "merged_squash_commit": "83c0d27c188d53aab472ead4e3abb5d7fbdb1ef6",
+  "worker": "bazaar-screenshot-lab-20261203",
+  "worker_version": "adca50c3-b3e5-477f-97e3-6341423e69f2",
+  "deployed_at": "2026-12-18T17:59:52.64592Z",
+  "traffic_percent": 100,
+  "site": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
+  "features": {
+    "huds": [
+      "day",
+      "hour",
+      "wins",
+      "losses",
+      "prestige_current",
+      "prestige_max",
+      "bank_gold",
+      "bank_income",
+      "health_current",
+      "health_max",
+      "hero_level",
+      "hero",
+      "skill_1"
+    ],
+    "verdicts": [
+      "confirmed",
+      "corrected",
+      "not_readable",
+      "clear"
+    ],
+    "routes": [
+      "GET /api/hud",
+      "GET /api/hud-feedback",
+      "POST /api/hud-feedback",
+      "GET /api/hud-learning"
+    ],
+    "storage": [
+      "annotations/hud-v2/<sha>/events/<timestamp>-<uuid>.json",
+      "annotations/hud-v2/examples/<field>/<sha>.json"
+    ],
+    "learning": "verified human corrections create 12x20 glyph or 16x16 icon/clock-state examples only after source PNG review",
+    "scene_guard": "Never train from same screenshot or dHash-near-duplicate; two distinct different-scene matches required for shadow proposals",
+    "model_promotion": "NOT PROMOTED; shadow proposals cannot override baseline without human-verified independent evaluation",
+    "text_export": "Latest authenticated human-reviewed HUD fields override baseline readings; unknowns withheld"
+  },
+  "verification": {
+    "github_ci_overlay": "success",
+    "github_ci_node_regression": "success",
+    "github_tests": "8 module-level human-feedback/shadow tests passing plus earlier baseline+TXT tests",
+    "ui_status": 200,
+    "ui_required_controls_present": true,
+    "javascript_page_errors": [],
+    "health_status": 200,
+    "health_hud_learning": "authenticated-cross-scene-shadow-v2",
+    "previous_reference_corpus": "dragons-active-v1",
+    "previous_item_reference_count": 1195,
+    "bindings_preserved": [
+      "ACCESS_HASH",
+      "BENCHMARK_R2",
+      "IMAGES",
+      "LEARNING_QUEUE",
+      "NODE_QUEUE",
+      "REGION_QUEUE",
+      "SINGLE_CROP_QUEUE"
+    ],
+    "unauthorized_endpoints_http_401": [
+      "/api/hud",
+      "/api/hud-feedback",
+      "/api/hud-learning"
+    ]
+  },
+  "fixture": "eval/fixtures/2026-12-18-hud-human-reference-v1.json",
+  "cautions": [
+    "No second independently labeled screenshot provided; learning has not proven generalized accuracy or newly validated digit recognition",
+    "Browser smoke did not submit actual human annotations because private access key is not available",
+    "Existing baseline only covers six seed glyphs; hour/loss/hero/skill predictions require distinct confirmed scenes",
+    "Hero and skill labels are human-provisional; not automatically canonical",
+    "Real screenshot bytes are available as user attachments in originating conversation; only SHA and truth fixture metadata were committed",
+    "Learned shadow matches are available for comparison but never silently accepted as game state"
+  ]
+}
