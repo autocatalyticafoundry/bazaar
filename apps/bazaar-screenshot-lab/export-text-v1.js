@@ -7,7 +7,9 @@ const BAZAAR_TEXT_FUTURE_SECTIONS=[
   ["skills","SKILLS"],
   ["day_hour","DAY & HOUR"],
   ["win_loss","WIN & LOSS"],
-  ["gold","GOLD"]
+  ["gold","GOLD"],
+  ["current_health","CURRENT HEALTH"],
+  ["hero","HERO"]
 ];
 
 function textExportName(id,lookup={}){
@@ -121,11 +123,12 @@ export function formatBazaarSelectorTextV1(snapshot){
 export async function buildBazaarSelectorExportV1(env,sha){
   const run=await feedbackRun(env,sha);
   if(run&&!run.complete)return {status:409,error:"Wait for all 32px item rankings to finish before exporting."};
-  const [rawNode,drawn]=await Promise.all([
+  const [rawNode,drawn,hud]=await Promise.all([
     readJSON(env.BENCHMARK_R2,nodeResultKey(sha)),
-    nodeMissingState(env,sha)
+    nodeMissingState(env,sha),
+    hudReadOrAnalyzeV1(env,sha)
   ]);
-  if(!run&&!rawNode&&!(drawn?.annotations||[]).length)
+  if(!run&&!rawNode&&!(drawn?.annotations||[]).length&&hud?.screen_layout!=="board_hud_detected")
     return {status:404,error:"No completed screenshot selector results found."};
   const [cardFeedback,nodeFeedback]=await Promise.all([
     run?feedbackPublicState(env,sha,run):Promise.resolve(null),
@@ -137,8 +140,23 @@ export async function buildBazaarSelectorExportV1(env,sha){
     items:{present:!!run,regions:run?.runs||[],feedback:cardFeedback},
     nodes:{present:!!rawNode&&nodeRecognizedScreen(rawNode.screen_type),
       choices:rawNode?.choices||[],feedback:nodeFeedback,manual_missing:drawn},
-    future:{skills:{status:"not_captured"},day_hour:{status:"not_captured"},
-      win_loss:{status:"not_captured"},gold:{status:"not_captured"}}
+    future:{
+      skills:{status:hud?.skills?.some(x=>x.identity)?"captured":"not_captured",
+        data:(hud?.skills||[]).filter(x=>x.identity).map(x=>x.identity)},
+      day_hour:{status:Number.isInteger(hud?.day)||Number.isInteger(hud?.hour)?"captured":"not_captured",
+        data:{...(Number.isInteger(hud?.day)?{day:hud.day}:{}),
+          ...(Number.isInteger(hud?.hour)?{hour:hud.hour}:{})}},
+      win_loss:{status:Number.isInteger(hud?.victories?.wins)?"captured":"not_captured",
+        data:{...(Number.isInteger(hud?.victories?.wins)?{wins:hud.victories.wins}:{}),
+          ...(Number.isInteger(hud?.victories?.losses)?{losses:hud.victories.losses}:{})}},
+      gold:{status:Number.isInteger(hud?.bank?.gold)||Number.isInteger(hud?.bank?.income)?"captured":"not_captured",
+        data:{...(Number.isInteger(hud?.bank?.gold)?{bank_gold:hud.bank.gold}:{}),
+          ...(Number.isInteger(hud?.bank?.income)?{income:hud.bank.income}:{})}},
+      current_health:{status:Number.isInteger(hud?.health?.current)?"captured":"not_captured",
+        data:Number.isInteger(hud?.health?.current)?{current:hud.health.current}:null},
+      hero:{status:typeof hud?.hero?.identity==="string"&&hud.hero.identity?"captured":"not_captured",
+        data:hud?.hero?.identity||null}
+    }
   };
   return {status:200,body:formatBazaarSelectorTextV1(state)};
 }

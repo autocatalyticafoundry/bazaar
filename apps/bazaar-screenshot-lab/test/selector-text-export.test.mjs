@@ -70,6 +70,7 @@ function harness(config={}){
   nodeMissingState:async()=>config.missing===undefined?({annotations:[{slot:"middle",bbox:{x:20,y:30,width:100,height:120},actual_canonical_id:"bazaar:location:mossy-ridge",name:"Mossy Ridge"}]}):config.missing,
   nodeRecognizedScreen:kind=>kind==="hour_choice"||kind==="level_up_choices",
   nodeFeedbackState:async()=>nodeFeedback,
+  hudReadOrAnalyzeV1:async()=>config.hud||null,
   readJSON:async(bucket,key)=>key==="node/results/"+sha+".json"?(config.node===undefined?node:config.node):(R2[key]??null)
  };
  const source=moduleSource.replace(/^export /gm,"");
@@ -207,4 +208,18 @@ test("compiled Worker keeps server module intact and export behind private autho
  assert.ok(html.includes('await feedbackQueued.catch(()=>{})'));
  assert.ok(html.includes("The .txt lists only identified items and nodes"));
  assert.ok(workerSource.includes('selector_text_export:"identified-objects-v2"'));
+});
+
+test("TXT uses recognized HUD facts without diagnostics or invented unknown values",async()=>{
+ const recognized={screen_layout:"board_hud_detected",day:3,hour:null,victories:{wins:2,losses:null},
+  bank:{gold:2,income:6},health:{current:750,max:null},hero:{identity:null},skills:[{identity:null}]};
+ const handler=harness({hud:recognized}).bazaarSelectorTextExportV1;
+ const response=await handler(new Request("https://bazaar.test/api/export.txt?sha="+sha),{BENCHMARK_R2:{}});
+ assert.equal(response.status,200);
+ const txt=await response.text();
+ assert.match(txt,/DAY & HOUR\nDay: 3/);
+ assert.match(txt,/WIN & LOSS\nWins: 2/);
+ assert.match(txt,/GOLD\nBank Gold: 2\nIncome: 6/);
+ assert.match(txt,/CURRENT HEALTH\nCurrent: 750/);
+ assert.doesNotMatch(txt,/SKILLS\n|HERO\n|Hour:|Losses:|Max:|bounding box|diagnostics/);
 });
