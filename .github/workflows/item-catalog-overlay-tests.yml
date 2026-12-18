@@ -32,6 +32,7 @@ jobs:
           node --check apps/bazaar-screenshot-lab/feedback-v1.js
           node --check apps/bazaar-screenshot-lab/export-text-v1.js
           node --check apps/bazaar-screenshot-lab/hud-v1.js
+          node --check apps/bazaar-screenshot-lab/hud-learning-v2.js
           node --check apps/bazaar-learning-shadow/worker.js
       - name: Verify Cloudflare stream runtime and deployment metadata
         run: node apps/bazaar-screenshot-lab/test-cloudflare-stream-runtime.cjs
@@ -53,3 +54,5 @@ jobs:
         run: node --test apps/bazaar-screenshot-lab/test/selector-text-export.test.mjs
       - name: Verify bounded server-side HUD numeric and icon detection
         run: node --test apps/bazaar-screenshot-lab/test/hud-v1.test.mjs
+      - name: Verify cross-scene HUD learning, review feedback and safe negative-only state
+        run: node --test apps/bazaar-screenshot-lab/test/hud-learning-v2.test.mjs
