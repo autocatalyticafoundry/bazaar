@@ -299,3 +299,26 @@ test("the active HUD interface provides a real screenshot pointer layer and pers
  assert.doesNotThrow(()=>new vm.Script(script),"HUD inline JavaScript must compile");
  assert.match(compiledHud,/hudValidBoxV3/);
 });
+
+
+test("multiple skill icons have separately drawn regions, names, and isolated training samples",async()=>{
+ const {api,env,memory}=testingEnvironment();
+ const second={x:615,y:1120,width:75,height:75};
+ const eighth={x:1280,y:1120,width:75,height:75};
+ const a=await api.hudFeedbackPostV2(post(env,{field:"skill_2",verdict:"corrected",
+  value:"First Aid",bbox:second}),env);
+ const b=await api.hudFeedbackPostV2(post(env,{field:"skill_8",verdict:"corrected",
+  value:"Last Stand",bbox:eighth}),env);
+ assert.equal(a.status,200);
+ assert.equal(b.status,200);
+ const report=await api.hudStateV2(env,sha);
+ assert.equal(report.skills[1].identity,"First Aid");
+ assert.equal(report.skills[7].identity,"Last Stand");
+ assert.equal(report.feedback.annotations.skill_2.bbox.x,615);
+ assert.equal(report.feedback.annotations.skill_8.bbox.x,1280);
+ assert.equal(JSON.parse(memory.get("annotations/hud-v2/examples/skill_2/"+sha+".json")).truth,"First Aid");
+ assert.equal(JSON.parse(memory.get("annotations/hud-v2/examples/skill_8/"+sha+".json")).region_source,"human_drawn");
+ const html=JSON.parse(worker.match(/^const PAGE_HTML = ("(?:\\.|[^"\\])*");/s)[1]);
+ for(let i=1;i<=8;i++)assert.ok(html.includes('<option value="skill_'+i+'">Skill '+i+' name</option>'));
+ assert.ok(html.includes('const slot=/^skill_([1-8])$/.exec(field)'));
+});
