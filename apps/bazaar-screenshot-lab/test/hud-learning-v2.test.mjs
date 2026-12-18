@@ -8,6 +8,7 @@ import {randomUUID} from "node:crypto";
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const moduleSource=readFileSync(resolve(root,"hud-learning-v2.js"),"utf8");
+const compiledHud=readFileSync(resolve(root,"worker.js"),"utf8");
 const worker=readFileSync(resolve(root,"worker.js"),"utf8");
 const sha="a".repeat(64),other="b".repeat(64);
 const fakeGlyph=new Uint8Array(240);
@@ -15,7 +16,7 @@ for(let i=0;i<240;i++)fakeGlyph[i]=i%12>=8||i>220?1:0;
 const maskComp={x:0,y:0,width:12,height:20,area:110,mask:fakeGlyph,w:12,h:20};
 function testingEnvironment(overrides={}){
  const memory=new Map(),baseline=overrides.baseline===undefined?{
-  screen_layout:"board_hud_detected",
+  screen_layout:"board_hud_detected",pixel_size:{width:2048,height:1472},
   day:3,hour:null,victories:{wins:2,losses:null},bank:{gold:2,income:6},
   health:{current:750,max:null},prestige:null,
   hero:{portrait_detected:true,identity:null,level:null},skills:[{slot:1,identity:null}]
@@ -49,7 +50,7 @@ function testingEnvironment(overrides={}){
  vm.runInNewContext(moduleSource.replace(/^export /gm,"")+
   ";globalThis.api={hudFeedbackPostV2,hudFeedbackReadV2,hudFeedbackLatestV2,hudApplyFeedbackV2,"+
   "hudLearningExamplesV2,hudLearningSummaryV2,hudLearnSampleV2,hudLearnedDigitPredictionV2,"+
-  "hudVisualShadowV2,hudNameSignatureV2,hudHashSceneV2,hudSceneDistanceV2,hudScoreBitsV2,hudHexFromBits,hudStateV2,hudIconScoreV2};",sandbox);
+  "hudVisualShadowV2,hudNameSignatureV2,hudHashSceneV2,hudSceneDistanceV2,hudScoreBitsV2,hudHexFromBits,hudStateV2,hudIconScoreV2,hudValidBoxV3};",sandbox);
  return {api:sandbox.api,env:{BENCHMARK_R2:bucket},memory,baseline,fakeImg};
 }
 function post(env,body){
@@ -183,7 +184,7 @@ test("compiled Worker includes exact v2 module, routes are authenticated, and na
 });
 
 test("an unrecognized but real uploaded screenshot accepts correction without creating unsafe training samples",async()=>{
- const baseline={screen_layout:"unsupported_or_unlocalized",day:null,hour:null,
+ const baseline={screen_layout:"unsupported_or_unlocalized",pixel_size:{width:2048,height:1472},day:null,hour:null,
   victories:null,bank:null,health:null,prestige:null,hero:null,skills:[]};
  const {api,env,memory}=testingEnvironment({baseline});
  const r=await api.hudFeedbackPostV2(post(env,{field:"day",verdict:"corrected",value:8}),env);
@@ -211,4 +212,90 @@ test("the Lab displays Game-state HUD before upload and allows corrections even 
  assert.ok(html.includes('hudData={screen_layout:"unavailable"}'));
  assert.ok(html.includes('hudreview").disabled=false'));
  assert.ok(worker.includes('hud_interface:"always-visible-review-v3"'));
+});
+
+
+test("a drawn HUD region is kept in immutable feedback and extracts the chosen glyph pixels",async()=>{
+ const {api,env,memory}=testingEnvironment();
+ const bbox={x:156,y:652,width:36,height:48};
+ const response=await api.hudFeedbackPostV2(post(env,{field:"day",verdict:"corrected",value:8,bbox}),env);
+ assert.equal(response.status,200);
+ const result=await response.json();
+ assert.equal(result.annotations.day.bbox.x,156);
+ assert.equal(result.annotations.day.bbox.width,36);
+ const sample=JSON.parse(memory.get("annotations/hud-v2/examples/day/"+sha+".json"));
+ assert.equal(sample.region_source,"human_drawn");
+ assert.equal(sample.bbox.x,156);
+ assert.equal(sample.bbox.y,652);
+ assert.equal(sample.glyphs[0].digit,"8");
+ assert.equal(sample.image_size.width,2048);
+ const state=await api.hudStateV2(env,sha);
+ assert.equal(state.feedback.annotations.day.bbox.width,36);
+ assert.equal(state.day,8);
+});
+test("HUD rectangles are bounded to the original screenshot and impossible boxes cannot poison corpus",async()=>{
+ const {api,env,memory}=testingEnvironment();
+ for(const bbox of [
+  {x:-2,y:30,width:20,height:20},
+  {x:2000,y:1400,width:100,height:100},
+  {x:40,y:30,width:0,height:20},
+  {x:0,y:0,width:2048,height:1472},
+  {x:2.3,y:30,width:35,height:50},
+  {x:50,y:40,width:10,height:10,extra:"ignored"},
+ ]){
+  const r=await api.hudFeedbackPostV2(post(env,{field:"day",verdict:"corrected",value:3,
+   bbox}),env);
+  assert.equal(r.status,bbox.extra?200:400);
+ }
+ assert.equal([...memory.keys()].filter(x=>x.includes("/events/")).length,1);
+ const saved=JSON.parse([...memory.entries()].find(([k])=>k.includes("/events/"))[1]);
+ assert.equal(saved.bbox.x,50);
+ assert.equal(saved.bbox.extra,undefined);
+});
+test("a location without a known value saves a real rectangle, never a fabricated identity or positive training",async()=>{
+ const {api,env,memory}=testingEnvironment();
+ const box={x:900,y:300,width:88,height:90};
+ const noBox=await api.hudFeedbackPostV2(post(env,{field:"skill_1",verdict:"located"}),env);
+ assert.equal(noBox.status,400);
+ const r=await api.hudFeedbackPostV2(post(env,{field:"skill_1",verdict:"located",bbox:box}),env);
+ assert.equal(r.status,200);
+ const payload=await r.json();
+ assert.equal(payload.annotations.skill_1.value,null);
+ assert.equal(payload.annotations.skill_1.verdict,"located");
+ assert.equal(payload.annotations.skill_1.bbox.width,88);
+ assert.equal([...memory.keys()].filter(k=>k.includes("/examples/")).length,0);
+ const state=await api.hudStateV2(env,sha);
+ assert.equal(state.skills[0].identity,null);
+});
+test("human bounding box on unsupported screen is quarantined but can seed a correctly labeled visual example",async()=>{
+ const baseline={screen_layout:"unsupported_or_unlocalized",pixel_size:{width:2048,height:1472},
+  day:null,hour:null,victories:null,bank:null,health:null,prestige:null,hero:null,skills:[]};
+ const {api,env,memory}=testingEnvironment({baseline});
+ const box={x:1012,y:1100,width:120,height:145};
+ const r=await api.hudFeedbackPostV2(post(env,{field:"hero",verdict:"corrected",value:"Lord Arken",bbox:box}),env);
+ assert.equal(r.status,200);
+ const result=await r.json();
+ assert.equal(result.annotations.hero.bbox.width,120);
+ const sample=JSON.parse(memory.get("annotations/hud-v2/examples/hero/"+sha+".json"));
+ assert.equal(sample.region_source,"human_drawn");
+ assert.equal(sample.source,"human_named_icon_provisional");
+ assert.equal(sample.truth,"Lord Arken");
+ assert.equal(sample.icon_16_rgb4.length,768);
+ // This is an untrusted example, not silently promoted to the recognizer.
+ assert.equal((await api.hudStateV2(env,sha)).shadow_hypotheses_not_trusted,true);
+});
+test("the active HUD interface provides a real screenshot pointer layer and persists its boxes",()=>{
+ const html=JSON.parse(compiledHud.match(/^const PAGE_HTML = ("(?:\\.|[^"\\])*");/s)[1]);
+ for(const id of ["huddraw","hudworkspace","hudimage","hud-draw-layer","huddrawstatus","hudlocate"])
+  assert.ok(html.includes('id="'+id+'"'),"Missing visual HUD drawing UI: "+id);
+ for(const token of ['hudDrawPoint(e)','hudDrawRender()','hudLayer.addEventListener("pointerdown"',
+  'hudLayer.addEventListener("pointermove"','hudLayer.addEventListener("pointerup"',
+  'hudDrawBoxForField(field)','hudSubmitReview("located")',
+  'bbox:hudDrawBoxForField(field)','hudShowImage(currentSha)'])
+  assert.ok(html.includes(token),"Missing HUD drawing behavior: "+token);
+ // The html is embedded as a string. Verify its script is syntactically valid.
+ const script=html.split("<script>")[1]?.split("</script>")[0];
+ assert.ok(script);
+ assert.doesNotThrow(()=>new vm.Script(script),"HUD inline JavaScript must compile");
+ assert.match(compiledHud,/hudValidBoxV3/);
 });
