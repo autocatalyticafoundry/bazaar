@@ -1047,7 +1047,10 @@ async function buildBazaarSelectorExportV1(env,sha){
   const [rawNode,drawn,hud]=await Promise.all([
     readJSON(env.BENCHMARK_R2,nodeResultKey(sha)),
     nodeMissingState(env,sha),
-    hudReadOrAnalyzeV1(env,sha)
+    hudReadOrAnalyzeV1(env,sha).catch(error=>{
+      console.error("Optional HUD parsing failed; preserving card and node export",String(error));
+      return null;
+    })
   ]);
   if(!run&&!rawNode&&!(drawn?.annotations||[]).length&&hud?.screen_layout!=="board_hud_detected")
     return {status:404,error:"No completed screenshot selector results found."};
