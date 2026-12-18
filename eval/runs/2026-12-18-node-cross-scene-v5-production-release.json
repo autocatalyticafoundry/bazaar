@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_node_cross_scene_alignment_v5_production_release",
+  "date_utc": "2026-12-18",
+  "repository": "autocatalyticafoundry/bazaar",
+  "pull_request": "https://github.com/autocatalyticafoundry/bazaar/pull/25",
+  "merged_commit": "7265b17731777d48d5b220ae9d4e12f4de3918de",
+  "production_worker": "bazaar-node-choice-v1-20261208",
+  "deployment_version": "fec163f1-e2a3-4f1b-b165-7b7f16397894",
+  "deployed_at": "2026-12-18T21:43:28.286399Z",
+  "traffic_percent": 100,
+  "model": "node_choice_multifamily_convolution_pde_human_shift_v5_provisional",
+  "source_art_model_retained": "node_fullcatalog_4x4_gaussian_pde_hog_16_32_cover_v3",
+  "cloudflare_bindings_preserved": [
+    "BENCHMARK_R2",
+    "IMAGES"
+  ],
+  "queue_handler_preserved": true,
+  "snapshot_audit": {
+    "newest_sha": "9aaf20cd52a028a67e53823a0f8d9e558bd3989e74068fdd9524c961df8dc0e9",
+    "prior_sha": "13557b28d42398171b675ec57e40d22c5d0025124f66463f69b17b1d8f716fb7",
+    "newest_uploaded": "2026-12-18T21:23:38.292Z",
+    "newest_node_analyzed": "2026-12-18T21:23:47Z",
+    "newest_node_feedback_exemplar_created": "2026-12-18T21:30:59.801Z",
+    "both_node_analysis_jobs_complete": true,
+    "both_node_learning_jobs_complete": true,
+    "both_node_queues_error_free": true,
+    "baseline_newest_node_accuracy": {
+      "correct": 0,
+      "reviewed": 3,
+      "truths": [
+        "Shelter Shelby",
+        "The Lost Crate",
+        "Extract Extract"
+      ]
+    },
+    "baseline_previous_node_accuracy": {
+      "correct": 1,
+      "reviewed": 3,
+      "truths": [
+        "Kina",
+        "Gumball Machine",
+        "Security Center"
+      ]
+    },
+    "node_source_art_corpus": {
+      "independent_references": 206,
+      "source_manifest": 242,
+      "shared_art_excluded": 36,
+      "location_references": 0
+    },
+    "node_human_examples": {
+      "immutable_revision_documents": 26,
+      "independent_scenes": 14,
+      "active_labeled_portrait_rows": 31
+    },
+    "hud_feedback": {
+      "most_recent_two_screenshots_human_events": 26,
+      "quarantined_valid_visual_examples": 18,
+      "numeric_segmentation_mismatches": "Correct values saved; certain Day/Bank glyphs could not safely generate digit templates."
+    }
+  },
+  "guarded_shift_alignment": {
+    "translation_px": "-12..+12 both axes step2",
+    "min_alignment_similarity": 0.81,
+    "min_margin": 0.08,
+    "reference_type": "authenticated human verified node portrait only",
+    "source_screenshot_and_perceptual_near_duplicate_excluded": true,
+    "strong_match_status": "provisional, not ground truth",
+    "paired_retrospective_results": {
+      "prior_correct": 18,
+      "after_correct": 20,
+      "reviewed": 30,
+      "regressions": 0,
+      "gains": [
+        "The Lost Crate newest middle choice",
+        "Mandala older middle choice"
+      ]
+    }
+  },
+  "quality_notes": [
+    "Benchmarked threshold on same historical labeled corpus, not an independent unseen forward accuracy estimate.",
+    "Newest historical R2 node prediction file stays unchanged; only new screenshot recognitions use v5.",
+    "New matcher does not yet fix Shelter Shelby or Extract Extract latest; additional independent examples or model improvements needed.",
+    "Public /health workers.dev domain is not enabled for the queue-consumer Worker; deployment and source/bindings were instead verified via Cloudflare Worker API.",
+    "Existing card and Screenshot Lab Workers were untouched."
+  ],
+  "recovery": {
+    "previous_worker_version": "cee841cb-72ef-43ba-8f67-3463000636e2",
+    "previous_commit_source_in_git_history": true
+  }
+}
