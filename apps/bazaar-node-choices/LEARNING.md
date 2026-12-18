@@ -87,3 +87,53 @@ The actual Screenshot Lab API accepts the new screen type as a completed reviewa
 **Negative guards:** Synthetic tests require a gold title, two real bordered portraits and distinct question-mark badge evidence. Previously reviewed non-choice board screenshots remain unknown in the level-up detector; existing accepted hour-choice scenes remain handled by the old detector. The new detector supports two or three independently visible choices, not an arbitrary number of panels.
 
 **Still needed for generalization:** More independently collected Level Up scenes (different heroes, screenshots, display resolutions and reward counts) plus hard negative shop/board screens. The manual drawing fallback remains available for other layouts, and is not silently used as inference.
+
+
+## December 18 forensic audit: shift-aligned human node references (v5)
+
+The live December 18 screenshot `9aaf20cd52a0...` had **0/3** confirmed
+node identities correct; previous `13557b28d423...` had **1/3**.
+The currently enabled v4 unaligned convolution matcher misidentified
+Shelter Shelby as The Docks, The Lost Crate as Tok's Clocks, and Extract Extract
+as Shrouded Figure. All three independently sourced canonical art references
+were already in the 206-reference R2 bank; the error is not just missing art.
+The Lost Crate's true canonical source ranks 108/206 even with exhaustive
+32px matching. This is a representation/crop alignment failure.
+
+Audit confirmed **26** versioned node-human exemplar documents, **14** active
+independent screenshot scenes, **31** independently confirmed or corrected
+node portrait crops, and zero gold fixture names fed directly into the
+recognizer. Each training crop is a private R2 32x32 artwork descriptor
+grounded in an original PNG and immutable review. The old frame-family
+localization and v3 Gaussian/PDE/HOG scorer remain unchanged.
+
+New `node_human_grayscale_translation_alignment_v1` computes luminance of
+each 32px screenshot portrait and only the authenticated **different-scene**
+human portrait references. It compares with up to 12px shifts in steps
+of 2px, normalized grayscale correlation, absolute brightness difference,
+and a translation penalty. The *readHumanExemplars* source filter excludes
+the current screenshot SHA and perceptual near duplicates (Hamming <=6).
+The new matcher is run **only** on the eligible human-exemplar list, not the
+independent public artwork references. It may override top-1 only when
+best score is at least 0.81, distinct-identity margin >=0.08 and at
+least two different candidate identities are present. Otherwise v3 remains
+the selected result, with all baseline diagnostic rankings preserved.
+The model explicitly marks any override as a provisional, uncalibrated
+cross-scene prediction; human correction alone remains ground truth.
+
+Retrospective paired comparison on saved 31 labeled rows from 14 scenes,
+leaving out the source screenshot and perceptual near-duplicates, with
+30 of those rows having an existing v4 node prediction: **18/30 to 20/30**
+correct top-1, **2 corrected**, **0 observed regressions**.
+The recovered examples were The Lost Crate (latest screenshot) and Mandala
+(previous screenshot). Of 31 held-out human-exemplar retrievals, 8 passed
+the conservative 0.81/0.08 gate; all eight were correctly identified.
+This is a useful technical benchmark, **not a statistically independent
+unseen-screen accuracy estimate**: the threshold was selected after seeing
+this labeled dataset and some reference samples postdate older screenshots.
+
+The new production Node Worker will affect **newly processed screenshots**;
+previously completed per-SHA outputs are intentionally not overwritten, so
+their original errors remain available for historic comparisons. A new
+screenshot is needed to validate generalization independently. This change
+does not modify card detection, Screenshot Lab UI, or feedback storage.
