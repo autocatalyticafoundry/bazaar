@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_node_shift_alignment_paired_shadow_evaluation_v1",
+  "date_utc": "2026-12-18",
+  "project": "Bazaar",
+  "purpose": "Real R2 human-corrected screenshot nodes, cross-scene translation tolerance replay and safe model release threshold",
+  "source_corpus": {
+    "r2": "catalogue/node-human-exemplars-v1/",
+    "documents": 26,
+    "active_distinct_screenshots": 14,
+    "active_human_labeled_regions": 31,
+    "ground_truth": "immutable node feedback, NOT passed into matching",
+    "exclusion": "source SHA and perceptual scene hash Hamming <=6 excluded"
+  },
+  "production_baseline": {
+    "model": "node_choice_multifamily_convolution_pde_v4_unverified",
+    "source": "perception/node-choice/results/<sha>/result.json",
+    "source_art_references": 206,
+    "baseline_scored_results_available": 30,
+    "correct_top1": 18,
+    "incorrect_top1": 12
+  },
+  "candidate_method": {
+    "version": "node_human_grayscale_translation_alignment_v1",
+    "reference_source": "authenticated_human_feedback only, no public art matching or same-scene feedback",
+    "pixels": "32x32 RGB luminance",
+    "translations": {
+      "range_x_px": [
+        -12,
+        12
+      ],
+      "range_y_px": [
+        -12,
+        12
+      ],
+      "step_px": 2
+    },
+    "score": "0.8*(Pearson correlation+1)/2 + 0.2*(1-normalized grayscale MAE) - 0.08*(abs(dx)+abs(dy))/24",
+    "promotion_gate": {
+      "minimum_score": 0.81,
+      "minimum_margin_to_second_distinct_identity": 0.08,
+      "minimum_distinct_competitors": 2,
+      "maximum_eligible_human_references": 160
+    }
+  },
+  "retrospective_shadow": {
+    "human_exemplar_targets": 31,
+    "targets_having_other_scene_true_reference": 11,
+    "human_match_gate_accepted": 8,
+    "gate_accepted_correct": 8,
+    "gate_accepted_false_positive": 0,
+    "paired_prior_scored": 30,
+    "baseline_correct": 18,
+    "after_candidate_correct": 20,
+    "gained_correct": 2,
+    "previously_correct_regressed": 0,
+    "changed_examples": [
+      {
+        "sha_prefix": "7dc1295797e1",
+        "slot": "middle",
+        "truth": "bazaar:event:mandala",
+        "prior_predicted": "bazaar:event:look-for-spare-change",
+        "candidate_score": 0.8327,
+        "candidate_margin": 0.1327
+      },
+      {
+        "sha_prefix": "9aaf20cd52a0",
+        "slot": "middle",
+        "truth": "bazaar:event:the-lost-crate",
+        "prior_predicted": "bazaar:merchant:tok-s-clocks",
+        "candidate_score": 0.8239,
+        "candidate_margin": 0.0956
+      }
+    ],
+    "unchanged_recent_errors": [
+      "9aaf20cd52a0 left: Shelter Shelby->The Docks",
+      "9aaf20cd52a0 right: Extract Extract->Shrouded Figure"
+    ],
+    "source_art_rank_for_latest_true": {
+      "shelter_shelby": 3,
+      "the_lost_crate": 108,
+      "extract_extract": 72,
+      "public_art_count": 206
+    }
+  },
+  "hud_audit": {
+    "two_recent_scenes": [
+      "13557b28d423",
+      "9aaf20cd52a0"
+    ],
+    "human_review_events": 26,
+    "persisted_quarantined_positive_visual_examples": 18,
+    "example_fields": [
+      "day",
+      "hour",
+      "wins",
+      "prestige_current",
+      "prestige_max",
+      "bank_income",
+      "health_current",
+      "health_max",
+      "hero",
+      "hero_level",
+      "skill_1",
+      "skill_2"
+    ],
+    "untrained_numeric_corrections": "bank_gold, bank_income and some day glyphs had count mismatch; human label saved but no unsafe glyph training",
+    "generalization_status": "No independent unseen HUD identity validation yet"
+  },
+  "risk_notes": [
+    "Retrospective threshold tuned using the very human-labeled sample used to report paired comparison; not fresh independent accuracy.",
+    "Old completed node result objects retained in R2; only newly analyzed images run new model.",
+    "Node portrait geometry and known-identity coverage remain imperfect.",
+    "No calibration of similarity score as probability.",
+    "Never infer from same/near duplicate scene; human revisions source-only."
+  ]
+}

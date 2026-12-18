@@ -7,7 +7,7 @@ const CATALOG_KEY="catalogue/encounter-game-art-v1.json";
 const EVENT_KEY="catalogue/node-event-seeds-v1.json";
 const IMG_RE=/^[0-9a-f]{64}$/;
 const SCREEN_VERSION="hour_choice_frame_pentagon_v1";
-const RECOGNIZER_VERSION="node_choice_multifamily_convolution_pde_v4_unverified";
+const RECOGNIZER_VERSION="node_choice_multifamily_convolution_pde_human_shift_v5_provisional";
 async function getJSON(env,key){const x=await env.BENCHMARK_R2.get(key);return x?JSON.parse(await x.text()):null}
 async function putJSON(env,key,x){await env.BENCHMARK_R2.put(key,JSON.stringify(x,null,2),{httpMetadata:{contentType:"application/json"}})}
 const unb64=s=>{const t=atob(s),b=new Uint8Array(t.length);for(let i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return b};
@@ -963,6 +963,82 @@ function rankNodeCandidatesConvolutionV3(target,refs,box,{maxDetailed=64}={}){
    semantics:"Uncalibrated Gaussian/PDE/HOG score; do not treat as posterior probability."}};
 }
 
+// Gated cross-screenshot node portrait alignment. Human reference readers already
+// exclude this exact screenshot and perceptually near-identical scenes. Matcher
+// does not see any correctness annotations for the screenshot being analyzed.
+// Similarities are not probabilities or confirmed identities.
+const NODE_HUMAN_ALIGN_VERSION="node_human_grayscale_translation_alignment_v1";
+const NODE_HUMAN_ALIGN_MIN=.81,NODE_HUMAN_ALIGN_MARGIN=.08,NODE_HUMAN_ALIGN_MAX_REFS=160;
+function nodeHumanGray(rgb){
+ if(!rgb||rgb.length!==3072)throw Error("Invalid 32px node portrait descriptor");
+ const out=new Float32Array(1024);
+ for(let i=0;i<1024;i++)out[i]=.299*rgb[i*3]+.587*rgb[i*3+1]+.114*rgb[i*3+2];
+ return out;
+}
+function nodeHumanAlignedSimilarity(a,b){
+ if(a.length!==1024||b.length!==1024)throw Error("Invalid node alignment pixels");
+ let best=-1,bestShift=null;
+ for(let dy=-12;dy<=12;dy+=2)for(let dx=-12;dx<=12;dx+=2){
+  let sa=0,sb=0,saa=0,sbb=0,sab=0,diff=0,n=0;
+  for(let y=Math.max(0,-dy);y<Math.min(32,32-dy);y++)
+   for(let x=Math.max(0,-dx);x<Math.min(32,32-dx);x++){
+    const v=a[y*32+x],w=b[(y+dy)*32+x+dx];
+    sa+=v;sb+=w;saa+=v*v;sbb+=w*w;sab+=v*w;
+    diff+=Math.abs(v-w);n++;
+   }
+  const den=Math.sqrt((n*saa-sa*sa)*(n*sbb-sb*sb));
+  const corr=den>0?(n*sab-sa*sb)/den:0;
+  const score=.8*(corr+1)/2+.2*(1-diff/(n*255))
+    -.08*(Math.abs(dx)+Math.abs(dy))/24;
+  if(score>best){best=score;bestShift={dx,dy}}
+ }
+ return {score:best,shift:bestShift};
+}
+function nodeHumanVisualMatch(target,reviewedReferences){
+ if(!target||target.length!==3072||!Array.isArray(reviewedReferences)||
+    reviewedReferences.length<2||reviewedReferences.length>NODE_HUMAN_ALIGN_MAX_REFS)
+  return null;
+ const targetGray=nodeHumanGray(target),bestByIdentity=new Map();
+ for(const ref of reviewedReferences){
+  if(!NODE_ART_ID.test(ref?.entity_id||"")||
+    !NODE_ART_KINDS.includes(ref.kind)||ref.entity_id.split(":")[1]!==ref.kind||
+    ref.reference_kind!=="authenticated_human_feedback"||
+    !ref.rgb||ref.rgb.length!==3072)continue;
+  const alignment=nodeHumanAlignedSimilarity(targetGray,nodeHumanGray(ref.rgb));
+  if(!Number.isFinite(alignment.score))continue;
+  const prior=bestByIdentity.get(ref.entity_id);
+  if(!prior||alignment.score>prior.score)
+   bestByIdentity.set(ref.entity_id,{canonical_id:ref.entity_id,name:ref.name,
+    kind:ref.kind,reference_id:ref.reference_id,source_sha256:ref.source_sha256,
+    score:alignment.score,shift:alignment.shift});
+ }
+ const ranked=[...bestByIdentity.values()].sort((a,b)=>b.score-a.score||
+   a.canonical_id.localeCompare(b.canonical_id));
+ if(ranked.length<2||ranked[0].score<NODE_HUMAN_ALIGN_MIN||
+    ranked[0].score-ranked[1].score<NODE_HUMAN_ALIGN_MARGIN)return null;
+ return {...ranked[0],margin:ranked[0].score-ranked[1].score,
+   reference_competitors:ranked.length,method:NODE_HUMAN_ALIGN_VERSION,
+   source:"authenticated_human_cross_scene_shift_alignment",
+   validation_status:"provisional_cross_scene_match_not_ground_truth"};
+}
+function nodeHumanRankedOverride(scores,aligned){
+ if(!aligned||scores[0]?.canonical_id===aligned.canonical_id)return scores.slice(0,8);
+ const same=scores.find(x=>x.canonical_id===aligned.canonical_id);
+ const override=same?{...same,source:"authenticated_human_cross_scene_shift_alignment",
+    raw_convolution_similarity:same.similarity,similarity:Number(aligned.score.toFixed(6)),
+    human_alignment_score:Number(aligned.score.toFixed(6)),
+    human_alignment_margin:Number(aligned.margin.toFixed(6)),
+    human_source_sha256:aligned.source_sha256}:
+   {canonical_id:aligned.canonical_id,name:aligned.name,kind:aligned.kind,
+    reference_id:aligned.reference_id,source:"authenticated_human_cross_scene_shift_alignment",
+    similarity:Number(aligned.score.toFixed(6)),score16:null,score32:null,
+    coarse_score:null,previous_score:null,
+    human_alignment_score:Number(aligned.score.toFixed(6)),
+    human_alignment_margin:Number(aligned.margin.toFixed(6)),
+    human_source_sha256:aligned.source_sha256};
+ return [override,...scores.filter(x=>x.canonical_id!==aligned.canonical_id).slice(0,7)];
+}
+
 function rankNodeCandidates(img,refs){
  const byEntity=new Map();
  for(const ref of refs){
@@ -1173,21 +1249,34 @@ async function analyze(env,sha,key){
    const oldRank=rankNodeCandidates(img,refs);
    const {scores,type_rankings,kind_scores,kind_margin,diagnostics}=
      rankNodeCandidatesConvolutionV3(img,refs,artwork);
-   const top=scores[0]||null;
+   // Strong cross-scene human portrait evidence can override an uncertain
+   // canonical art ranking, while remaining an explicitly unverified candidate.
+   const humanMatch=nodeHumanVisualMatch(img,human.refs);
+   const rankWithAlignedHuman=nodeHumanRankedOverride(scores,humanMatch);
+   const top=rankWithAlignedHuman[0]||null;
    report.choices.push({slot_index:idx,slot:["left","middle","right"][idx],
      bbox,art_bbox:artwork,frame_score:frame.score,
      selected:false,selectable:true,
      predicted_id:top?.canonical_id||null,predicted_name:top?.name||null,
      predicted_kind:top?.kind||null,accepted_identity:null,
      predicted_reference_kind:top?.source||null,
-     ranked_candidates:scores.slice(0,8),
+     ranked_candidates:rankWithAlignedHuman,
+     human_shift_alignment:humanMatch?{method:humanMatch.method,
+       id:humanMatch.canonical_id,score:Number(humanMatch.score.toFixed(6)),
+       margin:Number(humanMatch.margin.toFixed(6)),
+       reference_competitors:humanMatch.reference_competitors,
+       cross_scene_reference_sha256:humanMatch.source_sha256,
+       source_art_warp:humanMatch.shift,
+       changed_v3_top1:humanMatch.canonical_id!==scores[0]?.canonical_id,
+       uncalibrated:true,independent_accuracy_not_established:true}:null,
      ranked_candidates_by_kind:type_rankings,
      convolution_pde_diagnostics:diagnostics,
      previous_rgb_candidates:oldRank.scores.slice(0,5),
      score_is_calibrated_probability:false,
      candidate_kind_scores:kind_scores,kind_margin,
      unknown_or_ambiguous:!top||top.similarity<.56,
-     validation_status:"unverified_candidate"});
+     validation_status:humanMatch&&humanMatch.canonical_id===top?.canonical_id?
+       "provisional_cross_scene_match_not_ground_truth":"unverified_candidate"});
   }
  }
  const out=ROOT+"results/"+sha+"/result.json";
@@ -1325,4 +1414,4 @@ export default {
   }
  }
 };
-export {sceneFingerprint,hexDistance,latestNodeLabels,latestReferenceRevisions,validArtworkBox,rankNodeCandidates,rankNodeCandidatesConvolutionV3,nodeConvGrid,nodeConvSummary,nodeConvCompare,nodeArtSourceOk,nodeArtRgb32,finalizeNodeArtShard,finalizeNodeArtBank,nodeLearningIdentityMap,nodeDrawHistory,latestNodeDrawings,buildHumanExemplars,nodeRegionIoU,proposeLevelUpPedestals,levelFrameScore,levelHeaderEvidence,levelSourceBox};
+export {sceneFingerprint,hexDistance,latestNodeLabels,latestReferenceRevisions,validArtworkBox,rankNodeCandidates,rankNodeCandidatesConvolutionV3,nodeHumanGray,nodeHumanAlignedSimilarity,nodeHumanVisualMatch,nodeHumanRankedOverride,nodeConvGrid,nodeConvSummary,nodeConvCompare,nodeArtSourceOk,nodeArtRgb32,finalizeNodeArtShard,finalizeNodeArtBank,nodeLearningIdentityMap,nodeDrawHistory,latestNodeDrawings,buildHumanExemplars,nodeRegionIoU,proposeLevelUpPedestals,levelFrameScore,levelHeaderEvidence,levelSourceBox};
