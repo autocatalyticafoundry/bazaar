@@ -17,7 +17,7 @@ const HUD_NUMERIC_FIELDS={
  health_max:{min:1,max:999999},
  hero_level:{min:1,max:50}
 };
-const HUD_NAME_FIELDS=new Set(["hero","skill_1"]);
+const HUD_NAME_FIELDS=new Set(["hero",...Array.from({length:8},(_,i)=>"skill_"+(i+1))]);
 const HUD_VISUAL_NUMERIC_FIELDS={hour:[60,700,300,902],wins:[85,565,290,663],prestige_current:[110,865,322,935],prestige_max:[110,865,322,935],hero_level:[1050,1350,1150,1440]};
 const HUD_FIELDS=[...Object.keys(HUD_NUMERIC_FIELDS),...HUD_NAME_FIELDS];
 const HUD_REVIEW_VERDICTS=new Set(["confirmed","corrected","not_readable","located","clear"]);
@@ -43,9 +43,9 @@ function hudFieldPrediction(raw,field){
    bank_gold:raw.bank?.gold,bank_income:raw.bank?.income,
    health_current:raw.health?.current,health_max:raw.health?.max,
    hero_level:raw.hero?.level,hero:raw.hero?.identity,
-   skill_1:raw.skills?.[0]?.identity
   };
-  const value=path[field];
+  const match=/^skill_([1-8])$/.exec(field);
+  const value=match?raw.skills?.[Number(match[1])-1]?.identity:path[field];
   return value===undefined?null:value;
 }
 function hudReviewValue(field,verdict,provided,prediction){
@@ -251,16 +251,18 @@ function hudApplyFeedbackV2(base,annotations){
       prestige_current:["prestige","current"],prestige_max:["prestige","max"],
       bank_gold:["bank","gold"],bank_income:["bank","income"],
       health_current:["health","current"],health_max:["health","max"],
-      hero:["hero","identity"],hero_level:["hero","level"],skill_1:["skills",0,"identity"]
-    }[field];
+      hero:["hero","identity"],hero_level:["hero","level"]
+    }[field]||(/^skill_[1-8]$/.test(field)?
+      ["skills",Number(field.split("_")[1])-1,"identity"]:null);
     if(!key)continue;
     if(key.length===1)copy[key[0]]=value;
     else if(key.length===2){
       if(!copy[key[0]])copy[key[0]]={};
       copy[key[0]][key[1]]=value;
     }else{
-      if(!copy.skills.length)copy.skills=[{slot:1,identity:null,status:"human_provisional"}];
-      copy.skills[0].identity=value;
+      while(copy.skills.length<=key[1])
+        copy.skills.push({slot:copy.skills.length+1,identity:null,status:"human_provisional"});
+      copy.skills[key[1]].identity=value;
     }
     status[field]=record.verdict==="not_readable"?"human_marked_unreadable":"authenticated_human_review";
   }

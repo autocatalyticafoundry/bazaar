@@ -366,3 +366,5 @@ validation; no new identity is promoted automatically.
 This is the same kind of manual localization already provided for
 selectable nodes, adapted to individual HUD elements. The existing
 item/node matchers and corrections are untouched.
+
+The HUD field selector also supports independently drawing and naming **Skill 1 through Skill 8**. Each slot saves its own region, immutable review and quarantined server-side visual example. Additional slots have no inferred default crop: the user must draw the icon before it can generate training artwork, and no cross-scene recognition result is silently promoted.
