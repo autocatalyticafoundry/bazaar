@@ -70,7 +70,7 @@ function harness(config={}){
   nodeMissingState:async()=>config.missing===undefined?({annotations:[{slot:"middle",bbox:{x:20,y:30,width:100,height:120},actual_canonical_id:"bazaar:location:mossy-ridge",name:"Mossy Ridge"}]}):config.missing,
   nodeRecognizedScreen:kind=>kind==="hour_choice"||kind==="level_up_choices",
   nodeFeedbackState:async()=>nodeFeedback,
-  hudReadOrAnalyzeV1:async()=>{if(config.hudError)throw Error("simulated PNG decoding failure");return config.hud||null},
+  hudStateV2:async()=>{if(config.hudError)throw Error("simulated PNG decoding failure");return config.hud||null},
   readJSON:async(bucket,key)=>key==="node/results/"+sha+".json"?(config.node===undefined?node:config.node):(R2[key]??null)
  };
  const source=moduleSource.replace(/^export /gm,"");
