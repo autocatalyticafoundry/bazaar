@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_hud_ui_visibility_release_verified_v3",
+  "release_date": "2026-12-18",
+  "user_report": "Game-state HUD does not even exist in the Lab",
+  "root_cause": "HUD panel existed but had CSS class hidden and loadHud() early-returned on unsupported or unrecognized board HUD; therefore initial DOM computed CSS display:none and feedback UI inaccessible",
+  "repository": "autocatalyticafoundry/bazaar",
+  "pull_request": "https://github.com/autocatalyticafoundry/bazaar/pull/22",
+  "merged_commit": "417ce2864b971176da624d20304450cebd0cba96",
+  "site": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
+  "worker": "bazaar-screenshot-lab-20261203",
+  "deployed_worker_version": "18cf7131-7e06-4bf7-a9e8-fc6ad64aa5b0",
+  "deployment_time_utc": "2026-12-18T20:20:50.718139Z",
+  "traffic_percent": 100,
+  "fixed_behavior": [
+    "Game-state HUD panel rendered and visible before any screenshot upload",
+    "Visible near-top navigation links directly to HUD panel",
+    "Visible Load last screenshot control",
+    "HUD recognition errors and unsupported layouts no longer hide the review form",
+    "Human correction on valid uploaded screenshots accepted despite unsupported experimental layout",
+    "Visual training examples from unsupported layouts quarantined instead of promoted"
+  ],
+  "production_browser_rendering": {
+    "desktop": {
+      "viewport_width_px": 1360,
+      "http_status": 200,
+      "hud_display": "block",
+      "hud_panel_visible": true,
+      "navigation_visible": true,
+      "review_button_visible": true,
+      "review_disabled_without_screenshot": true,
+      "last_run_button_visible": true,
+      "anchor_navigation_hash": "#hudpanel",
+      "page_errors": []
+    },
+    "mobile": {
+      "viewport_width_px": 390,
+      "http_status": 200,
+      "hud_display": "block",
+      "hud_panel_visible": true,
+      "navigation_visible": true,
+      "review_button_visible": true,
+      "review_disabled_without_screenshot": true,
+      "last_run_button_visible": true,
+      "anchor_navigation_hash": "#hudpanel",
+      "page_errors": []
+    }
+  },
+  "mocked_browser_interaction": {
+    "environment": "Actual live production HTML and JS with Playwright-mocked API responses; no private access key or R2 writes",
+    "unsupported_layout_visible": true,
+    "correction_form_opened": true,
+    "submitted": {
+      "field": "day",
+      "verdict": "corrected",
+      "value": 5
+    },
+    "displayed_updated_value": 5,
+    "feedback_confirmation": "Saved day permanently. Visual learning: quarantined unrecognized layout no visual training.",
+    "page_errors": []
+  },
+  "ci": {
+    "verified_item_catalogue_overlay": "success",
+    "node_choice_learning_regression": "success",
+    "hud_learning_visibility_and_novel_screen_tests": "passed"
+  },
+  "scope_limitation": "Actual authenticated production correction write not tested without user's private access key. Browser interaction test mocked only the API responses. Site navigation/visibility tested against live production.",
+  "old_bindings_preserved": [
+    "ACCESS_HASH",
+    "BENCHMARK_R2",
+    "IMAGES",
+    "LEARNING_QUEUE",
+    "NODE_QUEUE",
+    "REGION_QUEUE",
+    "SINGLE_CROP_QUEUE"
+  ]
+}
