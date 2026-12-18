@@ -161,35 +161,43 @@ The [first regression](../../eval/runs/2026-12-08-hour-choice-nodes-v1-regressio
 Hour-choice choices can be marked correct, incorrect, or not a node. For incorrect choices, a user can select an existing canonical merchant/event or type a new human-named entity (event/merchant/location/trainer) to add a canonical discovery. Authenticated feedback is saved as immutable R2 events, with an isolated queue job that builds a visual reference for future **different** screenshots. An example from the same scene or a perceptually near-identical re-encoding is excluded from the human-reference matching bank; this is reference augmentation, not reliable out-of-sample accuracy until separately labeled scenes are tested. See [the node-learning operational guide](../bazaar-node-choices/LEARNING.md).
 
 
-## Screenshot selector TXT export (v1 · 2026-12-17)
+## Screenshot selector TXT export — concise identified objects (v2 · 2026-12-18)
 
-The **Download .txt** button next to the screenshot upload/Last run controls requests
-`GET /api/export.txt?sha=<64-character screenshot PNG SHA>` after screenshot
-recognition is available. The request uses the same private bearer authorization
-as existing Screenshot Lab APIs; it never includes the key in the URL.
-The server constructs the entire UTF-8 report from immutable R2 recognition
-artifacts and the latest authenticated human review events.
-The browser simply saves the returned `text/plain` attachment named
-`bazaar-selector-<first-12-SHA-characters>.txt`, with `private, no-store` headers.
-If item 32px recognition is unfinished, the endpoint returns a 409 instead of
-presenting a partial region list as complete. Screens with node results and no card
-run are also exportable.
+**Download .txt** uses the existing authenticated `GET /api/export.txt?sha=<64-character PNG SHA>`
+endpoint. Responses are `text/plain; charset=utf-8` attachments with
+`cache-control: private, no-store`. Screenshot Lab itself does not perform
+image recognition in the browser; the Worker retrieves persisted server-side
+recognition results and latest human feedback.
 
-**Export format:** `bazaar-selector-text/v1`, a human-readable, line-based format
-with an identity/provenance header, items, *all* stored ranked candidates
-(16px, 32px, fusion, Gaussian/PDE ablations, and coarse shortlist),
-bounding boxes, selector review status, source gameplay previews (when actually
-available), manually drawn missing cards, selectable node predictions, node
-corrections, and drawn missing-node regions.
-The existing label/UI never silently turns an unverified prediction into ground truth.
-A wrong prediction with no known identity exports as explicitly rejected but unknown.
-The export only includes available public-source gameplay previews, not invented card
-mechanics or current in-game stat values.
+The file now contains **only the selected top identity for each detected card
+and selectable node**, grouped under `ITEMS` and `NODES`. The fused 32px top-1
+winner is used for cards, with a first-stage top-1 fallback; node results use
+the selected predicted ID/name. Human-confirmed results are marked
+`(confirmed)`, corrected identities replace predictions and are marked
+`(corrected)`, and unreviewed results are marked `(predicted)`.
+Known manually identified missed cards/nodes are included and labeled accordingly.
+Repeated copies of an item are retained rather than silently deduplicated.
+False-positive regions, incorrect results without a known true identity, and
+unknown manual annotations are **excluded** from the identified-object list:
+a rejected name must never be passed downstream as an accepted identification.
 
-Sections named **Skills**, **Day & Hour**, **Win & Loss**, and **Gold** are reserved,
-with literal `Not captured` / `Not available` values. They already accept
-structured data through the export formatter when future server-side extraction
-exists; neither browser-side image recognition nor simulated metadata is introduced.
-The original JSON exports remain available unchanged. Integration tests cover
-content fidelity, future extensions, authentication gating, pending/invalid results,
-and the compiled Worker/standalone-module parity.
+No diagnostic rankings, low-ranked alternatives, scores, canonical IDs, artwork
+paths, bounding boxes, provenance artifacts, source previews, screenshot hashes
+or evaluation counts appear in the text report. The existing `Export JSON`
+and `Export labeled fixture` controls remain available for diagnostics.
+The v2 file is intentionally short and meant for downstream game-state usage.
+
+The schema still supports **Skills, Day & Hour, Win & Loss, and Gold**, but
+these sections are omitted until their respective extraction results have
+actually been captured. The formatter can render structured values when
+supplied; none are guessed, and no new client-side inference is introduced.
+The route and file extension stay unchanged; output format identifier is now
+`bazaar-selector-text/v2`.
+
+Before downloading, the browser waits for pending corrections. If a correction
+failed to persist, downloading is blocked until it is retried. The route keeps
+existing private authentication, server-side SHA validation, 409 responses
+for incomplete card rankings, and 404 for absent runs. Regression tests cover
+correction precedence, false-positive suppression, preserved duplicates,
+manual-node slot overrides, future fields, compact output, and auth/compiled
+Worker integrity.
