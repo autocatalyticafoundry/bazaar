@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_hud_draw_regions_release_v1",
+  "date_utc": "2026-12-18",
+  "repo": "autocatalyticafoundry/bazaar",
+  "pull_requests": [
+    "https://github.com/autocatalyticafoundry/bazaar/pull/23",
+    "https://github.com/autocatalyticafoundry/bazaar/pull/24"
+  ],
+  "merged_commits": [
+    "52958329f4d0c10883bc221ad173419397229dbe",
+    "6a9fd76fa6cf36016c95c080c51827afddd40bd2"
+  ],
+  "worker": "bazaar-screenshot-lab-20261203",
+  "worker_version": "0f8866b7-d721-401b-bd1b-273c3836fcb8",
+  "deployed_at": "2026-12-18T20:33:51.003607Z",
+  "traffic_percent": 100,
+  "site": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
+  "feature": {
+    "ui": "Game-state HUD panel -> Draw HUD region; screenshot pointer rectangle, field selector, save correction + location, save location only, named overlays",
+    "fields": [
+      "day",
+      "hour",
+      "wins",
+      "losses",
+      "prestige_current",
+      "prestige_max",
+      "bank_gold",
+      "bank_income",
+      "health_current",
+      "health_max",
+      "hero_level",
+      "hero",
+      "skill_1",
+      "skill_2",
+      "skill_3",
+      "skill_4",
+      "skill_5",
+      "skill_6",
+      "skill_7",
+      "skill_8"
+    ],
+    "image_source": "original server-side R2 normalized PNG, independent of browser JPEG preview",
+    "persistence": "Immutable per-SHA review events each carrying validated field bbox; annotations returned via /api/hud",
+    "training": "Manual bbox validated in PNG coordinates and used to sample glyphs/visual descriptors server-side; unconfirmed location-only labels create no positive training, shadow proposal isolation retained",
+    "text_export": "Human corrected identities/numbers appear in concise export; saved locations alone never invent values; locations not included in user-facing TXT"
+  },
+  "tests": {
+    "ci_item_and_hud_suite": "passed",
+    "ci_node_learning_suite": "passed",
+    "live_browsers": "HUD draw controls visible on desktop and 390px mobile; page HTTP 200; no JavaScript errors",
+    "browser_mock_bank_example": "Bank Gold rectangle 225x162 coordinates x1393,y957, submitted located then corrected value 2; label and saved box overlay observed after reload; mocked API only",
+    "browser_mock_skill8_example": "Skill 8 name Evasive Maneuvers; rectangle x1229,y1119 width287 height191; browser field and payload observed; updated skill identity displayed; mocked API only",
+    "production_r2_write": "Not verified with private access token; isolated server tests and browser requests use mocks",
+    "cloudflare_production_deployment": "100%",
+    "cloudflare_bindings_preserved": [
+      "ACCESS_HASH",
+      "BENCHMARK_R2",
+      "IMAGES",
+      "LEARNING_QUEUE",
+      "NODE_QUEUE",
+      "REGION_QUEUE",
+      "SINGLE_CROP_QUEUE"
+    ]
+  },
+  "caution": "No claimed improvement in unseen screenshot recognition. Human-corrected visual references remain quarantined as shadow training until independent evaluation."
+}
