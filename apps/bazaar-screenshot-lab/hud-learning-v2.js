@@ -402,18 +402,26 @@ async function hudStateV2(env,sha){
   const effective=hudApplyFeedbackV2(baseline,annotations);
   // Shadow: trained on verified OTHER scenes, never own corrections.
   // Never silently promotes a shadow guess into downstream game state.
-  let shadow={};
+  let shadow={},visualCandidates=null;
   if(baseline.screen_layout==="board_hud_detected"){
     try{
       const examples=await hudLearningExamplesV2(env);
       if(examples.length){
         const object=await env.BENCHMARK_R2.get("perception/inputs/"+sha+".png");
-        if(object){const img=await parsePNG(await object.arrayBuffer());shadow={...hudNumericShadowV2(img,examples,sha),...hudVisualShadowV2(img,examples,sha)};}
+        if(object){
+          const img=await parsePNG(await object.arrayBuffer());
+          shadow={...hudNumericShadowV2(img,examples,sha),...hudVisualShadowV2(img,examples,sha)};
+          if(typeof hudVisualCandidatesV3==="function"){
+            try{visualCandidates=await hudVisualCandidatesV3(img,examples,sha,env);}
+            catch(e){console.error("HUD artwork matcher failed safely",String(e));}
+          }
+        }
       }
     }catch(e){console.error("HUD shadow learning unavailable",String(e));}
   }
   return {...effective,feedback:{annotations,total_immutable_events:events.length},
     shadow_hypotheses:shadow,shadow_hypotheses_not_trusted:true,
+    visual_recognition_candidates:visualCandidates,visual_recognition_candidates_not_trusted:true,
     learned_labels_never_used_on_same_screenshot:true};
 }
 async function hudStateApiV2(req,env){
