@@ -355,6 +355,7 @@ test("hour is a visual tick count, not an OCR glyph; it can still be corrected b
  assert.equal(state.hour,6);
  assert.equal(state.hour_visual_semantics.measurement,"lit_clock_ticks");
  assert.equal(state.hour_visual_semantics.state,"human_reviewed_or_visual_candidate");
- const sample=JSON.parse((await result.json()).review? "{}":"{}");
- assert.ok(sample);
+ const feedback=await result.json();
+ assert.equal(feedback.annotations.hour.value,6);
+ assert.equal(feedback.training_status,"quarantined_non_ocr_visual_example");
 });
