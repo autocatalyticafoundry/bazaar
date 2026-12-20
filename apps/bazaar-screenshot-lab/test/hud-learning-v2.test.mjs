@@ -33,7 +33,7 @@ function testingEnvironment(overrides={}){
  };
  const fakeImg={width:2048,height:1472,rgb:new Uint8Array(0)};
  const sandbox={
-  console,URL,Request,Response,BigInt,Uint8Array,Int32Array,
+  console,URL,Request,Response,BigInt,Uint8Array,Int32Array,btoa,
   crypto:{randomUUID},Number,
   idok:s=>/^[a-f0-9]{64}$/.test(s),
   err:(message,status)=>Response.json({error:message},{status}),
@@ -115,6 +115,8 @@ test("hero/skill names with spaces become source-validated but provisional visua
  const example=JSON.parse(memory.get("annotations/hud-v2/examples/hero/"+sha+".json"));
  assert.equal(example.truth,"Lord Arken");
  assert.equal(example.icon_16_rgb4.length,768);
+ assert.equal(atob(example.icon_32_rgb8_b64).length,3072);
+ assert.equal(example.artwork_descriptor_version,"hud_artwork_rgb32_v3");
  const r2=await api.hudFeedbackPostV2(post(env,{field:"skill_1",verdict:"corrected",value:"A Major"}),env);
  assert.equal(r2.status,200);
  const data2=await r2.json();
