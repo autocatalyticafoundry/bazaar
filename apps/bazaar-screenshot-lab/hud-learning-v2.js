@@ -8,13 +8,11 @@ const HUD_NUMERIC_FIELDS={
  day:{min:1,max:99,box:[158,650,193,701],color:"dark"},
  hour:{min:0,max:24},
  wins:{min:0,max:20},
- losses:{min:0,max:20},
  prestige_current:{min:0,max:99},
  prestige_max:{min:1,max:99},
  bank_gold:{min:0,max:999999,box:[1954,1129,1995,1179],color:"yellow"},
  bank_income:{min:0,max:999999,box:[1787,1130,1824,1177],color:"yellow"},
  health_current:{min:0,max:999999,box:[1140,1127,1210,1174],color:"white"},
- health_max:{min:1,max:999999},
  hero_level:{min:1,max:50}
 };
 const HUD_NAME_FIELDS=new Set(["hero",...Array.from({length:8},(_,i)=>"skill_"+(i+1))]);
@@ -38,10 +36,10 @@ const HUD_TEXT_NAME=/^[\p{L}\p{N}][\p{L}\p{N} .'’()/-]{1,79}$/u;
 function hudFieldPrediction(raw,field){
   if(!raw)return null;
   const path={
-   day:raw.day,hour:raw.hour,wins:raw.victories?.wins,losses:raw.victories?.losses,
+   day:raw.day,hour:raw.hour,wins:raw.victories?.wins,
    prestige_current:raw.prestige?.current,prestige_max:raw.prestige?.max,
    bank_gold:raw.bank?.gold,bank_income:raw.bank?.income,
-   health_current:raw.health?.current,health_max:raw.health?.max,
+   health_current:raw.health?.current,
    hero_level:raw.hero?.level,hero:raw.hero?.identity,
   };
   const match=/^skill_([1-8])$/.exec(field);
@@ -247,10 +245,10 @@ function hudApplyFeedbackV2(base,annotations){
     const value=record.verdict==="not_readable"?null:record.value;
     if(record.verdict==="clear"||record.verdict==="located")continue;
     const key={
-      day:["day"],hour:["hour"],wins:["victories","wins"],losses:["victories","losses"],
+      day:["day"],hour:["hour"],wins:["victories","wins"],
       prestige_current:["prestige","current"],prestige_max:["prestige","max"],
       bank_gold:["bank","gold"],bank_income:["bank","income"],
-      health_current:["health","current"],health_max:["health","max"],
+      health_current:["health","current"],
       hero:["hero","identity"],hero_level:["hero","level"]
     }[field]||(/^skill_[1-8]$/.test(field)?
       ["skills",Number(field.split("_")[1])-1,"identity"]:null);
@@ -266,6 +264,18 @@ function hudApplyFeedbackV2(base,annotations){
     }
     status[field]=record.verdict==="not_readable"?"human_marked_unreadable":"authenticated_human_review";
   }
+  // Losses are not recognized from pixels. A reported loss count must be
+  // recomputed from the final reviewed Day and Victories, never inherited
+  // from legacy cached HUD JSON or old independently edited loss labels.
+  if(copy.victories){
+    copy.victories.losses=Number.isSafeInteger(copy.day)&&
+      Number.isSafeInteger(copy.victories.wins)&&copy.day>=copy.victories.wins?
+        copy.day-copy.victories.wins:null;
+    copy.victories.losses_source="derived_day_minus_victories";
+  }
+  if(copy.health)copy.health={current:copy.health.current??null};
+  copy.hour_visual_semantics={measurement:"lit_clock_ticks",not_digit_ocr:true,
+    state:copy.hour===null?"unrecognized":"human_reviewed_or_visual_candidate"};
   return {...copy,human_review_status:status};
 }
 async function hudLearningExamplesV2(env){
