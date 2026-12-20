@@ -33,7 +33,7 @@ function testingEnvironment(overrides={}){
  };
  const fakeImg={width:2048,height:1472,rgb:new Uint8Array(0)};
  const sandbox={
-  console,URL,Request,Response,BigInt,Uint8Array,Int32Array,
+  console,URL,Request,Response,BigInt,Uint8Array,Int32Array,btoa,
   crypto:{randomUUID},Number,
   idok:s=>/^[a-f0-9]{64}$/.test(s),
   err:(message,status)=>Response.json({error:message},{status}),
@@ -115,6 +115,8 @@ test("hero/skill names with spaces become source-validated but provisional visua
  const example=JSON.parse(memory.get("annotations/hud-v2/examples/hero/"+sha+".json"));
  assert.equal(example.truth,"Lord Arken");
  assert.equal(example.icon_16_rgb4.length,768);
+ assert.equal(atob(example.icon_32_rgb8_b64).length,3072);
+ assert.equal(example.artwork_descriptor_version,"hud_artwork_rgb32_v3");
  const r2=await api.hudFeedbackPostV2(post(env,{field:"skill_1",verdict:"corrected",value:"A Major"}),env);
  assert.equal(r2.status,200);
  const data2=await r2.json();
@@ -321,4 +323,41 @@ test("multiple skill icons have separately drawn regions, names, and isolated tr
  const html=JSON.parse(worker.match(/^const PAGE_HTML = ("(?:\\.|[^"\\])*");/s)[1]);
  for(let i=1;i<=8;i++)assert.ok(html.includes('<option value="skill_'+i+'">Skill '+i+' name</option>'));
  assert.ok(html.includes('const slot=/^skill_([1-8])$/.exec(field)'));
+});
+
+test("losses are calculated from final reviewed Day minus Victories, never hand-entered",async()=>{
+ const {api,env}=testingEnvironment();
+ const d=await api.hudFeedbackPostV2(post(env,{field:"day",verdict:"corrected",value:5}),env);
+ assert.equal(d.status,200);
+ const w=await api.hudFeedbackPostV2(post(env,{field:"wins",verdict:"corrected",value:2}),env);
+ assert.equal(w.status,200);
+ const state=api.hudApplyFeedbackV2({day:3,hour:null,victories:{wins:1,losses:99},
+   health:{current:750,max:1500}}, {
+   day:{field:"day",verdict:"corrected",value:5},
+   wins:{field:"wins",verdict:"corrected",value:2}
+ });
+ assert.equal(state.victories.losses,3);
+ assert.equal(state.victories.losses_source,"derived_day_minus_victories");
+ assert.deepEqual(Object.keys(state.health),["current"]);
+ assert.equal(state.hour_visual_semantics.measurement,"lit_clock_ticks");
+ assert.equal(state.hour_visual_semantics.not_digit_ocr,true);
+ const noLoss=await api.hudFeedbackPostV2(post(env,{field:"losses",verdict:"corrected",value:2}),env);
+ assert.equal(noLoss.status,400);
+ const noMax=await api.hudFeedbackPostV2(post(env,{field:"health_max",verdict:"corrected",value:1000}),env);
+ assert.equal(noMax.status,400);
+});
+test("hour is a visual tick count, not an OCR glyph; it can still be corrected by review",async()=>{
+ const {api,env}=testingEnvironment();
+ const result=await api.hudFeedbackPostV2(post(env,{field:"hour",verdict:"corrected",value:6,
+   bbox:{x:100,y:800,width:220,height:260}}),env);
+ assert.equal(result.status,200);
+ const state=api.hudApplyFeedbackV2({hour:null,day:null}, {
+   hour:{field:"hour",verdict:"corrected",value:6}
+ });
+ assert.equal(state.hour,6);
+ assert.equal(state.hour_visual_semantics.measurement,"lit_clock_ticks");
+ assert.equal(state.hour_visual_semantics.state,"human_reviewed_or_visual_candidate");
+ const feedback=await result.json();
+ assert.equal(feedback.annotations.hour.value,6);
+ assert.equal(feedback.training_status,"quarantined_non_ocr_visual_example");
 });

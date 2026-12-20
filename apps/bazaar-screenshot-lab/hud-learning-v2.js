@@ -8,13 +8,11 @@ const HUD_NUMERIC_FIELDS={
  day:{min:1,max:99,box:[158,650,193,701],color:"dark"},
  hour:{min:0,max:24},
  wins:{min:0,max:20},
- losses:{min:0,max:20},
  prestige_current:{min:0,max:99},
  prestige_max:{min:1,max:99},
  bank_gold:{min:0,max:999999,box:[1954,1129,1995,1179],color:"yellow"},
  bank_income:{min:0,max:999999,box:[1787,1130,1824,1177],color:"yellow"},
  health_current:{min:0,max:999999,box:[1140,1127,1210,1174],color:"white"},
- health_max:{min:1,max:999999},
  hero_level:{min:1,max:50}
 };
 const HUD_NAME_FIELDS=new Set(["hero",...Array.from({length:8},(_,i)=>"skill_"+(i+1))]);
@@ -38,10 +36,10 @@ const HUD_TEXT_NAME=/^[\p{L}\p{N}][\p{L}\p{N} .'’()/-]{1,79}$/u;
 function hudFieldPrediction(raw,field){
   if(!raw)return null;
   const path={
-   day:raw.day,hour:raw.hour,wins:raw.victories?.wins,losses:raw.victories?.losses,
+   day:raw.day,hour:raw.hour,wins:raw.victories?.wins,
    prestige_current:raw.prestige?.current,prestige_max:raw.prestige?.max,
    bank_gold:raw.bank?.gold,bank_income:raw.bank?.income,
-   health_current:raw.health?.current,health_max:raw.health?.max,
+   health_current:raw.health?.current,
    hero_level:raw.hero?.level,hero:raw.hero?.identity,
   };
   const match=/^skill_([1-8])$/.exec(field);
@@ -143,6 +141,29 @@ function hudNameSignatureV2(img,field,selectedBox=null){
   }
   return cells.join("");
 }
+// Preserve 32x32 antialiased server-extracted portrait/skill artwork for
+// the item-style matcher. The earlier 16px sample stays available as fallback.
+function hudArtworkRGB32V3(img,field,selectedBox=null){
+ const boxes={hero:[1050,1178,1340,1437],skill_1:[665,1200,807,1340]};
+ const native=boxes[field];
+ if(!selectedBox&&!native)return null;
+ const [x0,y0,x1,y1]=selectedBox?
+   [selectedBox.x,selectedBox.y,selectedBox.x+selectedBox.width,selectedBox.y+selectedBox.height]:
+   hudRect(img,native);
+ const w=x1-x0,h=y1-y0;
+ if(!Number.isFinite(w)||!Number.isFinite(h)||w<10||h<10)return null;
+ const rgb=new Uint8Array(3072);
+ for(let y=0;y<32;y++)for(let x=0;x<32;x++){
+  const rgbSum=[0,0,0];
+  for(const dy of [.25,.75])for(const dx of [.25,.75]){
+   const pixel=hudRGB(img,x0+(x+dx)*w/32,y0+(y+dy)*h/32);
+   for(let c=0;c<3;c++)rgbSum[c]+=pixel[c];
+  }
+  for(let c=0;c<3;c++)rgb[(y*32+x)*3+c]=Math.round(rgbSum[c]/4);
+ }
+ return btoa(String.fromCharCode(...rgb));
+}
+
 function hudLearnSampleV2(img,sha,field,value,event,selectedBox=null){
   const scene_signature=hudHashSceneV2(img);
   const region_metadata={bbox:hudSourceBoxV3(selectedBox),
@@ -177,7 +198,9 @@ function hudLearnSampleV2(img,sha,field,value,event,selectedBox=null){
       schema_version:2,kind:"authenticated_hud_visual_example_v2",field,source_sha256:sha,
       scene_signature,truth:value,truth_source_event_id:event.event_id,
       recorded_at:event.recorded_at,source:"human_named_icon_provisional",
-      ...region_metadata,icon_16_rgb4:pixels}};
+      ...region_metadata,icon_16_rgb4:pixels,
+      icon_32_rgb8_b64:hudArtworkRGB32V3(img,field,selectedBox),
+      artwork_descriptor_version:"hud_artwork_rgb32_v3"}};
   }
   return {training_status:"not_visual_trainable_yet",sample:null};
 }
@@ -247,10 +270,10 @@ function hudApplyFeedbackV2(base,annotations){
     const value=record.verdict==="not_readable"?null:record.value;
     if(record.verdict==="clear"||record.verdict==="located")continue;
     const key={
-      day:["day"],hour:["hour"],wins:["victories","wins"],losses:["victories","losses"],
+      day:["day"],hour:["hour"],wins:["victories","wins"],
       prestige_current:["prestige","current"],prestige_max:["prestige","max"],
       bank_gold:["bank","gold"],bank_income:["bank","income"],
-      health_current:["health","current"],health_max:["health","max"],
+      health_current:["health","current"],
       hero:["hero","identity"],hero_level:["hero","level"]
     }[field]||(/^skill_[1-8]$/.test(field)?
       ["skills",Number(field.split("_")[1])-1,"identity"]:null);
@@ -266,6 +289,18 @@ function hudApplyFeedbackV2(base,annotations){
     }
     status[field]=record.verdict==="not_readable"?"human_marked_unreadable":"authenticated_human_review";
   }
+  // Losses are not recognized from pixels. A reported loss count must be
+  // recomputed from the final reviewed Day and Victories, never inherited
+  // from legacy cached HUD JSON or old independently edited loss labels.
+  if(copy.victories){
+    copy.victories.losses=Number.isSafeInteger(copy.day)&&
+      Number.isSafeInteger(copy.victories.wins)&&copy.day>=copy.victories.wins?
+        copy.day-copy.victories.wins:null;
+    copy.victories.losses_source="derived_day_minus_victories";
+  }
+  if(copy.health)copy.health={current:copy.health.current??null};
+  copy.hour_visual_semantics={measurement:"lit_clock_ticks",not_digit_ocr:true,
+    state:copy.hour===null?"unrecognized":"human_reviewed_or_visual_candidate"};
   return {...copy,human_review_status:status};
 }
 async function hudLearningExamplesV2(env){

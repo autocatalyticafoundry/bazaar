@@ -164,8 +164,11 @@ export function hudRecognizePixelsV1(img){
   const base={schema_version:1,kind:HUD_SCHEMA_VERSION,pixel_size:{width:img.width,height:img.height},
     screen_layout:guard.passed?"board_hud_detected":"unsupported_or_unlocalized",
     layout_evidence:guard,stage:"reference_glyph_matching_v1",
+    hour_visual_semantics:{measurement:"lit_clock_ticks",not_digit_ocr:true,state:"unrecognized"},
     limitations:["Glyph references currently cover digits 0,2,3,5,6,7 only.",
-      "Hours and losses require verified dial-state mapping.","Skill and hero identities need independent artwork references.",
+      "Hour is the count of lit clock ticks, not an OCR numeral; tick recognition is unverified.",
+      "Losses derive from Day minus Victories; do not perform independent loss recognition.",
+      "Skill and hero identities need independent artwork references.",
       "Values have not been validated on independent screenshots."]};
   if(!guard.passed)return {...base,day:null,hour:null,victories:null,bank:null,health:null,prestige:null,hero:null,skills:[]};
   const day=hudReadDigits(img,[158,650,193,701],"dark",1,2);
@@ -182,11 +185,13 @@ export function hudRecognizePixelsV1(img){
     status:"visible_icon_identity_unverified"}]:[];
   return {...base,
     day:day.value,hour:null,
-    victories:victories===null?null:{wins:victories,losses:null,source:"filled_trophy_markers"},
+    victories:victories===null?null:{wins:victories,
+      losses:Number.isSafeInteger(day.value)&&day.value>=victories?day.value-victories:null,
+      losses_source:"derived_day_minus_victories",source:"filled_trophy_markers"},
     prestige:null,
     bank:{gold:gold.value,income:income.value,
       warning:"Distinct visible bank balance and +income fields; unreadable numbers remain null"},
-    health:{current:health.value,max:null},
+    health:{current:health.value},
     hero,skills,
     numeric_diagnostics:{day,health,gold,income}
   };

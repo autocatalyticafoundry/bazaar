@@ -59,6 +59,11 @@ test("server-side bounded HUD digit recognizer extracts sample numeric fields fr
  assert.equal(result.bank?.gold,2);
  assert.equal(result.bank?.income,6);
  assert.equal(result.hour,null);
+ assert.equal(result.hour_visual_semantics.measurement,"lit_clock_ticks");
+ assert.equal(result.hour_visual_semantics.not_digit_ocr,true);
+ assert.equal(result.victories?.losses,1);
+ assert.equal(result.victories?.losses_source,"derived_day_minus_victories");
+ assert.equal(Object.hasOwn(result.health,"max"),false);
  assert.equal(result.hero?.identity,null);
  assert.equal(result.skills?.length,1);
  assert.equal(result.numeric_diagnostics.day.reason,"matched_reference_glyphs");
