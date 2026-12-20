@@ -70,9 +70,10 @@ test("server-side bounded HUD digit recognizer extracts sample numeric fields fr
 });
 test("negative layout suppresses numeric guesses on unsupported screens",()=>{
  const img=syntheticBoard();
- const off=(1149*img.width+750)*3;
- for(const x of [750,850,950,1040,1340,1520,1630]){
-  const p=(1149*img.width+x)*3;
+ // Destroy the entire green-bar band, not just one scanline: the v2
+ // detector must tolerate vertical displacement and isolated damage.
+ for(let y=1125;y<1168;y++)for(const x of [750,850,950,1040,1340,1520,1630]){
+  const p=(y*img.width+x)*3;
   for(let c=0;c<3;c++)img.rgb[p+c]=0;
  }
  const result=api().hudRecognizePixelsV1(img);
@@ -81,13 +82,28 @@ test("negative layout suppresses numeric guesses on unsupported screens",()=>{
  assert.equal(result.bank,null);
  assert.equal(result.victories,null);
 });
+test("vertically shifted green health bar is accepted without fixed-row dependence",()=>{
+ const img=syntheticBoard();
+ for(let y=1125;y<1168;y++)for(let x=700;x<1690;x++){
+  const p=(y*img.width+x)*3;
+  img.rgb[p]=0;img.rgb[p+1]=0;img.rgb[p+2]=0;
+ }
+ for(let y=1075;y<1118;y++)for(let x=700;x<1690;x++){
+  const p=(y*img.width+x)*3;
+  img.rgb[p]=40;img.rgb[p+1]=177;img.rgb[p+2]=43;
+ }
+ const result=api().hudRecognizePixelsV1(img);
+ assert.equal(result.screen_layout,"board_hud_detected");
+ assert.equal(result.layout_evidence.method,"adaptive_green_health_bar_v2");
+ assert.ok(result.layout_evidence.supporting_horizontal_rows>=2);
+});
 test("module remains fully server-side; compiled route follows authentication",()=>{
  assert.ok(worker.includes(source.replace(/^export /gm,"")),
   "Production Worker must contain exact reviewed HUD implementation");
  assert.match(worker,/if\(path==="\/api\/hud"&&req\.method==="GET"\)return await hudStateApiV2\(req,env\)/);
  assert.ok(worker.indexOf("if(!await authorized(req,env))")<
   worker.indexOf('if(path==="/api/hud"'));
- assert.match(worker,/hud_recognition:"reference-glyph-layout-v1"/);
+ assert.match(worker,/hud_recognition:"reference-glyph-layout-v2"/);
  const html=JSON.parse(worker.match(/^const PAGE_HTML = ("(?:\\.|[^"\\])*");/s)[1]);
  assert.ok(html.includes('id="hudpanel"'));
  assert.ok(html.includes('id="hudfields"'));
