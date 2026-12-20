@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_hud_hero_skill_art_v3_production_release",
+  "generated_date": "2026-12-20",
+  "production_site": "https://bazaar-screenshot-lab-20261203.allaboutstudios.workers.dev/",
+  "worker": "bazaar-screenshot-lab-20261203",
+  "production_version": "f54dfea2-d8b2-4149-a60a-5969d3222318",
+  "deployment_at": "2026-12-20T20:15:54.345693Z",
+  "traffic_percent": 100,
+  "commit": "e2cbd15bdf37d1bf1de144cc67d3ccc336d96187",
+  "pull_request": "https://github.com/autocatalyticafoundry/bazaar/pull/27",
+  "feature": {
+    "hero": "Cross-scene 32x32 RGB shift-aligned portrait matching; only human-verified other-scene artwork, current and perceptually near-duplicate scenes excluded; provisional candidate only, not trusted identity. Hero references present for Karnok only.",
+    "skill": "386 category-typed independently distinguishable source-art RGB16 references; 4 shared-art IDs excluded. Dynamically search up to 8 learned slot geometries for candidate circular frame, then rank source artwork; abstain below guarded thresholds.",
+    "manual_skill": "Authenticated POST /api/hud-skill-rank ranks a user-drawn skill box against 386 typed reference descriptors, returns top 3 without persisting any suggestion; UI fills value on optional user click, save correction remains explicit.",
+    "game_state_trust": "Original human corrections take precedence; HUD visual candidates remain separate in visual_recognition_candidates and are excluded from trusted concise .txt export.",
+    "layout": "Adaptive health bar vertically scans a narrow band of 19 rows; R2 baseline versioned from perception/hud-v1/results/ to perception/hud-v2/results/; old results untouched."
+  },
+  "reference_bank": {
+    "key": "catalogue/hud-skill-art-rgb16-v1.json",
+    "typed_skills": 413,
+    "source_art_available": 390,
+    "shared_art_quarantined": 4,
+    "unique_eligible_references": 386,
+    "missing_art": 23
+  },
+  "benchmarks": {
+    "human_labeled_screenshots": 5,
+    "human_labeled_skill_regions": 14,
+    "hero_sources": 5,
+    "hero_benchmark": {
+      "different_scene_provisional_Karnok_hits": 4,
+      "total": 5,
+      "limitations": "Only one Hero class in human-labelled corpus, no known-negative classes, cannot assess false-positive rates for other heroes."
+    },
+    "skill_manually_drawn_reference_baseline": {
+      "top1": 4,
+      "top3": 5,
+      "total": 14,
+      "method": "full icon screenshot crop, source art RGB16"
+    },
+    "skill_manually_drawn_center_crop": {
+      "top1": 9,
+      "top3": 11,
+      "total": 14,
+      "method": "70% center artwork of manually drawn bbox, source art RGB16; best scale chosen retrospectively"
+    },
+    "skill_automatic_localization_and_matcher": {
+      "confirmed_correct_top1": 1,
+      "confirmed_targets": 14,
+      "warning": "Unlabelled additional predicted slots have not been checked for false positives; no general reliability established. Conservative score/margin abstention and circle-frame localization."
+    },
+    "hud_layout": {
+      "old_detected": 4,
+      "new_detected": 5,
+      "total": 5,
+      "latest_sha_prefix": "9aaf20cd52a0",
+      "old_latest_status": "unsupported_or_unlocalized",
+      "new_latest_status": "board_hud_detected",
+      "method": "adaptive_green_health_bar_v2"
+    }
+  },
+  "verification": {
+    "ci_item_catalogue_and_hud": "passed",
+    "ci_node_learning_regression": "passed",
+    "cloudflare_deployment_100_percent": true,
+    "preserved_bindings": [
+      "ACCESS_HASH",
+      "BENCHMARK_R2",
+      "IMAGES",
+      "LEARNING_QUEUE",
+      "NODE_QUEUE",
+      "REGION_QUEUE",
+      "SINGLE_CROP_QUEUE"
+    ],
+    "compatibility_date": "2023-01-01",
+    "live_browser_health_http": 200,
+    "live_browser_html_http": 200,
+    "live_js_errors": 0,
+    "mock_authenticated_browser_skill_match": {
+      "used_real_site_html_and_ui": true,
+      "api_response_mocked": true,
+      "selected_field": "skill_2",
+      "submitted_original_pixel_box": {
+        "x": 921,
+        "y": 1586,
+        "width": 163,
+        "height": 112
+      },
+      "suggestions": [
+        "Initial Dose",
+        "Extreme Comfort",
+        "Karnok's Rage"
+      ],
+      "filled_value": "Initial Dose",
+      "performed_feedback_write": false,
+      "note": "Browser tests did not have private user access key; user ground truth unmodified."
+    },
+    "r2_precomputed_hud_v2": {
+      "number_of_existing_screenshots_replayed": 5,
+      "all_layout_detected": true,
+      "readback_verified": true,
+      "baseline_prefix": "perception/hud-v2/results/",
+      "old_prefix_preserved": "perception/hud-v1/results/",
+      "no_human_corrections_passed_to_inference": true
+    },
+    "future_validation": "Requires unseen screenshot(s), negatives from other heroes, and expanded skill region corpus."
+  },
+  "limitations": [
+    "Recognition of skills in automatic mode is deliberately low-coverage. Do not infer all skills from empty slots.",
+    "Existing Karnok examples are not a complete Hero catalogue; avoid treating single-class results as verified.",
+    "Similarity scores are not calibrated probabilities.",
+    "Untrusted visual suggestions are not included in downloadable concise game state until corrected.",
+    "Server-side original PNG matching, free Cloudflare Worker path, no client-side recognition."
+  ]
+}
