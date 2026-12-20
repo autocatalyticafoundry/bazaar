@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_hud_clock_derived_state_and_artwork_capture_release_v1",
+  "date_utc": "2026-12-20",
+  "release": "https://github.com/autocatalyticafoundry/bazaar/pull/26",
+  "merged_commit": "92f559b24bcf3db48727a0fa4e5caf5d40634582",
+  "production": {
+    "worker": "bazaar-screenshot-lab-20261203",
+    "version": "edb09096-c7e5-486f-b753-23b6bf3a5044",
+    "deployed": "2026-12-20T19:18:55.376831Z",
+    "traffic_percent": 100,
+    "compatibility_date": "2023-01-01",
+    "browser_health_http": 200,
+    "browser_home_http": 200,
+    "bindings_preserved": true
+  },
+  "gameplay_state_contract": {
+    "hour": "Count of lit ticks on clock; NEVER OCR of printed number. No validated tick-count inference yet.",
+    "losses": "Calculated as reviewed Day minus reviewed Victories, or null if unknown/inconsistent. No independently reviewed losses.",
+    "health": "Only current health is modeled; health max not in active UI or effective API state.",
+    "hero": "Named human corrections retained; automatic portrait recognition not yet validated/connected.",
+    "skills": "Skills 1-8 may be separately drawn and corrected; visual name matcher is shadow, not trusted.",
+    "non_destructive_data_policy": "Existing R2 events and original baseline JSON retained. Field removal affects new reviews and effective state only."
+  },
+  "legacy_visual_corpus": {
+    "typed_skill_ids": 413,
+    "skills_with_visual_16px": 390,
+    "missing_visual_fingerprints": 23,
+    "benchmarked_human_drawn_skill_regions": 14,
+    "source_art_unaligned_top1_correct": 4,
+    "source_art_unaligned_top3_correct": 5,
+    "claim": "This comparison is retrospective and uses manually localized art boxes; not live end-to-end accuracy. Need art-only crop normalization and automatic multi-skill localization."
+  },
+  "example_backfill": {
+    "screenshot_count": 5,
+    "hero_examples": 5,
+    "skill_examples": 14,
+    "total_examples": 19,
+    "examples_now_have_32px_rgb_descriptors": 19,
+    "old_16px_kept": 19,
+    "backups_written": 19,
+    "backup_prefix": "annotations/hud-v2/backups/pre-rgb32-v3/",
+    "sample_prefix": "annotations/hud-v2/examples/",
+    "ground_truth_labels_unchanged": true,
+    "original_feedback_events_unchanged": true
+  },
+  "tests": {
+    "verified_item_catalogue_overlay": "passed",
+    "node_choice_learning_regression": "passed",
+    "live_browser_hud_visible": true,
+    "obsolete_review_fields_absent": true
+  },
+  "remaining_work": [
+    "Establish independent canonical hero portrait artwork for all hero identities and test on unseen screenshots.",
+    "Localize all visible skill icons without assuming fixed count or slot positions.",
+    "Normalize artwork crops for scale and shifting and match against 390+ typed skill fingerprints with independent evaluation.",
+    "Build clock tick-state counting rather than numeral matching; current result may remain unknown until verified."
+  ]
+}
