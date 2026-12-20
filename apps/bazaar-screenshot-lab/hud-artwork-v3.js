@@ -186,6 +186,30 @@ function hudSkillVisualRankV3(img,box,refs){
  ranked.sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
  return ranked.slice(0,3);
 }
+// Circular-border detection gates skill locations. Matching background
+// decoration to skill artwork must not be enough to claim an identity.
+function hudSkillFrameScoreV3(img,box){
+ const cx=box.x+box.width/2,cy=box.y+box.height/2;
+ const radius=Math.min(box.width,box.height)/2;
+ let best={edge:0,high:0};
+ for(const frac of [.55,.65,.75,.85,.95,1.05]){
+  const r=radius*frac;let sum=0,high=0,valid=true;
+  for(let j=0;j<24;j++){
+   const t=j*Math.PI/12,ux=Math.cos(t),uy=Math.sin(t);
+   const xi=Math.round(cx+r*ux),yi=Math.round(cy+r*uy);
+   const xo=Math.round(cx+(r+15)*ux),yo=Math.round(cy+(r+15)*uy);
+   if(xi<0||yi<0||xo<0||yo<0||xi>=img.width||xo>=img.width||
+      yi>=img.height||yo>=img.height){valid=false;break}
+   const k=(yi*img.width+xi)*3,l=(yo*img.width+xo)*3;
+   const d=(Math.abs(img.rgb[k]-img.rgb[l])+
+      Math.abs(img.rgb[k+1]-img.rgb[l+1])+
+      Math.abs(img.rgb[k+2]-img.rgb[l+2]))/3;
+   sum+=d;if(d>35)high++;
+  }
+  if(valid&&sum/24>best.edge)best={edge:sum/24,high:high/24};
+ }
+ return best;
+}
 function hudSkillVisualCandidatesV3(img,examples,sha,scene,refs){
  if(!refs?.length)return [];
  const candidates=[];
@@ -193,15 +217,37 @@ function hudSkillVisualCandidatesV3(img,examples,sha,scene,refs){
   const field="skill_"+slot;
   const independent=hudVisualOtherScenesV3(examples,sha,scene,field);
   if(!independent.length)continue;
-  const box=hudVisualAnchorV3(independent,img);if(!box)continue;
+  const anchor=hudVisualAnchorV3(independent,img);if(!anchor)continue;
+  const boxes=[];
+  // Learned layout is only a proposal. Search ±5% width, ±4% height, and
+  // 3 scales, validating real circular edges before artwork matching.
+  for(const dx of [-.052,-.035,-.017,0,.017,.035,.052])
+   for(const dy of [-.040,-.020,0,.020,.040])
+    for(const scale of [.88,1,1.12]){
+     const box=hudVisualBoxV3(img,anchor,dx,dy,scale);if(!box)continue;
+     const cx=(box.x+box.width/2)/img.width;
+     if(cx>.48&&cx<.63)continue; // Center Hero isn't a skill.
+     const frame=hudSkillFrameScoreV3(img,box);
+     if(frame.edge<42||frame.high<.47)continue;
+     const quality=frame.edge+frame.high*15-
+       18*Math.hypot(dx*img.width,dy*img.height)/anchor.width;
+     boxes.push({box,frame,quality});
+    }
+  boxes.sort((a,b)=>b.quality-a.quality);
+  const selected=[];
+  for(const x of boxes){
+   const cx=x.box.x+x.box.width/2,cy=x.box.y+x.box.height/2;
+   if(selected.some(y=>Math.hypot(cx-y.box.x-y.box.width/2,
+     cy-y.box.y-y.box.height/2)<Math.min(anchor.width,anchor.height)*.13))continue;
+   selected.push(x);if(selected.length===9)break;
+  }
   const bestById=new Map();
-  for(const dx of [-.016,0,.016])for(const dy of [-.018,0,.018]){
-   const variant=hudVisualBoxV3(img,box,dx,dy);
-   if(!variant)continue;
-   const scores=hudSkillVisualRankV3(img,variant,refs);
+  for(const x of selected){
+   const scores=hudSkillVisualRankV3(img,x.box,refs);
    for(const item of scores){
-    const old=bestById.get(item.id);
-    if(!old||item.score>old.score)bestById.set(item.id,{...item,bbox:variant});
+    const prev=bestById.get(item.id);
+    if(!prev||item.score>prev.score)
+      bestById.set(item.id,{...item,bbox:x.box,frame:x.frame});
    }
   }
   const ranking=[...bestById.values()].sort((a,b)=>b.score-a.score||
@@ -209,24 +255,26 @@ function hudSkillVisualCandidatesV3(img,examples,sha,scene,refs){
   const top=ranking[0],second=ranking[1];
   if(!top)continue;
   const margin=second?top.score-second.score:0;
-  const recognized=top.score>=.77&&margin>=.025;
-  candidates.push({slot,field,bbox:top.bbox,
+  const recognized=top.score>=.77&&margin>=.035;
+  candidates.push({slot,field,bbox:top.bbox,frame_evidence:{
+      radial_edge:Number(top.frame.edge.toFixed(2)),
+      high_contrast_fraction:Number(top.frame.high.toFixed(2))},
     top:recognized?{canonical_id:top.id,name:top.name,
       score:Number(top.score.toFixed(6)),
       margin:Number(margin.toFixed(6))}:null,
     ranking:ranking.slice(0,3).map(x=>({canonical_id:x.id,name:x.name,
       score:Number(x.score.toFixed(6))})),
-    tentative_region:true,source:"different_scene_slot_geometry_with_local_search",
+    tentative_region:true,source:"cross_scene_adaptive_ring_localization",
     source_other_screenshots:new Set(independent.map(x=>x.source_sha256)).size,
     recognition_status:recognized?"provisional_artwork_match":"unidentified_candidate_region"});
  }
- // Avoid double-reporting the same physical icon when adaptive slots overlap.
+ // Prevent distinct proposals from counting the same physical icon twice.
  return candidates.sort((a,b)=>a.slot-b.slot).filter((x,i,list)=>
    !list.some((other,j)=>j<i&&other.top&&x.top&&
      Math.abs(other.bbox.x+other.bbox.width/2-x.bbox.x-x.bbox.width/2)<
-       Math.min(other.bbox.width,x.bbox.width)*.40&&
+       Math.min(other.bbox.width,x.bbox.width)*.50&&
      Math.abs(other.bbox.y+other.bbox.height/2-x.bbox.y-x.bbox.height/2)<
-       Math.min(other.bbox.height,x.bbox.height)*.40));
+       Math.min(other.bbox.height,x.bbox.height)*.50));
 }
 async function hudVisualCandidatesV3(img,examples,sha,env){
  if(!img||!img.rgb||!sha)return {status:"unavailable"};
