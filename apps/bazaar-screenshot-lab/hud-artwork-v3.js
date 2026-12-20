@@ -291,3 +291,33 @@ async function hudVisualCandidatesV3(img,examples,sha,env){
    provisional_not_trusted:true,
    unlocalized_skill_slots_remain_unknown:true};
 }
+
+
+// Authenticated, non-mutating matcher for user-drawn skill artwork. Requires
+// original server-held PNG pixels, validates the rectangle, and returns only
+// typed skill candidates. The caller still must explicitly correct/confirm.
+async function hudSkillRegionRankApiV3(req,env){
+ const raw=await req.text();
+ if(raw.length>2048)return err("Skill matching request too large",413);
+ let payload;try{payload=JSON.parse(raw)}catch{return err("Malformed JSON",400)}
+ const sha=String(payload?.sha256||""),field=String(payload?.field||"");
+ if(!idok(sha)||!/^skill_[1-8]$/.test(field))
+   return err("Invalid screenshot or skill slot",400);
+ const base=await hudReadOrAnalyzeV1(env,sha);
+ if(!base)return err("Screenshot unavailable",404);
+ if(!hudValidBoxV3(payload.bbox,base.pixel_size))
+   return err("Draw a valid skill icon rectangle on this screenshot first",400);
+ const object=await env.BENCHMARK_R2.get("perception/inputs/"+sha+".png");
+ if(!object)return err("Original screenshot PNG missing",404);
+ const refs=await hudSkillArtReferencesV3(env);
+ if(!refs)return err("Verified skill artwork reference bank unavailable",503);
+ const img=await parsePNG(await object.arrayBuffer());
+ const results=hudSkillVisualRankV3(img,payload.bbox,refs);
+ return send({schema_version:3,kind:"bazaar_manual_hud_skill_visual_candidates_v3",
+   sha256:sha,field,bbox:hudSourceBoxV3(payload.bbox),
+   model:HUD_VISUAL_V3_VERSION,reference_count:refs.length,
+   visual_only:true,not_ground_truth:true,not_saved:true,
+   top3:results.map(x=>({canonical_id:x.id,name:x.name,
+     similarity:Number(x.score.toFixed(6))})),
+   caution:"The crop may include a circular frame; suggestions are unverified until you review them."});
+}
