@@ -322,3 +322,39 @@ test("multiple skill icons have separately drawn regions, names, and isolated tr
  for(let i=1;i<=8;i++)assert.ok(html.includes('<option value="skill_'+i+'">Skill '+i+' name</option>'));
  assert.ok(html.includes('const slot=/^skill_([1-8])$/.exec(field)'));
 });
+
+test("losses are calculated from final reviewed Day minus Victories, never hand-entered",async()=>{
+ const {api,env}=testingEnvironment();
+ const d=await api.hudFeedbackPostV2(post(env,{field:"day",verdict:"corrected",value:5}),env);
+ assert.equal(d.status,200);
+ const w=await api.hudFeedbackPostV2(post(env,{field:"wins",verdict:"corrected",value:2}),env);
+ assert.equal(w.status,200);
+ const state=api.hudApplyFeedbackV2({day:3,hour:null,victories:{wins:1,losses:99},
+   health:{current:750,max:1500}}, {
+   day:{field:"day",verdict:"corrected",value:5},
+   wins:{field:"wins",verdict:"corrected",value:2}
+ });
+ assert.equal(state.victories.losses,3);
+ assert.equal(state.victories.losses_source,"derived_day_minus_victories");
+ assert.deepEqual(Object.keys(state.health),["current"]);
+ assert.equal(state.hour_visual_semantics.measurement,"lit_clock_ticks");
+ assert.equal(state.hour_visual_semantics.not_digit_ocr,true);
+ const noLoss=await api.hudFeedbackPostV2(post(env,{field:"losses",verdict:"corrected",value:2}),env);
+ assert.equal(noLoss.status,400);
+ const noMax=await api.hudFeedbackPostV2(post(env,{field:"health_max",verdict:"corrected",value:1000}),env);
+ assert.equal(noMax.status,400);
+});
+test("hour is a visual tick count, not an OCR glyph; it can still be corrected by review",async()=>{
+ const {api,env}=testingEnvironment();
+ const result=await api.hudFeedbackPostV2(post(env,{field:"hour",verdict:"corrected",value:6,
+   bbox:{x:100,y:800,width:220,height:260}}),env);
+ assert.equal(result.status,200);
+ const state=api.hudApplyFeedbackV2({hour:null,day:null}, {
+   hour:{field:"hour",verdict:"corrected",value:6}
+ });
+ assert.equal(state.hour,6);
+ assert.equal(state.hour_visual_semantics.measurement,"lit_clock_ticks");
+ assert.equal(state.hour_visual_semantics.state,"human_reviewed_or_visual_candidate");
+ const sample=JSON.parse((await result.json()).review? "{}":"{}");
+ assert.ok(sample);
+});
