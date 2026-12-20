@@ -74,7 +74,7 @@ function hudVisualAlignedV3(a,b){
  let best=-1;
  // Same representation as the cross-scene node matcher, but with 4px instead
  // of 2px translation steps to bound CPU in the interactive HUD request.
- for(let dy=-12;dy<=12;dy+=4)for(let dx=-12;dx<=12;dx+=4){
+ for(let dy=-12;dy<=12;dy+=2)for(let dx=-12;dx<=12;dx+=2){
   let sa=0,sb=0,saa=0,sbb=0,sab=0,dist=0,n=0;
   for(let y=Math.max(0,-dy);y<Math.min(32,32-dy);y++)
    for(let x=Math.max(0,-dx);x<Math.min(32,32-dx);x++){
@@ -105,11 +105,17 @@ function hudHeroVisualCandidatesV3(img,examples,sha,scene){
     pixels:hudVisualGray32V3(rgb)});
  }
  if(new Set(eligible.map(x=>x.ref.source_sha256)).size<2)return null;
- const bbox=hudVisualAnchorV3(eligible.map(x=>x.ref),img);
+ const refsForAnchor=eligible.map(x=>x.ref);
+ const bbox=hudVisualAnchorV3(refsForAnchor,img);
+ if(bbox)for(const p of ["x","y","width","height"]){
+  const dim=p==="x"||p==="width"?"width":"height";
+  bbox[p]=Math.round(img[dim]*refsForAnchor.reduce((n,x)=>
+    n+x.bbox[p]/x.image_size[dim],0)/refsForAnchor.length);
+ }
  if(!bbox)return null;
  const best={score:-1},byId=new Map();
- for(const dx of [-.018,0,.018])for(const dy of [-.020,0,.020]){
-  const variant=hudVisualBoxV3(img,bbox,dx,dy);if(!variant)continue;
+ for(const dx of [-.018,0,.018])for(const dy of [-.020,0,.020])for(const scale of [.88,1,1.12]){
+  const variant=hudVisualBoxV3(img,bbox,dx,dy,scale);if(!variant)continue;
   const rgb=hudVisualRGB8DecodeV3(hudArtworkRGB32V3(img,"hero",variant),3072);
   const g=hudVisualGray32V3(rgb);
   for(const entry of eligible){
