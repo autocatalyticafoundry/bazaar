@@ -2,7 +2,7 @@
 // The initial digit reference bank contains observed glyphs only; unseen digits must remain unknown.
 // Sample templates extracted from December 18 2026 screenshot crops, not calibrated unseen accuracy.
 const HUD_SCHEMA_VERSION="bazaar_hud_v1";
-const HUD_ROOT="perception/hud-v1/results/";
+const HUD_ROOT="perception/hud-v2/results/";
 const HUD_GLYPHS={"0":[{"source":"health","shape":[17,32],"bits":"1ff1ff3ff3ff7c3f81f81f81f81f81f81f81f81f83f837e33ff3ff1ff"}],"2":[{"source":"bank","shape":[23,34],"bits":"1f01f83fc3fe38e70f00f00e00e01e03c03c0780f01e01c03c07ff7ff3fe"}],"3":[{"source":"day","shape":[18,30],"bits":"ffcffeffe7ff3fe07c07c07c0fc0fe0ff0ff00f00f00f7ff7ffffcff8"}],"5":[{"source":"health","shape":[19,32],"bits":"ffeffe7ff7ff7f87807807f07f87fe3ff0bf00700700700700f7ff7feffc"}],"6":[{"source":"income","shape":[18,29],"bits":"3fc3fc3fe3fe7c0f00f00ff0ff8ffeffff2ff07f07f07f077df7ff3fe3fc"}],"7":[{"source":"health","shape":[23,32],"bits":"fff7ff3ff3ff06f00e00e01e01e03c0380380780700f00e00e01e01c03c0"}]};
 async function parsePNG(arrayBuffer){
  const b=new Uint8Array(arrayBuffer),sig=[137,80,78,71,13,10,26,10];
@@ -149,13 +149,24 @@ function hudCountVictories(img){
   return found.length?found.length:null;
 }
 function hudLayoutGuard(img){
-  // A full board HUD must carry the characteristic long green health bar.
-  let green=0,seen=0;
-  for(const x of [750,850,950,1040,1340,1520,1630]){
-    const [r,g,b]=hudRGB(img,x*img.width/2048,1149*img.height/1472);
-    if(g>85&&g>r*1.30&&g>b*.89)green++;seen++;
+ // The green HP bar can move vertically as the game layout scales and shifts.
+ // Preserve horizontal evidence but search within a bounded vertical band.
+ const points=[750,850,950,1040,1340,1520,1630];
+ let peak=0,matchingRows=0,peakY=null;
+ for(let i=-9;i<=9;i++){
+  const y=(1149/1472+i*.0075)*img.height;
+  let green=0;
+  for(const x of points){
+   const [r,g,b]=hudRGB(img,x*img.width/2048,y);
+   if(g>85&&g>r*1.30&&g>b*.89)green++;
   }
-  return {passed:green>=4,health_bar_green_points:green,sampled_points:seen};
+  if(green>peak){peak=green;peakY=Math.round(y)}
+  if(green>=5)matchingRows++;
+ }
+ return {passed:peak>=5&&matchingRows>=2,
+  health_bar_green_points:peak,sampled_points:points.length,
+  supporting_horizontal_rows:matchingRows,bar_y_px:peakY,
+  method:"adaptive_green_health_bar_v2"};
 }
 export function hudRecognizePixelsV1(img){
   if(!img||!img.width||!img.height||!img.rgb||img.width*img.height>12000000)
@@ -163,7 +174,7 @@ export function hudRecognizePixelsV1(img){
   const guard=hudLayoutGuard(img);
   const base={schema_version:1,kind:HUD_SCHEMA_VERSION,pixel_size:{width:img.width,height:img.height},
     screen_layout:guard.passed?"board_hud_detected":"unsupported_or_unlocalized",
-    layout_evidence:guard,stage:"reference_glyph_matching_v1",
+    layout_evidence:guard,stage:"reference_glyph_matching_v2_dynamic_bar",
     hour_visual_semantics:{measurement:"lit_clock_ticks",not_digit_ocr:true,state:"unrecognized"},
     limitations:["Glyph references currently cover digits 0,2,3,5,6,7 only.",
       "Hour is the count of lit clock ticks, not an OCR numeral; tick recognition is unverified.",
