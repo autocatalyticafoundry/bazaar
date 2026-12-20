@@ -1461,6 +1461,29 @@ function hudNameSignatureV2(img,field,selectedBox=null){
   }
   return cells.join("");
 }
+// Preserve 32x32 antialiased server-extracted portrait/skill artwork for
+// the item-style matcher. The earlier 16px sample stays available as fallback.
+function hudArtworkRGB32V3(img,field,selectedBox=null){
+ const boxes={hero:[1050,1178,1340,1437],skill_1:[665,1200,807,1340]};
+ const native=boxes[field];
+ if(!selectedBox&&!native)return null;
+ const [x0,y0,x1,y1]=selectedBox?
+   [selectedBox.x,selectedBox.y,selectedBox.x+selectedBox.width,selectedBox.y+selectedBox.height]:
+   hudRect(img,native);
+ const w=x1-x0,h=y1-y0;
+ if(!Number.isFinite(w)||!Number.isFinite(h)||w<10||h<10)return null;
+ const rgb=new Uint8Array(3072);
+ for(let y=0;y<32;y++)for(let x=0;x<32;x++){
+  const rgbSum=[0,0,0];
+  for(const dy of [.25,.75])for(const dx of [.25,.75]){
+   const pixel=hudRGB(img,x0+(x+dx)*w/32,y0+(y+dy)*h/32);
+   for(let c=0;c<3;c++)rgbSum[c]+=pixel[c];
+  }
+  for(let c=0;c<3;c++)rgb[(y*32+x)*3+c]=Math.round(rgbSum[c]/4);
+ }
+ return btoa(String.fromCharCode(...rgb));
+}
+
 function hudLearnSampleV2(img,sha,field,value,event,selectedBox=null){
   const scene_signature=hudHashSceneV2(img);
   const region_metadata={bbox:hudSourceBoxV3(selectedBox),
@@ -1495,7 +1518,9 @@ function hudLearnSampleV2(img,sha,field,value,event,selectedBox=null){
       schema_version:2,kind:"authenticated_hud_visual_example_v2",field,source_sha256:sha,
       scene_signature,truth:value,truth_source_event_id:event.event_id,
       recorded_at:event.recorded_at,source:"human_named_icon_provisional",
-      ...region_metadata,icon_16_rgb4:pixels}};
+      ...region_metadata,icon_16_rgb4:pixels,
+      icon_32_rgb8_b64:hudArtworkRGB32V3(img,field,selectedBox),
+      artwork_descriptor_version:"hud_artwork_rgb32_v3"}};
   }
   return {training_status:"not_visual_trainable_yet",sample:null};
 }
