@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_patch21_gameplay_live_release_v1",
+  "recorded_date": "2026-12-22",
+  "source": {
+    "patch": "21.0",
+    "date": "2026-12-21",
+    "official": "https://www.playthebazaar.com/patch-notes"
+  },
+  "repository": {
+    "pr": "https://github.com/autocatalyticafoundry/bazaar/pull/28",
+    "merged_commit": "189e4673d24fa5acfd2ba0abf27235a36d8c8646"
+  },
+  "cloudflare": {
+    "worker": "bazaar-screenshot-lab-20261203",
+    "deployed_at": "2026-12-22T15:58:36.415072Z",
+    "version_id": "6a94b627-7e25-45f2-ac6b-8a1afa36c66e",
+    "traffic_percent": 100,
+    "compatibility_date": "2023-01-01",
+    "r2_gameplay": "catalogue/patch-21-0-gameplay-delta-v1.json",
+    "r2_correction_ids": "catalogue/patch-21-0-human-identities-v1.json",
+    "r2_both_uploaded_and_readback_verified": true
+  },
+  "ingestion": {
+    "new_items": 12,
+    "existing_entity_change_contexts": 73,
+    "distinct_existing_changed_entities": 72,
+    "change_contexts_by_entity_type": "item/skill/monster/merchant",
+    "system_rule_groups": 12,
+    "new_skill_entities": 0,
+    "previously_untyped_existing_updated_items": [
+      "Rampage Module",
+      "Cauterizer",
+      "Lightning Focuser"
+    ],
+    "single_skill_shared_across_heroes": {
+      "id": "bazaar:skill:catch-of-the-day",
+      "heroes": [
+        "Jules",
+        "Vanessa"
+      ]
+    },
+    "human_correction_selectable_ids_before": 1221,
+    "after": 1236,
+    "additional_item_ids": 15
+  },
+  "verification": {
+    "github_ci_item_catalogue": "passed",
+    "github_ci_node_regression": "passed",
+    "live_home_http": 200,
+    "live_health_http": 200,
+    "live_http_version": "2.3",
+    "gameplay_patch_health_flag": "21.0-2026-12-21",
+    "authenticated_game_data_api_exposes_new_items_and_updated_deltas": true,
+    "unauthenticated_data_request_http": 401,
+    "existing_cloudflare_bindings_preserved": [
+      "ACCESS_HASH",
+      "BENCHMARK_R2",
+      "IMAGES",
+      "LEARNING_QUEUE",
+      "NODE_QUEUE",
+      "REGION_QUEUE",
+      "SINGLE_CROP_QUEUE"
+    ],
+    "active_item_visual_reference_count_before": 1195,
+    "after": 1195,
+    "live_site_js_errors": 0
+  },
+  "safety": {
+    "source_art_never_invented": true,
+    "new_and_missing_items_visual_matcher_eligible": false,
+    "no_legacy_r2_visual_or_feedback_objects_replaced": true,
+    "new_patch_stats_are_deltas_not_full_preexisting_cards": true,
+    "no_mapped_tiers_invented_from_slash_variants": true,
+    "history_preserved": true
+  },
+  "known_remaining_work": [
+    "Acquire verified Patch 21.0 art for new item identities and evaluate image matching before promotion.",
+    "Add fresh screenshots of Patch 21.0 items/skills for out-of-sample visual benchmarks.",
+    "Review new official game-data beyond user supplied brief for possible additional mechanical changes.",
+    "Apply full card mechanics from source catalogue for preexisting entries where available; current patch overlay contains changed fields only."
+  ],
+  "api_examples": [
+    "/api/game-data?id=bazaar:item:chord-blaster",
+    "/api/game-data?id=bazaar:skill:catch-of-the-day",
+    "/api/game-data/patch?full=1"
+  ]
+}
