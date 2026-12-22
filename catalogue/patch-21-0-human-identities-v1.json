@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_patch21_verified_new_and_missing_id_overlay_v1",
+  "patch": "21.0",
+  "source": "Official publisher patch notes December 21 2026",
+  "notes": [
+    "All names in this identity overlay are publisher-confirmed; no artwork or correct visual class is asserted.",
+    "12 additions are new/restored in patch 21.0; three additional IDs are established items explicitly changed by patch 21.0 but missing from current active visual/type bank.",
+    "Catch of the Day retains a single canonical skill ID for both Jules and Vanessa.",
+    "Use this only for permissible human corrections and canonical metadata lookup; do not append to production image matcher without actual source artwork."
+  ],
+  "record_count": 15,
+  "new_item_count": 12,
+  "previously_existing_but_untyped_count": 3,
+  "records": [
+    {
+      "canonical_entity_id": "bazaar:item:isolation-chamber",
+      "entity_type": "item",
+      "label": "Isolation Chamber",
+      "hero": "Dooley",
+      "verified": true,
+      "game_added_patch": "21.0",
+      "game_added_date": "2026-12-21",
+      "reference_art_status": "not_ingested",
+      "production_visual_matcher_status": "not_eligible",
+      "source_gameplay_key": "catalogue/patch-21-0-gameplay-delta-v1.json",
+      "sources": [
+        "https://www.playthebazaar.com/patch-notes"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:chord-blaster",
+      "entity_type": "item",
+      "label": "Chord Blaster",
+      "hero": "The Dragons",
+      "verified": true,
+      "game_added_patch": "21.0",
+      "game_added_date": "2026-12-21",
+      "reference_art_status": "not_ingested",
+      "production_visual_matcher_status": "not_eligible",
+      "source_gameplay_key": "catalogue/patch-21-0-gameplay-delta-v1.json",
+      "sources": [
+        "https://www.playthebazaar.com/patch-notes"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:didgeridoo",
+      "entity_type": "item",
+      "label": "Didgeridoo",
+      "hero": "The Dragons",
+      "verified": true,
+      "game_added_patch": "21.0",
+      "game_added_date": "2026-12-21",
+      "reference_art_status": "not_ingested",
+      "production_visual_matcher_status": "not_eligible",
+      "source_gameplay_key": "catalogue/patch-21-0-gameplay-delta-v1.json",
+      "sources": [
+        "https://www.playthebazaar.com/patch-notes"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:disco-ball-blaster",
+      "entity_type": "item",
+      "label": "Disco Ball Blaster",
+      "hero": "The Dragons",
+      "verified": true,
+      "game_added_patch": "21.0",
+      "game_added_date": "2026-12-21",
+      "reference_art_status": "not_ingested",
+      "production_visual_matcher_status": "not_eligible",
+      "source_gameplay_key": "catalogue/patch-21-0-gameplay-delta-v1.json",
+      "sources": [
+        "https://www.playthebazaar.com/patch-notes"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:pedal",
+      "entity_type": "item",
+      "label": "Pedal",
+      "hero": "The Dragons",
+      "verified": true,
+      "game_added_patch": "21.0",
+      "game_added_date": "2026-12-21",
+      "reference_art_status": "not_ingested",
+      "production_visual_matcher_status": "not_eligible",
+      "source_gameplay_key": "catalogue/patch-21-0-gameplay-delta-v1.json",
+      "sources": [
+        "https://www.playthebazaar.com/patch-notes"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:cranberries",
+      "entity_type": "item",
+      "label": "Cranberries",
+      "hero": "Jules",
+      "verified": true,
+      "game_added_patch": "21.0",
+      "game_added_date": "2026-12-21",
+      "reference_art_status": "not_ingested",
+      "production_visual_matcher_status": "not_eligible",
+      "source_gameplay_key": "catalogue/patch-21-0-gameplay-delta-v1.json",
+      "sources": [
+        "https://www.playthebazaar.com/patch-notes"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:cranberry-muffin",
+      "entity_type": "item",
+      "label": "Cranberry Muffin",
+      "hero": "Jules",
+      "verified": true,
+      "game_added_patch": "21.0",
+      "game_added_date": "2026-12-21",
+      "reference_art_status": "not_ingested",
+      "production_visual_matcher_status": "not_eligible",
+      "source_gameplay_key": "catalogue/patch-21-0-gameplay-delta-v1.json",
+      "sources": [
+        "https://www.playthebazaar.com/patch-notes"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:rage-locket",
+      "entity_type": "item",
+      "label": "Rage Locket",
+      "hero": "Karnok",
+      "verified": true,
+      "game_added_patch": "21.0",
+      "game_added_date": "2026-12-21",
+      "reference_art_status": "not_ingested",
+      "production_visual_matcher_status": "not_eligible",
+      "source_gameplay_key": "catalogue/patch-21-0-gameplay-delta-v1.json",
+      "sources": [
+        "https://www.playthebazaar.com/patch-notes"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:dragon-s-tongue",
+      "entity_type": "item",
+      "label": "Dragon's Tongue",
+      "hero": "Mak",
+      "verified": true,
+      "game_added_patch": "21.0",
+      "game_added_date": "2026-12-21",
+      "reference_art_status": "not_ingested",
+      "production_visual_matcher_status": "not_eligible",
+      "source_gameplay_key": "catalogue/patch-21-0-gameplay-delta-v1.json",
+      "sources": [
+        "https://www.playthebazaar.com/patch-notes"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:jabalian-ice-planet",
+      "entity_type": "item",
+      "label": "Jabalian Ice Planet",
+      "hero": "Pygmalien",
+      "verified": true,
+      "game_added_patch": "21.0",
+      "game_added_date": "2026-12-21",
+      "reference_art_status": "not_ingested",
+      "production_visual_matcher_status": "not_eligible",
+      "source_gameplay_key": "catalogue/patch-21-0-gameplay-delta-v1.json",
+      "sources": [
+        "https://www.playthebazaar.com/patch-notes"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:premium-blue-piggles",
+      "entity_type": "item",
+      "label": "Premium Blue Piggles",
+      "hero": "Pygmalien",
+      "verified": true,
+      "game_added_patch": "21.0",
+      "game_added_date": "2026-12-21",
+      "reference_art_status": "not_ingested",
+      "production_visual_matcher_status": "not_eligible",
+      "source_gameplay_key": "catalogue/patch-21-0-gameplay-delta-v1.json",
+      "sources": [
+        "https://www.playthebazaar.com/patch-notes"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:eye-patch",
+      "entity_type": "item",
+      "label": "Eye Patch",
+      "hero": "Vanessa",
+      "verified": true,
+      "game_added_patch": "21.0",
+      "game_added_date": "2026-12-21",
+      "reference_art_status": "not_ingested",
+      "production_visual_matcher_status": "not_eligible",
+      "source_gameplay_key": "catalogue/patch-21-0-gameplay-delta-v1.json",
+      "sources": [
+        "https://www.playthebazaar.com/patch-notes"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:rampage-module",
+      "entity_type": "item",
+      "label": "Rampage Module",
+      "hero": "Dooley",
+      "verified": true,
+      "game_changed_patch": "21.0",
+      "source_game_patch_date": "2026-12-21",
+      "reference_art_status": "not_ingested",
+      "production_visual_matcher_status": "not_eligible",
+      "source_gameplay_key": "catalogue/patch-21-0-gameplay-delta-v1.json",
+      "sources": [
+        "https://www.playthebazaar.com/patch-notes"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:cauterizer",
+      "entity_type": "item",
+      "label": "Cauterizer",
+      "hero": "Stelle",
+      "verified": true,
+      "game_changed_patch": "21.0",
+      "source_game_patch_date": "2026-12-21",
+      "reference_art_status": "not_ingested",
+      "production_visual_matcher_status": "not_eligible",
+      "source_gameplay_key": "catalogue/patch-21-0-gameplay-delta-v1.json",
+      "sources": [
+        "https://www.playthebazaar.com/patch-notes"
+      ]
+    },
+    {
+      "canonical_entity_id": "bazaar:item:lightning-focuser",
+      "entity_type": "item",
+      "label": "Lightning Focuser",
+      "hero": "Stelle",
+      "verified": true,
+      "game_changed_patch": "21.0",
+      "source_game_patch_date": "2026-12-21",
+      "reference_art_status": "not_ingested",
+      "production_visual_matcher_status": "not_eligible",
+      "source_gameplay_key": "catalogue/patch-21-0-gameplay-delta-v1.json",
+      "sources": [
+        "https://www.playthebazaar.com/patch-notes"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "canonical_entity_id": "bazaar:skill:catch-of-the-day",
+      "entity_type": "skill",
+      "label": "Catch of the Day",
+      "verified": true,
+      "hero_availability": [
+        "Jules",
+        "Vanessa"
+      ],
+      "source_game_patch_date": "2026-12-21",
+      "patch_entry_type": "existing_skill_updated",
+      "reference_art_status": "not_ingested_in_active_typed_map",
+      "sources": [
+        "https://www.playthebazaar.com/patch-notes",
+        "https://bazaardb.gg/card/6lhz0q28lgpvn2c77k92j3q4wt/Catch-of-the-Day"
+      ]
+    }
+  ]
+}
