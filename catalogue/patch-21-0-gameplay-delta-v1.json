@@ -1,0 +1,1599 @@
+{
+  "schema_version": 1,
+  "kind": "bazaar_patch21_official_gameplay_delta_v1",
+  "patch": {
+    "id": "21.0",
+    "title": "New Backend and Updated Client",
+    "published_date": "2026-12-21",
+    "source_url": "https://www.playthebazaar.com/patch-notes",
+    "source": "Official Tempo patch notes, user-supplied verbatim gameplay changes; verified official patch 21.0",
+    "imported_on": "2026-12-22"
+  },
+  "scope": {
+    "new_item_entities": 12,
+    "changed_entity_context_rows": 73,
+    "distinct_changed_entity_ids": 72,
+    "new_skill_entities": 0,
+    "updated_skill_context_rows": 5,
+    "encounter_or_npc_context_rows": 2,
+    "no_new_art_claimed": true
+  },
+  "data_semantics": {
+    "additions": "All listed new items, with fields/effects supplied by official notes; missing tier metadata intentionally null.",
+    "deltas": "Only properties explicitly changed in patch. Merge with prior full entity definitions; do not treat delta as complete card text.",
+    "slash_values": "Bracketed/slash-delimited values retained exactly as published; no invented bronze/silver/gold/diamond mapping.",
+    "shared_skill": "Catch of the Day is one skill ID shared across Jules and Vanessa; hero availability belongs to one canonical entity.",
+    "verification": "Names and changed effects from publisher patch notes; source-art matcher eligibility is a separate, unverified property.",
+    "gameplay_effects_quoted": "Wording stored as game mechanics paraphrase with numerical tokens preserved; not a complete authoritative current database for unmentioned details."
+  },
+  "additions": [
+    {
+      "canonical_entity_id": "bazaar:item:isolation-chamber",
+      "entity_type": "item",
+      "hero": "Dooley",
+      "name": "Isolation Chamber",
+      "size": "Small",
+      "tags": [
+        "Tech"
+      ],
+      "minimum_tier": null,
+      "stats": {
+        "cooldown_seconds_raw": "[5/4]"
+      },
+      "effects": [
+        "Destroy this.",
+        "The Small item to the left does not Charge.",
+        "When this is destroyed, the Small item to the left gains +1 Multicast."
+      ],
+      "identity_status": "official_patch_21_0_named_item",
+      "art_reference_status": "not_yet_ingested",
+      "visual_matcher_eligible": false
+    },
+    {
+      "canonical_entity_id": "bazaar:item:chord-blaster",
+      "entity_type": "item",
+      "hero": "The Dragons",
+      "name": "Chord Blaster",
+      "size": "Small",
+      "tags": [
+        "Weapon",
+        "Tech"
+      ],
+      "minimum_tier": null,
+      "stats": {
+        "cooldown_seconds_raw": "4",
+        "damage_raw": "10/20/40/80"
+      },
+      "effects": [
+        "If this is on a B Note, Burn equal to 10% of this item's Damage.",
+        "If this is on a D Note, Shield equal to this item's Damage.",
+        "If this is on an F Note, Haste an item [1/2/3/4] second(s)."
+      ],
+      "identity_status": "official_patch_21_0_named_item",
+      "art_reference_status": "not_yet_ingested",
+      "visual_matcher_eligible": false
+    },
+    {
+      "canonical_entity_id": "bazaar:item:didgeridoo",
+      "entity_type": "item",
+      "hero": "The Dragons",
+      "name": "Didgeridoo",
+      "size": "Small",
+      "tags": [
+        "Instrument",
+        "Weapon"
+      ],
+      "minimum_tier": null,
+      "stats": {},
+      "effects": [
+        "When you spend Tempo, deal damage equal to [6/9] times your Tempo."
+      ],
+      "identity_status": "official_patch_21_0_named_item",
+      "art_reference_status": "not_yet_ingested",
+      "visual_matcher_eligible": false
+    },
+    {
+      "canonical_entity_id": "bazaar:item:disco-ball-blaster",
+      "entity_type": "item",
+      "hero": "The Dragons",
+      "name": "Disco Ball Blaster",
+      "size": "Medium",
+      "tags": [
+        "Tool",
+        "Weapon"
+      ],
+      "minimum_tier": "Bronze",
+      "stats": {
+        "cooldown_seconds_raw": "14",
+        "damage_raw": "[50/100/200/400]",
+        "tempo_raw": "[4/6/8/10]"
+      },
+      "effects": [
+        "When you use this, enchant this.",
+        "When you use another Instrument or Enchanted item, charge this 2 seconds."
+      ],
+      "identity_status": "official_patch_21_0_named_item",
+      "art_reference_status": "not_yet_ingested",
+      "visual_matcher_eligible": false
+    },
+    {
+      "canonical_entity_id": "bazaar:item:pedal",
+      "entity_type": "item",
+      "hero": "The Dragons",
+      "name": "Pedal",
+      "size": "Small",
+      "tags": [
+        "Tech"
+      ],
+      "minimum_tier": null,
+      "stats": {
+        "cooldown_seconds_raw": "[4]",
+        "tempo_gain_raw": "[1/2/3]"
+      },
+      "effects": [
+        "When you use an Instrument, charge this 1 second."
+      ],
+      "identity_status": "official_patch_21_0_named_item",
+      "art_reference_status": "not_yet_ingested",
+      "visual_matcher_eligible": false
+    },
+    {
+      "canonical_entity_id": "bazaar:item:cranberries",
+      "entity_type": "item",
+      "hero": "Jules",
+      "name": "Cranberries",
+      "size": "Small",
+      "tags": [
+        "Food"
+      ],
+      "minimum_tier": null,
+      "stats": {
+        "adjacent_left_permanent_crit_chance_percent_raw": "[10/15/20]"
+      },
+      "effects": [
+        "At the start of each fight, the item to the left permanently gains [10/15/20]% Crit Chance.",
+        "Quest 1: This is Heated at the end of fight (3 times). Transform this into a Cranberry Muffin.",
+        "Quest 2: This is Chilled at the end of fight (3 times). Transform this into a Sorbet."
+      ],
+      "patch_note": "Two distinct transformation quests; Sorbet is a referenced pre-existing item, not a Patch 21.0 addition.",
+      "identity_status": "official_patch_21_0_named_item",
+      "art_reference_status": "not_yet_ingested",
+      "visual_matcher_eligible": false
+    },
+    {
+      "canonical_entity_id": "bazaar:item:cranberry-muffin",
+      "entity_type": "item",
+      "hero": "Jules",
+      "name": "Cranberry Muffin",
+      "size": "Small",
+      "tags": [
+        "Food"
+      ],
+      "minimum_tier": null,
+      "stats": {
+        "cooldown_seconds_raw": "[3]",
+        "crit_chance_bonus_loss_percent_raw": "[25]",
+        "adjacent_crit_chance_percent_raw": "50/75/100"
+      },
+      "effects": [
+        "This loses [25]% Crit Chance Bonus.",
+        "Adjacent items have +50/75/100% Crit Chance.",
+        "Chilled: At the start of each fight, Freeze this 1 second(s)."
+      ],
+      "identity_status": "official_patch_21_0_named_item",
+      "art_reference_status": "not_yet_ingested",
+      "visual_matcher_eligible": false
+    },
+    {
+      "canonical_entity_id": "bazaar:item:rage-locket",
+      "entity_type": "item",
+      "hero": "Karnok",
+      "name": "Rage Locket",
+      "size": "Small",
+      "tags": [
+        "Relic"
+      ],
+      "minimum_tier": "Gold",
+      "stats": {
+        "start_fight_rage_raw": "15/20"
+      },
+      "effects": [
+        "At the start of each fight, gain 15/20 Rage.",
+        "When you Enrage, destroy this and a Small enemy item."
+      ],
+      "identity_status": "official_patch_21_0_named_item",
+      "art_reference_status": "not_yet_ingested",
+      "visual_matcher_eligible": false
+    },
+    {
+      "canonical_entity_id": "bazaar:item:dragon-s-tongue",
+      "entity_type": "item",
+      "hero": "Mak",
+      "name": "Dragon's Tongue",
+      "size": "Small",
+      "tags": [
+        "Relic",
+        "Dragon"
+      ],
+      "minimum_tier": "Gold",
+      "stats": {
+        "cooldown_seconds_raw": "2",
+        "burn_per_cooldown_second_raw": "5/10",
+        "cooldown_increase_seconds_raw": "2"
+      },
+      "effects": [
+        "Burn 5/10 for each second of cooldown on this item.",
+        "Increase this item's cooldown by 2 seconds."
+      ],
+      "identity_status": "official_patch_21_0_named_item",
+      "art_reference_status": "not_yet_ingested",
+      "visual_matcher_eligible": false
+    },
+    {
+      "canonical_entity_id": "bazaar:item:jabalian-ice-planet",
+      "entity_type": "item",
+      "hero": "Pygmalien",
+      "name": "Jabalian Ice Planet",
+      "size": "Small",
+      "tags": [
+        "Toy"
+      ],
+      "minimum_tier": "Silver",
+      "stats": {
+        "max_ammo_raw": "[2/3/4]",
+        "cooldown_seconds_raw": "[3]"
+      },
+      "effects": [
+        "Freeze an item 1 second(s).",
+        "When this runs out of Ammo, Freeze adjacent items 0.5 second(s)."
+      ],
+      "identity_status": "official_patch_21_0_named_item",
+      "art_reference_status": "not_yet_ingested",
+      "visual_matcher_eligible": false
+    },
+    {
+      "canonical_entity_id": "bazaar:item:premium-blue-piggles",
+      "entity_type": "item",
+      "hero": "Pygmalien",
+      "name": "Premium Blue Piggles",
+      "size": null,
+      "tags": [],
+      "minimum_tier": null,
+      "stats": {},
+      "effects": [
+        "An item gains Crit Chance equal to this item's value."
+      ],
+      "patch_note": "Restored missing item; patch provides no tier, item size, or tags.",
+      "identity_status": "official_patch_21_0_named_item",
+      "art_reference_status": "not_yet_ingested",
+      "visual_matcher_eligible": false
+    },
+    {
+      "canonical_entity_id": "bazaar:item:eye-patch",
+      "entity_type": "item",
+      "hero": "Vanessa",
+      "name": "Eye Patch",
+      "size": "Small",
+      "tags": [
+        "Apparel"
+      ],
+      "minimum_tier": "Gold",
+      "stats": {
+        "max_health_modifier_percent_raw": "-10",
+        "ammo_crit_chance_percent_raw": "+20/30",
+        "ammo_cooldown_reduction_percent_raw": "10/15"
+      },
+      "effects": [
+        "You have -10% Max Health.",
+        "Your Ammo items have +20/30% Crit Chance and their cooldowns reduced by 10/15%."
+      ],
+      "identity_status": "official_patch_21_0_named_item",
+      "art_reference_status": "not_yet_ingested",
+      "visual_matcher_eligible": false
+    }
+  ],
+  "updates": [
+    {
+      "canonical_entity_id": "bazaar:skill:scramble-fighters",
+      "entity_type": "skill",
+      "hero": "Common",
+      "name": "Scramble Fighters",
+      "changes": [
+        {
+          "field": "tier",
+          "current": "Legendary"
+        },
+        {
+          "field": "classification",
+          "current": "Monster Skill"
+        },
+        {
+          "field": "start_of_fight",
+          "current": "Your Vehicles and Drones start Flying.",
+          "previous": "Item use > 1/2/3 items"
+        },
+        {
+          "field": "passive",
+          "current": "Your Vehicles and Drones have +50% Crit Chance.",
+          "previous": "Flying items have +20/30/40 damage"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:monster:slumcee",
+      "entity_type": "monster",
+      "hero": "Common",
+      "name": "Slumcee",
+      "changes": [
+        {
+          "field": "loadout_add",
+          "current": "Chord Blaster",
+          "previous": "Green Screen"
+        },
+        {
+          "field": "loadout_add",
+          "current": "Visor",
+          "previous": "Green Screen"
+        },
+        {
+          "field": "placement",
+          "current": "B Note under Chord Blaster"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:merchant:travel-agent",
+      "entity_type": "merchant",
+      "hero": "Common",
+      "name": "Travel Agent",
+      "changes": [
+        {
+          "field": "spawn_days",
+          "current": "Day 4–9"
+        },
+        {
+          "field": "offers",
+          "current": "Tickets that can still be used"
+        },
+        {
+          "field": "price_variance",
+          "current": "Up to 4",
+          "previous": "Fixed at 4"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:3d-printer",
+      "entity_type": "item",
+      "hero": "Dooley",
+      "name": "3D Printer",
+      "changes": [
+        {
+          "field": "transformation_copy",
+          "current": "Makes an exact copy of the transformed-into item"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:blast-doors",
+      "entity_type": "item",
+      "hero": "Dooley",
+      "name": "Blast Doors",
+      "changes": [
+        {
+          "field": "added_effect",
+          "current": "Slow an item [5] seconds"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:bomb-squad",
+      "entity_type": "item",
+      "hero": "Dooley",
+      "name": "Bomb Squad",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "7",
+          "previous": "[9/8/7/6]"
+        },
+        {
+          "field": "burn",
+          "current": "5/10/15/20",
+          "previous": "[6]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:claw-arm",
+      "entity_type": "item",
+      "hero": "Dooley",
+      "name": "Claw Arm",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "[5]",
+          "previous": "[6]"
+        },
+        {
+          "field": "damage_scaling",
+          "current": "[10/20/40/80]",
+          "previous": "[12/24/36/48]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:defense-matrix",
+      "entity_type": "item",
+      "hero": "Dooley",
+      "name": "Defense Matrix",
+      "changes": [
+        {
+          "field": "shield",
+          "current": "[25/50/100]",
+          "previous": "[20/40/80]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:hacksaw",
+      "entity_type": "item",
+      "hero": "Dooley",
+      "name": "Hacksaw",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "[6]",
+          "previous": "[8/7]"
+        },
+        {
+          "field": "damage",
+          "current": "[100/200]",
+          "previous": "[100]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:mech-moles",
+      "entity_type": "item",
+      "hero": "Dooley",
+      "name": "Mech Moles",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "[6]",
+          "previous": "[5]"
+        },
+        {
+          "field": "damage",
+          "current": "[10]",
+          "previous": "[8]"
+        },
+        {
+          "field": "shield",
+          "current": "[10]",
+          "previous": "[8]"
+        },
+        {
+          "field": "damage_and_shield_scaling",
+          "current": "[5/10/15/20]",
+          "previous": "[4/8/12/16]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:rampage-module",
+      "entity_type": "item",
+      "hero": "Dooley",
+      "name": "Rampage Module",
+      "changes": [
+        {
+          "field": "minimum_tier",
+          "current": "Gold"
+        },
+        {
+          "field": "damage_scaling",
+          "current": "[8/12]",
+          "previous": "[5/10/15]"
+        },
+        {
+          "field": "burn_scaling",
+          "current": "[1/2]",
+          "previous": "[1/2/3]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:rocket-launcher",
+      "entity_type": "item",
+      "hero": "Dooley",
+      "name": "Rocket Launcher",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "6",
+          "previous": "7"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:walter-cooler",
+      "entity_type": "item",
+      "hero": "Dooley",
+      "name": "Walter Cooler",
+      "changes": [
+        {
+          "field": "start_of_day",
+          "current": "Get a Beverage"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:equipment-van",
+      "entity_type": "item",
+      "hero": "The Dragons",
+      "name": "Equipment Van",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "[8/6]",
+          "previous": "[6]"
+        },
+        {
+          "field": "burn",
+          "current": "[10]",
+          "previous": "[5/10]"
+        },
+        {
+          "field": "shield",
+          "current": "[50]",
+          "previous": "[25/50]"
+        },
+        {
+          "field": "passive",
+          "current": "Merchants sell items for 1 less Gold.",
+          "previous": "Start of Day > 1 item"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:green-screen",
+      "entity_type": "item",
+      "hero": "The Dragons",
+      "name": "Green Screen",
+      "changes": [
+        {
+          "field": "transformation_copy",
+          "current": "Makes an exact copy of the transformed-into item"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:puffer-jacket",
+      "entity_type": "item",
+      "hero": "The Dragons",
+      "name": "Puffer Jacket",
+      "changes": [
+        {
+          "field": "shield_multiplier_from_crit_chance",
+          "current": "[2/4/6]",
+          "previous": "[1/2/3]"
+        },
+        {
+          "field": "crit_chance_multiplier_from_tempo_gained_this_fight",
+          "current": "3",
+          "previous": "5"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:rings",
+      "entity_type": "item",
+      "hero": "The Dragons",
+      "name": "Rings",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "[5/4]",
+          "previous": "[6/5]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:smoke-machine",
+      "entity_type": "item",
+      "hero": "The Dragons",
+      "name": "Smoke Machine",
+      "changes": [
+        {
+          "field": "burn",
+          "current": "5% of your Shield",
+          "previous": "[3/6/9]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:spiked-jacket",
+      "entity_type": "item",
+      "hero": "The Dragons",
+      "name": "Spiked Jacket",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "5",
+          "previous": "6"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:stompers",
+      "entity_type": "item",
+      "hero": "The Dragons",
+      "name": "Stompers",
+      "changes": [
+        {
+          "field": "adjacency_multicast",
+          "current": "This has +1 Multicast for each adjacent Dragon or Apparel.",
+          "previous": "Adjacent Apparel only"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:skill:catch-of-the-day",
+      "entity_type": "skill",
+      "hero": "Jules",
+      "name": "Catch of the Day",
+      "changes": [
+        {
+          "field": "crit_chance_percent_per_food_or_aquatic",
+          "current": "[2/3/4/5]",
+          "previous": "[2/4/6]"
+        },
+        {
+          "field": "minimum_tier",
+          "current": "Bronze"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:beach-umbrella",
+      "entity_type": "item",
+      "hero": "Jules",
+      "name": "Beach Umbrella",
+      "changes": [
+        {
+          "field": "regen_condition",
+          "current": "No longer requires Chilled"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:cooler",
+      "entity_type": "item",
+      "hero": "Jules",
+      "name": "Cooler",
+      "changes": [
+        {
+          "field": "chill_condition",
+          "current": "No longer requires Chilled to Chill"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:gingerbread-man",
+      "entity_type": "item",
+      "hero": "Jules",
+      "name": "Gingerbread Man",
+      "changes": [
+        {
+          "field": "tool_type_interaction",
+          "current": "Self-Charge works if given Tool type"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:jumbo-wok",
+      "entity_type": "item",
+      "hero": "Jules",
+      "name": "Jumbo Wok",
+      "changes": [
+        {
+          "field": "burn",
+          "current": "[7/14]",
+          "previous": "[6/12]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:microwave",
+      "entity_type": "item",
+      "hero": "Jules",
+      "name": "Microwave",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "[5/4/3]",
+          "previous": "[3]"
+        },
+        {
+          "field": "shield",
+          "current": "[10/20/40]",
+          "previous": "[20/40/80]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:pickled-peppers",
+      "entity_type": "item",
+      "hero": "Jules",
+      "name": "Pickled Peppers",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "5"
+        },
+        {
+          "field": "burn",
+          "current": "5"
+        },
+        {
+          "field": "burn_scaling",
+          "current": "This has +[5/10/15] Burn for each day of the run."
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:rice-cooker",
+      "entity_type": "item",
+      "hero": "Jules",
+      "name": "Rice Cooker",
+      "changes": [
+        {
+          "field": "self_haste",
+          "current": "Removed self-Haste"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:universal-sauce",
+      "entity_type": "item",
+      "hero": "Jules",
+      "name": "Universal Sauce",
+      "changes": [
+        {
+          "field": "start_of_fight",
+          "current": "This becomes Heated and Chilled"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:adrenaline-shot",
+      "entity_type": "item",
+      "hero": "Karnok",
+      "name": "Adrenaline Shot",
+      "changes": [
+        {
+          "field": "minimum_tier",
+          "current": "Silver"
+        },
+        {
+          "field": "cooldown_seconds",
+          "current": "[5]",
+          "previous": "[6]"
+        },
+        {
+          "field": "rage_gain",
+          "current": "[30/40/50]",
+          "previous": "[20/30/40/50]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:battle-axe",
+      "entity_type": "item",
+      "hero": "Karnok",
+      "name": "Battle Axe",
+      "changes": [
+        {
+          "field": "damage",
+          "current": "[120]",
+          "previous": "[100]"
+        },
+        {
+          "field": "cooldown_reduction_seconds",
+          "current": "[3/4/5/6]",
+          "previous": "[4]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:great-eagle",
+      "entity_type": "item",
+      "hero": "Karnok",
+      "name": "Great Eagle",
+      "changes": [
+        {
+          "field": "start_flying",
+          "current": "This and another item start Flying.",
+          "previous": "2 items start Flying"
+        },
+        {
+          "field": "rage_gain",
+          "current": "[2/3/4]",
+          "previous": "[4]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:healing-draught",
+      "entity_type": "item",
+      "hero": "Karnok",
+      "name": "Healing Draught",
+      "changes": [
+        {
+          "field": "heal_percent_of_max_health",
+          "current": "[30/60]",
+          "previous": "[30/50]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:honey-badger",
+      "entity_type": "item",
+      "hero": "Karnok",
+      "name": "Honey Badger",
+      "changes": [
+        {
+          "field": "damage",
+          "current": "[25]",
+          "previous": "[10]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:hunter-s-axe",
+      "entity_type": "item",
+      "hero": "Karnok",
+      "name": "Hunter's Axe",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "[4]",
+          "previous": "[5]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:lost-blade",
+      "entity_type": "item",
+      "hero": "Karnok",
+      "name": "Lost Blade",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "[7/6]",
+          "previous": "[6]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:snowshoes",
+      "entity_type": "item",
+      "hero": "Karnok",
+      "name": "Snowshoes",
+      "changes": [
+        {
+          "field": "adjacency_slow_freeze_duration",
+          "current": "Adjacent items are affected by Freeze and Slow by half as long.",
+          "previous": "Freeze only"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:tri-net",
+      "entity_type": "item",
+      "hero": "Karnok",
+      "name": "Tri-Net",
+      "changes": [
+        {
+          "field": "damage",
+          "current": "[10/20/40/80]",
+          "previous": "[8]"
+        },
+        {
+          "field": "scaling",
+          "current": "[5/10/20/40]",
+          "previous": "[4/8/16/32]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:warding-glyphs",
+      "entity_type": "item",
+      "hero": "Karnok",
+      "name": "Warding Glyphs",
+      "changes": [
+        {
+          "field": "crit_chance_for_heal_and_shield_items",
+          "current": "+20%"
+        },
+        {
+          "field": "enrage_additional_crit_chance_for_heal_and_shield_items",
+          "current": "[10/15/20/25]%"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:atmospheric-sampler",
+      "entity_type": "item",
+      "hero": "Mak",
+      "name": "Atmospheric Sampler",
+      "changes": [
+        {
+          "field": "start_flying",
+          "current": "This and another item start Flying.",
+          "previous": "2 items start Flying"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:black-rose",
+      "entity_type": "item",
+      "hero": "Mak",
+      "name": "Black Rose",
+      "changes": [
+        {
+          "field": "regen_gain",
+          "current": "[2/4/6]",
+          "previous": "[2/3/4]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:bottled-explosion",
+      "entity_type": "item",
+      "hero": "Mak",
+      "name": "Bottled Explosion",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "[6]",
+          "previous": "[7/6]"
+        },
+        {
+          "field": "damage",
+          "current": "[10/15]",
+          "previous": "[10]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:laboratory",
+      "entity_type": "item",
+      "hero": "Mak",
+      "name": "Laboratory",
+      "changes": [
+        {
+          "field": "charge_seconds",
+          "current": "[1/1.5]",
+          "previous": "[1/2]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:leeches",
+      "entity_type": "item",
+      "hero": "Mak",
+      "name": "Leeches",
+      "changes": [
+        {
+          "field": "trigger",
+          "current": "When you Poison or Freeze",
+          "previous": "When you Poison"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:library",
+      "entity_type": "item",
+      "hero": "Mak",
+      "name": "Library",
+      "changes": [
+        {
+          "field": "cooldown_reduction_seconds",
+          "current": "[0.5/1]",
+          "previous": "[1/1.5]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:magnus-femur",
+      "entity_type": "item",
+      "hero": "Mak",
+      "name": "Magnus' Femur",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "20",
+          "previous": "16"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:mirror",
+      "entity_type": "item",
+      "hero": "Mak",
+      "name": "Mirror",
+      "changes": [
+        {
+          "field": "transformation_copy",
+          "current": "Makes an exact copy of the transformed-into item"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:peacewrought",
+      "entity_type": "item",
+      "hero": "Mak",
+      "name": "Peacewrought",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "6",
+          "previous": "5"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:quicksilver",
+      "entity_type": "item",
+      "hero": "Mak",
+      "name": "Quicksilver",
+      "changes": [
+        {
+          "field": "transformation_copy",
+          "current": "Makes an exact copy of the transformed-into item"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:dog",
+      "entity_type": "item",
+      "hero": "Pygmalien",
+      "name": "Dog",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "[8/7/6/5]",
+          "previous": "[9/8/7/6]"
+        },
+        {
+          "field": "damage",
+          "current": "[50/100/200/400]",
+          "previous": "[100]"
+        },
+        {
+          "field": "quest_1_damage",
+          "current": "[150]",
+          "previous": "[200]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:golf-clubs",
+      "entity_type": "item",
+      "hero": "Pygmalien",
+      "name": "Golf Clubs",
+      "changes": [
+        {
+          "field": "added_tag",
+          "current": "Toy"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:hogwash",
+      "entity_type": "item",
+      "hero": "Pygmalien",
+      "name": "Hogwash",
+      "changes": [
+        {
+          "field": "heal_percent_of_max_health",
+          "current": "[20]",
+          "previous": "[10/15/20]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:model-ship",
+      "entity_type": "item",
+      "hero": "Pygmalien",
+      "name": "Model Ship",
+      "changes": [
+        {
+          "field": "minimum_tier",
+          "current": "Gold"
+        },
+        {
+          "field": "cooldown_seconds",
+          "current": "[5/4]",
+          "previous": "[6/5/4]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:premium-piggles",
+      "entity_type": "item",
+      "hero": "Pygmalien",
+      "name": "Premium Piggles",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "3",
+          "previous": "4"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:sauna",
+      "entity_type": "item",
+      "hero": "Pygmalien",
+      "name": "Sauna",
+      "changes": [
+        {
+          "field": "burn",
+          "current": "[5/10/15]",
+          "previous": "[4/5/6]"
+        },
+        {
+          "field": "heal",
+          "current": "[20/40/60]",
+          "previous": "[15/30/45]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:succulents",
+      "entity_type": "item",
+      "hero": "Pygmalien",
+      "name": "Succulents",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "[3]",
+          "previous": "[4]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:skill:start-up-sequence",
+      "entity_type": "skill",
+      "hero": "Stelle",
+      "name": "Start-Up Sequence",
+      "changes": [
+        {
+          "field": "minimum_tier",
+          "current": "Gold"
+        },
+        {
+          "field": "added_effect",
+          "current": "Also charges [0.5/1] second(s)"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:battle-drone",
+      "entity_type": "item",
+      "hero": "Stelle",
+      "name": "Battle Drone",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "[6]",
+          "previous": "[7]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:bomb-voyage",
+      "entity_type": "item",
+      "hero": "Stelle",
+      "name": "Bomb Voyage",
+      "changes": [
+        {
+          "field": "minimum_tier",
+          "current": "Silver"
+        },
+        {
+          "field": "cooldown_seconds",
+          "current": "4"
+        },
+        {
+          "field": "trigger",
+          "current": "This starts or stops Flying."
+        },
+        {
+          "field": "haste_scaling_damage",
+          "current": "When you Haste, this gains [20/40/80] Damage."
+        },
+        {
+          "field": "stop_flying",
+          "current": "When this stops Flying, deal 40 Damage."
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:cauterizer",
+      "entity_type": "item",
+      "hero": "Stelle",
+      "name": "Cauterizer",
+      "changes": [
+        {
+          "field": "damage_scaling",
+          "current": "[15/30/45]",
+          "previous": "[10/20/30]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:flycycle",
+      "entity_type": "item",
+      "hero": "Stelle",
+      "name": "Flycycle",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "4",
+          "previous": "[6/5/4/3]"
+        },
+        {
+          "field": "shield_item_bonus",
+          "current": "Your items have +[10/20/30/40] Shield.",
+          "previous": "[5/10/15/20] and doubled while Flying"
+        },
+        {
+          "field": "flying_shield_doubling",
+          "current": "Removed"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:grabinator",
+      "entity_type": "item",
+      "hero": "Stelle",
+      "name": "Grabinator",
+      "changes": [
+        {
+          "field": "transformation_copy",
+          "current": "Makes an exact copy of the transformed-into item"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:lightning-focuser",
+      "entity_type": "item",
+      "hero": "Stelle",
+      "name": "Lightning Focuser",
+      "changes": [
+        {
+          "field": "damage_scaling",
+          "current": "[50/100]",
+          "previous": "[40/80]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:magshield",
+      "entity_type": "item",
+      "hero": "Stelle",
+      "name": "MagShield",
+      "changes": [
+        {
+          "field": "added_tag",
+          "current": "Tech"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:oblivion-cannon",
+      "entity_type": "item",
+      "hero": "Stelle",
+      "name": "Oblivion Cannon",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "7",
+          "previous": "8"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:pressure-heater",
+      "entity_type": "item",
+      "hero": "Stelle",
+      "name": "Pressure Heater",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "[6]"
+        },
+        {
+          "field": "burn_buff",
+          "current": "Your items gain [2/4/6] Burn."
+        },
+        {
+          "field": "slow_adjacent",
+          "current": "Slow adjacent items [1] second."
+        },
+        {
+          "field": "charge_trigger",
+          "current": "When you use another Tool or Vehicle, charge this 2 second(s)."
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:skill:catch-of-the-day",
+      "entity_type": "skill",
+      "hero": "Vanessa",
+      "name": "Catch of the Day",
+      "changes": [
+        {
+          "field": "hero_availability_add",
+          "current": "Vanessa"
+        },
+        {
+          "field": "minimum_tier",
+          "current": "Bronze"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:skill:depth-charge",
+      "entity_type": "skill",
+      "hero": "Vanessa",
+      "name": "Depth Charge",
+      "changes": [
+        {
+          "field": "minimum_tier",
+          "current": "Bronze"
+        },
+        {
+          "field": "ammo",
+          "current": "[1/2/4/8]",
+          "previous": "[5/10]"
+        },
+        {
+          "field": "damage",
+          "current": "[10/20/40/80]",
+          "previous": "[25/50]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:bayonet",
+      "entity_type": "item",
+      "hero": "Vanessa",
+      "name": "Bayonet",
+      "changes": [
+        {
+          "field": "damage",
+          "current": "[15/30/60/120]",
+          "previous": "[10/20/40/80]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:coral",
+      "entity_type": "item",
+      "hero": "Vanessa",
+      "name": "Coral",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "[4]",
+          "previous": "[5]"
+        },
+        {
+          "field": "heal",
+          "current": "[20]",
+          "previous": "[30]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:cove",
+      "entity_type": "item",
+      "hero": "Vanessa",
+      "name": "Cove",
+      "changes": [
+        {
+          "field": "shield_scaling",
+          "current": "[2]",
+          "previous": "[1/2/3/4]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:sea-shell",
+      "entity_type": "item",
+      "hero": "Vanessa",
+      "name": "Sea Shell",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "[5]",
+          "previous": "[6]"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    },
+    {
+      "canonical_entity_id": "bazaar:item:yeti-crab",
+      "entity_type": "item",
+      "hero": "Vanessa",
+      "name": "Yeti Crab",
+      "changes": [
+        {
+          "field": "cooldown_seconds",
+          "current": "5",
+          "previous": "7"
+        }
+      ],
+      "record_semantics": "patch_delta_only_do_not_discard_unmentioned_effects"
+    }
+  ],
+  "global_rules": {
+    "tournament_mode": {
+      "general_queue": {
+        "type": "8_live_players"
+      },
+      "open_lobby": {
+        "min_players": 2
+      },
+      "private_lobby": {
+        "join_by_code": true
+      }
+    },
+    "hero_rental": {
+      "runs_per_hero_rental": 3,
+      "entry_point": "Hero Select"
+    },
+    "rating": {
+      "background_rating_before_legendary": true,
+      "legendary_initial_rating": "accrued background rating",
+      "hero_independent_rating": true,
+      "main_leaderboard_metric": "peak_rating_across_all_heroes",
+      "per_hero_leaderboard_metric": "current_hero_rating",
+      "rating_loss_scale_raw": "7/8",
+      "previous_loss_scale_raw": "2/3"
+    },
+    "level_up_ui": {
+      "multi_item_option_spacing": "corrected"
+    },
+    "mobile": {
+      "clock_options_added": true
+    },
+    "atlas": {
+      "item_reference_outside_run": true,
+      "encounter_visit_stamps": true,
+      "item_board_win_stamps": true
+    },
+    "achievements": {
+      "available": true,
+      "future_expansions_planned": true
+    },
+    "chests": {
+      "earnable": false,
+      "existing_chests_converted_to_gems": true,
+      "legacy_chest_milestone_titles": [
+        {
+          "count": 1000,
+          "title": "Pack Rat"
+        },
+        {
+          "count": 2000,
+          "title": "Chest Hoarder"
+        },
+        {
+          "count": 5000,
+          "title": "Vault Keeper"
+        }
+      ]
+    },
+    "collectibles": {
+      "direct_cosmetic_purchase_non_exclusive": true
+    },
+    "hero_founder_skins": {
+      "granted_to_eligible_early_purchasers": true
+    },
+    "tooltip_and_inspection": {
+      "stash_effects_marked": true,
+      "enchantments_sorted_alphabetically": true
+    },
+    "gameplay_fixes": {
+      "bronze_item_late_spawn_bug": "fixed",
+      "fates_options_missing": "fixed",
+      "combat_overkill_display": "unclamped",
+      "flat_output_enchantment_inconsistencies": "corrected",
+      "tiny_card_recap_scale": "corrected",
+      "heated_chilled_dimming": "corrected"
+    }
+  },
+  "source_notes": [
+    "Do not place removed Chest mechanics in active run-state recommendations.",
+    "Tournament/rental/rating/leaderboard features are system metadata, not item recognition targets.",
+    "New item artwork and present-day source IDs must be independently ingested before activating visual retrieval.",
+    "Official patch date 2026-12-21; a previously compiled patch-20.3 visual corpus must not be silently treated as up to date."
+  ]
+}

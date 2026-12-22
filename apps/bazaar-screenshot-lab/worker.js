@@ -157,6 +157,7 @@ const FEEDBACK_ROOT="annotations/feedback-v1/";
 const FEEDBACK_ENGINE="bazaar-recognition-coarse-v6-20261204";
 const FEEDBACK_CATALOG="catalogue/canonical-entity-types-v1.json";
 const FEEDBACK_VERIFIED_OVERLAY="catalogue/verified-item-id-overlay-v1.json";
+const FEEDBACK_PATCH21_IDENTITIES="catalogue/patch-21-0-human-identities-v1.json";
 const FEEDBACK_MAX_BATCH=40;
 // Immutable recognition artifacts and canonical IDs can be reused across feedback requests.
 // Keep bounded per-isolate caches, never cache mutable human labels/evaluations.
@@ -191,6 +192,21 @@ async function feedbackCatalog(env){
        if(x?.verified===true&&x.entity_type==="item"&&FEEDBACK_ID.test(x.canonical_entity_id)&&!byId.has(x.canonical_entity_id))
          byId.set(x.canonical_entity_id,{id:x.canonical_entity_id,label:typeof x.label==="string"&&x.label.trim()?x.label.trim():feedbackPretty(x.canonical_entity_id)});
      }
+   }
+   // Patch 21.0 has 12 new/restored item identities and three previously
+   // existing item names absent from active visual references. Permit human
+   // corrections, but NEVER add untrained artwork as matcher candidates.
+   const patch21=await readJSON(env.BENCHMARK_R2,FEEDBACK_PATCH21_IDENTITIES);
+   if(!patch21||patch21.kind!=="bazaar_patch21_verified_new_and_missing_id_overlay_v1"||
+     patch21.record_count!==15||patch21.records?.length!==15)
+     throw new Error("Patch 21.0 identity bank unavailable or incomplete");
+   for(const x of patch21.records){
+     if(x?.verified!==true||x.entity_type!=="item"||
+       !FEEDBACK_ID.test(x.canonical_entity_id)||
+       x.production_visual_matcher_status!=="not_eligible")
+       throw new Error("Unverified Patch 21.0 identity cannot enter item selector");
+     if(!byId.has(x.canonical_entity_id))
+       byId.set(x.canonical_entity_id,{id:x.canonical_entity_id,label:x.label});
    }
    const list=[...byId.values()].sort((a,b)=>a.label.localeCompare(b.label));
    return {items:list,ids:new Set(byId.keys())};
@@ -2108,11 +2124,80 @@ async function hudSkillRegionRankApiV3(req,env){
    caution:"The crop may include a circular frame; suggestions are unverified until you review them."});
 }
 
+// Canonical Patch 21.0 game data on R2. This is a versioned gameplay-data
+// overlay, NOT a visual reference. An update is a partial delta; unmentioned
+// effects must be inherited from any historical complete entity record.
+const PATCH21_GAMEPLAY_R2="catalogue/patch-21-0-gameplay-delta-v1.json";
+const PATCH21_IDENTITY_R2="catalogue/patch-21-0-human-identities-v1.json";
+const PATCH21_ITEM_ID=/^bazaar:(?:item|skill|merchant|monster):[a-z0-9][a-z0-9-]*$/;
+let patch21Cached=null;
+async function patch21ReadGameplay(env){
+ if(patch21Cached)return patch21Cached;
+ const doc=await readJSON(env.BENCHMARK_R2,PATCH21_GAMEPLAY_R2);
+ if(!doc||doc.kind!=="bazaar_patch21_official_gameplay_delta_v1"||
+  doc.patch?.id!=="21.0"||!Array.isArray(doc.additions)||
+  !Array.isArray(doc.updates)||doc.additions.length!==12||
+  doc.updates.length!==73)throw Error("Official Patch 21.0 gameplay manifest absent or incomplete");
+ const added=new Set(),changed=new Set();
+ for(const row of doc.additions){
+  if(row.entity_type!=="item"||!PATCH21_ITEM_ID.test(row.canonical_entity_id)||
+    added.has(row.canonical_entity_id)||row.art_reference_status!=="not_yet_ingested"||
+    row.visual_matcher_eligible!==false)throw Error("Unsafe Patch 21.0 addition");
+  added.add(row.canonical_entity_id);
+ }
+ for(const row of doc.updates){
+  if(!PATCH21_ITEM_ID.test(row.canonical_entity_id)||!Array.isArray(row.changes)||
+    !row.changes.length||row.changes.some(c=>!c.field||
+    typeof c.current!=="string"))throw Error("Invalid Patch 21.0 delta");
+  changed.add(row.canonical_entity_id);
+ }
+ if(changed.size!==72)throw Error("Incorrect Patch 21.0 shared-skill handling");
+ patch21Cached=doc;return doc;
+}
+function patch21EntityView(doc,id){
+ if(!PATCH21_ITEM_ID.test(id))return null;
+ const added=doc.additions.find(x=>x.canonical_entity_id===id)||null;
+ const deltas=doc.updates.filter(x=>x.canonical_entity_id===id);
+ if(!added&&!deltas.length)return null;
+ const descriptions=deltas.flatMap(x=>x.changes.map(c=>({...c,source_hero_context:x.hero})));
+ const heroes=[...new Set([...(added?[added.hero]:[]),...deltas.map(x=>x.hero)])];
+ return {schema_version:1,kind:"bazaar_patch21_canonical_entity_gameplay_v1",
+  patch:"21.0",canonical_entity_id:id,entity_type:id.split(":")[1],
+  name:added?.name||deltas[0]?.name,heroes,
+  new_entity_in_patch:!!added,full_new_entity_definition:added,
+  patch_changes:descriptions,
+  patch_scope:added?"publisher_listed_addition":"updated_fields_only",
+  not_full_preexisting_entity_definition:!added,
+  visual_reference_status:added?"not_yet_ingested":"unchanged_by_gameplay_patch",
+  primary_source:doc.patch.source_url,
+  interpreted_tier_order:false,
+  applies_from:"2026-12-21"};
+}
+async function patch21GameDataApi(req,env){
+ const query=new URL(req.url).searchParams;
+ const id=query.get("id")||"";
+ if(!PATCH21_ITEM_ID.test(id))return err("Use ?id=bazaar:item:... or bazaar:skill:...",400);
+ const doc=await patch21ReadGameplay(env);
+ const result=patch21EntityView(doc,id);
+ return result?send(result):err("Canonical entity not changed by Patch 21.0",404);
+}
+async function patch21CatalogueApi(req,env){
+ const doc=await patch21ReadGameplay(env),query=new URL(req.url).searchParams;
+ if(query.get("full")==="1")
+  return new Response(JSON.stringify(doc),{headers:{"Content-Type":"application/json; charset=utf-8",
+    "Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"}});
+ return send({schema_version:1,kind:doc.kind,patch:doc.patch,
+  counts:doc.scope,versioned_r2_key:PATCH21_GAMEPLAY_R2,
+  new_items:doc.additions.map(x=>({id:x.canonical_entity_id,name:x.name,hero:x.hero})),
+  changed_entity_ids:[...new Set(doc.updates.map(x=>x.canonical_entity_id))],
+  typed_visual_references_unchanged:true});
+}
+
 export default {
  async fetch(req,env,ctx){
   const path=new URL(req.url).pathname;
   if(req.method==="GET"&&(path==="/"||path==="/index.html"))return new Response(PAGE_HTML,{headers:{"content-type":"text/html; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","referrer-policy":"no-referrer","content-security-policy":"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"}});
-  if(path==="/api/health"&&req.method==="GET")return send({ok:imageStreamConstructorsReady(),image_streams_ready:imageStreamConstructorsReady(),service:"bazaar-screenshot-lab",version:"2.2",node_choice:"multifamily-hour-levelup-v4",node_learning:"feedback-linked-exemplars-v1-scene-guarded",feedback:"instant-optimistic-r2-v2",unknown_identity_negative_feedback:true,selector_text_export:"identified-objects-v2",hud_recognition:"reference-glyph-layout-v2",hud_artwork:"canonical-skill-art-and-cross-scene-hero-v3-provisional",hud_learning:"authenticated-cross-scene-shadow-v2",hud_interface:"always-visible-review-v3",learning:"shadow-verified-exemplars-v1-no-promotion",single_card_routing:"isolated-singlecrop-v61",localizer:"frame-family-consistency-v4",reference_corpus:"dragons-active-v1",coarse_retrieval:"crop-aware-cover-v6",item_reference_count:1195,recognition:"cloudflare_fullcatalog_convolution",upload_auth_required:true,max_upload_bytes:1000000,accepted_upload_format:"image/jpeg",has_bindings:!!env.BENCHMARK_R2&&!!env.REGION_QUEUE&&!!env.SINGLE_CROP_QUEUE&&!!env.IMAGES,learning_shadow_queue_connected:!!env.LEARNING_QUEUE,node_queue_connected:!!env.NODE_QUEUE});
+  if(path==="/api/health"&&req.method==="GET")return send({ok:imageStreamConstructorsReady(),image_streams_ready:imageStreamConstructorsReady(),service:"bazaar-screenshot-lab",version:"2.3",node_choice:"multifamily-hour-levelup-v4",node_learning:"feedback-linked-exemplars-v1-scene-guarded",feedback:"instant-optimistic-r2-v2",unknown_identity_negative_feedback:true,selector_text_export:"identified-objects-v2",hud_recognition:"reference-glyph-layout-v2",gameplay_patch:"21.0-2026-12-21",gameplay_data:"canonical-patch21-overlay-v1",hud_artwork:"canonical-skill-art-and-cross-scene-hero-v3-provisional",hud_learning:"authenticated-cross-scene-shadow-v2",hud_interface:"always-visible-review-v3",learning:"shadow-verified-exemplars-v1-no-promotion",single_card_routing:"isolated-singlecrop-v61",localizer:"frame-family-consistency-v4",reference_corpus:"dragons-active-v1",coarse_retrieval:"crop-aware-cover-v6",item_reference_count:1195,recognition:"cloudflare_fullcatalog_convolution",upload_auth_required:true,max_upload_bytes:1000000,accepted_upload_format:"image/jpeg",has_bindings:!!env.BENCHMARK_R2&&!!env.REGION_QUEUE&&!!env.SINGLE_CROP_QUEUE&&!!env.IMAGES,learning_shadow_queue_connected:!!env.LEARNING_QUEUE,node_queue_connected:!!env.NODE_QUEUE});
   if(!path.startsWith("/api/"))return err("Not found.",404);
   if(!env.ACCESS_HASH)return err("Access key has not been configured for this site.",503);
   if(!await authorized(req,env))return err("Private access key required.",401);
@@ -2124,6 +2209,8 @@ export default {
    if(path==="/api/preview"&&req.method==="GET")return await preview(req,env);
    if(path==="/api/multiscale"&&req.method==="POST")return await multiscale(req,env);
    if(path==="/api/catalog"&&req.method==="GET")return await feedbackCatalogApi(req,env);
+    if(path==="/api/game-data"&&req.method==="GET")return await patch21GameDataApi(req,env);
+    if(path==="/api/game-data/patch"&&req.method==="GET")return await patch21CatalogueApi(req,env);
     if(path==="/api/export.txt"&&req.method==="GET")return await bazaarSelectorTextExportV1(req,env);
     if(path==="/api/hud"&&req.method==="GET")return await hudStateApiV2(req,env);
     if(path==="/api/hud-feedback"&&req.method==="GET")return await hudFeedbackReadV2(req,env);
